@@ -1643,7 +1643,7 @@ Error generating stack: `+r.message+`
         }
       });
       if (hits.length > 0) {
-        return n.jsx("span", { className: "inline-flex items-center gap-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 text-black text-[10px] font-black px-2 py-0.5 rounded-md shadow-[0_0_10px_rgba(16,185,129,0.8)] border border-white/80 animate-pulse whitespace-nowrap", children: "✓ เข้า [" + hits.join(" | ") + "]" });
+        return n.jsx("span", { style: { color: "#ffffff", textShadow: "0 1px 2px rgba(0,0,0,0.8)" }, className: "inline-flex items-center gap-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow-[0_0_10px_rgba(16,185,129,0.8)] border border-white/80 animate-pulse whitespace-nowrap", children: "✓ เข้า [" + hits.join(" | ") + "]" });
       }
       const hasVip = allDForDay.some(dr => {
         const s = String(dr.session || dr.id || "");
@@ -2112,7 +2112,8 @@ Error generating stack: `+r.message+`
 
       if (parts.length > 0) {
         return n.jsx("span", {
-          className: "inline-flex items-center gap-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 text-black text-[10px] font-black px-2 py-0.5 rounded-md shadow-[0_0_10px_rgba(16,185,129,0.8)] border border-white/80 animate-pulse whitespace-nowrap",
+          style: { color: "#ffffff", textShadow: "0 1px 2px rgba(0,0,0,0.8)" },
+          className: "inline-flex items-center gap-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow-[0_0_10px_rgba(16,185,129,0.8)] border border-white/80 animate-pulse whitespace-nowrap",
           children: "✓ เข้า [" + parts.join(" | ") + "]"
         });
       }
