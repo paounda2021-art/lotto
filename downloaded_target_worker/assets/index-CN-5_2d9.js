@@ -2015,24 +2015,22 @@ Error generating stack: `+r.message+`
     const allD = a || [];
     const isNextMode = (l === "NEXT") || (!O || O.length === 0 || !O[0]?.top2);
 
-    // 1. วิเคราะห์จาก "เลขชุด 6 ตัว ย้อนวัน" (ไม่เกี่ยวกับกล่องที่ 1)
-    // ค้นหางวดวันเดียวกันย้อนหลัง (เช่น วันจันทร์ที่แล้ว ➔ วันจันทร์นี้, วันพุธที่แล้ว ➔ วันพุธนี้)
+    // 1. วิเคราะห์จาก "เลขชุด 6 ตัวของงวดเมื่อวาน / งวดก่อนหน้า" (ไม่เกี่ยวกับกล่องที่ 1 และไม่ย้อนสัปดาห์)
     let sourceDr = null;
     const activeDr = O && O[0];
 
-    if (isNextMode) {
-      sourceDr = allD.find(d => d.dayOfWeek === r && (d.full6D || d.top3));
+    if (isNextMode || !activeDr) {
+      // งวดถัดไป: ใช้ผล 6 ตัวของงวดล่าสุดเมื่อวาน (allD[0])
+      sourceDr = allD.find(d => d && (d.full6D || d.top3)) || allD[0] || null;
     } else {
-      if (activeDr) {
-        sourceDr = allD.find(d => d.dayOfWeek === r && d.date < activeDr.date && (d.full6D || d.top3));
-      }
+      // ตรวจผลงวดในอดีต: ใช้ผล 6 ตัวของงวดก่อนหน้านั้น 1 งวด (งวดเมื่อวานของงวดนั้น)
+      sourceDr = allD.find(d => d && d.date < activeDr.date && (d.full6D || d.top3)) || null;
     }
-    // Fallback หากไม่พบงวดวันเดียวกันย้อนหลัง
     if (!sourceDr) {
-      sourceDr = isNextMode ? (allD[0] || null) : allD.find(d => activeDr && d.date < activeDr.date);
+      sourceDr = allD[0] || null;
     }
 
-    const raw6D = sourceDr ? ((sourceDr.full6D || (sourceDr.top3 + sourceDr.bottom2) || "").trim()) : "377592";
+    const raw6D = sourceDr ? ((sourceDr.full6D || (sourceDr.top3 + sourceDr.bottom2) || "").trim()) : "046331";
     let sum6D = 0;
     raw6D.split("").filter(c => c >= "0" && c <= "9").forEach(c => { sum6D += parseInt(c, 10); });
 
@@ -2124,6 +2122,10 @@ Error generating stack: `+r.message+`
       });
     };
 
+    const sourceDayName = sourceDr ? ({ Mon:"จันทร์", Tue:"อังคาร", Wed:"พุธ", Thu:"พฤหัสบดี", Fri:"ศุกร์", Sat:"เสาร์", Sun:"อาทิตย์" }[sourceDr.dayOfWeek] || sourceDr.dayOfWeek) : "";
+    const sourceLabel = isNextMode ? "ผล 6 ตัวงวดเมื่อวาน" : "ผล 6 ตัวงวดก่อนหน้า";
+    const sourceDateStr = sourceDr ? (sourceDr.date + (sourceDayName ? (" วัน" + sourceDayName) : "")) : "";
+
     const card2 = n.jsxs("div", {
       className: "border-2 border-orange-500/50 rounded-2xl p-4 sm:p-5 bg-black/55 shadow-[0_0_20px_rgba(249,115,22,0.18)] relative overflow-hidden space-y-3.5",
       children: [
@@ -2143,7 +2145,7 @@ Error generating stack: `+r.message+`
                     textShadow: "0 1px 2px rgba(0,0,0,0.5)"
                   },
                   className: "text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider shadow-sm",
-                  children: "🔥 ชุดคัดเน้นพิเศษ 4 เลข (สูตร 6 ตัวย้อนวัน)"
+                  children: "🔥 ชุดคัดเน้นพิเศษ 4 เลข (สูตร 6 ตัวเมื่อวาน)"
                 }),
                 n.jsx("h4", {
                   style: {
@@ -2151,7 +2153,7 @@ Error generating stack: `+r.message+`
                     textShadow: "0 0 14px rgba(249, 115, 22, 0.6)"
                   },
                   className: "text-sm sm:text-base font-extrabold",
-                  children: isNextMode ? ("ชุดเลขวินเน้น 4 ตัว งวดวัน" + h.dayName + "ที่จะถึง (หวยลาวพัฒนา)") : ("ชุดเลขวินเน้น 4 ตัว งวดวัน" + h.dayName + " (หวยลาวพัฒนา)")
+                  children: isNextMode ? "ชุดเลขวินเน้น 4 ตัว งวดถัดไป (วิเคราะห์จากผล 6 ตัวเมื่อวาน)" : ("ชุดเลขวินเน้น 4 ตัว งวดวัน" + h.dayName + " (วิเคราะห์จาก 6 ตัวงวดก่อนหน้า)")
                 })
               ]
             }),
@@ -2170,10 +2172,12 @@ Error generating stack: `+r.message+`
                 n.jsxs("span", {
                   className: "bg-orange-500/20 text-orange-200 border border-orange-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
                   children: [
-                    "🎯 สูตรเลข 6 ตัวย้อนวัน: ",
+                    "🎯 สูตรเลข 6 ตัวเมื่อวาน: ",
                     n.jsxs("strong", {
                       className: "text-orange-300 font-black",
-                      children: ["ผล 6 ตัววัน", h.dayName, "ที่แล้ว (", raw6D, ") ➔ แต้มรวม ", sum6D, " (เด่น ", roodDen, " / รอง ", roodRong, ")"]
+                      children: [
+                        sourceLabel + " (" + (sourceDateStr ? (sourceDateStr + " ") : "") + "เลข " + raw6D + ") ➔ แต้มรวม " + sum6D + " (เด่น " + roodDen + " / รอง " + roodRong + ")"
+                      ]
                     })
                   ]
                 }),
@@ -2272,7 +2276,7 @@ Error generating stack: `+r.message+`
                     n.jsx("span", {
                       style: { color: "#fed7aa" },
                       className: "text-xs sm:text-sm font-extrabold",
-                      children: "ชุด 4 เลขวินหลัก (สูตร 6 ตัวย้อนวัน)"
+                      children: "ชุด 4 เลขวินหลัก (สูตร 6 ตัวเมื่อวาน)"
                     }),
                     n.jsx("span", {
                       className: "text-[11px] text-orange-300/80 font-medium",
@@ -2346,12 +2350,15 @@ Error generating stack: `+r.message+`
                           style: {
                             background: "linear-gradient(90deg, #ea580c 0%, #f97316 50%, #fb923c 100%)",
                             color: "#ffffff",
-                            border: "1px solid rgba(255, 255, 255, 0.7)",
+                            border: "1px solid rgba(255, 255, 255, 0.8)",
                             boxShadow: "0 0 10px rgba(249, 115, 22, 0.7)"
                           },
-                          className: "text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm animate-pulse ml-1.5",
-                          children: ["✓ เข้าเป้า ", laosHitCount2D, " ชุด"]
-                        }) : n.jsx("span", { style: { background: "rgba(239, 68, 68, 0.2)", color: "#fca5a5", border: "1px solid rgba(239, 68, 68, 0.4)" }, className: "text-[10px] font-bold px-2 py-0.5 rounded-md ml-1.5", children: "❌ ไม่เข้าเป้า" }))
+                          className: "text-[10px] font-black px-2 py-0.5 rounded-md ml-1.5 animate-pulse",
+                          children: ["✓ เข้าเป้า ", laosHitCount2D, " เด้ง!"]
+                        }) : n.jsx("span", {
+                          className: "text-[10px] font-bold px-2 py-0.5 rounded-md ml-1.5 bg-rose-500/20 text-rose-300 border border-rose-500/40",
+                          children: "❌ ไม่เข้าเป้า"
+                        }))
                       ]
                     }),
                     n.jsx("button", {
@@ -2379,11 +2386,7 @@ Error generating stack: `+r.message+`
                   className: "flex flex-wrap gap-1.5",
                   children: laosPairs2D.map(p => {
                     const isHit = laosWin2D.has(p);
-                    const dr = O && O[0];
-                    const t2 = dr ? (dr.top2 || (dr.top3 && dr.top3.length >= 2 ? dr.top3.slice(-2) : "")) : "";
-                    const b2 = dr ? (dr.bottom2 || "") : "";
-                    const hitPos = isHit ? (t2 === p && b2 === p ? "บน+ล่าง" : t2 === p ? "บน" : "ล่าง") : "";
-                    return n.jsxs("span", {
+                    return n.jsx("span", {
                       key: p,
                       style: isHit ? {
                         background: "linear-gradient(135deg, #ea580c 0%, #f97316 50%, #fb923c 100%)",
@@ -2392,31 +2395,28 @@ Error generating stack: `+r.message+`
                         boxShadow: "0 0 16px rgba(249, 115, 22, 0.95), 0 0 6px rgba(251, 146, 60, 0.8)",
                         textShadow: "0 1px 2px rgba(0,0,0,0.5)"
                       } : {
-                        background: "rgba(249, 115, 22, 0.18)",
-                        border: "1px solid rgba(251, 146, 60, 0.35)",
+                        background: "rgba(245, 158, 11, 0.18)",
+                        border: "1px solid rgba(251, 191, 36, 0.35)",
                         color: "#ffffff"
                       },
-                      className: "px-2.5 py-1 rounded-lg font-black font-mono text-xs sm:text-sm tracking-wider transition-all inline-flex items-center gap-1 " +
-                        (isHit ? "scale-105 ring-2 ring-orange-400 animate-pulse win4-chip-orange-hit" : "hover:bg-orange-500/30 win4-chip-orange-default"),
-                      children: [
-                        p,
-                        isHit ? n.jsx("span", { className: "text-[9px] bg-black/80 text-orange-200 px-1 py-0.2 rounded font-sans", children: hitPos }) : null
-                      ]
+                      className: "px-2.5 py-1 rounded-lg font-black font-mono text-xs sm:text-sm tracking-wider transition-all " +
+                        (isHit ? "scale-110 ring-2 ring-amber-400 animate-pulse win4-chip-orange-hit" : "hover:bg-amber-500/30 win4-chip-orange-default"),
+                      children: p
                     });
                   })
                 })
               ]
             }),
             n.jsxs("div", {
-              className: "bg-black/40 border border-amber-500/40 rounded-xl p-3 space-y-2",
+              className: "bg-black/40 border border-orange-500/40 rounded-xl p-3 space-y-2",
               children: [
                 n.jsxs("div", {
                   className: "flex items-center justify-between",
                   children: [
                     n.jsxs("span", {
-                      className: "text-xs font-bold text-amber-300 flex items-center gap-1.5",
+                      className: "text-xs font-bold text-orange-300 flex items-center gap-1.5",
                       children: [
-                        "⚡ ชุดเลขวิน 3 ตัวตรง (" + laosTriples3D.length + " ชุด / 24 โต๊ด):",
+                        "🎯 ชุด 3 ตัวตรง (" + laosTriples3D.length + " ชุด / 24 โต๊ด):",
                         isNextMode ? n.jsx("span", {
                           style: { background: "rgba(249, 115, 22, 0.2)", color: "#fdba74", border: "1px solid rgba(251, 146, 60, 0.4)" },
                           className: "text-[10px] font-bold px-2 py-0.5 rounded-md ml-1.5",
@@ -2425,12 +2425,15 @@ Error generating stack: `+r.message+`
                           style: {
                             background: "linear-gradient(90deg, #ea580c 0%, #f97316 50%, #fb923c 100%)",
                             color: "#ffffff",
-                            border: "1px solid rgba(255, 255, 255, 0.7)",
+                            border: "1px solid rgba(255, 255, 255, 0.8)",
                             boxShadow: "0 0 10px rgba(249, 115, 22, 0.7)"
                           },
-                          className: "text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm animate-pulse ml-1.5",
-                          children: ["✓ เข้าเป้า ", laosHitCount3D, " ชุด"]
-                        }) : null)
+                          className: "text-[10px] font-black px-2 py-0.5 rounded-md ml-1.5 animate-pulse",
+                          children: ["✓ เข้าเป้า 3 ตัวตรง!"]
+                        }) : n.jsx("span", {
+                          className: "text-[10px] font-bold px-2 py-0.5 rounded-md ml-1.5 bg-rose-500/20 text-rose-300 border border-rose-500/40",
+                          children: "❌ ไม่เข้าเป้า"
+                        }))
                       ]
                     }),
                     n.jsx("button", {
