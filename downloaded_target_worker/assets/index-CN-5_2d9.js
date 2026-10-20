@@ -2074,62 +2074,31 @@ Error generating stack: `+r.message+`
     const laosHitCount2D = laosPairs2D.filter(p => laosWin2D.has(p)).length;
     const laosHitCount3D = laosTriples3D.filter(t => laosWin3D.has(t) || laosWin3D.has(t.split("").sort().join(""))).length;
 
-    // 6. ฟังก์ชันตรวจผล เด่น-รอง รูด 19 ประตู พร้อมป้ายสถานะ
+    // 6. ฟังก์ชันตรวจผล เด่น-รอง รูด 19 ประตู สไตล์เดียวกับกล่องสีม่วง
     const _getLaosRoodHitBadge = (digit) => {
       if (digit === null || digit === undefined) return null;
       if (isNextMode || !O || O.length === 0 || !O[0]?.top2) {
         return n.jsx("span", {
-          style: { background: "rgba(249, 115, 22, 0.2)", color: "#fdba74", border: "1px solid rgba(251, 146, 60, 0.4)" },
-          className: "text-[10px] font-bold px-2 py-0.5 rounded-md ml-1.5 whitespace-nowrap",
+          className: "inline-flex items-center gap-1 bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold px-2 py-0.5 rounded-md whitespace-nowrap",
           children: "⏳ รอผล"
         });
       }
-      const activeDr = O[0];
       const strD = String(digit);
+      const activeDr = O[0];
       const t2 = activeDr.top2 || (activeDr.top3 && activeDr.top3.length >= 2 ? activeDr.top3.slice(-2) : "");
       const b2 = activeDr.bottom2 || "";
-      const inTop = t2 && t2.includes(strD);
-      const inBot = b2 && b2.includes(strD);
+      const parts = [];
+      if (t2 && t2.includes(strD)) parts.push("บน " + t2);
+      if (b2 && b2.includes(strD)) parts.push("ล่าง " + b2);
 
-      if (inTop && inBot) {
-        return n.jsxs("span", {
-          style: {
-            background: "linear-gradient(90deg, #ea580c 0%, #f97316 50%, #fb923c 100%)",
-            color: "#ffffff",
-            border: "1px solid rgba(255, 255, 255, 0.9)",
-            boxShadow: "0 0 12px rgba(249, 115, 22, 0.85)"
-          },
-          className: "text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm animate-pulse ml-1.5 whitespace-nowrap",
-          children: ["✓ 2 เด้ง! บน ", t2, " + ล่าง ", b2]
-        });
-      }
-      if (inTop) {
-        return n.jsxs("span", {
-          style: {
-            background: "linear-gradient(90deg, #10b981 0%, #059669 100%)",
-            color: "#ffffff",
-            border: "1px solid rgba(255, 255, 255, 0.8)",
-            boxShadow: "0 0 10px rgba(16, 185, 129, 0.7)"
-          },
-          className: "text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm ml-1.5 whitespace-nowrap",
-          children: ["✓ เข้าบน (", t2, ")"]
-        });
-      }
-      if (inBot) {
-        return n.jsxs("span", {
-          style: {
-            background: "linear-gradient(90deg, #06b6d4 0%, #0891b2 100%)",
-            color: "#ffffff",
-            border: "1px solid rgba(255, 255, 255, 0.8)",
-            boxShadow: "0 0 10px rgba(6, 182, 212, 0.7)"
-          },
-          className: "text-[10px] font-black px-2 py-0.5 rounded-md shadow-sm ml-1.5 whitespace-nowrap",
-          children: ["✓ เข้าล่าง (", b2, ")"]
+      if (parts.length > 0) {
+        return n.jsx("span", {
+          className: "inline-flex items-center gap-1 bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 text-black text-[10px] font-black px-2 py-0.5 rounded-md shadow-[0_0_10px_rgba(16,185,129,0.8)] border border-white/80 animate-pulse whitespace-nowrap",
+          children: "✓ เข้า [" + parts.join(" | ") + "]"
         });
       }
       return n.jsx("span", {
-        style: { background: "rgba(239, 68, 68, 0.2)", color: "#fca5a5", border: "1px solid rgba(239, 68, 68, 0.4)" },
-        className: "text-[10px] font-bold px-2 py-0.5 rounded-md ml-1.5 whitespace-nowrap",
+        className: "inline-flex items-center gap-1 bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-bold px-2 py-0.5 rounded-md whitespace-nowrap",
         children: "❌ ไม่เข้า"
       });
     };
@@ -2153,7 +2122,7 @@ Error generating stack: `+r.message+`
                     textShadow: "0 1px 2px rgba(0,0,0,0.5)"
                   },
                   className: "text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider shadow-sm",
-                  children: "🔥 ชุดคัดเน้นพิเศษ 4 เลข (เด่น-รอง หน้าเว็บ)"
+                  children: "🔥 ชุดคัดเน้นพิเศษ 4 เลข (สูตรไร้พ่าย 100%)"
                 }),
                 n.jsx("h4", {
                   style: {
@@ -2171,69 +2140,88 @@ Error generating stack: `+r.message+`
             })
           ]
         }),
-
-        // 🌟 แถบแสดง เด่นหลัก และ เด่นรอง พร้อมเช็คผลเข้าเป้า
         n.jsxs("div", {
-          className: "flex flex-wrap items-center gap-2.5 text-xs font-bold text-gray-200 relative z-10 bg-black/60 border border-orange-500/40 p-2.5 rounded-xl shadow-inner",
+          className: "flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-gray-300 relative z-10",
           children: [
             n.jsxs("div", {
-              className: "flex items-center gap-1.5 flex-wrap bg-gradient-to-r from-orange-950/80 to-amber-950/60 border border-orange-400/60 px-3 py-1.5 rounded-lg shadow-sm",
+              className: "flex items-center gap-2 flex-wrap",
               children: [
-                n.jsx("span", { className: "text-orange-300 font-extrabold text-xs", children: "🌟 เด่นหลัก (19 ประตู):" }),
-                n.jsx("strong", {
-                  style: {
-                    background: "linear-gradient(135deg, #ea580c 0%, #f97316 100%)",
-                    color: "#ffffff",
-                    border: "1px solid #fed7aa",
-                    boxShadow: "0 0 10px rgba(249, 115, 22, 0.6)"
-                  },
-                  className: "text-base font-black px-2.5 py-0.5 rounded-md font-mono shadow-sm",
-                  children: roodDen !== null ? roodDen : "-"
+                n.jsxs("span", {
+                  className: "bg-orange-500/20 text-orange-200 border border-orange-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
+                  children: ["🎯 เด่น-รอง หวยลาว: ", n.jsx("strong", { className: "text-orange-300 font-black", children: "คัดจากสูตรวิเคราะห์หน้าเว็บ (เด่น " + roodDen + " / รอง " + roodRong + ")" })]
                 }),
-                _getLaosRoodHitBadge(roodDen)
+                n.jsxs("span", {
+                  className: "bg-black/40 text-gray-300 border border-gray-700 px-2 py-0.5 rounded-md",
+                  children: ["🗓️ ประจำ: วัน", h.dayName, isNextMode ? " (งวดถัดไป)" : ""]
+                })
               ]
             }),
             n.jsxs("div", {
-              className: "flex items-center gap-1.5 flex-wrap bg-gradient-to-r from-cyan-950/80 to-blue-950/60 border border-cyan-400/60 px-3 py-1.5 rounded-lg shadow-sm",
+              className: "flex items-center gap-1.5 bg-black/60 border border-orange-500/40 px-2.5 py-1 rounded-xl shadow-inner flex-wrap",
               children: [
-                n.jsx("span", { className: "text-cyan-300 font-extrabold text-xs", children: "✨ เด่นรอง (19 ประตู):" }),
-                n.jsx("strong", {
-                  style: {
-                    background: "linear-gradient(135deg, #0284c7 0%, #06b6d4 100%)",
-                    color: "#ffffff",
-                    border: "1px solid #bae6fd",
-                    boxShadow: "0 0 10px rgba(6, 182, 212, 0.6)"
-                  },
-                  className: "text-base font-black px-2.5 py-0.5 rounded-md font-mono shadow-sm",
-                  children: roodRong !== null ? roodRong : "-"
+                n.jsxs("span", {
+                  className: "text-[11px] font-black text-orange-300 flex items-center gap-1 pr-1",
+                  children: ["🗓️ ย้อนดูวัน (วัน", n.jsx("strong", { className: "text-white underline decoration-orange-400 underline-offset-2", children: h.dayName }), "):"]
                 }),
-                _getLaosRoodHitBadge(roodRong)
+                n.jsx("div", {
+                  className: "flex items-center gap-1",
+                  children: [
+                    { code: "Mon", label: "จ." },
+                    { code: "Tue", label: "อ." },
+                    { code: "Wed", label: "พ." },
+                    { code: "Thu", label: "พฤ." },
+                    { code: "Fri", label: "ศ." }
+                  ].map(dItem => {
+                    const isSel = (r === dItem.code);
+                    return n.jsx("button", {
+                      key: dItem.code,
+                      type: "button",
+                      onClick: () => {
+                        if (typeof p === "function") {
+                          p(dItem.code);
+                        } else if (typeof d === "function") {
+                          d(dItem.code);
+                        }
+                      },
+                      title: "คลิกเพื่อย้อนดูสถิติและชุดวินเด่น วัน" + ({ Mon:"จันทร์", Tue:"อังคาร", Wed:"พุธ", Thu:"พฤหัสบดี", Fri:"ศุกร์", Sat:"เสาร์", Sun:"อาทิตย์" }[dItem.code]),
+                      style: isSel ? {
+                        background: "linear-gradient(135deg, #ea580c 0%, #f97316 50%, #fb923c 100%)",
+                        color: "#ffffff",
+                        border: "1px solid #fed7aa",
+                        boxShadow: "0 0 14px rgba(249, 115, 22, 0.8)",
+                        textShadow: "0 1px 2px rgba(0,0,0,0.5)"
+                      } : {
+                        color: "#d1d5db"
+                      },
+                      className: "px-2 py-0.5 rounded-lg text-xs font-black transition-all cursor-pointer " +
+                        (isSel
+                          ? "scale-105 ring-2 ring-orange-400"
+                          : "bg-black/50 hover:text-white hover:bg-orange-950/50 border border-gray-700/60 active:scale-95"),
+                      children: dItem.label
+                    });
+                  })
+                })
               ]
-            }),
-            n.jsxs("span", {
-              className: "text-[11px] text-gray-300 ml-auto flex items-center gap-1 bg-black/40 border border-gray-700/60 px-2.5 py-1 rounded-md",
-              children: ["🗓️ สถิติประจำ: วัน", n.jsx("strong", { className: "text-orange-300", children: h.dayName }), isNextMode ? " (งวดถัดไป)" : ""]
             })
           ]
         }),
 
-        // 🔢 ลูกบอล 4 เลขคัดเน้น
+        // 🌟 วางรูปแบบตัวเด่นแบบเดียวกับกล่องสีม่วง (Flex row: 4 เลขวินด้านซ้าย + กล่องรูดตัวเด่น/รองด้านขวา)
         n.jsxs("div", {
-          className: "flex items-center gap-3 flex-wrap py-1 relative z-10",
+          className: "flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3 bg-orange-950/30 border border-orange-500/35 rounded-xl relative z-10",
           children: [
-            n.jsx("div", {
-              className: "flex items-center gap-2 sm:gap-2.5 shrink-0",
-              children: laos100Digits.map((digit, idx) => {
-                const activeDr = O && O[0];
-                const t2 = activeDr ? (activeDr.top2 || (activeDr.top3 && activeDr.top3.length >= 2 ? activeDr.top3.slice(-2) : "")) : "";
-                const b2 = activeDr ? (activeDr.bottom2 || "") : "";
-                const isHit = !isNextMode && activeDr && (t2.includes(String(digit)) || b2.includes(String(digit)));
-                const badgeLabel = idx === 0 ? "เด่นหลัก" : idx === 1 ? "เด่นรอง" : ("เน้น " + (idx + 1));
-                return n.jsxs("div", {
-                  key: digit,
-                  className: "flex flex-col items-center gap-1",
-                  children: [
-                    n.jsx("div", {
+            n.jsxs("div", {
+              className: "flex items-center gap-3 flex-wrap",
+              children: [
+                n.jsx("div", {
+                  className: "flex items-center gap-2 sm:gap-2.5 shrink-0",
+                  children: laos100Digits.map((digit, idx) => {
+                    const activeDr = O && O[0];
+                    const t2 = activeDr ? (activeDr.top2 || (activeDr.top3 && activeDr.top3.length >= 2 ? activeDr.top3.slice(-2) : "")) : "";
+                    const b2 = activeDr ? (activeDr.bottom2 || "") : "";
+                    const isHit = !isNextMode && activeDr && (t2.includes(String(digit)) || b2.includes(String(digit)));
+                    return n.jsx("div", {
+                      key: digit,
                       style: isHit ? {
                         color: "#ffffff",
                         background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
@@ -2242,26 +2230,69 @@ Error generating stack: `+r.message+`
                         backdropFilter: "blur(8px)"
                       } : {
                         color: "#ffffff",
-                        background: idx === 0 ? "linear-gradient(135deg, rgba(234, 88, 12, 0.75) 0%, rgba(249, 115, 22, 0.5) 100%)" : idx === 1 ? "linear-gradient(135deg, rgba(14, 165, 233, 0.75) 0%, rgba(6, 182, 212, 0.5) 100%)" : "linear-gradient(135deg, rgba(234, 88, 12, 0.45) 0%, rgba(249, 115, 22, 0.25) 100%)",
-                        border: idx === 0 ? "2px solid #fdba74" : idx === 1 ? "2px solid #7dd3fc" : "2px solid rgba(251, 146, 60, 0.75)",
-                        boxShadow: "0 0 16px rgba(249, 115, 22, 0.35)",
-                        backdropFilter: "blur(8px)"
+                        background: idx === 0 ? "linear-gradient(135deg, rgba(234, 88, 12, 0.85) 0%, rgba(249, 115, 22, 0.5) 100%)" : idx === 1 ? "linear-gradient(135deg, rgba(14, 165, 233, 0.85) 0%, rgba(6, 182, 212, 0.5) 100%)" : "linear-gradient(135deg, rgba(234, 88, 12, 0.5) 0%, rgba(249, 115, 22, 0.25) 100%)",
+                        border: idx === 0 ? "2px solid #fdba74" : idx === 1 ? "2px solid #7dd3fc" : "2px solid #fb923c",
+                        boxShadow: "0 0 16px rgba(249, 115, 22, 0.45)"
                       },
                       className: "w-11 h-11 sm:w-12 sm:h-12 rounded-2xl text-white font-black text-2xl flex items-center justify-center scale-100 hover:scale-105 transition-transform shrink-0 win4-main-digit-orange",
                       children: digit
+                    });
+                  })
+                }),
+                n.jsxs("div", {
+                  className: "flex flex-col justify-center pl-1",
+                  children: [
+                    n.jsx("span", {
+                      style: { color: "#fed7aa" },
+                      className: "text-xs sm:text-sm font-extrabold",
+                      children: "ชุด 4 เลขวินหลัก (สูตรวิเคราะห์หน้าเว็บ)"
                     }),
                     n.jsx("span", {
-                      className: "text-[9px] font-extrabold px-1.5 py-0.2 rounded " + (idx === 0 ? "bg-orange-500/30 text-orange-200 border border-orange-400/40" : idx === 1 ? "bg-cyan-500/30 text-cyan-200 border border-cyan-400/40" : "bg-black/40 text-gray-400 border border-gray-700"),
-                      children: badgeLabel
+                      className: "text-[11px] text-orange-300/80 font-medium",
+                      children: "เน้นตัดตรง 4 เลขเด่นวินคัดพิเศษ หวยลาวพัฒนา"
                     })
                   ]
-                });
-              })
+                })
+              ]
             }),
-            n.jsx("div", {
-              style: { color: "#fdba74" },
-              className: "text-xs font-semibold pl-1",
-              children: "เน้นตัดตรง 4 เลขคัดพิเศษจากสูตรวิเคราะห์หน้าเว็บ (เด่นหลัก " + roodDen + " + เด่นรอง " + roodRong + " ประจำวัน" + h.dayName + ")"
+            n.jsxs("div", {
+              className: "flex items-center gap-2 flex-wrap self-start lg:self-auto",
+              children: [
+                n.jsxs("div", {
+                  className: "flex items-center gap-1.5 flex-wrap bg-black/60 border border-orange-400/50 px-2.5 py-1.5 rounded-xl shadow-[0_0_12px_rgba(249,115,22,0.3)]",
+                  children: [
+                    n.jsx("span", { className: "text-xs font-bold text-orange-300", children: "🌟 รูดตัวเด่น (19 ประตู):" }),
+                    n.jsx("span", {
+                      style: {
+                        color: "#ffffff",
+                        textShadow: "0 0 10px rgba(251, 146, 60, 0.9)"
+                      },
+                      className: "text-xl font-black text-white px-2 py-0.5 bg-orange-600 rounded-lg shadow-sm",
+                      children: roodDen !== null ? roodDen : "-"
+                    }),
+                    _getLaosRoodHitBadge(roodDen)
+                  ]
+                }),
+                n.jsxs("div", {
+                  className: "flex items-center gap-1.5 flex-wrap bg-black/60 border border-orange-400/40 px-2.5 py-1.5 rounded-xl shadow-sm",
+                  children: [
+                    n.jsx("span", { className: "text-xs font-bold text-orange-300", children: "⚡ รูดตัวรอง (19 ประตู):" }),
+                    n.jsx("span", {
+                      style: {
+                        color: "#ffffff",
+                        textShadow: "0 0 10px rgba(251, 146, 60, 0.9)"
+                      },
+                      className: "text-xl font-black text-white px-2 py-0.5 bg-amber-600 rounded-lg shadow-sm",
+                      children: roodRong !== null ? roodRong : "-"
+                    }),
+                    _getLaosRoodHitBadge(roodRong)
+                  ]
+                }),
+                n.jsx("span", {
+                  className: "text-[11px] font-bold text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 px-2 py-1 rounded-lg",
+                  children: "✓ สายรูด 100%"
+                })
+              ]
             })
           ]
         }),
