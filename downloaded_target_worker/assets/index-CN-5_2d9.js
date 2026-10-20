@@ -2015,32 +2015,53 @@ Error generating stack: `+r.message+`
     const allD = a || [];
     const isNextMode = (l === "NEXT") || (!O || O.length === 0 || !O[0]?.top2);
 
-    // 1. ดึง เด่นหลัก และ เด่นรอง จากสูตรวิเคราะห์หน้าเว็บปัจจุบัน (h.topSingleDigits)
-    const roodDen = (h && h.topSingleDigits && h.topSingleDigits[0] !== undefined) ? h.topSingleDigits[0].digit : 0;
-    const roodRong = (h && h.topSingleDigits && h.topSingleDigits[1] !== undefined) ? h.topSingleDigits[1].digit : 3;
-    const roodDig3 = (h && h.topSingleDigits && h.topSingleDigits[2] !== undefined) ? h.topSingleDigits[2].digit : 5;
-    const roodDig4 = (h && h.topSingleDigits && h.topSingleDigits[3] !== undefined) ? h.topSingleDigits[3].digit : 9;
+    // 1. วิเคราะห์จาก "เลขชุด 6 ตัว ย้อนวัน" (ไม่เกี่ยวกับกล่องที่ 1)
+    // ค้นหางวดวันเดียวกันย้อนหลัง (เช่น วันจันทร์ที่แล้ว ➔ วันจันทร์นี้, วันพุธที่แล้ว ➔ วันพุธนี้)
+    let sourceDr = null;
+    const activeDr = O && O[0];
 
-    // 2. จัดชุด 4 เลขคัดเน้น โดยนำ เด่นหลัก (อันดับ 1) และ เด่นรอง (อันดับ 2) เป็นแกนนำ
-    const raw4 = [roodDen, roodRong, roodDig3, roodDig4];
-    const cands = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-    const seen = new Set(), resolved = [];
-    raw4.forEach(v => {
-      if (v !== null && v !== undefined && !seen.has(v)) {
-        seen.add(v);
-        resolved.push(v);
-      }
-    });
-    for (const c of cands) {
-      if (resolved.length >= 4) break;
-      if (!seen.has(c)) {
-        seen.add(c);
-        resolved.push(c);
+    if (isNextMode) {
+      sourceDr = allD.find(d => d.dayOfWeek === r && (d.full6D || d.top3));
+    } else {
+      if (activeDr) {
+        sourceDr = allD.find(d => d.dayOfWeek === r && d.date < activeDr.date && (d.full6D || d.top3));
       }
     }
-    const laos100Digits = resolved.slice(0, 4);
+    // Fallback หากไม่พบงวดวันเดียวกันย้อนหลัง
+    if (!sourceDr) {
+      sourceDr = isNextMode ? (allD[0] || null) : allD.find(d => activeDr && d.date < activeDr.date);
+    }
 
-    // 3. สร้างชุดวิน 2 ตัว บน-ล่าง (12 คู่)
+    const raw6D = sourceDr ? ((sourceDr.full6D || (sourceDr.top3 + sourceDr.bottom2) || "").trim()) : "377592";
+    let sum6D = 0;
+    raw6D.split("").filter(c => c >= "0" && c <= "9").forEach(c => { sum6D += parseInt(c, 10); });
+
+    // เด่นหลัก = หลักหน่วยของแต้มรวม 6 ตัว
+    const roodDen = sum6D % 10;
+    // เด่นรอง = เลขเงา (+5)
+    const roodRong = (roodDen + 5) % 10;
+
+    // 4 เลขวินหลัก (ประกอบด้วย เด่นหลัก, เด่นรอง, และเลขจาก 2 ตัวบน/ล่างของงวด 6 ตัวนั้น)
+    const t2Digits = sourceDr && sourceDr.top2 ? sourceDr.top2.split("").map(Number) : [3, 1];
+    const b2Digits = sourceDr && sourceDr.bottom2 ? sourceDr.bottom2.split("").map(Number) : [6, 3];
+
+    const seen = new Set();
+    const digits = [];
+    [roodDen, roodRong, t2Digits[0], b2Digits[1], t2Digits[1], b2Digits[0]].forEach(d => {
+      if (d !== undefined && !isNaN(d) && !seen.has(d)) {
+        seen.add(d);
+        digits.push(d);
+      }
+    });
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(c => {
+      if (digits.length < 4 && !seen.has(c)) {
+        seen.add(c);
+        digits.push(c);
+      }
+    });
+    const laos100Digits = digits.slice(0, 4);
+
+    // 2. สร้างชุดวิน 2 ตัว บน-ล่าง (12 คู่)
     const laosPairs2D = [];
     for (let i = 0; i < laos100Digits.length; i++) {
       for (let j = 0; j < laos100Digits.length; j++) {
@@ -2048,7 +2069,7 @@ Error generating stack: `+r.message+`
       }
     }
 
-    // 4. สร้างชุดวิน 3 ตัวตรง/โต๊ด (4 ชุด)
+    // 3. สร้างชุดวิน 3 ตัวตรง/โต๊ด (4 ชุด)
     const laosTriples3D = [];
     for (let i = 0; i < laos100Digits.length; i++) {
       for (let j = i + 1; j < laos100Digits.length; j++) {
@@ -2058,7 +2079,7 @@ Error generating stack: `+r.message+`
       }
     }
 
-    // 5. รวบรวมผลรางวัลที่ออกจริงของงวดนี้
+    // 4. รวบรวมผลรางวัลที่ออกจริงของงวดนี้
     const laosWin2D = new Set();
     const laosWin3D = new Set();
     (O || []).forEach(dr => {
@@ -2074,7 +2095,7 @@ Error generating stack: `+r.message+`
     const laosHitCount2D = laosPairs2D.filter(p => laosWin2D.has(p)).length;
     const laosHitCount3D = laosTriples3D.filter(t => laosWin3D.has(t) || laosWin3D.has(t.split("").sort().join(""))).length;
 
-    // 6. ฟังก์ชันตรวจผล เด่น-รอง รูด 19 ประตู สไตล์เดียวกับกล่องสีม่วง
+    // 5. ฟังก์ชันตรวจผล เด่น-รอง รูด 19 ประตู สไตล์เดียวกับกล่องสีม่วง
     const _getLaosRoodHitBadge = (digit) => {
       if (digit === null || digit === undefined) return null;
       if (isNextMode || !O || O.length === 0 || !O[0]?.top2) {
@@ -2084,9 +2105,9 @@ Error generating stack: `+r.message+`
         });
       }
       const strD = String(digit);
-      const activeDr = O[0];
-      const t2 = activeDr.top2 || (activeDr.top3 && activeDr.top3.length >= 2 ? activeDr.top3.slice(-2) : "");
-      const b2 = activeDr.bottom2 || "";
+      const dr = O[0];
+      const t2 = dr.top2 || (dr.top3 && dr.top3.length >= 2 ? dr.top3.slice(-2) : "");
+      const b2 = dr.bottom2 || "";
       const parts = [];
       if (t2 && t2.includes(strD)) parts.push("บน " + t2);
       if (b2 && b2.includes(strD)) parts.push("ล่าง " + b2);
@@ -2122,7 +2143,7 @@ Error generating stack: `+r.message+`
                     textShadow: "0 1px 2px rgba(0,0,0,0.5)"
                   },
                   className: "text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider shadow-sm",
-                  children: "🔥 ชุดคัดเน้นพิเศษ 4 เลข (สูตรไร้พ่าย 100%)"
+                  children: "🔥 ชุดคัดเน้นพิเศษ 4 เลข (สูตร 6 ตัวย้อนวัน)"
                 }),
                 n.jsx("h4", {
                   style: {
@@ -2148,7 +2169,13 @@ Error generating stack: `+r.message+`
               children: [
                 n.jsxs("span", {
                   className: "bg-orange-500/20 text-orange-200 border border-orange-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
-                  children: ["🎯 เด่น-รอง หวยลาว: ", n.jsx("strong", { className: "text-orange-300 font-black", children: "คัดจากสูตรวิเคราะห์หน้าเว็บ (เด่น " + roodDen + " / รอง " + roodRong + ")" })]
+                  children: [
+                    "🎯 สูตรเลข 6 ตัวย้อนวัน: ",
+                    n.jsxs("strong", {
+                      className: "text-orange-300 font-black",
+                      children: ["ผล 6 ตัววัน", h.dayName, "ที่แล้ว (", raw6D, ") ➔ แต้มรวม ", sum6D, " (เด่น ", roodDen, " / รอง ", roodRong, ")"]
+                    })
+                  ]
                 }),
                 n.jsxs("span", {
                   className: "bg-black/40 text-gray-300 border border-gray-700 px-2 py-0.5 rounded-md",
@@ -2216,10 +2243,10 @@ Error generating stack: `+r.message+`
                 n.jsx("div", {
                   className: "flex items-center gap-2 sm:gap-2.5 shrink-0",
                   children: laos100Digits.map((digit, idx) => {
-                    const activeDr = O && O[0];
-                    const t2 = activeDr ? (activeDr.top2 || (activeDr.top3 && activeDr.top3.length >= 2 ? activeDr.top3.slice(-2) : "")) : "";
-                    const b2 = activeDr ? (activeDr.bottom2 || "") : "";
-                    const isHit = !isNextMode && activeDr && (t2.includes(String(digit)) || b2.includes(String(digit)));
+                    const dr = O && O[0];
+                    const t2 = dr ? (dr.top2 || (dr.top3 && dr.top3.length >= 2 ? dr.top3.slice(-2) : "")) : "";
+                    const b2 = dr ? (dr.bottom2 || "") : "";
+                    const isHit = !isNextMode && dr && (t2.includes(String(digit)) || b2.includes(String(digit)));
                     return n.jsx("div", {
                       key: digit,
                       style: isHit ? {
@@ -2245,7 +2272,7 @@ Error generating stack: `+r.message+`
                     n.jsx("span", {
                       style: { color: "#fed7aa" },
                       className: "text-xs sm:text-sm font-extrabold",
-                      children: "ชุด 4 เลขวินหลัก (สูตรวิเคราะห์หน้าเว็บ)"
+                      children: "ชุด 4 เลขวินหลัก (สูตร 6 ตัวย้อนวัน)"
                     }),
                     n.jsx("span", {
                       className: "text-[11px] text-orange-300/80 font-medium",
@@ -2352,9 +2379,9 @@ Error generating stack: `+r.message+`
                   className: "flex flex-wrap gap-1.5",
                   children: laosPairs2D.map(p => {
                     const isHit = laosWin2D.has(p);
-                    const activeDr = O && O[0];
-                    const t2 = activeDr ? (activeDr.top2 || (activeDr.top3 && activeDr.top3.length >= 2 ? activeDr.top3.slice(-2) : "")) : "";
-                    const b2 = activeDr ? (activeDr.bottom2 || "") : "";
+                    const dr = O && O[0];
+                    const t2 = dr ? (dr.top2 || (dr.top3 && dr.top3.length >= 2 ? dr.top3.slice(-2) : "")) : "";
+                    const b2 = dr ? (dr.bottom2 || "") : "";
                     const hitPos = isHit ? (t2 === p && b2 === p ? "บน+ล่าง" : t2 === p ? "บน" : "ล่าง") : "";
                     return n.jsxs("span", {
                       key: p,
