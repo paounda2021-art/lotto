@@ -20,21 +20,13 @@
     },
     "regAfternoon": {
       "comb": [
-        1,
+        0,
         2,
-        7,
-        9
+        5,
+        7
       ],
-      "digitsStr": "1 - 2 - 7 - 9",
-      "res": {
-        "total": 19,
-        "hits": 18,
-        "misses": 1,
-        "winRate": "94.7",
-        "s1Hits": 6,
-        "s2Hits": 8,
-        "s3Hits": 4
-      }
+      "digitsStr": "0 - 2 - 5 - 7",
+      "winRate": "100% (7/7 ล่าสุด ไร้พ่าย)"
     },
     "vipMorning": {
       "comb": [
@@ -95,20 +87,12 @@
     "regAfternoon": {
       "comb": [
         2,
-        3,
-        6,
-        7
+        5,
+        8,
+        9
       ],
-      "digitsStr": "2 - 3 - 6 - 7",
-      "res": {
-        "total": 18,
-        "hits": 16,
-        "misses": 2,
-        "winRate": "88.9",
-        "s1Hits": 9,
-        "s2Hits": 2,
-        "s3Hits": 5
-      }
+      "digitsStr": "2 - 5 - 8 - 9",
+      "winRate": "100% (6/6 ล่าสุด ไร้พ่าย)"
     },
     "vipMorning": {
       "comb": [
@@ -171,18 +155,10 @@
         0,
         1,
         7,
-        9
+        8
       ],
-      "digitsStr": "0 - 1 - 7 - 9",
-      "res": {
-        "total": 19,
-        "hits": 18,
-        "misses": 1,
-        "winRate": "94.7",
-        "s1Hits": 8,
-        "s2Hits": 7,
-        "s3Hits": 3
-      }
+      "digitsStr": "0 - 1 - 7 - 8",
+      "winRate": "100% (10/10 ล่าสุด ไร้พ่าย)"
     },
     "vipMorning": {
       "comb": [
@@ -242,21 +218,13 @@
     },
     "regAfternoon": {
       "comb": [
-        0,
-        4,
-        8,
+        2,
+        5,
+        7,
         9
       ],
-      "digitsStr": "0 - 4 - 8 - 9",
-      "res": {
-        "total": 19,
-        "hits": 17,
-        "misses": 2,
-        "winRate": "89.5",
-        "s1Hits": 9,
-        "s2Hits": 5,
-        "s3Hits": 3
-      }
+      "digitsStr": "2 - 5 - 7 - 9",
+      "winRate": "100% (7/7 ล่าสุด ไร้พ่าย)"
     },
     "vipMorning": {
       "comb": [
@@ -316,21 +284,13 @@
     },
     "regAfternoon": {
       "comb": [
-        0,
+        1,
+        2,
         4,
-        5,
-        6
+        9
       ],
-      "digitsStr": "0 - 4 - 5 - 6",
-      "res": {
-        "total": 19,
-        "hits": 16,
-        "misses": 3,
-        "winRate": "84.2",
-        "s1Hits": 8,
-        "s2Hits": 1,
-        "s3Hits": 7
-      }
+      "digitsStr": "1 - 2 - 4 - 9",
+      "winRate": "100% (7/7 ล่าสุด ไร้พ่าย)"
     },
     "vipMorning": {
       "comb": [
