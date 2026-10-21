@@ -3655,7 +3655,7 @@ Error generating stack: `+r.message+`
       className: "bg-black/55 border border-purple-500/40 rounded-2xl p-3.5 sm:p-4 space-y-3 flex flex-col justify-between shadow-md relative overflow-hidden",
       children: [
         n.jsxs("div", {
-          className: "flex items-center justify-between border-b border-purple-500/30 pb-2 relative z-10",
+          className: "flex items-center justify-between border-b border-gray-700/40 pb-2 relative z-10",
           children: [
             n.jsxs("div", {
               className: "flex items-center gap-1.5 flex-wrap",
