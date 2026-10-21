@@ -3073,12 +3073,48 @@ Error generating stack: `+r.message+`
   };
 
   
-  const getLatestAfternoonStocks = () => {
+  const getLatestAfternoonStocks = (dayCode) => {
     const defs = [
-      { key: "lotto_data_nikkei_afternoon", name: "นิเคอิ (บ่าย)", flag: "🇯🇵", fallback: { top2: "24", bottom2: "82", top3: "124", dateFormatted: "21 ต.ค. 2569" }, color: "amber" },
-      { key: "lotto_data_china_afternoon", name: "จีน (บ่าย)", flag: "🇨🇳", fallback: { top2: "35", bottom2: "94", top3: "435", dateFormatted: "21 ต.ค. 2569" }, color: "rose" },
-      { key: "lotto_data_hangseng_afternoon", name: "ฮั่งเส็ง (บ่าย)", flag: "🇭🇰", fallback: { top2: "87", bottom2: "87", top3: "187", dateFormatted: "21 ต.ค. 2569" }, color: "cyan" }
+      { key: "lotto_data_nikkei_afternoon", probe: "lotto_data_nikkei_morning", name: "นิเคอิ (บ่าย)", flag: "🇯🇵", fallback: { top2: "24", bottom2: "82", top3: "124", dateFormatted: "21 ต.ค. 2569" }, color: "amber" },
+      { key: "lotto_data_china_afternoon", probe: "lotto_data_china_morning", name: "จีน (บ่าย)", flag: "🇨🇳", fallback: { top2: "35", bottom2: "94", top3: "435", dateFormatted: "21 ต.ค. 2569" }, color: "rose" },
+      { key: "lotto_data_hangseng_afternoon", probe: "lotto_data_hangseng_morning", name: "ฮั่งเส็ง (บ่าย)", flag: "🇭🇰", fallback: { top2: "87", bottom2: "87", top3: "187", dateFormatted: "21 ต.ค. 2569" }, color: "cyan" }
     ];
+
+    // Determine targetDate for this dayCode in regular stocks
+    let dayTargetDate = null;
+    let probeList = null;
+    if (typeof window !== "undefined" && window.__KV_DRAWS__ && window.__KV_DRAWS__["lotto_data_nikkei_morning"]) {
+      probeList = window.__KV_DRAWS__["lotto_data_nikkei_morning"];
+    } else if (typeof localStorage !== "undefined") {
+      try {
+        const raw = localStorage.getItem("lotto_data_nikkei_morning");
+        if (raw) probeList = JSON.parse(raw);
+      } catch(e) {}
+    }
+    if (dayCode && Array.isArray(probeList)) {
+      const match = probeList.find(x => x && x.dayOfWeek === dayCode);
+      if (match && match.date) {
+        dayTargetDate = match.date;
+      }
+    }
+    if (!dayTargetDate) {
+      const probeKeys = ["lotto_data_nikkei_afternoon", "lotto_data_china_morning", "lotto_data_hangseng_morning"];
+      for (const pk of probeKeys) {
+        let pList = (typeof window !== "undefined" && window.__KV_DRAWS__ && window.__KV_DRAWS__[pk]);
+        if (!pList && typeof localStorage !== "undefined") {
+          try { pList = JSON.parse(localStorage.getItem(pk)); } catch(e){}
+        }
+        if (Array.isArray(pList)) {
+          const m = pList.find(x => x && x.dayOfWeek === dayCode);
+          if (m && m.date) {
+            dayTargetDate = m.date;
+            break;
+          }
+        }
+      }
+    }
+
+    const currentActiveDay = (typeof window !== "undefined" && window.__CURRENT_ACTIVE_DAY__) ? window.__CURRENT_ACTIVE_DAY__ : (typeof i !== "undefined" ? i : "Thu");
 
     return defs.map(d => {
       let list = null;
@@ -3091,15 +3127,22 @@ Error generating stack: `+r.message+`
         } catch(e) {}
       }
 
-      let latest = null;
-      if (Array.isArray(list)) {
-        latest = list.find(x => x && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
+      let chosen = null;
+      if (Array.isArray(list) && list.length > 0) {
+        const latestDrawInList = list.find(x => x && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
+        if (dayCode === currentActiveDay) {
+          chosen = latestDrawInList;
+        } else if (dayTargetDate) {
+          chosen = list.find(x => x && x.date < dayTargetDate && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
+        }
+        if (!chosen) chosen = latestDrawInList;
       }
-      if (!latest) latest = d.fallback;
-      const t2 = String(latest.top2).trim();
-      const b2 = latest.bottom2 ? String(latest.bottom2).trim() : "--";
-      const t3 = latest.top3 ? String(latest.top3).trim() : "";
-      const date = latest.dateFormatted || latest.date || "21 ต.ค. 2569";
+      if (!chosen) chosen = d.fallback;
+
+      const t2 = String(chosen.top2).trim();
+      const b2 = chosen.bottom2 ? String(chosen.bottom2).trim() : "--";
+      const t3 = chosen.top3 ? String(chosen.top3).trim() : "";
+      const date = chosen.dateFormatted || chosen.date || "21 ต.ค. 2569";
       const K = parseInt(t2, 10);
 
       let diffText = "";
@@ -3135,8 +3178,8 @@ Error generating stack: `+r.message+`
     });
   };
 
-  const renderStockMatchTable = (digits, isM) => {
-    const stockItems = getLatestAfternoonStocks();
+  const renderStockMatchTable = (digits, isM, dayCode) => {
+    const stockItems = getLatestAfternoonStocks(dayCode);
     const winDigits = (digits || []).map(String);
     const dSet = new Set(winDigits);
 
@@ -3194,10 +3237,11 @@ Error generating stack: `+r.message+`
         const parts = [];
         r.stockPairs.forEach((sp, idx) => {
           if (typeof filterIdx === "number" && filterIdx !== idx) return;
+          const stkLabel = sp.stock.name.replace(" (บ่าย)", "") + " (ฐาน " + sp.stock.top2 + ")";
           if (!isBotMode) {
-            parts.push(sp.stock.name.replace(" (บ่าย)", "") + ": บวก บน " + sp.top + " ล่าง " + sp.bPlus + " | ลบ บน " + sp.top + " ล่าง " + sp.bMinus);
+            parts.push(stkLabel + ": บวก บน " + sp.top + " ล่าง " + sp.bPlus + " | ลบ บน " + sp.top + " ล่าง " + sp.bMinus);
           } else {
-            parts.push(sp.stock.name.replace(" (บ่าย)", "") + ": บวก บน " + sp.topPlus + " ล่าง " + sp.bot + " | ลบ บน " + sp.topMinus + " ล่าง " + sp.bot);
+            parts.push(stkLabel + ": บวก บน " + sp.topPlus + " ล่าง " + sp.bot + " | ลบ บน " + sp.topMinus + " ล่าง " + sp.bot);
           }
         });
         lines.push(parts.join(" || "));
@@ -3223,15 +3267,15 @@ Error generating stack: `+r.message+`
                   }),
                   n.jsxs("th", {
                     className: "p-2 text-amber-300 bg-amber-950/60 font-bold border-r border-gray-800",
-                    children: ["🇯🇵 นิเคอิ (ฐาน 24)", n.jsx("span", { className: "text-[9px] font-normal text-amber-200/70 ml-1.5", children: "[+คู่บวก / -คู่ลบ]" })]
+                    children: [stockItems[0].flag + " " + stockItems[0].name.replace(" (บ่าย)", "") + " (ฐาน " + stockItems[0].top2 + ")", n.jsx("span", { className: "text-[9px] font-normal text-amber-200/70 ml-1.5", children: "[+คู่บวก / -คู่ลบ]" })]
                   }),
                   n.jsxs("th", {
                     className: "p-2 text-rose-300 bg-rose-950/60 font-bold border-r border-gray-800",
-                    children: ["🇨🇳 จีน (ฐาน 35)", n.jsx("span", { className: "text-[9px] font-normal text-rose-200/70 ml-1.5", children: "[+คู่บวก / -คู่ลบ]" })]
+                    children: [stockItems[1].flag + " " + stockItems[1].name.replace(" (บ่าย)", "") + " (ฐาน " + stockItems[1].top2 + ")", n.jsx("span", { className: "text-[9px] font-normal text-rose-200/70 ml-1.5", children: "[+คู่บวก / -คู่ลบ]" })]
                   }),
                   n.jsxs("th", {
                     className: "p-2 text-cyan-300 bg-cyan-950/60 font-bold",
-                    children: ["🇭🇰 ฮั่งเส็ง (ฐาน 87)", n.jsx("span", { className: "text-[9px] font-normal text-cyan-200/70 ml-1.5", children: "[+คู่บวก / -คู่ลบ]" })]
+                    children: [stockItems[2].flag + " " + stockItems[2].name.replace(" (บ่าย)", "") + " (ฐาน " + stockItems[2].top2 + ")", n.jsx("span", { className: "text-[9px] font-normal text-cyan-200/70 ml-1.5", children: "[+คู่บวก / -คู่ลบ]" })]
                   })
                 ]
               })
@@ -3334,7 +3378,7 @@ Error generating stack: `+r.message+`
                 }),
                 n.jsx("span", {
                   className: "text-[10px] text-gray-400",
-                  children: "(อิง 2 บนบ่าย นิเคอิ 24 | จีน 35 | ฮั่งเส็ง 87)"
+                  children: "(อิง 2 บนบ่ายล่าสุด นิเคอิ " + stockItems[0].top2 + " | จีน " + stockItems[1].top2 + " | ฮั่งเส็ง " + stockItems[2].top2 + (stockItems[0].date ? " • ปิดบ่าย " + stockItems[0].date : "") + ")"
                 })
               ]
             }),
@@ -3375,7 +3419,7 @@ Error generating stack: `+r.message+`
                       if (tab) tab.click();
                     }, 1000);
                   },
-                  className: "text-[10px] bg-gray-800 hover:bg-gray-700 text-gray-200 hover:text-white font-bold px-2.5 py-1 rounded-md border border-gray-600/60 transition-all cursor-pointer shadow-sm active:scale-95 flex items-center gap-1",
+                  className: "text-[11px] bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1 rounded-lg transition-all cursor-pointer shadow-sm active:scale-95 flex items-center gap-1",
                   children: "🔄 รีเฟรชคู่หุ้น"
                 })
               ]
@@ -3383,73 +3427,134 @@ Error generating stack: `+r.message+`
           ]
         }),
 
-        // 2. Mode Selector: [ ⬆️ วินเข้าบน (หาล่าง) ] vs [ ⬇️ วินเข้าล่าง (หาบน) ]
+        // 2. Mode Selector Tabs + Copy Toolbar
         n.jsxs("div", {
-          className: "flex items-center justify-between flex-wrap gap-2 bg-gray-900/60 p-1.5 rounded-lg border border-gray-800",
+          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-gray-900/60 p-2 rounded-lg border border-gray-800",
           children: [
+            // Mode Tabs: Top Win vs Bottom Win
             n.jsxs("div", {
-              className: "flex items-center gap-1.5",
+              className: "flex items-center gap-1 bg-black/60 p-1 rounded-lg border border-gray-700/60 self-start sm:self-auto",
               children: [
-                n.jsx("span", { className: "text-[11px] font-bold text-gray-300 mr-1", children: "เลือกสภาวะวิน:" }),
                 n.jsx("button", {
-                  type: "button",
                   id: tabTopId,
+                  type: "button",
                   onClick: () => {
-                    const tTop = document.getElementById(topTableId);
-                    const tBot = document.getElementById(botTableId);
-                    const bTop = document.getElementById(tabTopId);
-                    const bBot = document.getElementById(tabBotId);
-                    if (tTop && tBot) {
-                      tTop.style.display = "block";
-                      tBot.style.display = "none";
+                    const topT = document.getElementById(topTableId);
+                    const botT = document.getElementById(botTableId);
+                    const tTab = document.getElementById(tabTopId);
+                    const bTab = document.getElementById(tabBotId);
+                    if (topT) topT.style.display = "block";
+                    if (botT) botT.style.display = "none";
+                    if (tTab) {
+                      tTab.className = "px-2.5 py-1 rounded-md text-[11px] font-black transition-all cursor-pointer bg-gradient-to-r from-amber-400 to-yellow-400 text-black shadow-sm ring-1 ring-yellow-300";
                     }
-                    if (bTop && bBot) {
-                      bTop.className = "text-[11px] bg-amber-500 text-black font-extrabold px-3 py-1 rounded-md shadow-sm transition-all";
-                      bBot.className = "text-[11px] bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold px-3 py-1 rounded-md transition-all";
+                    if (bTab) {
+                      bTab.className = "px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer text-gray-400 hover:text-white hover:bg-white/5";
                     }
                   },
-                  className: "text-[11px] bg-amber-500 text-black font-extrabold px-3 py-1 rounded-md shadow-sm transition-all",
+                  className: "px-2.5 py-1 rounded-md text-[11px] font-black transition-all cursor-pointer bg-gradient-to-r from-amber-400 to-yellow-400 text-black shadow-sm ring-1 ring-yellow-300",
                   children: "⬆️ วินเข้าบน (หาล่าง)"
                 }),
                 n.jsx("button", {
-                  type: "button",
                   id: tabBotId,
+                  type: "button",
                   onClick: () => {
-                    const tTop = document.getElementById(topTableId);
-                    const tBot = document.getElementById(botTableId);
-                    const bTop = document.getElementById(tabTopId);
-                    const bBot = document.getElementById(tabBotId);
-                    if (tTop && tBot) {
-                      tTop.style.display = "none";
-                      tBot.style.display = "block";
+                    const topT = document.getElementById(topTableId);
+                    const botT = document.getElementById(botTableId);
+                    const tTab = document.getElementById(tabTopId);
+                    const bTab = document.getElementById(tabBotId);
+                    if (topT) topT.style.display = "none";
+                    if (botT) botT.style.display = "block";
+                    if (bTab) {
+                      bTab.className = "px-2.5 py-1 rounded-md text-[11px] font-black transition-all cursor-pointer bg-gradient-to-r from-cyan-400 to-teal-400 text-black shadow-sm ring-1 ring-cyan-300";
                     }
-                    if (bTop && bBot) {
-                      bBot.className = "text-[11px] bg-cyan-500 text-black font-extrabold px-3 py-1 rounded-md shadow-sm transition-all";
-                      bTop.className = "text-[11px] bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold px-3 py-1 rounded-md transition-all";
+                    if (tTab) {
+                      tTab.className = "px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer text-gray-400 hover:text-white hover:bg-white/5";
                     }
                   },
-                  className: "text-[11px] bg-gray-800 hover:bg-gray-700 text-gray-300 font-bold px-3 py-1 rounded-md transition-all",
+                  className: "px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer text-gray-400 hover:text-white hover:bg-white/5",
                   children: "⬇️ วินเข้าล่าง (หาบน)"
                 })
               ]
             }),
+
+            // Copy Toolbar
             n.jsxs("div", {
               className: "flex items-center gap-1 flex-wrap",
               children: [
+                // Copy Nikkei
                 n.jsx("button", {
                   type: "button",
                   onClick: (e) => {
                     const btn = e.currentTarget;
-                    const isBot = document.getElementById(botTableId)?.style.display === "block";
-                    const txt = formatCopy(isBot ? botWinRows : topWinRows, isBot, null);
+                    const isBotVisible = document.getElementById(botTableId)?.style.display !== "none";
+                    const rows = isBotVisible ? botWinRows : topWinRows;
+                    const text = formatCopy(rows, isBotVisible, 0);
                     if (navigator.clipboard) {
-                      navigator.clipboard.writeText(txt);
+                      navigator.clipboard.writeText(text);
                       const old = btn.innerText;
-                      btn.innerText = "✓ คัดลอกแล้ว!";
+                      btn.innerText = "✓ นิเคอิแล้ว!";
                       setTimeout(() => { btn.innerText = old; }, 1500);
                     }
                   },
-                  className: "text-[10px] bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-2.5 py-1 rounded transition-all cursor-pointer shadow-sm active:scale-95",
+                  className: "text-[10px] bg-amber-950/60 hover:bg-amber-900/80 text-amber-300 border border-amber-600/50 font-bold px-2 py-1 rounded transition-all active:scale-95",
+                  children: "📋 คัดลอกนิเคอิ"
+                }),
+
+                // Copy China
+                n.jsx("button", {
+                  type: "button",
+                  onClick: (e) => {
+                    const btn = e.currentTarget;
+                    const isBotVisible = document.getElementById(botTableId)?.style.display !== "none";
+                    const rows = isBotVisible ? botWinRows : topWinRows;
+                    const text = formatCopy(rows, isBotVisible, 1);
+                    if (navigator.clipboard) {
+                      navigator.clipboard.writeText(text);
+                      const old = btn.innerText;
+                      btn.innerText = "✓ จีนแล้ว!";
+                      setTimeout(() => { btn.innerText = old; }, 1500);
+                    }
+                  },
+                  className: "text-[10px] bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 border border-rose-600/50 font-bold px-2 py-1 rounded transition-all active:scale-95",
+                  children: "📋 คัดลอกจีน"
+                }),
+
+                // Copy Hangseng
+                n.jsx("button", {
+                  type: "button",
+                  onClick: (e) => {
+                    const btn = e.currentTarget;
+                    const isBotVisible = document.getElementById(botTableId)?.style.display !== "none";
+                    const rows = isBotVisible ? botWinRows : topWinRows;
+                    const text = formatCopy(rows, isBotVisible, 2);
+                    if (navigator.clipboard) {
+                      navigator.clipboard.writeText(text);
+                      const old = btn.innerText;
+                      btn.innerText = "✓ ฮั่งเส็งแล้ว!";
+                      setTimeout(() => { btn.innerText = old; }, 1500);
+                    }
+                  },
+                  className: "text-[10px] bg-cyan-950/60 hover:bg-cyan-900/80 text-cyan-300 border border-cyan-600/50 font-bold px-2 py-1 rounded transition-all active:scale-95",
+                  children: "📋 คัดลอกฮั่งเส็ง"
+                }),
+
+                // Copy All Table
+                n.jsx("button", {
+                  type: "button",
+                  onClick: (e) => {
+                    const btn = e.currentTarget;
+                    const isBotVisible = document.getElementById(botTableId)?.style.display !== "none";
+                    const rows = isBotVisible ? botWinRows : topWinRows;
+                    const text = formatCopy(rows, isBotVisible);
+                    if (navigator.clipboard) {
+                      navigator.clipboard.writeText(text);
+                      const old = btn.innerText;
+                      btn.innerText = "✓ คัดลอกหมดแล้ว!";
+                      setTimeout(() => { btn.innerText = old; }, 1500);
+                    }
+                  },
+                  className: "text-[10px] bg-gray-800 hover:bg-gray-700 text-white border border-gray-600 font-bold px-2.5 py-1 rounded transition-all active:scale-95",
                   children: "📋 คัดลอกตารางนี้ทั้งหมด"
                 })
               ]
@@ -3645,7 +3750,7 @@ Error generating stack: `+r.message+`
               })
             ]
           }),
-          cat === "reg" ? renderStockMatchTable(digits, true) : null
+          cat === "reg" ? renderStockMatchTable(digits, true, dayCode) : null
         ]
       });
     }
@@ -3847,7 +3952,7 @@ Error generating stack: `+r.message+`
             })
           ]
         }),
-        cat === "reg" ? renderStockMatchTable(digits, false) : null
+        cat === "reg" ? renderStockMatchTable(digits, false, dayCode) : null
       ]
     });
   };
