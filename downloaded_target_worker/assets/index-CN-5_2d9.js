@@ -3119,8 +3119,6 @@ Error generating stack: `+r.message+`
         }
       }
 
-      // ตารางคู่บวกฟันธง: Bottom = (Top - K + 100) % 100  (เช่น ฐาน 42 หุ้น+ บน 24 ได้ 24-82)
-      // ตารางคู่ลบฟันธง:  Bottom = (Top + K) % 100
       const sampleTop = t2;
       const samplePlusBottom = String((parseInt(sampleTop, 10) - K + 100) % 100).padStart(2, "0");
       const sampleMinusBottom = String((parseInt(sampleTop, 10) + K) % 100).padStart(2, "0");
@@ -3146,7 +3144,6 @@ Error generating stack: `+r.message+`
     const winDigits = (digits || []).map(String);
     const dSet = new Set(winDigits);
 
-    // All 2D numbers from 4 win digits (both orientations)
     const winPairs = [];
     for (let i = 0; i < winDigits.length; i++) {
       for (let j = 0; j < winDigits.length; j++) {
@@ -3158,16 +3155,14 @@ Error generating stack: `+r.message+`
 
     const matchedPairs = [];
     const matchedDetails = [];
+    const allReversedPairs = new Set();
 
     stockItems.forEach(stk => {
       const K = stk.K;
 
       winPairs.forEach(top => {
         const tVal = parseInt(top, 10);
-
-        // สูตรตารางคู่บวกฟันธง (หุ้น+): Bottom = (Top - K + 100) % 100
         const bPlus = String((tVal - K + 100) % 100).padStart(2, "0");
-        // สูตรตารางคู่ลบฟันธง (หุ้น-):  Bottom = (Top + K) % 100
         const bMinus = String((tVal + K) % 100).padStart(2, "0");
 
         const bPlusInWin = dSet.has(bPlus[0]) && dSet.has(bPlus[1]);
@@ -3175,44 +3170,70 @@ Error generating stack: `+r.message+`
 
         if (bPlusInWin) {
           const pairKey = top + "-" + bPlus;
+          const tRev = top[1] + top[0];
+          const bRev = bPlus[1] + bPlus[0];
+          const revPair = tRev + "-" + bRev;
+
+          allReversedPairs.add(pairKey);
+          allReversedPairs.add(revPair);
+          allReversedPairs.add(tRev + "-" + bPlus);
+          allReversedPairs.add(top + "-" + bRev);
+
           if (!matchedPairs.includes(pairKey)) {
             matchedPairs.push(pairKey);
             matchedDetails.push({
               pair: pairKey,
               top,
               bottom: bPlus,
+              tRev,
+              bRev,
               type: "plus",
               stock: stk.name.replace(" (บ่าย)", ""),
-              label: stk.name.replace(" (บ่าย)", "") + " คู่บวก" + K + " (หุ้น+)",
-              isDoubleHit: true
+              label: stk.name.replace(" (บ่าย)", "") + " คู่บวก" + K + " (หุ้น+)"
             });
           }
         }
 
         if (bMinusInWin) {
           const pairKey = top + "-" + bMinus;
+          const tRev = top[1] + top[0];
+          const bRev = bMinus[1] + bMinus[0];
+          const revPair = tRev + "-" + bRev;
+
+          allReversedPairs.add(pairKey);
+          allReversedPairs.add(revPair);
+          allReversedPairs.add(tRev + "-" + bMinus);
+          allReversedPairs.add(top + "-" + bRev);
+
           if (!matchedPairs.includes(pairKey)) {
             matchedPairs.push(pairKey);
             matchedDetails.push({
               pair: pairKey,
               top,
               bottom: bMinus,
+              tRev,
+              bRev,
               type: "minus",
               stock: stk.name.replace(" (บ่าย)", ""),
-              label: stk.name.replace(" (บ่าย)", "") + " คู่ลบ" + K + " (หุ้น-)",
-              isDoubleHit: true
+              label: stk.name.replace(" (บ่าย)", "") + " คู่ลบ" + K + " (หุ้น-)"
             });
           }
         }
       });
     });
 
-    return { stockItems, winPairs, matchedPairs, matchedDetails };
+    return {
+      stockItems,
+      winPairs,
+      matchedPairs,
+      matchedDetails,
+      reversedList: Array.from(allReversedPairs)
+    };
   };
 
   const renderStockMatchTable = (digits, isM) => {
     const stockItems = getLatestAfternoonStocks();
-    const { winPairs, matchedPairs, matchedDetails } = computeStockTableMatch(stockItems, digits);
+    const { winPairs, matchedPairs, matchedDetails, reversedList } = computeStockTableMatch(stockItems, digits);
 
     const themeBorder = isM ? "border-amber-500/40" : "border-purple-500/40";
     const themeTitleColor = isM ? "text-amber-300" : "text-purple-300";
@@ -3371,23 +3392,42 @@ Error generating stack: `+r.message+`
                     }),
                     n.jsx("span", {
                       className: "text-[10px] text-emerald-400 font-normal",
-                      children: "(เข้าคู่วินทั้งบน-ล่าง)"
+                      children: "(พร้อมตัวกลับไป-กลับ)"
                     })
                   ]
                 }),
-                matchedDetails.length > 0 ? n.jsx("button", {
-                  type: "button",
-                  onClick: (e) => {
-                    const btn = e.currentTarget;
-                    if (navigator.clipboard) {
-                      navigator.clipboard.writeText(matchedDetails.map(d => d.pair).join(", "));
-                      const oldText = btn.innerText;
-                      btn.innerText = "✓ คัดลอกแล้ว!";
-                      setTimeout(() => { btn.innerText = oldText; }, 1500);
-                    }
-                  },
-                  className: "text-[10px] " + themeBadgeBg + " font-black px-2.5 py-1 rounded-md transition-all cursor-pointer shadow-sm active:scale-95",
-                  children: "📋 คัดลอกคู่ที่ตรงกัน"
+                matchedDetails.length > 0 ? n.jsxs("div", {
+                  className: "flex items-center gap-1.5",
+                  children: [
+                    n.jsx("button", {
+                      type: "button",
+                      onClick: (e) => {
+                        const btn = e.currentTarget;
+                        if (navigator.clipboard) {
+                          navigator.clipboard.writeText(matchedDetails.map(d => d.pair).join(", "));
+                          const oldText = btn.innerText;
+                          btn.innerText = "✓ คัดลอกแล้ว!";
+                          setTimeout(() => { btn.innerText = oldText; }, 1500);
+                        }
+                      },
+                      className: "text-[10px] " + themeBadgeBg + " font-black px-2.5 py-1 rounded-md transition-all cursor-pointer shadow-sm active:scale-95",
+                      children: "📋 คัดลอกคู่ตรง"
+                    }),
+                    n.jsx("button", {
+                      type: "button",
+                      onClick: (e) => {
+                        const btn = e.currentTarget;
+                        if (navigator.clipboard) {
+                          navigator.clipboard.writeText(reversedList.join(", "));
+                          const oldText = btn.innerText;
+                          btn.innerText = "✓ คัดลอกแล้ว!";
+                          setTimeout(() => { btn.innerText = oldText; }, 1500);
+                        }
+                      },
+                      className: "text-[10px] bg-indigo-600 hover:bg-indigo-500 text-white font-black px-2.5 py-1 rounded-md border border-indigo-400/40 transition-all cursor-pointer shadow-sm active:scale-95",
+                      children: "🔄 คัดลอกรวมตัวกลับ (" + reversedList.length + ")"
+                    })
+                  ]
                 }) : null
               ]
             }),
@@ -3407,15 +3447,19 @@ Error generating stack: `+r.message+`
                     border: "1.5px solid #ffffff",
                     boxShadow: borderGlow
                   },
-                  className: "inline-flex flex-col items-center justify-center px-2.5 py-1 rounded-lg text-white font-mono shadow-md scale-100 hover:scale-105 transition-all",
+                  className: "inline-flex flex-col items-center justify-center px-2.5 py-1.5 rounded-lg text-white font-mono shadow-md scale-100 hover:scale-105 transition-all",
                   children: [
-                    n.jsxs("span", {
-                      className: "font-black text-sm tracking-wider leading-none flex items-center gap-1",
+                    n.jsxs("div", {
+                      className: "flex items-center gap-1 font-black text-sm tracking-wider leading-none",
                       children: [
-                        item.top,
+                        n.jsx("span", { children: item.top }),
                         n.jsx("span", { className: "text-amber-200 text-xs font-bold", children: "-" }),
-                        item.bottom
+                        n.jsx("span", { children: item.bottom })
                       ]
+                    }),
+                    n.jsxs("span", {
+                      className: "text-[9px] font-semibold text-yellow-200/90 leading-tight mt-0.5",
+                      children: ["(กลับ: ", item.tRev, "-", item.bRev, ")"]
                     }),
                     n.jsx("span", {
                       className: "text-[9px] font-bold mt-0.5 opacity-95 leading-tight whitespace-nowrap " + (isPlus ? "text-emerald-100" : "text-cyan-100"),
