@@ -1022,44 +1022,44 @@
     Mon: {
       regMorning: [0, 1, 4, 8],
       regAfternoon: [0, 2, 5, 7],
-      vipMorning: [1, 4, 8, 9],
-      vipAfternoon: [1, 2, 4, 8]
+      vipMorning: [0, 1, 2, 8],
+      vipAfternoon: [1, 3, 4, 6]
     },
     Tue: {
       regMorning: [2, 3, 5, 7],
       regAfternoon: [2, 5, 8, 9],
-      vipMorning: [3, 4, 7, 9],
-      vipAfternoon: [0, 4, 6, 7]
+      vipMorning: [3, 4, 6, 7],
+      vipAfternoon: [5, 6, 7, 9]
     },
     Wed: {
       regMorning: [0, 1, 3, 4],
       regAfternoon: [0, 1, 7, 8],
-      vipMorning: [0, 3, 7, 9],
+      vipMorning: [0, 1, 3, 6],
       vipAfternoon: [2, 3, 4, 7]
     },
     Thu: {
       regMorning: [0, 1, 4, 9],
       regAfternoon: [2, 5, 7, 9],
-      vipMorning: [1, 4, 6, 9],
-      vipAfternoon: [0, 2, 4, 8]
+      vipMorning: [4, 5, 6, 8],
+      vipAfternoon: [1, 2, 7, 8]
     },
     Fri: {
       regMorning: [1, 6, 8, 9],
       regAfternoon: [1, 2, 4, 9],
-      vipMorning: [0, 1, 5, 8],
-      vipAfternoon: [0, 6, 7, 8]
+      vipMorning: [1, 2, 5, 8],
+      vipAfternoon: [0, 3, 6, 7]
     },
     Sat: {
       regMorning: null,
       regAfternoon: null,
       vipMorning: [0, 1, 2, 6],
-      vipAfternoon: [0, 6, 8, 9]
+      vipAfternoon: [0, 1, 3, 7]
     },
     Sun: {
       regMorning: null,
       regAfternoon: null,
-      vipMorning: [0, 1, 5, 8],
-      vipAfternoon: [1, 3, 7, 9]
+      vipMorning: [1, 2, 7, 9],
+      vipAfternoon: [0, 1, 3, 9]
     }
   };
   if (typeof window !== "undefined") { window.SESSION_WIN4_DATA = SESSION_WIN4_DATA; }
