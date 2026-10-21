@@ -656,156 +656,156 @@
     Mon: {
       dayTh: 'วันจันทร์',
       regMorning: {
-        cardName: 'นิเคอิ (เช้า)',
-        runDigits: '1 - 4',
-        bestDigit: '1',
-        top6: '51 - 60 - 61 - 64 - 86 - 11',
-        winPairs: '51 - 60 - 61 - 64 - 86 - 11 - 14 - 18'
+        cardName: 'นิเคอิ (เช้า) 🥇 สถิติไร้พ่าย',
+        runDigits: '0 - 1',
+        bestDigit: '0',
+        top6: '01 - 40 - 80 - 14 - 18 - 48',
+        winPairs: '01 - 04 - 08 - 14 - 18 - 48'
       },
       regAfternoon: {
-        cardName: 'จีน (บ่าย)',
-        runDigits: '9 - 0',
-        bestDigit: '9',
-        top6: '29 - 65 - 80 - 87 - 96 - 11',
-        winPairs: '29 - 65 - 80 - 87 - 96 - 11 - 20 - 24'
+        cardName: 'จีน (บ่าย) 🥇 สถิติไร้พ่าย',
+        runDigits: '2 - 5',
+        bestDigit: '2',
+        top6: '02 - 05 - 70 - 52 - 27 - 57',
+        winPairs: '02 - 05 - 07 - 25 - 27 - 57'
       },
       vipMorning: {
-        cardName: 'จีน VIP (เช้า)',
-        runDigits: '6 - 8',
-        bestDigit: '6',
-        top6: '49 - 76 - 86 - 93 - 96 - 10',
-        winPairs: '49 - 76 - 86 - 93 - 96 - 10 - 18 - 26'
+        cardName: 'นิเคอิ VIP (เช้า) 🥇 สถิติไร้พ่าย 100%',
+        runDigits: '0 - 1',
+        bestDigit: '0',
+        top6: '01 - 02 - 80 - 21 - 81 - 82',
+        winPairs: '01 - 02 - 08 - 12 - 18 - 28'
       },
       vipAfternoon: {
-        cardName: 'จีน VIP (บ่าย)',
-        runDigits: '8 - 4',
-        bestDigit: '8',
-        top6: '23 - 40 - 64 - 10 - 14 - 16',
-        winPairs: '23 - 40 - 64 - 10 - 14 - 16 - 21 - 25'
+        cardName: 'จีน VIP (บ่าย) 🥇 สถิติไร้พ่าย 100%',
+        runDigits: '1 - 3',
+        bestDigit: '1',
+        top6: '31 - 41 - 16 - 34 - 36 - 64',
+        winPairs: '13 - 14 - 16 - 34 - 36 - 46'
       }
     },
     Tue: {
       dayTh: 'วันอังคาร',
       regMorning: {
-        cardName: 'จีน (เช้า) [การ์ดฮั่งเส็ง 9-5 ไร้พ่าย 100%]',
-        runDigits: '3 - 0',
-        bestDigit: '3',
-        top6: '11 - 20 - 39 - 63 - 03 - 06',
-        winPairs: '11 - 20 - 39 - 63 - 03 - 06 - 08 - 23'
+        cardName: 'จีน (เช้า) 🥇 สถิติไร้พ่าย',
+        runDigits: '2 - 3',
+        bestDigit: '2',
+        top6: '23 - 25 - 27 - 35 - 37 - 75',
+        winPairs: '23 - 25 - 27 - 35 - 37 - 57'
       },
       regAfternoon: {
-        cardName: 'จีน (บ่าย) [การ์ดนิเคอิ 3-2 ไร้พ่าย 100%]',
+        cardName: 'นิเคอิ (บ่าย) 🥇 สถิติไร้พ่าย 100%',
         runDigits: '2 - 5',
         bestDigit: '2',
-        top6: '20 - 42 - 52 - 69 - 71 - 77',
-        winPairs: '20 - 42 - 52 - 69 - 71 - 77 - 92 - 93'
+        top6: '52 - 28 - 29 - 58 - 95 - 89',
+        winPairs: '25 - 28 - 29 - 58 - 59 - 89'
       },
       vipMorning: {
-        cardName: 'ฮั่งเส็ง VIP (เช้า) 🥇',
-        runDigits: '7 - 6',
-        bestDigit: '7',
-        top6: '12 - 29 - 60 - 65 - 74 - 78',
-        winPairs: '12 - 29 - 60 - 65 - 74 - 78 - 80 - 81'
+        cardName: 'ฮั่งเส็ง VIP (เช้า) 🥇 สถิติไร้พ่าย 100%',
+        runDigits: '3 - 4',
+        bestDigit: '3',
+        top6: '34 - 36 - 73 - 46 - 74 - 67',
+        winPairs: '34 - 36 - 37 - 46 - 47 - 67'
       },
       vipAfternoon: {
-        cardName: 'นิเคอิ VIP (บ่าย) 🥇',
-        runDigits: '2 - 0',
-        bestDigit: '2',
-        top6: '24 - 52 - 62 - 76 - 11 - 14',
-        winPairs: '24 - 52 - 62 - 76 - 11 - 14 - 20 - 21'
+        cardName: 'นิเคอิ VIP (บ่าย) 🥇 แตก Step 1 บ่อยสุด',
+        runDigits: '5 - 6',
+        bestDigit: '5',
+        top6: '56 - 75 - 59 - 76 - 69 - 79',
+        winPairs: '56 - 57 - 59 - 67 - 69 - 79'
       }
     },
     Wed: {
       dayTh: 'วันพุธ',
       regMorning: {
-        cardName: 'จีน (เช้า) 🥇 แตกบ่อยสุด',
-        runDigits: '3 - 6',
-        bestDigit: '3',
-        top6: '33 - 34 - 63 - 76 - 88 - 05',
-        winPairs: '33 - 34 - 63 - 76 - 88 - 05 - 06 - 11'
+        cardName: 'จีน (เช้า) 🥇 สถิติไร้พ่าย',
+        runDigits: '0 - 1',
+        bestDigit: '0',
+        top6: '10 - 30 - 04 - 13 - 14 - 34',
+        winPairs: '01 - 03 - 04 - 13 - 14 - 34'
       },
       regAfternoon: {
-        cardName: 'นิเคอิ (บ่าย) 🥇 สถิติ 100% ไร้พ่าย',
-        runDigits: '4 - 1',
-        bestDigit: '4',
-        top6: '27 - 64 - 73 - 91 - 13 - 16',
-        winPairs: '27 - 64 - 73 - 91 - 13 - 16 - 17 - 20'
+        cardName: 'นิเคอิ (บ่าย) 🥇 สถิติไร้พ่าย 100%',
+        runDigits: '0 - 1',
+        bestDigit: '0',
+        top6: '10 - 07 - 08 - 17 - 18 - 87',
+        winPairs: '01 - 07 - 08 - 17 - 18 - 78'
       },
       vipMorning: {
-        cardName: 'จีน VIP (เช้า) 🥇 แตก 01 สเต็ป 1',
-        runDigits: '0 - 9',
+        cardName: 'จีน VIP (เช้า) 🥇 สถิติไร้พ่าย 100%',
+        runDigits: '0 - 1',
         bestDigit: '0',
-        top6: '60 - 79 - 85 - 01 - 03 - 09',
-        winPairs: '60 - 79 - 85 - 01 - 03 - 09 - 13 - 18'
+        top6: '01 - 03 - 60 - 31 - 16 - 36',
+        winPairs: '01 - 03 - 06 - 13 - 16 - 36'
       },
       vipAfternoon: {
-        cardName: 'จีน VIP (บ่าย) 🥇 สถิติ 100% ไร้พ่าย',
+        cardName: 'นิเคอิ VIP (บ่าย) 🥇 สถิติไร้พ่าย 100%',
         runDigits: '2 - 3',
         bestDigit: '2',
-        top6: '12 - 15 - 37 - 48 - 50 - 53',
-        winPairs: '12 - 15 - 37 - 48 - 50 - 53 - 54 - 58'
+        top6: '23 - 42 - 27 - 34 - 37 - 74',
+        winPairs: '23 - 24 - 27 - 34 - 37 - 47'
       }
     },
     Thu: {
       dayTh: 'วันพฤหัสบดี',
       regMorning: {
-        cardName: 'นิเคอิ (เช้า)',
-        runDigits: '4 - 7',
-        bestDigit: '4',
-        top6: '19 - 30 - 41 - 46 - 75 - 83',
-        winPairs: '19 - 30 - 41 - 46 - 75 - 83 - 87 - 94'
+        cardName: 'นิเคอิ (เช้า) 🥇 สถิติไร้พ่าย 100%',
+        runDigits: '0 - 1',
+        bestDigit: '0',
+        top6: '01 - 40 - 09 - 41 - 19 - 49',
+        winPairs: '01 - 04 - 09 - 14 - 19 - 49'
       },
       regAfternoon: {
-        cardName: 'จีน (บ่าย)',
-        runDigits: '8 - 7',
-        bestDigit: '8',
-        top6: '12 - 57 - 65 - 75 - 08 - 10',
-        winPairs: '12 - 57 - 65 - 75 - 08 - 10 - 18 - 25'
+        cardName: 'จีน (บ่าย) 🥇 สถิติไร้พ่าย',
+        runDigits: '2 - 5',
+        bestDigit: '2',
+        top6: '25 - 72 - 29 - 57 - 95 - 79',
+        winPairs: '25 - 27 - 29 - 57 - 59 - 79'
       },
       vipMorning: {
-        cardName: 'จีน VIP (เช้า)',
-        runDigits: '5 - 6',
-        bestDigit: '5',
-        top6: '32 - 45 - 60 - 61 - 79 - 85',
-        winPairs: '32 - 45 - 60 - 61 - 79 - 85 - 90 - 92'
+        cardName: 'จีน VIP (เช้า) 🥇 สถิติไร้พ่าย 100%',
+        runDigits: '4 - 5',
+        bestDigit: '4',
+        top6: '45 - 46 - 48 - 65 - 85 - 68',
+        winPairs: '45 - 46 - 48 - 56 - 58 - 68'
       },
       vipAfternoon: {
-        cardName: 'จีน VIP (บ่าย)',
-        runDigits: '2 - 4',
-        bestDigit: '2',
-        top6: '18 - 20 - 29 - 34 - 41 - 58',
-        winPairs: '18 - 20 - 29 - 34 - 41 - 58 - 60 - 62'
+        cardName: 'จีน VIP (บ่าย) 🥇 สถิติไร้พ่าย 100%',
+        runDigits: '1 - 2',
+        bestDigit: '1',
+        top6: '12 - 71 - 18 - 72 - 82 - 78',
+        winPairs: '12 - 17 - 18 - 27 - 28 - 78'
       }
     },
     Fri: {
       dayTh: 'วันศุกร์',
       regMorning: {
-        cardName: 'นิเคอิ (เช้า)',
-        runDigits: '2 - 8',
-        bestDigit: '2',
-        top6: '68 - 72 - 10 - 11 - 14 - 15',
-        winPairs: '68 - 72 - 10 - 11 - 14 - 15 - 16 - 18'
-      },
-      regAfternoon: {
-        cardName: 'จีน (บ่าย)',
+        cardName: 'นิเคอิ (เช้า) 🥇 สถิติไร้พ่าย',
         runDigits: '1 - 6',
         bestDigit: '1',
-        top6: '87 - 41 - 70 - 86 - 96 - 13',
-        winPairs: '87 - 41 - 70 - 86 - 96 - 13 - 15 - 17'
+        top6: '16 - 81 - 19 - 68 - 69 - 89',
+        winPairs: '16 - 18 - 19 - 68 - 69 - 89'
+      },
+      regAfternoon: {
+        cardName: 'จีน (บ่าย) 🥇 สถิติไร้พ่าย',
+        runDigits: '1 - 2',
+        bestDigit: '1',
+        top6: '12 - 41 - 19 - 24 - 29 - 94',
+        winPairs: '12 - 14 - 19 - 24 - 29 - 49'
       },
       vipMorning: {
-        cardName: 'จีน VIP (เช้า)',
-        runDigits: '1 - 3',
+        cardName: 'จีน VIP (เช้า) 🥇 สถิติไร้พ่าย 100%',
+        runDigits: '1 - 2',
         bestDigit: '1',
-        top6: '18 - 32 - 38 - 41 - 71 - 82',
-        winPairs: '18 - 32 - 38 - 41 - 71 - 82 - 12 - 19'
+        top6: '12 - 51 - 18 - 52 - 82 - 85',
+        winPairs: '12 - 15 - 18 - 25 - 28 - 58'
       },
       vipAfternoon: {
-        cardName: 'จีน VIP (บ่าย)',
-        runDigits: '0 - 2',
+        cardName: 'จีน VIP (บ่าย) 🥇 สถิติไร้พ่าย 100%',
+        runDigits: '0 - 3',
         bestDigit: '0',
-        top6: '06 - 23 - 31 - 37 - 59 - 09',
-        winPairs: '06 - 23 - 31 - 37 - 59 - 09 - 18 - 19'
+        top6: '30 - 06 - 07 - 63 - 37 - 76',
+        winPairs: '03 - 06 - 07 - 36 - 37 - 67'
       }
     },
     Sat: {
@@ -826,18 +826,18 @@
         winPairs: '-'
       },
       vipMorning: {
-        cardName: 'จีน VIP (เช้า) 🥇 ฟอร์มสด สเต็ป 1 แตก 5 ใน 6 วัน',
-        runDigits: '1 - 2 (กัน 6)',
-        bestDigit: '1',
-        top6: '12 - 29 - 32 - 60 - 78 - 10',
-        winPairs: '12 - 29 - 32 - 60 - 78 - 10 - 15 - 16'
+        cardName: 'จีน VIP (เช้า) 🥇 สถิติไร้พ่าย 100%',
+        runDigits: '0 - 1',
+        bestDigit: '0',
+        top6: '01 - 02 - 06 - 12 - 61 - 62',
+        winPairs: '01 - 02 - 06 - 12 - 16 - 26'
       },
       vipAfternoon: {
-        cardName: 'การ์ดรวม VIP บ่าย 👑 สูตรไร้พ่าย 100% (0 หลุด ต่อเนื่อง 112 วัน)',
-        runDigits: '0 - 3 (กัน 2)',
+        cardName: 'การ์ดรวม VIP บ่าย 👑 สถิติไร้พ่าย 100%',
+        runDigits: '0 - 1',
         bestDigit: '0',
-        top6: '02 - 03 - 08 - 32 - 38 - 28',
-        winPairs: '02 - 03 - 08 - 32 - 38 - 28 - 07 - 37'
+        top6: '10 - 03 - 70 - 13 - 71 - 37',
+        winPairs: '01 - 03 - 07 - 13 - 17 - 37'
       }
     },
     Sun: {
@@ -858,18 +858,18 @@
         winPairs: '-'
       },
       vipMorning: {
-        cardName: 'จีน VIP (เช้า) 🥇 สถิติไร้พ่าย (สเต็ป 1 แตก)',
-        runDigits: '9 - 5 (กัน 4)',
-        bestDigit: '9',
-        top6: '15 - 20 - 36 - 39 - 50 - 79',
-        winPairs: '15 - 20 - 36 - 39 - 50 - 79 - 80 - 91'
+        cardName: 'จีน VIP (เช้า) 🥇 สถิติไร้พ่าย 100%',
+        runDigits: '1 - 2',
+        bestDigit: '1',
+        top6: '12 - 17 - 91 - 72 - 92 - 79',
+        winPairs: '12 - 17 - 19 - 27 - 29 - 79'
       },
       vipAfternoon: {
-        cardName: 'นิเคอิ VIP (บ่าย) 👑 สถิติ 100% ไร้พ่าย (ไม่เคยหลุดเลย 0 วัน)',
-        runDigits: '9 - 3',
-        bestDigit: '9',
-        top6: '19 - 72 - 03 - 10 - 13 - 16',
-        winPairs: '19 - 72 - 03 - 10 - 13 - 16 - 24 - 26'
+        cardName: 'นิเคอิ VIP (บ่าย) 👑 สถิติไร้พ่าย 100%',
+        runDigits: '0 - 1',
+        bestDigit: '0',
+        top6: '10 - 03 - 09 - 31 - 19 - 39',
+        winPairs: '01 - 03 - 09 - 13 - 19 - 39'
       }
     }
   };
