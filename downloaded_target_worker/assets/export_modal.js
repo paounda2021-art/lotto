@@ -1026,25 +1026,25 @@
       vipAfternoon: [1, 2, 4, 8]
     },
     Tue: {
-      regMorning: [3, 5, 6, 9],
+      regMorning: [2, 3, 5, 7],
       regAfternoon: [2, 5, 8, 9],
       vipMorning: [3, 4, 7, 9],
       vipAfternoon: [0, 4, 6, 7]
     },
     Wed: {
-      regMorning: [1, 2, 3, 6],
+      regMorning: [0, 1, 3, 4],
       regAfternoon: [0, 1, 7, 8],
       vipMorning: [0, 3, 7, 9],
       vipAfternoon: [2, 3, 4, 7]
     },
     Thu: {
-      regMorning: [1, 3, 4, 9],
+      regMorning: [0, 1, 4, 9],
       regAfternoon: [2, 5, 7, 9],
       vipMorning: [1, 4, 6, 9],
       vipAfternoon: [0, 2, 4, 8]
     },
     Fri: {
-      regMorning: [2, 6, 7, 8],
+      regMorning: [1, 6, 8, 9],
       regAfternoon: [1, 2, 4, 9],
       vipMorning: [0, 1, 5, 8],
       vipAfternoon: [0, 6, 7, 8]

@@ -4,19 +4,11 @@
       "comb": [
         0,
         1,
-        5,
+        4,
         8
       ],
-      "digitsStr": "0 - 1 - 5 - 8",
-      "res": {
-        "total": 19,
-        "hits": 17,
-        "misses": 2,
-        "winRate": "89.5",
-        "s1Hits": 4,
-        "s2Hits": 10,
-        "s3Hits": 3
-      }
+      "digitsStr": "0 - 1 - 4 - 8",
+      "winRate": "83.3% (5/6 ล่าสุด)"
     },
     "regAfternoon": {
       "comb": [
@@ -68,21 +60,13 @@
   "Tue": {
     "regMorning": {
       "comb": [
+        2,
         3,
         5,
-        6,
-        9
+        7
       ],
-      "digitsStr": "3 - 5 - 6 - 9",
-      "res": {
-        "total": 18,
-        "hits": 16,
-        "misses": 2,
-        "winRate": "88.9",
-        "s1Hits": 8,
-        "s2Hits": 4,
-        "s3Hits": 4
-      }
+      "digitsStr": "2 - 3 - 5 - 7",
+      "winRate": "100% (6/6 ล่าสุด ไร้พ่าย, แตก S1 4 ครั้ง)"
     },
     "regAfternoon": {
       "comb": [
@@ -135,20 +119,12 @@
     "regMorning": {
       "comb": [
         0,
-        2,
+        1,
         3,
-        6
+        4
       ],
-      "digitsStr": "0 - 2 - 3 - 6",
-      "res": {
-        "total": 19,
-        "hits": 16,
-        "misses": 3,
-        "winRate": "84.2",
-        "s1Hits": 6,
-        "s2Hits": 6,
-        "s3Hits": 4
-      }
+      "digitsStr": "0 - 1 - 3 - 4",
+      "winRate": "100% (6/6 ล่าสุด ไร้พ่าย, แตก S1 4 ครั้ง)"
     },
     "regAfternoon": {
       "comb": [
@@ -200,21 +176,13 @@
   "Thu": {
     "regMorning": {
       "comb": [
+        0,
         1,
-        3,
         4,
         9
       ],
-      "digitsStr": "1 - 3 - 4 - 9",
-      "res": {
-        "total": 19,
-        "hits": 18,
-        "misses": 1,
-        "winRate": "94.7",
-        "s1Hits": 8,
-        "s2Hits": 6,
-        "s3Hits": 4
-      }
+      "digitsStr": "0 - 1 - 4 - 9",
+      "winRate": "100% (8/8 ล่าสุด ไร้พ่าย 2 เดือนเต็ม)"
     },
     "regAfternoon": {
       "comb": [
@@ -267,20 +235,12 @@
     "regMorning": {
       "comb": [
         1,
-        2,
-        5,
-        7
+        6,
+        8,
+        9
       ],
-      "digitsStr": "1 - 2 - 5 - 7",
-      "res": {
-        "total": 19,
-        "hits": 17,
-        "misses": 2,
-        "winRate": "89.5",
-        "s1Hits": 7,
-        "s2Hits": 4,
-        "s3Hits": 6
-      }
+      "digitsStr": "1 - 6 - 8 - 9",
+      "winRate": "100% (6/6 ล่าสุด ไร้พ่าย)"
     },
     "regAfternoon": {
       "comb": [
