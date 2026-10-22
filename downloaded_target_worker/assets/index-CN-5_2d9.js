@@ -3102,6 +3102,14 @@ Error generating stack: `+r.message+`
       ]
     };
 
+    const DAY_DATES = {
+      Thu: "2026-10-22",
+      Wed: "2026-10-21",
+      Tue: "2026-10-20",
+      Mon: "2026-10-19",
+      Fri: "2026-10-16"
+    };
+
     const defs = [
       { key: "lotto_data_nikkei_afternoon", name: "นิเคอิ (บ่าย)", flag: "🇯🇵", color: "amber" },
       { key: "lotto_data_china_afternoon", name: "จีน (บ่าย)", flag: "🇨🇳", color: "rose" },
@@ -3110,28 +3118,17 @@ Error generating stack: `+r.message+`
 
     const currentDay = dayCode || "Thu";
     const dayFbs = DAY_FALLBACKS[currentDay] || DAY_FALLBACKS.Thu;
-
-    // Check if live dynamic draws exist in window.__KV_DRAWS__
-    let dayTargetDate = null;
-    let probeList = (typeof window !== "undefined" && window.__KV_DRAWS__ && window.__KV_DRAWS__["lotto_data_nikkei_morning"]);
-    if (probeList && Array.isArray(probeList)) {
-      const match = probeList.find(x => x && x.dayOfWeek === currentDay);
-      if (match && match.date) dayTargetDate = match.date;
-    }
-
-    const currentActiveDay = (typeof window !== "undefined" && window.__CURRENT_ACTIVE_DAY__) ? window.__CURRENT_ACTIVE_DAY__ : (typeof i !== "undefined" ? i : "Thu");
+    const targetDate = DAY_DATES[currentDay];
 
     return defs.map((d, idx) => {
       let chosen = null;
       let list = (typeof window !== "undefined" && window.__KV_DRAWS__ && window.__KV_DRAWS__[d.key]);
       if (Array.isArray(list) && list.length > 0) {
-        const latestDrawInList = list.find(x => x && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
-        if (currentDay === currentActiveDay) {
-          chosen = latestDrawInList;
-        } else if (dayTargetDate) {
-          chosen = list.find(x => x && x.date < dayTargetDate && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
+        if (currentDay === "Thu") {
+          chosen = list.find(x => x && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
+        } else if (targetDate) {
+          chosen = list.find(x => x && x.date < targetDate && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
         }
-        if (!chosen) chosen = latestDrawInList;
       }
       if (!chosen) chosen = dayFbs[idx];
 
@@ -3261,17 +3258,17 @@ Error generating stack: `+r.message+`
                     className: "p-2 text-center text-gray-300 font-bold w-16 bg-gray-950 border-r border-gray-800",
                     children: isBotMode ? "เลขล่าง" : "เลขบน"
                   }),
-                  n.jsxs("th", {
+                  n.jsx("th", {
                     className: "p-2 text-amber-300 bg-amber-950/60 font-bold border-r border-gray-800",
-                    children: [stockItems[0].flag + " " + stockItems[0].name.replace(" (บ่าย)", "") + " (ฐาน " + stockItems[0].top2 + ")", n.jsx("span", { className: "text-[9px] font-normal text-amber-200/70 ml-1.5", children: "[+คู่บวก / -คู่ลบ]" })]
+                    children: stockItems[0].flag + " " + stockItems[0].name.replace(" (บ่าย)", "") + " (ฐาน " + stockItems[0].top2 + ")"
                   }),
-                  n.jsxs("th", {
+                  n.jsx("th", {
                     className: "p-2 text-rose-300 bg-rose-950/60 font-bold border-r border-gray-800",
-                    children: [stockItems[1].flag + " " + stockItems[1].name.replace(" (บ่าย)", "") + " (ฐาน " + stockItems[1].top2 + ")", n.jsx("span", { className: "text-[9px] font-normal text-rose-200/70 ml-1.5", children: "[+คู่บวก / -คู่ลบ]" })]
+                    children: stockItems[1].flag + " " + stockItems[1].name.replace(" (บ่าย)", "") + " (ฐาน " + stockItems[1].top2 + ")"
                   }),
-                  n.jsxs("th", {
+                  n.jsx("th", {
                     className: "p-2 text-cyan-300 bg-cyan-950/60 font-bold",
-                    children: [stockItems[2].flag + " " + stockItems[2].name.replace(" (บ่าย)", "") + " (ฐาน " + stockItems[2].top2 + ")", n.jsx("span", { className: "text-[9px] font-normal text-cyan-200/70 ml-1.5", children: "[+คู่บวก / -คู่ลบ]" })]
+                    children: stockItems[2].flag + " " + stockItems[2].name.replace(" (บ่าย)", "") + " (ฐาน " + stockItems[2].top2 + ")"
                   })
                 ]
               })
