@@ -3219,7 +3219,7 @@ Error generating stack: `+r.message+`
     const formatCopy = (rows, isBotMode, filterType) => {
       // filterType: 'all', 'plus', 'minus', or stock index '0', '1', '2'
       let out = "";
-      const modeLabel = isBotMode ? "วินเข้าล่าง (หาบน)" : "วินเข้าบน (หาล่าง)";
+      const modeLabel = isBotMode ? "วินล่าง - บนตรง" : "วินบน - ล่างตรง";
       out += "📊 ตารางคู่หุ้นบวก-ลบ [" + modeLabel + "] (ครบ 12 เลขวิน)\n";
       out += "========================================\n";
 
@@ -3493,8 +3493,14 @@ Error generating stack: `+r.message+`
                     }
                   },
                   id: "stock-match-btn-top",
-                  className: "text-xs font-black px-2.5 py-1 rounded-lg bg-amber-500 text-black shadow-glow-gold transition-all cursor-pointer",
-                  children: "⬆️ วินเข้าบน (หาล่าง)"
+                  className: "text-xs font-black px-3 py-1 rounded-lg bg-amber-500 text-black shadow-glow-gold transition-all cursor-pointer",
+                  children: n.jsxs("div", {
+                    className: "flex flex-col items-center justify-center leading-tight",
+                    children: [
+                      n.jsx("span", { className: "font-black", children: "⬆️ วินบน" }),
+                      n.jsx("span", { className: "text-[10px] font-extrabold tracking-wide", children: "ล่างตรง" })
+                    ]
+                  })
                 }),
                 n.jsx("button", {
                   type: "button",
@@ -3511,8 +3517,14 @@ Error generating stack: `+r.message+`
                     }
                   },
                   id: "stock-match-btn-bot",
-                  className: "text-xs font-bold px-2.5 py-1 rounded-lg text-gray-400 hover:text-white transition-all cursor-pointer",
-                  children: "⬇️ วินเข้าล่าง (หาบน)"
+                  className: "text-xs font-bold px-3 py-1 rounded-lg text-gray-400 hover:text-white transition-all cursor-pointer",
+                  children: n.jsxs("div", {
+                    className: "flex flex-col items-center justify-center leading-tight",
+                    children: [
+                      n.jsx("span", { className: "font-black", children: "⬇️ วินล่าง" }),
+                      n.jsx("span", { className: "text-[10px] font-extrabold tracking-wide", children: "บนตรง" })
+                    ]
+                  })
                 })
               ]
             })
