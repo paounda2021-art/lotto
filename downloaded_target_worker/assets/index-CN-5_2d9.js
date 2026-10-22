@@ -3074,7 +3074,18 @@ Error generating stack: `+r.message+`
 
   
   const getLatestAfternoonStocks = (dayCode) => {
+    // ฐานผลรางวัล 2 ตัวบนบ่ายย้อนหลัง 1 วันทำการ สำหรับแต่ละวัน
+    // วันศุกร์ (Fri 23 ต.ค.) ➔ ใช้ผลบ่ายวันพฤหัสบดี (Thu 22 ต.ค.): นิเคอิ 84, จีน 32, ฮั่งเส็ง 68
+    // วันพฤหัสบดี (Thu 22 ต.ค.) ➔ ใช้ผลบ่ายวันพุธ (Wed 21 ต.ค.): นิเคอิ 24, จีน 35, ฮั่งเส็ง 87
+    // วันพุธ (Wed 21 ต.ค.) ➔ ใช้ผลบ่ายวันอังคาร (Tue 20 ต.ค.): นิเคอิ 42, จีน 29, ฮั่งเส็ง 74
+    // วันอังคาร (Tue 20 ต.ค.) ➔ ใช้ผลบ่ายวันจันทร์ (Mon 19 ต.ค.): นิเคอิ 70, จีน 42, ฮั่งเส็ง 83
+    // วันจันทร์ (Mon 19 ต.ค.) ➔ ใช้ผลบ่ายวันศุกร์ (Fri 16 ต.ค.): นิเคอิ 29, จีน 46, ฮั่งเส็ง 83
     const DAY_FALLBACKS = {
+      Fri: [
+        { top2: "84", bottom2: "40", top3: "784", dateFormatted: "22 ต.ค. 2569" },
+        { top2: "32", bottom2: "03", top3: "732", dateFormatted: "22 ต.ค. 2569" },
+        { top2: "68", bottom2: "19", top3: "468", dateFormatted: "22 ต.ค. 2569" }
+      ],
       Thu: [
         { top2: "24", bottom2: "82", top3: "124", dateFormatted: "21 ต.ค. 2569" },
         { top2: "35", bottom2: "94", top3: "435", dateFormatted: "21 ต.ค. 2569" },
@@ -3094,20 +3105,23 @@ Error generating stack: `+r.message+`
         { top2: "29", bottom2: "34", top3: "429", dateFormatted: "16 ต.ค. 2569" },
         { top2: "46", bottom2: "33", top3: "246", dateFormatted: "16 ต.ค. 2569" },
         { top2: "83", bottom2: "11", top3: "683", dateFormatted: "16 ต.ค. 2569" }
-      ],
-      Fri: [
-        { top2: "95", bottom2: "34", top3: "595", dateFormatted: "15 ต.ค. 2569" },
-        { top2: "79", bottom2: "80", top3: "679", dateFormatted: "15 ต.ค. 2569" },
-        { top2: "72", bottom2: "45", top3: "272", dateFormatted: "15 ต.ค. 2569" }
       ]
     };
 
     const DAY_DATES = {
+      Fri: "2026-10-23",
       Thu: "2026-10-22",
       Wed: "2026-10-21",
       Tue: "2026-10-20",
-      Mon: "2026-10-19",
-      Fri: "2026-10-16"
+      Mon: "2026-10-19"
+    };
+
+    const PREV_DAY_MAP = {
+      Fri: "Thu",
+      Thu: "Wed",
+      Wed: "Tue",
+      Tue: "Mon",
+      Mon: "Fri"
     };
 
     const defs = [
@@ -3116,12 +3130,10 @@ Error generating stack: `+r.message+`
       { key: "lotto_data_hangseng_afternoon", name: "ฮั่งเส็ง (บ่าย)", flag: "🇭🇰", color: "cyan" }
     ];
 
-    const currentDay = dayCode || "Thu";
-    const dayFbs = DAY_FALLBACKS[currentDay] || DAY_FALLBACKS.Thu;
-    let targetDate = DAY_DATES[currentDay];
-    if (O && O.length > 0 && O[0]?.date) {
-      targetDate = O[0].date;
-    }
+    const currentDay = dayCode || "Fri";
+    const dayFbs = DAY_FALLBACKS[currentDay] || DAY_FALLBACKS.Fri;
+    const targetDate = DAY_DATES[currentDay] || "2026-10-23";
+    const targetPrevDay = PREV_DAY_MAP[currentDay];
 
     return defs.map((d, idx) => {
       let chosen = null;
@@ -3131,9 +3143,14 @@ Error generating stack: `+r.message+`
           // Strictly preceding afternoon draw (ผลเลขบนบ่ายย้อนหลัง 1 วันทำการ)
           chosen = list.find(x => x && x.date < targetDate && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
         }
-        if (!chosen) {
-          const todayIso = new Date().toISOString().slice(0, 10);
-          chosen = list.find(x => x && x.date < todayIso && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
+        if (!chosen && targetPrevDay) {
+          chosen = list.find(x => x && (x.dayOfWeek === targetPrevDay || (x.dayNameThai && (
+            (targetPrevDay === "Thu" && x.dayNameThai.includes("พฤหัส")) ||
+            (targetPrevDay === "Wed" && x.dayNameThai.includes("พุธ")) ||
+            (targetPrevDay === "Tue" && x.dayNameThai.includes("อังคาร")) ||
+            (targetPrevDay === "Mon" && x.dayNameThai.includes("จันทร์")) ||
+            (targetPrevDay === "Fri" && x.dayNameThai.includes("ศุกร์"))
+          ))) && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
         }
       }
       if (!chosen) chosen = dayFbs[idx];
