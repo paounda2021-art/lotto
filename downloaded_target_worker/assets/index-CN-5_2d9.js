@@ -3242,7 +3242,7 @@ Error generating stack: `+r.message+`
       const stockPairs = stockItems.map(stk => {
         const K = stk.K;
         const bPlus = String((tVal - K + 100) % 100).padStart(2, "0");
-        const bMinus = String((tVal + K) % 100).padStart(2, "0");
+        const bMinus = String((K - tVal + 100) % 100).padStart(2, "0");
         const isPlusHit = dSet.has(bPlus[0]) && dSet.has(bPlus[1]);
         const isMinusHit = dSet.has(bMinus[0]) && dSet.has(bMinus[1]);
         return { stock: stk, top, bPlus, bMinus, isPlusHit, isMinusHit };
@@ -3256,7 +3256,7 @@ Error generating stack: `+r.message+`
       const stockPairs = stockItems.map(stk => {
         const K = stk.K;
         const topPlus = String((bVal + K) % 100).padStart(2, "0");
-        const topMinus = String((bVal - K + 100) % 100).padStart(2, "0");
+        const topMinus = String((K - bVal + 100) % 100).padStart(2, "0");
         const isPlusHit = dSet.has(topPlus[0]) && dSet.has(topPlus[1]);
         const isMinusHit = dSet.has(topMinus[0]) && dSet.has(topMinus[1]);
         return { stock: stk, bot, topPlus, topMinus, isPlusHit, isMinusHit };
