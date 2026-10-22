@@ -1070,27 +1070,72 @@
     }
 
     let digits = null;
-    const dayWin4 = SESSION_WIN4_DATA[dayCode] || SESSION_WIN4_DATA['Fri'];
-    if (dayWin4 && dayWin4[sessKey] && Array.isArray(dayWin4[sessKey])) {
-      digits = dayWin4[sessKey].slice();
-    } else {
-      const pool = [];
-      if (sessObj && sessObj.runDigits && sessObj.runDigits !== '-') {
-        const m = sessObj.runDigits.match(/d+/g);
-        if (m) m.forEach(d => pool.push(parseInt(d, 10)));
+
+    // Dynamic calculation for afternoon sessions
+    if (sessKey === 'regAfternoon' || sessKey === 'vipAfternoon') {
+      const isVip = (sessKey === 'vipAfternoon');
+      const prefix = isVip ? '_vip' : '';
+      const mkts = ['nikkei', 'china', 'hangseng'];
+      const mDraws = [];
+      mkts.forEach(m => {
+        const k = 'lotto_data_' + m + prefix + '_morning';
+        let list = null;
+        if (typeof window !== 'undefined' && window.__KV_DRAWS__ && window.__KV_DRAWS__[k]) {
+          list = window.__KV_DRAWS__[k];
+        } else if (typeof localStorage !== 'undefined') {
+          try {
+            const raw = localStorage.getItem(k);
+            if (raw) list = JSON.parse(raw);
+          } catch(e){}
+        }
+        if (Array.isArray(list)) {
+          const match = list.find(d => sessObj && sessObj.date ? d.date === sessObj.date : d.dayOfWeek === dayCode);
+          if (match && match.top2 && !match.top2.includes('งด') && match.top2 !== 'กผล') {
+            mDraws.push(match);
+          }
+        }
+      });
+
+      if (mDraws.length > 0) {
+        const freq = {};
+        for (let i = 0; i < 10; i++) freq[i] = 0;
+        mDraws.forEach(dr => {
+          (dr.top2 + (dr.bottom2 || '')).split('').forEach(ch => {
+            const n = parseInt(ch, 10);
+            if (!isNaN(n)) freq[n] = (freq[n] || 0) + 1;
+          });
+        });
+        const sorted = Object.keys(freq).map(Number).sort((a,b) => {
+          if (freq[b] !== freq[a]) return freq[b] - freq[a];
+          return a - b;
+        });
+        digits = sorted.slice(0, 4);
       }
-      if (sessObj && sessObj.top6 && sessObj.top6 !== '-') {
-        const m2 = sessObj.top6.match(/d/g);
-        if (m2) m2.forEach(d => pool.push(parseInt(d, 10)));
-      }
-      for (let i = 0; i <= 9; i++) pool.push(i);
-      const seen = new Set();
-      digits = [];
-      for (const d of pool) {
-        if (!seen.has(d)) {
-          seen.add(d);
-          digits.push(d);
-          if (digits.length === 4) break;
+    }
+
+    if (!digits) {
+      const dayWin4 = SESSION_WIN4_DATA[dayCode] || SESSION_WIN4_DATA['Fri'];
+      if (dayWin4 && dayWin4[sessKey] && Array.isArray(dayWin4[sessKey])) {
+        digits = dayWin4[sessKey].slice();
+      } else {
+        const pool = [];
+        if (sessObj && sessObj.runDigits && sessObj.runDigits !== '-') {
+          const m = sessObj.runDigits.match(/\d+/g);
+          if (m) m.forEach(d => pool.push(parseInt(d, 10)));
+        }
+        if (sessObj && sessObj.top6 && sessObj.top6 !== '-') {
+          const m2 = sessObj.top6.match(/\d/g);
+          if (m2) m2.forEach(d => pool.push(parseInt(d, 10)));
+        }
+        for (let i = 0; i <= 9; i++) pool.push(i);
+        const seen = new Set();
+        digits = [];
+        for (const d of pool) {
+          if (!seen.has(d)) {
+            seen.add(d);
+            digits.push(d);
+            if (digits.length === 4) break;
+          }
         }
       }
     }

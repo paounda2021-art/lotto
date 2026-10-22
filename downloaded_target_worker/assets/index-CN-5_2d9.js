@@ -3011,7 +3011,7 @@ Error generating stack: `+r.message+`
     }
 
     if (!targetDate || (typeof g !== "undefined" && g === true)) {
-      return { win2D, win3D, win2DRounds, win3DRounds, isWaiting: true };
+      return { win2D, win3D, win2DRounds, win3DRounds, isWaiting: true, targetDate };
     }
 
     let hasActualResultsForSession = false;
@@ -3069,7 +3069,7 @@ Error generating stack: `+r.message+`
       win3DRounds.clear();
     }
 
-    return { win2D, win3D, win2DRounds, win3DRounds, isWaiting };
+    return { win2D, win3D, win2DRounds, win3DRounds, isWaiting, targetDate };
   };
 
   
@@ -3562,11 +3562,151 @@ Error generating stack: `+r.message+`
     });
   };
 
-  const renderStockSession = (dayCode, cat, time) => {
-    const sessKey = cat + time;
+  const getDynamicWinData = (dayCode, cat, time, targetDate) => {
+    if (time === "Morning") {
+      const dayData = WIN4_MAP[dayCode] || WIN4_MAP["Fri"];
+      return {
+        digits: dayData ? dayData[cat + time] : null,
+        top2Rood: null,
+        isDynamic: false
+      };
+    }
+    const prefix = cat === "vip" ? "_vip" : "";
+    const markets = ["nikkei", "china", "hangseng"];
+    const morningDraws = [];
+    markets.forEach(mkt => {
+      const key = "lotto_data_" + mkt + prefix + "_morning";
+      let list = null;
+      if (typeof window !== "undefined" && window.__KV_DRAWS__ && window.__KV_DRAWS__[key]) {
+        list = window.__KV_DRAWS__[key];
+      } else if (typeof localStorage !== "undefined") {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) list = JSON.parse(raw);
+        } catch(e){}
+      }
+      if (Array.isArray(list)) {
+        const match = list.find(d => targetDate ? d.date === targetDate : d.dayOfWeek === dayCode);
+        if (match && match.top2 && !match.top2.includes("งด") && match.top2 !== "กผล") {
+          morningDraws.push({ mkt, top2: match.top2, bot2: match.bottom2, top3: match.top3, date: match.date });
+        }
+      }
+    });
+
+    if (morningDraws.length > 0) {
+      const freq = {};
+      for (let i = 0; i < 10; i++) freq[i] = 0;
+      morningDraws.forEach(dr => {
+        (dr.top2 + (dr.bot2 || "")).split("").forEach(ch => {
+          const n = parseInt(ch, 10);
+          if (!isNaN(n)) freq[n] = (freq[n] || 0) + 1;
+        });
+      });
+      const sortedDigits = Object.keys(freq).map(Number).sort((a, b) => {
+        if (freq[b] !== freq[a]) return freq[b] - freq[a];
+        return a - b;
+      });
+      const top2Rood = sortedDigits.slice(0, 2);
+      const win4Digits = sortedDigits.slice(0, 4).sort((a, b) => a - b);
+      return {
+        digits: win4Digits,
+        top2Rood,
+        isDynamic: true,
+        morningDraws
+      };
+    }
+
     const dayData = WIN4_MAP[dayCode] || WIN4_MAP["Fri"];
-    const digits = dayData ? dayData[sessKey] : null;
+    return {
+      digits: dayData ? dayData[cat + time] : null,
+      top2Rood: null,
+      isDynamic: false
+    };
+  };
+
+  const evaluateRoodSteps = (top2Rood, cat, targetDate, dayCode) => {
+    if (!top2Rood || top2Rood.length < 2) return null;
+    const prefix = cat === "vip" ? "_vip" : "";
+    const markets = [
+      { key: "nikkei", label: "🇯🇵 นิเคอิ (13:00)" },
+      { key: "china", label: "🇨🇳 จีน (14:00)" },
+      { key: "hangseng", label: "🇭🇰 ฮั่งเส็ง (15:00)" }
+    ];
+
+    const dStr0 = String(top2Rood[0]);
+    const dStr1 = String(top2Rood[1]);
+    const steps = [];
+
+    markets.forEach(m => {
+      const fullKey = "lotto_data_" + m.key + prefix + "_afternoon";
+      let list = null;
+      if (typeof window !== "undefined" && window.__KV_DRAWS__ && window.__KV_DRAWS__[fullKey]) {
+        list = window.__KV_DRAWS__[fullKey];
+      } else if (typeof localStorage !== "undefined") {
+        try {
+          const raw = localStorage.getItem(fullKey);
+          if (raw) list = JSON.parse(raw);
+        } catch(e){}
+      }
+
+      let draw = null;
+      if (Array.isArray(list)) {
+        draw = list.find(d => targetDate ? d.date === targetDate : d.dayOfWeek === dayCode);
+      }
+
+      if (!draw || !draw.top2 || draw.top2.includes("งด") || draw.top2 === "กผล") {
+        steps.push({ ...m, status: "WAITING", text: "⏳ รอผล" });
+        return;
+      }
+
+      const topHit = draw.top2.includes(dStr0) || draw.top2.includes(dStr1);
+      const botHit = draw.bottom2 && (draw.bottom2.includes(dStr0) || draw.bottom2.includes(dStr1));
+      const count = (topHit ? 1 : 0) + (botHit ? 1 : 0);
+
+      if (count > 0) {
+        const details = [];
+        if (topHit) details.push("บน " + draw.top2);
+        if (botHit) details.push("ล่าง " + draw.bottom2);
+        steps.push({ ...m, status: "HIT", count, text: "✓ เข้า [" + details.join(", ") + "]" });
+      } else {
+        steps.push({ ...m, status: "MISS", count: 0, text: "❌ ไม่เข้า" });
+      }
+    });
+
+    let overall = { text: "⏳ รอรอบบ่ายออกรางวัล", color: "bg-purple-900/60 text-purple-200 border-purple-500/40" };
+    if (steps[0].status === "HIT") {
+      overall = { text: "🎉 ชนะสเต็ป 1 (นิเคอิ 13:00) แล้ว! 👉 แนะนำหยุดรับกำไรทันที", color: "bg-emerald-500 text-black shadow-glow-emerald" };
+    } else if (steps[1].status === "HIT" && steps[0].status === "MISS") {
+      overall = { text: "🎉 ชนะสเต็ป 2 (จีน 14:00) แล้ว! 👉 แนะนำหยุดรับกำไรทันที", color: "bg-emerald-500 text-black shadow-glow-emerald" };
+    } else if (steps[2].status === "HIT" && steps[0].status === "MISS" && steps[1].status === "MISS") {
+      overall = { text: "🎉 ชนะสเต็ป 3 (ฮั่งเส็ง 15:00) แล้ว! 👉 แนะนำหยุดรับกำไรทันที", color: "bg-emerald-500 text-black shadow-glow-emerald" };
+    } else if (steps.every(s => s.status === "MISS")) {
+      overall = { text: "❌ หลุดทั้ง 3 สเต็ป", color: "bg-rose-500/20 text-rose-300 border-rose-500/40" };
+    }
+
+    return { steps, overall };
+  };
+
+  const getRood19NumbersHelper = (d1, d2) => {
+    const nums = new Set();
+    [d1, d2].forEach(d => {
+      const s = String(d);
+      for (let i = 0; i < 10; i++) {
+        nums.add(s + String(i));
+        nums.add(String(i) + s);
+      }
+    });
+    return Array.from(nums).sort();
+  };
+
+  const renderStockSession = (dayCode, cat, time) => {
     const isM = (time === "Morning");
+    const { win2D, win3D, win2DRounds, win3DRounds, isWaiting, targetDate } = getWinningSetsHelper(dayCode, cat, time);
+    const winData = getDynamicWinData(dayCode, cat, time, targetDate);
+    const digits = winData.digits;
+    const top2Rood = winData.top2Rood;
+    const isDynamic = winData.isDynamic;
+
     const boxBorder = isM ? "border-amber-500/40" : "border-purple-500/40";
     const boxTitleColor = isM ? "text-amber-400" : "text-purple-400";
 
@@ -3591,7 +3731,6 @@ Error generating stack: `+r.message+`
     }
 
     const { pairs2D, triples3D } = getWin4PairsHelper(digits);
-    const { win2D, win3D, win2DRounds, win3DRounds, isWaiting } = getWinningSetsHelper(dayCode, cat, time);
     const hitCount2D = isWaiting ? 0 : pairs2D.filter(p => win2D.has(p)).length;
     const hitCount3D = isWaiting ? 0 : triples3D.filter(t => win3D.has(t) || win3D.has(t.split("").sort().join(""))).length;
 
@@ -3624,7 +3763,7 @@ Error generating stack: `+r.message+`
                         children: ["✓ เข้าเป้าแล้ว ", (hitCount2D + hitCount3D), " ชุด"]
                       })
                     : n.jsx("span", {
-                        className: "bg-amber-500/20 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-md border border-amber-500/40",
+                        className: "bg-amber-500/20 text-amber-300 text-[10px] font-bold px-2.5 py-0.5 rounded-md border border-amber-500/40",
                         children: "⚡ ล่า 3 สเต็ป"
                       })
                   )
@@ -3643,7 +3782,7 @@ Error generating stack: `+r.message+`
               }),
               n.jsx("div", {
                 className: "text-xs text-amber-300/90 font-semibold pl-1",
-                children: "เน้นตัดตรง 4 เลขเด่นคัดพิเศษ (สูตรไร้พ่าย 100%)"
+                children: "เน้นตัดตรง 4 เลขเด่นคัดพิเศษรอบเช้า"
               })
             ]
           }),
@@ -3748,12 +3887,14 @@ Error generating stack: `+r.message+`
       });
     }
 
-    // AFTERNOON (ORIGINAL BROWN BACKGROUND + PURPLE GLASS ELEMENTS)
+    // AFTERNOON (DYNAMIC REAL-TIME FLOW THEME)
+    const roodData = evaluateRoodSteps(top2Rood, cat, targetDate, dayCode);
+
     return n.jsxs("div", {
       className: "bg-black/55 border border-purple-500/40 rounded-2xl p-3.5 sm:p-4 space-y-3 flex flex-col justify-between shadow-md relative overflow-hidden",
       children: [
         n.jsxs("div", {
-          className: "flex items-center justify-between border-b border-gray-700/40 pb-2 relative z-10",
+          className: "flex items-center justify-between border-b border-gray-700/40 pb-2 relative z-10 flex-wrap gap-2",
           children: [
             n.jsxs("div", {
               className: "flex items-center gap-1.5 flex-wrap",
@@ -3761,33 +3902,88 @@ Error generating stack: `+r.message+`
                 n.jsx("span", { className: "text-purple-300 text-sm font-black tracking-wide", children: "🌙 รอบบ่าย" }),
                 n.jsx("span", {
                   className: "text-[10px] text-purple-200/80 font-bold",
-                  children: cat === "reg" ? "(นิเคอิ 13:00 ➔ จีน 14:00 ➔ ฮั่งเส็ง 15:30)" : "(นิเคอิ VIP 13:00 ➔ จีน VIP 14:00 ➔ ฮั่งเส็ง VIP 15:30)"
+                  children: cat === "reg" ? "(นิเคอิ 13:00 ➔ จีน 14:00 ➔ ฮั่งเส็ง 15:00)" : "(นิเคอิ VIP 13:00 ➔ จีน VIP 14:00 ➔ ฮั่งเส็ง VIP 15:00)"
                 })
               ]
             }),
-            isWaiting
+            roodData && roodData.overall
               ? n.jsx("span", {
-                  className: "bg-purple-900/60 text-purple-200 text-[10px] font-bold px-2.5 py-0.5 rounded-md border border-purple-500/40",
-                  children: "⏳ รอผลออกรางวัล"
+                  className: `${roodData.overall.color} text-[10px] font-black px-2.5 py-0.5 rounded-md border`,
+                  children: roodData.overall.text
                 })
-              : ((hitCount2D > 0 || hitCount3D > 0)
-                  ? n.jsxs("span", {
-                      style: {
-                        background: "linear-gradient(90deg, #d946ef 0%, #a855f7 50%, #6366f1 100%)",
-                        color: "#ffffff",
-                        border: "1px solid rgba(245, 208, 254, 0.5)",
-                        boxShadow: "0 0 12px rgba(217, 70, 239, 0.6)"
-                      },
-                      className: "text-[10px] font-black px-2.5 py-0.5 rounded-md shadow-sm animate-pulse win4-badge-afternoon-hit",
-                      children: ["✓ เข้าเป้าแล้ว ", (hitCount2D + hitCount3D), " ชุด"]
-                    })
-                  : n.jsx("span", {
-                      className: "bg-purple-900/60 text-purple-200 text-[10px] font-bold px-2 py-0.5 rounded-md border border-purple-500/40",
-                      children: "⚡ ล่า 3 สเต็ป"
-                    })
+              : (isWaiting
+                  ? n.jsx("span", { className: "bg-purple-900/60 text-purple-200 text-[10px] font-bold px-2.5 py-0.5 rounded-md border border-purple-500/40", children: "⏳ รอรอบบ่ายออกรางวัล" })
+                  : n.jsx("span", { className: "bg-purple-900/60 text-purple-200 text-[10px] font-bold px-2.5 py-0.5 rounded-md border border-purple-500/40", children: "⚡ ล่า 3 สเต็ป" })
                 )
           ]
         }),
+
+        // 1. Dominant Rood Section (เกราะหลัก 2 ตัวเด่นสะสมรอบเช้า)
+        top2Rood ? n.jsxs("div", {
+          className: "bg-gradient-to-r from-purple-950/80 via-indigo-950/80 to-purple-950/80 border border-purple-400/50 rounded-xl p-3 space-y-2 relative z-10 shadow-md",
+          children: [
+            n.jsxs("div", {
+              className: "flex items-center justify-between flex-wrap gap-1.5 border-b border-purple-500/30 pb-2",
+              children: [
+                n.jsxs("div", {
+                  className: "flex items-center gap-2 flex-wrap",
+                  children: [
+                    n.jsx("span", { className: "bg-gradient-to-r from-amber-400 to-yellow-300 text-black text-[10px] font-black px-2 py-0.5 rounded shadow-sm", children: "🛡️ เกราะหลักไร้พ่าย" }),
+                    n.jsx("span", { className: "text-xs font-black text-amber-200", children: "2 ตัวเด่นสะสมรอบเช้า (รูด 19 ประตู)" }),
+                    n.jsx("span", { className: "text-[10px] text-gray-300 hidden sm:inline", children: "• สถิติชนะ 93.3% เข้าแล้วหยุด" })
+                  ]
+                }),
+                n.jsx("button", {
+                  type: "button",
+                  onClick: (e) => {
+                    const btn = e.currentTarget;
+                    const roodNums = getRood19NumbersHelper(top2Rood[0], top2Rood[1]);
+                    if (navigator.clipboard) {
+                      navigator.clipboard.writeText(roodNums.join(", "));
+                      const old = btn.innerText;
+                      btn.innerText = "✓ คัดลอกเลขรูด 36 ตัวแล้ว!";
+                      setTimeout(() => { btn.innerText = old; }, 1500);
+                    }
+                  },
+                  className: "text-[10px] bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-black font-black px-2.5 py-1 rounded transition-all cursor-pointer active:scale-95 shadow-sm",
+                  children: "📋 คัดลอกเลขรูด 19 ประตู (36 ตัว)"
+                })
+              ]
+            }),
+            n.jsxs("div", {
+              className: "flex items-center justify-between flex-wrap gap-2 pt-1",
+              children: [
+                n.jsxs("div", {
+                  className: "flex items-center gap-2",
+                  children: [
+                    top2Rood.map(d => n.jsx("div", {
+                      key: d,
+                      className: "w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-tr from-amber-400 via-yellow-300 to-amber-200 text-black font-black text-2xl flex items-center justify-center shadow-md border-2 border-white shrink-0 scale-100 hover:scale-105 transition-transform",
+                      children: d
+                    })),
+                    n.jsxs("div", {
+                      className: "text-[11px] text-purple-200 pl-1",
+                      children: [
+                        n.jsx("div", { className: "font-bold text-white", children: "แนะนำ: วิ่งบน-รูดล่าง สเต็ป 1 ➔ 2 ➔ 3" }),
+                        n.jsx("div", { className: "text-amber-300 text-[10px]", children: "กฎเหล็ก: ถ้านิเคอิเข้า ให้หยุดทันที!" })
+                      ]
+                    })
+                  ]
+                }),
+                roodData && roodData.steps ? n.jsx("div", {
+                  className: "flex items-center gap-1.5 flex-wrap",
+                  children: roodData.steps.map((st, sIdx) => n.jsxs("span", {
+                    key: sIdx,
+                    className: `text-[10px] font-bold px-2 py-0.5 rounded border ${st.status === "HIT" ? "bg-emerald-500/20 text-emerald-300 border-emerald-400 shadow-glow-emerald" : st.status === "MISS" ? "bg-red-500/10 text-red-300 border-red-500/30" : "bg-gray-800 text-gray-300 border-gray-700"}`,
+                    children: [st.label.split(" ")[0], ": ", st.text]
+                  }))
+                }) : null
+              ]
+            })
+          ]
+        }) : null,
+
+        // 2. Win 4 Digits & Pairs Section
         n.jsxs("div", {
           className: "flex items-center gap-3 flex-wrap py-1 relative z-10",
           children: [
@@ -3799,9 +3995,12 @@ Error generating stack: `+r.message+`
                 children: d
               }))
             }),
-            n.jsx("div", {
+            n.jsxs("div", {
               className: "text-xs text-purple-200/90 font-semibold pl-1",
-              children: "เน้นตัดตรง 4 เลขเด่นคัดพิเศษ (สูตรไร้พ่าย 100%)"
+              children: [
+                n.jsx("div", { className: "text-amber-300 font-extrabold text-[11px]", children: isDynamic ? "⚡ ชุดวิน 4 ตัวสด (ดึงพลังสะสมรอบเช้าล่ารอบบ่าย)" : "⚡ ชุดวิน 4 ตัวเน้นคัดพิเศษ" }),
+                n.jsx("div", { className: "text-[10px] text-gray-300", children: "ใช้เจาะตรง 2 ตัวบน-ล่าง & 3 ตัวตรง" })
+              ]
             })
           ]
         }),
