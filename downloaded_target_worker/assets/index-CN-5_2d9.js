@@ -3277,12 +3277,19 @@ Error generating stack: `+r.message+`
                     // Center Zone (บล)
                     n.jsx("th", {
                       rowSpan: 2,
-                      className: "py-2 px-2.5 bg-gradient-to-b from-amber-500 via-amber-600 to-yellow-600 text-black font-black w-14 text-center border-x-2 border-amber-300 shadow-lg text-xs",
+                      className: "py-2 px-2.5 bg-[#141b2b] text-center border-x-2 border-amber-400/80 shadow-lg text-xs w-16",
                       children: n.jsxs("div", {
-                        className: "flex flex-col items-center justify-center leading-tight",
+                        className: "flex flex-col items-center justify-center leading-tight gap-0.5",
                         children: [
-                          n.jsx("span", { className: "text-[10px] uppercase font-bold", children: isBotMode ? "เลขล่าง" : "เลขบน" }),
-                          n.jsx("span", { className: "text-sm font-black", children: "บล" })
+                          n.jsx("span", {
+                            className: "text-[11px] font-black uppercase tracking-wide " + (isBotMode ? "text-cyan-300" : "text-amber-300"),
+                            style: { textShadow: "0 1px 3px rgba(0,0,0,0.8)" },
+                            children: isBotMode ? "เลขล่าง" : "เลขบน"
+                          }),
+                          n.jsx("span", {
+                            className: "text-xs font-extrabold px-1.5 py-0.2 rounded bg-amber-400 text-black shadow-sm",
+                            children: "บล"
+                          })
                         ]
                       })
                     }),
