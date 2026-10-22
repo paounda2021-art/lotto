@@ -1,27 +1,24 @@
 const fs = require('fs');
-const bundle = fs.readFileSync('dist/assets/index-CN-5_2d9.js', 'utf8');
 
-const w2Idx = bundle.indexOf('function w2(');
-const w2End = bundle.indexOf('function gy(', w2Idx);
-const w2Code = bundle.substring(w2Idx, w2End);
-
-const yyIdx = bundle.indexOf('Yy=(e,t)=>{');
-const yyEnd = bundle.indexOf(',d0=(e,t,o)=>{', yyIdx);
-const yyCode = bundle.substring(yyIdx, yyEnd);
-
-eval(w2Code);
-let Yy;
-eval(yyCode);
-
-const reg = JSON.parse(fs.readFileSync('scratch/live_hanoi_regular.json', 'utf8'));
-console.log('With live_hanoi_regular, a[0] date:', reg[0].date, reg[0].dayOfWeek);
-console.log('Yy(reg, "HANOI") =', Yy(reg, 'HANOI'));
-
-async function testKV() {
+async function testYyState() {
   const res = await fetch('https://lotto289.paounda2021.workers.dev/api/draws');
-  const d = await res.json();
-  const kvHanoi = d.datasets['lotto_data_hanoi'];
-  console.log('With KV lotto_data_hanoi, a[0] date:', kvHanoi[0].date, kvHanoi[0].dayOfWeek);
-  console.log('Yy(kvHanoi, "HANOI") =', Yy(kvHanoi, 'HANOI'));
+  const json = await res.json();
+  const ds = json.datasets;
+  const spc = ds['lotto_data_hanoi_special'] || [];
+  const reg = ds['lotto_data_hanoi'] || [];
+  const vip = ds['lotto_data_hanoi_vip'] || [];
+
+  const a = [...spc, ...reg, ...vip];
+  // Sort descending by date
+  a.sort((x, y) => y.date.localeCompare(x.date));
+
+  console.log('Latest record in a:', a[0].date, a[0].session, a[0].dayOfWeek, 'top3:', a[0].top3);
+
+  // w2 function from bundle:
+  const code = fs.readFileSync('downloaded_target_worker/assets/index-CN-5_2d9.js', 'utf8');
+  const w2Idx = code.indexOf('w2=');
+  console.log('w2 function:');
+  console.log(code.substring(w2Idx, w2Idx + 200));
 }
-testKV();
+
+testYyState();

@@ -1,89 +1,87 @@
 const fs = require('fs');
-const path = require('path');
 
-global.window = { __KV_DRAWS__: {} };
-const keys = [
-  'lotto_data_nikkei_morning', 'lotto_data_china_morning', 'lotto_data_hangseng_morning',
-  'lotto_data_nikkei_afternoon', 'lotto_data_china_afternoon', 'lotto_data_hangseng_afternoon',
-  'lotto_data_nikkei_vip_morning', 'lotto_data_china_vip_morning', 'lotto_data_hangseng_vip_morning',
-  'lotto_data_nikkei_vip_afternoon', 'lotto_data_china_vip_afternoon', 'lotto_data_hangseng_vip_afternoon'
-];
-keys.forEach(k => {
-  const filePath = path.join(__dirname, 'live_kv_data', k + '.json');
-  if (fs.existsSync(filePath)) {
-    window.__KV_DRAWS__[k] = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-  }
-});
+async function testAllDays() {
+  const res = await fetch('https://lotto289.paounda2021.workers.dev/api/draws');
+  const json = await res.json();
+  const ds = json.datasets;
 
-const WIN4_MAP = {
-  Mon: { regMorning: [0, 1, 4, 8], regAfternoon: [0, 2, 5, 9], vipMorning: [1, 4, 8, 9], vipAfternoon: [1, 2, 4, 8] },
-  Tue: { regMorning: [3, 5, 6, 9], regAfternoon: [0, 2, 3, 7], vipMorning: [3, 4, 7, 9], vipAfternoon: [0, 4, 6, 7] },
-  Wed: { regMorning: [1, 2, 3, 6], regAfternoon: [0, 1, 7, 9], vipMorning: [0, 3, 7, 9], vipAfternoon: [2, 3, 4, 7] },
-  Thu: { regMorning: [1, 3, 4, 9], regAfternoon: [1, 7, 8, 9], vipMorning: [1, 4, 6, 9], vipAfternoon: [0, 2, 4, 8] },
-  Fri: { regMorning: [2, 6, 7, 8], regAfternoon: [1, 3, 4, 6], vipMorning: [0, 1, 5, 8], vipAfternoon: [0, 6, 7, 8] },
-  Sat: { regMorning: null, regAfternoon: null, vipMorning: [0, 1, 2, 6], vipAfternoon: [0, 6, 8, 9] },
-  Sun: { regMorning: null, regAfternoon: null, vipMorning: [0, 1, 5, 8], vipAfternoon: [1, 3, 7, 9] }
-};
+  const spc = ds['lotto_data_hanoi_special'] || [];
+  const reg = ds['lotto_data_hanoi'] || [];
+  const vip = ds['lotto_data_hanoi_vip'] || [];
 
-function getWin4PairsHelper(digits) {
-  if (!digits || digits.length < 4) return { pairs2D: [], triples3D: [] };
-  const pairs2D = [];
-  for (let i = 0; i < digits.length; i++) {
-    for (let j = 0; j < digits.length; j++) {
-      if (i !== j) pairs2D.push(String(digits[i]) + String(digits[j]));
-    }
-  }
-  const triples3D = [];
-  for (let i = 0; i < digits.length; i++) {
-    for (let j = i + 1; j < digits.length; j++) {
-      for (let k = j + 1; k < digits.length; k++) {
-        triples3D.push(String(digits[i]) + String(digits[j]) + String(digits[k]));
+  const fullHanoiD = [...spc, ...reg, ...vip];
+  const sortedDates = Array.from(new Set(fullHanoiD.map(d => d.date).filter(Boolean))).sort();
+
+  function calcPurpleDigits(prizes) {
+    if (!prizes || prizes.length === 0) return [0, 1, 2, 3];
+    const freq = {};
+    prizes.forEach(p => p.split('').forEach(ch => { freq[ch] = (freq[ch] || 0) + 1; }));
+    let sumP = 0;
+    prizes.forEach(p => { sumP += parseInt(p, 10) || 0; });
+    const sumDigit = sumP % 10;
+    const shadowDigit = (sumDigit + 5) % 10;
+    const sortedFreq = Object.keys(freq).map(Number).sort((x, y) => freq[y] - freq[x]);
+
+    const chosen = [];
+    const seen = new Set();
+    [sortedFreq[0], sortedFreq[1], sumDigit, shadowDigit].forEach(d => {
+      if (d !== undefined && !isNaN(d) && !seen.has(d)) {
+        seen.add(d); chosen.push(d);
       }
-    }
-  }
-  return { pairs2D, triples3D };
-}
-
-function getWinningSetsHelper(dayCode, cat, time, targetDate) {
-  const win2D = new Set();
-  const win3D = new Set();
-  const timeStr = time.toLowerCase();
-  ["nikkei", "china", "hangseng"].forEach(stk => {
-    const key = cat === "vip" ? ("lotto_data_" + stk + "_vip_" + timeStr) : ("lotto_data_" + stk + "_" + timeStr);
-    const list = window.__KV_DRAWS__[key];
-    if (Array.isArray(list)) {
-      const match = list.find(d => targetDate ? d.date === targetDate : d.dayOfWeek === dayCode);
-      if (match) {
-        if (match.top3 && !match.top3.includes("งด") && match.top3 !== "กผล") {
-          win3D.add(match.top3);
-          win3D.add(match.top3.split("").sort().join(""));
-        }
-        const t2 = match.top2 || (match.top3 && match.top3.length >= 2 ? match.top3.slice(-2) : "");
-        if (t2) win2D.add(t2);
-        if (match.bottom2 && !match.bottom2.includes("งด")) win2D.add(match.bottom2);
-      }
-    }
-  });
-  return { win2D, win3D };
-}
-
-console.log('=== TEST ALL DAYS ===');
-['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach(day => {
-  const dData = WIN4_MAP[day];
-  console.log(`\n--- Day: ${day} ---`);
-  ['reg', 'vip'].forEach(cat => {
-    if ((day === 'Sat' || day === 'Sun') && cat === 'reg') {
-      console.log(`  [${cat.toUpperCase()}] Closed on weekend`);
-      return;
-    }
-    ['Morning', 'Afternoon'].forEach(time => {
-      const sessKey = cat + time;
-      const digits = dData[sessKey];
-      const { pairs2D, triples3D } = getWin4PairsHelper(digits);
-      const { win2D, win3D } = getWinningSetsHelper(day, cat, time);
-      const hit2D = pairs2D.filter(p => win2D.has(p));
-      const hit3D = triples3D.filter(t => win3D.has(t) || win3D.has(t.split('').sort().join('')));
-      console.log(`  [${cat.toUpperCase()} ${time}] Digits: [${digits.join(',')}] | 2D Hits (${hit2D.length}): ${hit2D.join(',')} | 3D Hits (${hit3D.length}): ${hit3D.join(',')}`);
     });
-  });
-});
+    [sortedFreq[2], sortedFreq[3], 0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(c => {
+      if (chosen.length < 4 && c !== undefined && !isNaN(c) && !seen.has(c)) {
+        seen.add(c); chosen.push(c);
+      }
+    });
+    return chosen.slice(0, 4).sort((x, y) => x - y);
+  }
+
+  function getPairs(digits) {
+    const pairs = new Set();
+    for (let i = 0; i < digits.length; i++) {
+      for (let j = 0; j < digits.length; j++) {
+        if (i !== j) pairs.add(String(digits[i]) + String(digits[j]));
+      }
+    }
+    return pairs;
+  }
+
+  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  for (const dayCode of days) {
+    // Find latest date in sortedDates matching this dayCode
+    // In fullHanoiD, find date with dayOfWeek === dayCode
+    const datesForDay = sortedDates.filter(dt => {
+      const match = fullHanoiD.find(d => d.date === dt);
+      return match && match.dayOfWeek === dayCode;
+    });
+    const targetDt = datesForDay[datesForDay.length - 1];
+    const tIdx = sortedDates.indexOf(targetDt);
+    const prevDt = tIdx > 0 ? sortedDates[tIdx - 1] : null;
+
+    const prevPrizes = [];
+    if (prevDt) {
+      fullHanoiD.filter(d => d.date === prevDt).forEach(s => {
+        if (s.top2) prevPrizes.push(s.top2);
+        if (s.bottom2) prevPrizes.push(s.bottom2);
+      });
+    }
+
+    const digits = calcPurpleDigits(prevPrizes);
+    const pairs = getPairs(digits);
+
+    const targetDraws = fullHanoiD.filter(d => d.date === targetDt);
+    const hitPrizes = [];
+    targetDraws.forEach(s => {
+      if (pairs.has(s.top2)) hitPrizes.push(s.session + ' top:' + s.top2);
+      if (pairs.has(s.bottom2)) hitPrizes.push(s.session + ' bot:' + s.bottom2);
+    });
+
+    console.log(`Day: ${dayCode} | Target Date: ${targetDt} | Prev Date: ${prevDt}`);
+    console.log(`  Prev Prizes: [${prevPrizes.join(', ')}]`);
+    console.log(`  Digits: [${digits.join(', ')}] | Hit: ${hitPrizes.length > 0 ? 'YES (' + hitPrizes.join(', ') + ')' : 'NO (or pending)'}`);
+  }
+}
+
+testAllDays();

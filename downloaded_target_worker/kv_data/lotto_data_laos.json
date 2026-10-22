@@ -1,5 +1,80 @@
 [
   {
+    "id": "LAOS_LAOS_EVENING_2026-10-19",
+    "lotteryType": "LAOS",
+    "session": "LAOS_EVENING",
+    "date": "2026-10-19",
+    "dateFormatted": "19 ต.ค. 2569",
+    "dayOfWeek": "Mon",
+    "dayNameThai": "จันทร์",
+    "full6D": "046331",
+    "full5": "46331",
+    "prize5d": "46331",
+    "top3": "331",
+    "top2": "31",
+    "bottom2": "63"
+  },
+  {
+    "id": "LAOS_LAOS_EVENING_2026-10-16",
+    "lotteryType": "LAOS",
+    "session": "LAOS_EVENING",
+    "date": "2026-10-16",
+    "dateFormatted": "16 ต.ค. 2569",
+    "dayOfWeek": "Fri",
+    "dayNameThai": "ศุกร์",
+    "full6D": "936052",
+    "full5": "36052",
+    "prize5d": "36052",
+    "top3": "052",
+    "top2": "52",
+    "bottom2": "60"
+  },
+  {
+    "id": "LAOS_LAOS_EVENING_2026-10-15",
+    "lotteryType": "LAOS",
+    "session": "LAOS_EVENING",
+    "date": "2026-10-15",
+    "dateFormatted": "15 ต.ค. 2569",
+    "dayOfWeek": "Thu",
+    "dayNameThai": "พฤหัสบดี",
+    "full6D": "306261",
+    "full5": "06261",
+    "prize5d": "06261",
+    "top3": "261",
+    "top2": "61",
+    "bottom2": "62"
+  },
+  {
+    "id": "LAOS_LAOS_EVENING_2026-10-14",
+    "lotteryType": "LAOS",
+    "session": "LAOS_EVENING",
+    "date": "2026-10-14",
+    "dateFormatted": "14 ต.ค. 2569",
+    "dayOfWeek": "Wed",
+    "dayNameThai": "พุธ",
+    "full6D": "500358",
+    "full5": "00358",
+    "prize5d": "00358",
+    "top3": "358",
+    "top2": "58",
+    "bottom2": "03"
+  },
+  {
+    "id": "LAOS_LAOS_EVENING_2026-10-13",
+    "lotteryType": "LAOS",
+    "session": "LAOS_EVENING",
+    "date": "2026-10-13",
+    "dateFormatted": "13 ต.ค. 2569",
+    "dayOfWeek": "Tue",
+    "dayNameThai": "อังคาร",
+    "full6D": "487658",
+    "full5": "87658",
+    "prize5d": "87658",
+    "top3": "658",
+    "top2": "58",
+    "bottom2": "76"
+  },
+  {
     "id": "LAOS_LAOS_EVENING_2026-10-12",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
@@ -8,6 +83,8 @@
     "dayOfWeek": "Mon",
     "dayNameThai": "จันทร์",
     "full6D": "377592",
+    "full5": "77592",
+    "prize5d": "77592",
     "top3": "592",
     "top2": "92",
     "bottom2": "75"
@@ -21,6 +98,8 @@
     "dayOfWeek": "Fri",
     "dayNameThai": "ศุกร์",
     "full6D": "465647",
+    "full5": "65647",
+    "prize5d": "65647",
     "top3": "647",
     "top2": "47",
     "bottom2": "56"
@@ -34,6 +113,8 @@
     "dayOfWeek": "Thu",
     "dayNameThai": "พฤหัสบดี",
     "full6D": "856998",
+    "full5": "56998",
+    "prize5d": "56998",
     "top3": "998",
     "top2": "98",
     "bottom2": "69"
@@ -47,6 +128,8 @@
     "dayOfWeek": "Wed",
     "dayNameThai": "พุธ",
     "full6D": "530090",
+    "full5": "30090",
+    "prize5d": "30090",
     "top3": "090",
     "top2": "90",
     "bottom2": "00"
@@ -60,6 +143,8 @@
     "dayOfWeek": "Tue",
     "dayNameThai": "อังคาร",
     "full6D": "121878",
+    "full5": "21878",
+    "prize5d": "21878",
     "top3": "878",
     "top2": "78",
     "bottom2": "18"
@@ -73,12 +158,14 @@
     "dayOfWeek": "Mon",
     "dayNameThai": "จันทร์",
     "full6D": "272607",
+    "full5": "72607",
+    "prize5d": "72607",
     "top3": "607",
     "top2": "07",
     "bottom2": "26"
   },
   {
-    "id": "laos_evening_20261002",
+    "id": "LAOS_LAOS_EVENING_2026-10-02",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-10-02",
@@ -87,10 +174,13 @@
     "dayNameThai": "ศุกร์",
     "top3": "693",
     "top2": "93",
-    "bottom2": "46"
+    "bottom2": "46",
+    "full5": "64693",
+    "prize5d": "64693",
+    "full6D": "564693"
   },
   {
-    "id": "laos_evening_20261001",
+    "id": "LAOS_LAOS_EVENING_2026-10-01",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-10-01",
@@ -99,10 +189,13 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "609",
     "top2": "09",
-    "bottom2": "56"
+    "bottom2": "56",
+    "full5": "15609",
+    "prize5d": "15609",
+    "full6D": "815609"
   },
   {
-    "id": "laos_evening_20260930",
+    "id": "LAOS_LAOS_EVENING_2026-09-30",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-30",
@@ -111,10 +204,13 @@
     "dayNameThai": "พุธ",
     "top3": "653",
     "top2": "53",
-    "bottom2": "36"
+    "bottom2": "36",
+    "full5": "13653",
+    "prize5d": "13653",
+    "full6D": "313653"
   },
   {
-    "id": "laos_evening_20260929",
+    "id": "LAOS_LAOS_EVENING_2026-09-29",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-29",
@@ -123,10 +219,13 @@
     "dayNameThai": "อังคาร",
     "top3": "616",
     "top2": "16",
-    "bottom2": "66"
+    "bottom2": "66",
+    "full5": "76616",
+    "prize5d": "76616",
+    "full6D": "676616"
   },
   {
-    "id": "laos_evening_20260928",
+    "id": "LAOS_LAOS_EVENING_2026-09-28",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-28",
@@ -135,10 +234,13 @@
     "dayNameThai": "จันทร์",
     "top3": "277",
     "top2": "77",
-    "bottom2": "42"
+    "bottom2": "42",
+    "full5": "24277",
+    "prize5d": "24277",
+    "full6D": "524277"
   },
   {
-    "id": "laos_evening_20260925",
+    "id": "LAOS_LAOS_EVENING_2026-09-25",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-25",
@@ -147,10 +249,13 @@
     "dayNameThai": "ศุกร์",
     "top3": "383",
     "top2": "83",
-    "bottom2": "23"
+    "bottom2": "23",
+    "full5": "42383",
+    "prize5d": "42383",
+    "full6D": "142383"
   },
   {
-    "id": "laos_evening_20260924",
+    "id": "LAOS_LAOS_EVENING_2026-09-24",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-24",
@@ -159,10 +264,13 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "667",
     "top2": "67",
-    "bottom2": "26"
+    "bottom2": "26",
+    "full5": "42667",
+    "prize5d": "42667",
+    "full6D": "142667"
   },
   {
-    "id": "laos_evening_20260923",
+    "id": "LAOS_LAOS_EVENING_2026-09-23",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-23",
@@ -171,10 +279,13 @@
     "dayNameThai": "พุธ",
     "top3": "960",
     "top2": "60",
-    "bottom2": "79"
+    "bottom2": "79",
+    "full5": "87960",
+    "prize5d": "87960",
+    "full6D": "987960"
   },
   {
-    "id": "laos_evening_20260922",
+    "id": "LAOS_LAOS_EVENING_2026-09-22",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-22",
@@ -183,10 +294,13 @@
     "dayNameThai": "อังคาร",
     "top3": "507",
     "top2": "07",
-    "bottom2": "75"
+    "bottom2": "75",
+    "full5": "47507",
+    "prize5d": "47507",
+    "full6D": "247507"
   },
   {
-    "id": "laos_evening_20260921",
+    "id": "LAOS_LAOS_EVENING_2026-09-21",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-21",
@@ -195,10 +309,13 @@
     "dayNameThai": "จันทร์",
     "top3": "225",
     "top2": "25",
-    "bottom2": "92"
+    "bottom2": "92",
+    "full5": "69225",
+    "prize5d": "69225",
+    "full6D": "369225"
   },
   {
-    "id": "laos_evening_20260918",
+    "id": "LAOS_LAOS_EVENING_2026-09-18",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-18",
@@ -207,10 +324,13 @@
     "dayNameThai": "ศุกร์",
     "top3": "502",
     "top2": "02",
-    "bottom2": "35"
+    "bottom2": "35",
+    "full5": "03502",
+    "prize5d": "03502",
+    "full6D": "303502"
   },
   {
-    "id": "laos_evening_20260917",
+    "id": "LAOS_LAOS_EVENING_2026-09-17",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-17",
@@ -219,10 +339,13 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "595",
     "top2": "95",
-    "bottom2": "75"
+    "bottom2": "75",
+    "full5": "07595",
+    "prize5d": "07595",
+    "full6D": "607595"
   },
   {
-    "id": "laos_evening_20260916",
+    "id": "LAOS_LAOS_EVENING_2026-09-16",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-16",
@@ -231,10 +354,13 @@
     "dayNameThai": "พุธ",
     "top3": "902",
     "top2": "02",
-    "bottom2": "89"
+    "bottom2": "89",
+    "full5": "58902",
+    "prize5d": "58902",
+    "full6D": "358902"
   },
   {
-    "id": "laos_evening_20260915",
+    "id": "LAOS_LAOS_EVENING_2026-09-15",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-15",
@@ -243,10 +369,13 @@
     "dayNameThai": "อังคาร",
     "top3": "249",
     "top2": "49",
-    "bottom2": "82"
+    "bottom2": "82",
+    "full5": "78249",
+    "prize5d": "78249",
+    "full6D": "278249"
   },
   {
-    "id": "laos_evening_20260914",
+    "id": "LAOS_LAOS_EVENING_2026-09-14",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-14",
@@ -255,10 +384,13 @@
     "dayNameThai": "จันทร์",
     "top3": "344",
     "top2": "44",
-    "bottom2": "33"
+    "bottom2": "33",
+    "full5": "43344",
+    "prize5d": "43344",
+    "full6D": "043344"
   },
   {
-    "id": "laos_evening_20260911",
+    "id": "LAOS_LAOS_EVENING_2026-09-11",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-11",
@@ -267,10 +399,13 @@
     "dayNameThai": "ศุกร์",
     "top3": "350",
     "top2": "50",
-    "bottom2": "33"
+    "bottom2": "33",
+    "full5": "23350",
+    "prize5d": "23350",
+    "full6D": "323350"
   },
   {
-    "id": "laos_evening_20260910",
+    "id": "LAOS_LAOS_EVENING_2026-09-10",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-10",
@@ -279,10 +414,13 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "128",
     "top2": "28",
-    "bottom2": "71"
+    "bottom2": "71",
+    "full5": "97128",
+    "prize5d": "97128",
+    "full6D": "297128"
   },
   {
-    "id": "laos_evening_20260909",
+    "id": "LAOS_LAOS_EVENING_2026-09-09",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-09",
@@ -291,10 +429,13 @@
     "dayNameThai": "พุธ",
     "top3": "816",
     "top2": "16",
-    "bottom2": "38"
+    "bottom2": "38",
+    "full5": "33816",
+    "prize5d": "33816",
+    "full6D": "133816"
   },
   {
-    "id": "laos_evening_20260908",
+    "id": "LAOS_LAOS_EVENING_2026-09-08",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-08",
@@ -303,10 +444,13 @@
     "dayNameThai": "อังคาร",
     "top3": "743",
     "top2": "43",
-    "bottom2": "37"
+    "bottom2": "37",
+    "full5": "43743",
+    "prize5d": "43743",
+    "full6D": "043743"
   },
   {
-    "id": "laos_evening_20260907",
+    "id": "LAOS_LAOS_EVENING_2026-09-07",
     "lotteryType": "LAOS",
     "session": "LAOS_EVENING",
     "date": "2026-09-07",
@@ -315,7 +459,10 @@
     "dayNameThai": "จันทร์",
     "top3": "735",
     "top2": "35",
-    "bottom2": "67"
+    "bottom2": "67",
+    "full5": "86735",
+    "prize5d": "86735",
+    "full6D": "786735"
   },
   {
     "id": "laos_evening_20260904",
@@ -327,7 +474,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "187",
     "top2": "87",
-    "bottom2": "41"
+    "bottom2": "41",
+    "full5": "00187",
+    "prize5d": "00187"
   },
   {
     "id": "laos_evening_20260903",
@@ -339,7 +488,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "088",
     "top2": "88",
-    "bottom2": "50"
+    "bottom2": "50",
+    "full5": "00088",
+    "prize5d": "00088"
   },
   {
     "id": "laos_evening_20260902",
@@ -351,7 +502,9 @@
     "dayNameThai": "พุธ",
     "top3": "351",
     "top2": "51",
-    "bottom2": "53"
+    "bottom2": "53",
+    "full5": "00351",
+    "prize5d": "00351"
   },
   {
     "id": "laos_evening_20260901",
@@ -363,7 +516,9 @@
     "dayNameThai": "อังคาร",
     "top3": "475",
     "top2": "75",
-    "bottom2": "84"
+    "bottom2": "84",
+    "full5": "00475",
+    "prize5d": "00475"
   },
   {
     "id": "laos_evening_20260831",
@@ -375,7 +530,9 @@
     "dayNameThai": "จันทร์",
     "top3": "389",
     "top2": "89",
-    "bottom2": "43"
+    "bottom2": "43",
+    "full5": "00389",
+    "prize5d": "00389"
   },
   {
     "id": "laos_evening_20260828",
@@ -387,7 +544,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "623",
     "top2": "23",
-    "bottom2": "06"
+    "bottom2": "06",
+    "full5": "00623",
+    "prize5d": "00623"
   },
   {
     "id": "laos_evening_20260827",
@@ -399,7 +558,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "759",
     "top2": "59",
-    "bottom2": "97"
+    "bottom2": "97",
+    "full5": "00759",
+    "prize5d": "00759"
   },
   {
     "id": "laos_evening_20260826",
@@ -411,7 +572,9 @@
     "dayNameThai": "พุธ",
     "top3": "523",
     "top2": "23",
-    "bottom2": "55"
+    "bottom2": "55",
+    "full5": "00523",
+    "prize5d": "00523"
   },
   {
     "id": "laos_evening_20260825",
@@ -423,7 +586,9 @@
     "dayNameThai": "อังคาร",
     "top3": "600",
     "top2": "00",
-    "bottom2": "66"
+    "bottom2": "66",
+    "full5": "00600",
+    "prize5d": "00600"
   },
   {
     "id": "laos_evening_20260824",
@@ -435,7 +600,9 @@
     "dayNameThai": "จันทร์",
     "top3": "552",
     "top2": "52",
-    "bottom2": "55"
+    "bottom2": "55",
+    "full5": "00552",
+    "prize5d": "00552"
   },
   {
     "id": "laos_evening_20260821",
@@ -447,7 +614,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "253",
     "top2": "53",
-    "bottom2": "02"
+    "bottom2": "02",
+    "full5": "00253",
+    "prize5d": "00253"
   },
   {
     "id": "laos_evening_20260820",
@@ -459,7 +628,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "900",
     "top2": "00",
-    "bottom2": "49"
+    "bottom2": "49",
+    "full5": "00900",
+    "prize5d": "00900"
   },
   {
     "id": "laos_evening_20260819",
@@ -471,7 +642,9 @@
     "dayNameThai": "พุธ",
     "top3": "063",
     "top2": "63",
-    "bottom2": "60"
+    "bottom2": "60",
+    "full5": "00063",
+    "prize5d": "00063"
   },
   {
     "id": "laos_evening_20260818",
@@ -483,7 +656,9 @@
     "dayNameThai": "อังคาร",
     "top3": "222",
     "top2": "22",
-    "bottom2": "82"
+    "bottom2": "82",
+    "full5": "00222",
+    "prize5d": "00222"
   },
   {
     "id": "laos_evening_20260817",
@@ -495,7 +670,9 @@
     "dayNameThai": "จันทร์",
     "top3": "707",
     "top2": "07",
-    "bottom2": "67"
+    "bottom2": "67",
+    "full5": "00707",
+    "prize5d": "00707"
   },
   {
     "id": "laos_evening_20260814",
@@ -507,7 +684,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "941",
     "top2": "41",
-    "bottom2": "79"
+    "bottom2": "79",
+    "full5": "00941",
+    "prize5d": "00941"
   },
   {
     "id": "laos_evening_20260813",
@@ -519,7 +698,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "606",
     "top2": "06",
-    "bottom2": "36"
+    "bottom2": "36",
+    "full5": "00606",
+    "prize5d": "00606"
   },
   {
     "id": "laos_evening_20260812",
@@ -531,7 +712,9 @@
     "dayNameThai": "พุธ",
     "top3": "718",
     "top2": "18",
-    "bottom2": "97"
+    "bottom2": "97",
+    "full5": "00718",
+    "prize5d": "00718"
   },
   {
     "id": "laos_evening_20260811",
@@ -543,7 +726,9 @@
     "dayNameThai": "อังคาร",
     "top3": "670",
     "top2": "70",
-    "bottom2": "96"
+    "bottom2": "96",
+    "full5": "00670",
+    "prize5d": "00670"
   },
   {
     "id": "laos_evening_20260810",
@@ -555,7 +740,9 @@
     "dayNameThai": "จันทร์",
     "top3": "030",
     "top2": "30",
-    "bottom2": "30"
+    "bottom2": "30",
+    "full5": "00030",
+    "prize5d": "00030"
   },
   {
     "id": "laos_evening_20260807",
@@ -567,7 +754,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "677",
     "top2": "77",
-    "bottom2": "76"
+    "bottom2": "76",
+    "full5": "00677",
+    "prize5d": "00677"
   },
   {
     "id": "laos_evening_20260806",
@@ -579,7 +768,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "634",
     "top2": "34",
-    "bottom2": "76"
+    "bottom2": "76",
+    "full5": "00634",
+    "prize5d": "00634"
   },
   {
     "id": "laos_evening_20260805",
@@ -591,7 +782,9 @@
     "dayNameThai": "พุธ",
     "top3": "222",
     "top2": "22",
-    "bottom2": "22"
+    "bottom2": "22",
+    "full5": "00222",
+    "prize5d": "00222"
   },
   {
     "id": "laos_evening_20260804",
@@ -603,7 +796,9 @@
     "dayNameThai": "อังคาร",
     "top3": "886",
     "top2": "86",
-    "bottom2": "78"
+    "bottom2": "78",
+    "full5": "00886",
+    "prize5d": "00886"
   },
   {
     "id": "laos_evening_20260803",
@@ -615,7 +810,9 @@
     "dayNameThai": "จันทร์",
     "top3": "680",
     "top2": "80",
-    "bottom2": "16"
+    "bottom2": "16",
+    "full5": "00680",
+    "prize5d": "00680"
   },
   {
     "id": "laos_evening_20260731",
@@ -627,7 +824,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "290",
     "top2": "90",
-    "bottom2": "32"
+    "bottom2": "32",
+    "full5": "00290",
+    "prize5d": "00290"
   },
   {
     "id": "laos_evening_20260730",
@@ -639,7 +838,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "702",
     "top2": "02",
-    "bottom2": "07"
+    "bottom2": "07",
+    "full5": "00702",
+    "prize5d": "00702"
   },
   {
     "id": "laos_evening_20260729",
@@ -651,7 +852,9 @@
     "dayNameThai": "พุธ",
     "top3": "480",
     "top2": "80",
-    "bottom2": "14"
+    "bottom2": "14",
+    "full5": "00480",
+    "prize5d": "00480"
   },
   {
     "id": "laos_evening_20260728",
@@ -663,7 +866,9 @@
     "dayNameThai": "อังคาร",
     "top3": "480",
     "top2": "80",
-    "bottom2": "04"
+    "bottom2": "04",
+    "full5": "00480",
+    "prize5d": "00480"
   },
   {
     "id": "laos_evening_20260727",
@@ -675,7 +880,9 @@
     "dayNameThai": "จันทร์",
     "top3": "970",
     "top2": "70",
-    "bottom2": "49"
+    "bottom2": "49",
+    "full5": "00970",
+    "prize5d": "00970"
   },
   {
     "id": "laos_evening_20260724",
@@ -687,7 +894,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "561",
     "top2": "61",
-    "bottom2": "25"
+    "bottom2": "25",
+    "full5": "00561",
+    "prize5d": "00561"
   },
   {
     "id": "laos_evening_20260723",
@@ -699,7 +908,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "276",
     "top2": "76",
-    "bottom2": "62"
+    "bottom2": "62",
+    "full5": "00276",
+    "prize5d": "00276"
   },
   {
     "id": "laos_evening_20260722",
@@ -711,7 +922,9 @@
     "dayNameThai": "พุธ",
     "top3": "768",
     "top2": "68",
-    "bottom2": "07"
+    "bottom2": "07",
+    "full5": "00768",
+    "prize5d": "00768"
   },
   {
     "id": "laos_evening_20260721",
@@ -723,7 +936,9 @@
     "dayNameThai": "อังคาร",
     "top3": "592",
     "top2": "92",
-    "bottom2": "65"
+    "bottom2": "65",
+    "full5": "00592",
+    "prize5d": "00592"
   },
   {
     "id": "laos_evening_20260720",
@@ -735,7 +950,9 @@
     "dayNameThai": "จันทร์",
     "top3": "073",
     "top2": "73",
-    "bottom2": "90"
+    "bottom2": "90",
+    "full5": "00073",
+    "prize5d": "00073"
   },
   {
     "id": "laos_evening_20260717",
@@ -747,7 +964,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "604",
     "top2": "04",
-    "bottom2": "46"
+    "bottom2": "46",
+    "full5": "00604",
+    "prize5d": "00604"
   },
   {
     "id": "laos_evening_20260716",
@@ -759,7 +978,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "395",
     "top2": "95",
-    "bottom2": "63"
+    "bottom2": "63",
+    "full5": "00395",
+    "prize5d": "00395"
   },
   {
     "id": "laos_evening_20260715",
@@ -771,7 +992,9 @@
     "dayNameThai": "พุธ",
     "top3": "375",
     "top2": "75",
-    "bottom2": "93"
+    "bottom2": "93",
+    "full5": "00375",
+    "prize5d": "00375"
   },
   {
     "id": "laos_evening_20260714",
@@ -783,7 +1006,9 @@
     "dayNameThai": "อังคาร",
     "top3": "546",
     "top2": "46",
-    "bottom2": "15"
+    "bottom2": "15",
+    "full5": "00546",
+    "prize5d": "00546"
   },
   {
     "id": "laos_evening_20260713",
@@ -795,7 +1020,9 @@
     "dayNameThai": "จันทร์",
     "top3": "866",
     "top2": "66",
-    "bottom2": "28"
+    "bottom2": "28",
+    "full5": "00866",
+    "prize5d": "00866"
   },
   {
     "id": "laos_evening_20260710",
@@ -807,7 +1034,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "277",
     "top2": "77",
-    "bottom2": "02"
+    "bottom2": "02",
+    "full5": "00277",
+    "prize5d": "00277"
   },
   {
     "id": "laos_evening_20260709",
@@ -819,7 +1048,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "891",
     "top2": "91",
-    "bottom2": "28"
+    "bottom2": "28",
+    "full5": "00891",
+    "prize5d": "00891"
   },
   {
     "id": "laos_evening_20260708",
@@ -831,7 +1062,9 @@
     "dayNameThai": "พุธ",
     "top3": "920",
     "top2": "20",
-    "bottom2": "69"
+    "bottom2": "69",
+    "full5": "00920",
+    "prize5d": "00920"
   },
   {
     "id": "laos_evening_20260707",
@@ -843,7 +1076,9 @@
     "dayNameThai": "อังคาร",
     "top3": "659",
     "top2": "59",
-    "bottom2": "96"
+    "bottom2": "96",
+    "full5": "00659",
+    "prize5d": "00659"
   },
   {
     "id": "laos_evening_20260706",
@@ -855,7 +1090,9 @@
     "dayNameThai": "จันทร์",
     "top3": "227",
     "top2": "27",
-    "bottom2": "22"
+    "bottom2": "22",
+    "full5": "00227",
+    "prize5d": "00227"
   },
   {
     "id": "laos_evening_20260703",
@@ -867,7 +1104,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "392",
     "top2": "92",
-    "bottom2": "03"
+    "bottom2": "03",
+    "full5": "00392",
+    "prize5d": "00392"
   },
   {
     "id": "laos_evening_20260702",
@@ -879,7 +1118,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "460",
     "top2": "60",
-    "bottom2": "94"
+    "bottom2": "94",
+    "full5": "00460",
+    "prize5d": "00460"
   },
   {
     "id": "laos_evening_20260701",
@@ -891,7 +1132,9 @@
     "dayNameThai": "พุธ",
     "top3": "147",
     "top2": "47",
-    "bottom2": "81"
+    "bottom2": "81",
+    "full5": "00147",
+    "prize5d": "00147"
   },
   {
     "id": "laos_evening_20260630",
@@ -903,7 +1146,9 @@
     "dayNameThai": "อังคาร",
     "top3": "383",
     "top2": "83",
-    "bottom2": "83"
+    "bottom2": "83",
+    "full5": "00383",
+    "prize5d": "00383"
   },
   {
     "id": "laos_evening_20260629",
@@ -915,7 +1160,9 @@
     "dayNameThai": "จันทร์",
     "top3": "782",
     "top2": "82",
-    "bottom2": "67"
+    "bottom2": "67",
+    "full5": "00782",
+    "prize5d": "00782"
   },
   {
     "id": "laos_evening_20260626",
@@ -927,7 +1174,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "577",
     "top2": "77",
-    "bottom2": "15"
+    "bottom2": "15",
+    "full5": "00577",
+    "prize5d": "00577"
   },
   {
     "id": "laos_evening_20260625",
@@ -939,7 +1188,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "179",
     "top2": "79",
-    "bottom2": "91"
+    "bottom2": "91",
+    "full5": "00179",
+    "prize5d": "00179"
   },
   {
     "id": "laos_evening_20260624",
@@ -951,7 +1202,9 @@
     "dayNameThai": "พุธ",
     "top3": "102",
     "top2": "02",
-    "bottom2": "81"
+    "bottom2": "81",
+    "full5": "00102",
+    "prize5d": "00102"
   },
   {
     "id": "laos_evening_20260623",
@@ -963,7 +1216,9 @@
     "dayNameThai": "อังคาร",
     "top3": "721",
     "top2": "21",
-    "bottom2": "57"
+    "bottom2": "57",
+    "full5": "00721",
+    "prize5d": "00721"
   },
   {
     "id": "laos_evening_20260622",
@@ -975,7 +1230,9 @@
     "dayNameThai": "จันทร์",
     "top3": "818",
     "top2": "18",
-    "bottom2": "38"
+    "bottom2": "38",
+    "full5": "00818",
+    "prize5d": "00818"
   },
   {
     "id": "laos_evening_20260619",
@@ -987,7 +1244,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "240",
     "top2": "40",
-    "bottom2": "42"
+    "bottom2": "42",
+    "full5": "00240",
+    "prize5d": "00240"
   },
   {
     "id": "laos_evening_20260618",
@@ -999,7 +1258,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "430",
     "top2": "30",
-    "bottom2": "34"
+    "bottom2": "34",
+    "full5": "00430",
+    "prize5d": "00430"
   },
   {
     "id": "laos_evening_20260617",
@@ -1011,7 +1272,9 @@
     "dayNameThai": "พุธ",
     "top3": "303",
     "top2": "03",
-    "bottom2": "33"
+    "bottom2": "33",
+    "full5": "00303",
+    "prize5d": "00303"
   },
   {
     "id": "laos_evening_20260616",
@@ -1023,7 +1286,9 @@
     "dayNameThai": "อังคาร",
     "top3": "883",
     "top2": "83",
-    "bottom2": "58"
+    "bottom2": "58",
+    "full5": "00883",
+    "prize5d": "00883"
   },
   {
     "id": "laos_evening_20260615",
@@ -1035,7 +1300,9 @@
     "dayNameThai": "จันทร์",
     "top3": "113",
     "top2": "13",
-    "bottom2": "21"
+    "bottom2": "21",
+    "full5": "00113",
+    "prize5d": "00113"
   },
   {
     "id": "laos_evening_20260612",
@@ -1047,7 +1314,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "060",
     "top2": "60",
-    "bottom2": "50"
+    "bottom2": "50",
+    "full5": "00060",
+    "prize5d": "00060"
   },
   {
     "id": "laos_evening_20260611",
@@ -1059,7 +1328,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "411",
     "top2": "11",
-    "bottom2": "54"
+    "bottom2": "54",
+    "full5": "00411",
+    "prize5d": "00411"
   },
   {
     "id": "laos_evening_20260610",
@@ -1071,7 +1342,9 @@
     "dayNameThai": "พุธ",
     "top3": "557",
     "top2": "57",
-    "bottom2": "45"
+    "bottom2": "45",
+    "full5": "00557",
+    "prize5d": "00557"
   },
   {
     "id": "laos_evening_20260609",
@@ -1083,7 +1356,9 @@
     "dayNameThai": "อังคาร",
     "top3": "245",
     "top2": "45",
-    "bottom2": "52"
+    "bottom2": "52",
+    "full5": "00245",
+    "prize5d": "00245"
   },
   {
     "id": "laos_evening_20260608",
@@ -1095,7 +1370,9 @@
     "dayNameThai": "จันทร์",
     "top3": "526",
     "top2": "26",
-    "bottom2": "85"
+    "bottom2": "85",
+    "full5": "00526",
+    "prize5d": "00526"
   },
   {
     "id": "laos_evening_20260605",
@@ -1107,7 +1384,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "469",
     "top2": "69",
-    "bottom2": "24"
+    "bottom2": "24",
+    "full5": "00469",
+    "prize5d": "00469"
   },
   {
     "id": "laos_evening_20260604",
@@ -1119,7 +1398,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "026",
     "top2": "26",
-    "bottom2": "30"
+    "bottom2": "30",
+    "full5": "00026",
+    "prize5d": "00026"
   },
   {
     "id": "laos_evening_20260603",
@@ -1131,7 +1412,9 @@
     "dayNameThai": "พุธ",
     "top3": "549",
     "top2": "49",
-    "bottom2": "05"
+    "bottom2": "05",
+    "full5": "00549",
+    "prize5d": "00549"
   },
   {
     "id": "laos_evening_20260602",
@@ -1143,7 +1426,9 @@
     "dayNameThai": "อังคาร",
     "top3": "211",
     "top2": "11",
-    "bottom2": "32"
+    "bottom2": "32",
+    "full5": "00211",
+    "prize5d": "00211"
   },
   {
     "id": "laos_evening_20260601",
@@ -1155,6 +1440,8 @@
     "dayNameThai": "จันทร์",
     "top3": "788",
     "top2": "88",
-    "bottom2": "77"
+    "bottom2": "77",
+    "full5": "00788",
+    "prize5d": "00788"
   }
 ]
