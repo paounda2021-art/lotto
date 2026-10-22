@@ -3176,7 +3176,7 @@ Error generating stack: `+r.message+`
     const winDigits = (digits || []).map(String);
     const dSet = new Set(winDigits);
 
-    // 12 Numbers generated from 4 win digits
+    // 12 Numbers generated from 4 win digits (order matches Excel: pairs and reverses)
     const winNumbers = [];
     for (let i = 0; i < digits.length; i++) {
       for (let j = 0; j < digits.length; j++) {
@@ -3185,6 +3185,7 @@ Error generating stack: `+r.message+`
         }
       }
     }
+    // Sort in natural numerical order
     winNumbers.sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
 
     // 1. วินเข้าบน (เลขบน = วิน, คำนวณหาเลขล่าง)
@@ -3215,132 +3216,226 @@ Error generating stack: `+r.message+`
       return { num: bot, stockPairs };
     });
 
-    const themeBorder = isM ? "border-amber-500/40" : "border-purple-500/40";
-    const themeTitleColor = isM ? "text-amber-300" : "text-purple-300";
+    const formatCopy = (rows, isBotMode, filterType) => {
+      // filterType: 'all', 'plus', 'minus', or stock index '0', '1', '2'
+      let out = "";
+      const modeLabel = isBotMode ? "วินเข้าล่าง (หาบน)" : "วินเข้าบน (หาล่าง)";
+      out += "📊 ตารางคู่หุ้นบวก-ลบ [" + modeLabel + "] (ครบ 12 เลขวิน)\n";
+      out += "========================================\n";
 
-    const sfx = isM ? "-m" : "-a";
-    const topTableId = "table-win-top" + sfx;
-    const botTableId = "table-win-bot" + sfx;
-    const tabTopId = "tab-win-top" + sfx;
-    const tabBotId = "tab-win-bot" + sfx;
-
-    const formatCopy = (rows, isBotMode, filterIdx) => {
-      const lines = [];
       rows.forEach(r => {
-        const parts = [];
+        const lineParts = [];
         r.stockPairs.forEach((sp, idx) => {
-          if (typeof filterIdx === "number" && filterIdx !== idx) return;
-          const stkLabel = sp.stock.name.replace(" (บ่าย)", "") + " (ฐาน " + sp.stock.top2 + ")";
-          if (!isBotMode) {
-            parts.push(stkLabel + ": บวก บน " + sp.top + " ล่าง " + sp.bPlus + " | ลบ บน " + sp.top + " ล่าง " + sp.bMinus);
+          if (filterType !== 'all' && filterType !== 'plus' && filterType !== 'minus' && filterType !== String(idx)) return;
+          const sName = sp.stock.name.replace(" (บ่าย)", "");
+          const topP = isBotMode ? sp.topPlus : sp.top;
+          const botP = isBotMode ? sp.bot : sp.bPlus;
+          const topM = isBotMode ? sp.topMinus : sp.top;
+          const botM = isBotMode ? sp.bot : sp.bMinus;
+
+          if (filterType === 'plus') {
+            lineParts.push(sName + " (+) บน " + topP + " ล่าง " + botP + (sp.isPlusHit ? " ⭐" : ""));
+          } else if (filterType === 'minus') {
+            lineParts.push(sName + " (-) บน " + topM + " ล่าง " + botM + (sp.isMinusHit ? " ⭐" : ""));
           } else {
-            parts.push(stkLabel + ": บวก บน " + sp.topPlus + " ล่าง " + sp.bot + " | ลบ บน " + sp.topMinus + " ล่าง " + sp.bot);
+            lineParts.push(sName + ": (+) " + topP + "-" + botP + " | (-) " + topM + "-" + botM);
           }
         });
-        lines.push(parts.join(" || "));
+        if (lineParts.length > 0) {
+          out += "[" + r.num + "] " + lineParts.join(" | ") + "\n";
+        }
       });
-      return lines.join("\n");
+      return out;
     };
 
+    const topTableId = "stock-fanthong-top-win-table";
+    const botTableId = "stock-fanthong-bot-win-table";
+
+    // EXCEL LAYOUT: [ 3 Stocks PLUS (Left) ] | [ Center Win Num (บล) ] | [ 3 Stocks MINUS (Right) ]
     const renderTableElement = (rows, isBotMode, elemId, displayStyle) => {
       return n.jsx("div", {
         id: elemId,
         style: { display: displayStyle },
-        className: "overflow-x-auto rounded-lg border border-gray-700/60 max-h-[500px] overflow-y-auto shadow-inner",
+        className: "overflow-x-auto rounded-xl border border-gray-700/70 max-h-[520px] overflow-y-auto shadow-2xl",
         children: n.jsxs("table", {
-          className: "w-full text-left border-collapse text-[11px]",
+          className: "w-full text-center border-collapse text-[11px]",
           children: [
-            n.jsx("thead", {
-              className: "sticky top-0 bg-gray-900 z-10 border-b border-gray-700 shadow-sm",
-              children: n.jsxs("tr", {
-                children: [
-                  n.jsx("th", {
-                    className: "p-2 text-center text-gray-300 font-bold w-16 bg-gray-950 border-r border-gray-800",
-                    children: isBotMode ? "เลขล่าง" : "เลขบน"
-                  }),
-                  n.jsx("th", {
-                    className: "p-2 text-amber-300 bg-amber-950/60 font-bold border-r border-gray-800",
-                    children: stockItems[0].flag + " " + stockItems[0].name.replace(" (บ่าย)", "") + " (ฐาน " + stockItems[0].top2 + ")"
-                  }),
-                  n.jsx("th", {
-                    className: "p-2 text-rose-300 bg-rose-950/60 font-bold border-r border-gray-800",
-                    children: stockItems[1].flag + " " + stockItems[1].name.replace(" (บ่าย)", "") + " (ฐาน " + stockItems[1].top2 + ")"
-                  }),
-                  n.jsx("th", {
-                    className: "p-2 text-cyan-300 bg-cyan-950/60 font-bold",
-                    children: stockItems[2].flag + " " + stockItems[2].name.replace(" (บ่าย)", "") + " (ฐาน " + stockItems[2].top2 + ")"
-                  })
-                ]
-              })
+            // Table Header with Top Grouping
+            n.jsxs("thead", {
+              className: "sticky top-0 bg-[#0d131f] z-10 border-b border-gray-700 shadow-md",
+              children: [
+                // Tier 1: Group Headers
+                n.jsxs("tr", {
+                  className: "border-b border-gray-800 text-[11px] font-black tracking-wide uppercase",
+                  children: [
+                    // Plus Zone (Left)
+                    n.jsx("th", {
+                      colSpan: 3,
+                      className: "py-1.5 px-2 bg-emerald-950/70 text-emerald-300 border-r-2 border-amber-500/50 shadow-inner",
+                      children: "🟢 โซนคู่บวก (+ หุ้นบวก)"
+                    }),
+                    // Center Zone (บล)
+                    n.jsx("th", {
+                      rowSpan: 2,
+                      className: "py-2 px-2.5 bg-gradient-to-b from-amber-500 via-amber-600 to-yellow-600 text-black font-black w-14 text-center border-x-2 border-amber-300 shadow-lg text-xs",
+                      children: n.jsxs("div", {
+                        className: "flex flex-col items-center justify-center leading-tight",
+                        children: [
+                          n.jsx("span", { className: "text-[10px] uppercase font-bold", children: isBotMode ? "เลขล่าง" : "เลขบน" }),
+                          n.jsx("span", { className: "text-sm font-black", children: "บล" })
+                        ]
+                      })
+                    }),
+                    // Minus Zone (Right)
+                    n.jsx("th", {
+                      colSpan: 3,
+                      className: "py-1.5 px-2 bg-rose-950/70 text-rose-300 border-l-2 border-amber-500/50 shadow-inner",
+                      children: "🔴 โซนคู่ลบ (- หุ้นลบ)"
+                    })
+                  ]
+                }),
+
+                // Tier 2: Sub-columns
+                n.jsxs("tr", {
+                  className: "text-[10px] font-extrabold text-gray-200 border-b border-gray-700",
+                  children: [
+                    // 1. Nikkei Plus
+                    n.jsxs("th", {
+                      className: "py-1.5 px-2 bg-amber-950/40 text-amber-300 border-r border-gray-800 whitespace-nowrap",
+                      children: [
+                        n.jsx("span", { className: "mr-1", children: stockItems[0].flag }),
+                        "นิเคอิ (+)",
+                        n.jsx("span", { className: "text-[9px] text-amber-400/80 block", children: "(ฐาน " + stockItems[0].top2 + ")" })
+                      ]
+                    }),
+                    // 2. China Plus
+                    n.jsxs("th", {
+                      className: "py-1.5 px-2 bg-rose-950/40 text-rose-300 border-r border-gray-800 whitespace-nowrap",
+                      children: [
+                        n.jsx("span", { className: "mr-1", children: stockItems[1].flag }),
+                        "จีน (+)",
+                        n.jsx("span", { className: "text-[9px] text-rose-400/80 block", children: "(ฐาน " + stockItems[1].top2 + ")" })
+                      ]
+                    }),
+                    // 3. Hangseng Plus
+                    n.jsxs("th", {
+                      className: "py-1.5 px-2 bg-blue-950/40 text-cyan-300 border-r-2 border-amber-500/50 whitespace-nowrap",
+                      children: [
+                        n.jsx("span", { className: "mr-1", children: stockItems[2].flag }),
+                        "ฮั่งเส็ง (+)",
+                        n.jsx("span", { className: "text-[9px] text-cyan-400/80 block", children: "(ฐาน " + stockItems[2].top2 + ")" })
+                      ]
+                    }),
+
+                    // 4. Nikkei Minus
+                    n.jsxs("th", {
+                      className: "py-1.5 px-2 bg-amber-950/40 text-amber-300 border-l-2 border-amber-500/50 border-r border-gray-800 whitespace-nowrap",
+                      children: [
+                        n.jsx("span", { className: "mr-1", children: stockItems[0].flag }),
+                        "นิเคอิ (-)",
+                        n.jsx("span", { className: "text-[9px] text-amber-400/80 block", children: "(ฐาน " + stockItems[0].top2 + ")" })
+                      ]
+                    }),
+                    // 5. China Minus
+                    n.jsxs("th", {
+                      className: "py-1.5 px-2 bg-rose-950/40 text-rose-300 border-r border-gray-800 whitespace-nowrap",
+                      children: [
+                        n.jsx("span", { className: "mr-1", children: stockItems[1].flag }),
+                        "จีน (-)",
+                        n.jsx("span", { className: "text-[9px] text-rose-400/80 block", children: "(ฐาน " + stockItems[1].top2 + ")" })
+                      ]
+                    }),
+                    // 6. Hangseng Minus
+                    n.jsxs("th", {
+                      className: "py-1.5 px-2 bg-blue-950/40 text-cyan-300 whitespace-nowrap",
+                      children: [
+                        n.jsx("span", { className: "mr-1", children: stockItems[2].flag }),
+                        "ฮั่งเส็ง (-)",
+                        n.jsx("span", { className: "text-[9px] text-cyan-400/80 block", children: "(ฐาน " + stockItems[2].top2 + ")" })
+                      ]
+                    })
+                  ]
+                })
+              ]
             }),
+
+            // Table Body: 12 Rows
             n.jsx("tbody", {
               className: "divide-y divide-gray-800/80 font-mono",
               children: rows.map((row, rIdx) => {
                 const isEven = (rIdx % 2 === 0);
-                const rowBg = isEven ? "bg-black/40" : "bg-black/60";
+                const rowBg = isEven ? "bg-[#0b0f19]" : "bg-[#111726]";
+
+                // Helper to render one plus or minus cell
+                const renderCell = (sp, isPlus) => {
+                  const targetNum = isPlus
+                    ? (isBotMode ? sp.topPlus : sp.bPlus)
+                    : (isBotMode ? sp.topMinus : sp.bMinus);
+                  const isHit = isPlus ? sp.isPlusHit : sp.isMinusHit;
+                  const posLabel = isBotMode ? "บน" : "ล่าง";
+
+                  return n.jsxs("span", {
+                    className: "inline-flex items-center justify-center gap-1 px-1.5 py-0.5 rounded text-[11px] font-black transition-all " +
+                      (isHit
+                        ? "bg-emerald-500/25 border border-emerald-400 text-emerald-200 shadow-glow-emerald ring-1 ring-emerald-400/50"
+                        : (isPlus ? "bg-emerald-950/30 border border-emerald-500/20 text-gray-200 hover:border-emerald-500/50" : "bg-rose-950/30 border border-rose-500/20 text-gray-200 hover:border-rose-500/50")),
+                    children: [
+                      n.jsx("span", {
+                        className: "text-[9px] font-bold " + (isPlus ? "text-emerald-400" : "text-rose-400"),
+                        children: posLabel
+                      }),
+                      n.jsx("span", {
+                        className: "text-white tracking-wider font-mono",
+                        children: targetNum
+                      }),
+                      isHit ? n.jsx("span", { className: "text-amber-300 text-[10px]", title: "Double Hit ในชุดวิน", children: "⭐" }) : null
+                    ]
+                  });
+                };
 
                 return n.jsxs("tr", {
                   key: row.num,
-                  className: rowBg + " hover:bg-gray-800/40 transition-colors",
+                  className: rowBg + " hover:bg-slate-800/50 transition-colors",
                   children: [
-                    // Column 1: Base win number
+                    // Col 1: Nikkei Plus
                     n.jsx("td", {
-                      className: "p-1.5 text-center font-black text-xs text-white border-r border-gray-800 bg-gray-900/40",
+                      className: "p-1.5 bg-emerald-950/10 border-r border-gray-800",
+                      children: renderCell(row.stockPairs[0], true)
+                    }),
+                    // Col 2: China Plus
+                    n.jsx("td", {
+                      className: "p-1.5 bg-emerald-950/10 border-r border-gray-800",
+                      children: renderCell(row.stockPairs[1], true)
+                    }),
+                    // Col 3: Hangseng Plus
+                    n.jsx("td", {
+                      className: "p-1.5 bg-emerald-950/10 border-r-2 border-amber-500/50",
+                      children: renderCell(row.stockPairs[2], true)
+                    }),
+
+                    // Col 4: CENTER WIN NUMBER (บล)
+                    n.jsx("td", {
+                      className: "p-1.5 text-center font-black text-xs border-x-2 border-amber-400/80 bg-gradient-to-r from-amber-950/60 via-amber-900/80 to-amber-950/60 shadow-md",
                       children: n.jsx("span", {
-                        className: "inline-block px-1.5 py-0.5 rounded " + (isBotMode ? "bg-cyan-950 text-cyan-300 border border-cyan-700" : "bg-gray-800 text-yellow-300 border border-gray-700") + " shadow-sm font-bold",
+                        className: "inline-block px-2 py-0.5 rounded-md bg-gradient-to-tr from-amber-400 to-yellow-300 text-black font-extrabold text-xs shadow-sm",
                         children: row.num
                       })
                     }),
 
-                    // Columns 2, 3, 4: Nikkei, China, Hangseng
-                    row.stockPairs.map((sp, idx) => {
-                      const cellBg = idx === 0 ? "bg-amber-950/15" : (idx === 1 ? "bg-rose-950/15" : "bg-cyan-950/15");
-                      const cellBorder = idx < 2 ? "border-r border-gray-800" : "";
-                      const accentColor = idx === 0 ? "text-amber-300" : (idx === 1 ? "text-rose-300" : "text-cyan-300");
-
-                      const topPlus = isBotMode ? sp.topPlus : sp.top;
-                      const botPlus = isBotMode ? sp.bot : sp.bPlus;
-                      const topMinus = isBotMode ? sp.topMinus : sp.top;
-                      const botMinus = isBotMode ? sp.bot : sp.bMinus;
-
-                      return n.jsx("td", {
-                        key: sp.stock.name,
-                        className: "p-1.5 " + cellBg + " " + cellBorder,
-                        children: n.jsxs("div", {
-                          className: "flex items-center gap-1.5 sm:gap-2 flex-wrap",
-                          children: [
-                            // คู่บวก (หุ้น+)
-                            n.jsxs("span", {
-                              className: "inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] " +
-                                (sp.isPlusHit ? "bg-emerald-950/80 border border-emerald-400 text-emerald-200 shadow-glow-emerald" : "bg-black/50 border border-white/10 text-gray-200"),
-                              children: [
-                                n.jsx("span", { className: "text-emerald-400 font-bold", children: "+" }),
-                                n.jsx("span", { className: "text-[9px] text-gray-400", children: "บน" }),
-                                n.jsx("span", { className: isBotMode ? ("font-black " + accentColor) : "font-black text-white", children: topPlus }),
-                                n.jsx("span", { className: "text-gray-500", children: "-" }),
-                                n.jsx("span", { className: "text-[9px] text-gray-400", children: "ล่าง" }),
-                                n.jsx("span", { className: isBotMode ? "font-black text-white" : ("font-black " + accentColor), children: botPlus }),
-                                sp.isPlusHit ? n.jsx("span", { className: "text-[8px] text-yellow-300 font-bold", children: "⭐" }) : null
-                              ]
-                            }),
-
-                            // คู่ลบ (หุ้น-)
-                            n.jsxs("span", {
-                              className: "inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] " +
-                                (sp.isMinusHit ? "bg-indigo-950/80 border border-indigo-400 text-indigo-200 shadow-glow-cyan" : "bg-black/50 border border-white/10 text-gray-200"),
-                              children: [
-                                n.jsx("span", { className: "text-rose-400 font-bold", children: "-" }),
-                                n.jsx("span", { className: "text-[9px] text-gray-400", children: "บน" }),
-                                n.jsx("span", { className: isBotMode ? ("font-black " + accentColor) : "font-black text-white", children: topMinus }),
-                                n.jsx("span", { className: "text-gray-500", children: "-" }),
-                                n.jsx("span", { className: "text-[9px] text-gray-400", children: "ล่าง" }),
-                                n.jsx("span", { className: isBotMode ? "font-black text-white" : ("font-black " + accentColor), children: botMinus }),
-                                sp.isMinusHit ? n.jsx("span", { className: "text-[8px] text-yellow-300 font-bold", children: "⭐" }) : null
-                              ]
-                            })
-                          ]
-                        })
-                      });
+                    // Col 5: Nikkei Minus
+                    n.jsx("td", {
+                      className: "p-1.5 bg-rose-950/10 border-l-2 border-amber-500/50 border-r border-gray-800",
+                      children: renderCell(row.stockPairs[0], false)
+                    }),
+                    // Col 6: China Minus
+                    n.jsx("td", {
+                      className: "p-1.5 bg-rose-950/10 border-r border-gray-800",
+                      children: renderCell(row.stockPairs[1], false)
+                    }),
+                    // Col 7: Hangseng Minus
+                    n.jsx("td", {
+                      className: "p-1.5 bg-rose-950/10",
+                      children: renderCell(row.stockPairs[2], false)
                     })
                   ]
                 });
@@ -3352,210 +3447,136 @@ Error generating stack: `+r.message+`
     };
 
     return n.jsxs("div", {
-      className: "bg-black/60 border " + themeBorder + " rounded-xl p-3 sm:p-3.5 space-y-3 relative z-10",
+      className: "mt-4 pt-3 border-t border-gray-700/60 space-y-3",
       children: [
-        // 1. Header with Title and Refresh Button
+        // 1. Header & Controls
         n.jsxs("div", {
-          className: "flex items-center justify-between border-b border-gray-700/40 pb-2 flex-wrap gap-2",
+          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-1",
           children: [
             n.jsxs("div", {
               className: "flex items-center gap-2 flex-wrap",
               children: [
                 n.jsx("span", {
-                  className: themeTitleColor + " text-xs sm:text-sm font-black tracking-wide flex items-center gap-1.5",
-                  children: "📊 ตารางคู่หุ้นบวก-ลบ (ครบทุกคู่ 12 เลขวิน)"
+                  className: "text-xs font-black px-2 py-0.5 rounded bg-gradient-to-r from-amber-500 to-yellow-400 text-black shadow-sm",
+                  children: "🎯 ตารางคู่หุ้นบวก-ลบ (ครบทุกคู่ 12 เลขวิน)"
                 }),
                 n.jsx("span", {
-                  className: "bg-gray-800 text-gray-300 text-[10px] font-bold px-2 py-0.5 rounded border border-gray-700",
-                  children: "แยกสี 3 หวย • แยกบน-ล่าง"
-                }),
-                n.jsx("span", {
-                  className: "text-[10px] text-gray-400",
-                  children: "(อิง 2 บนบ่ายล่าสุด นิเคอิ " + stockItems[0].top2 + " | จีน " + stockItems[1].top2 + " | ฮั่งเส็ง " + stockItems[2].top2 + (stockItems[0].date ? " • ปิดบ่าย " + stockItems[0].date : "") + ")"
+                  className: "text-[10px] text-gray-400 font-bold hidden sm:inline",
+                  children: "ซ้าย = 🟢 คู่บวก (+) | กลาง = 🎯 บล | ขวา = 🔴 คู่ลบ (-)"
                 })
               ]
             }),
-            n.jsxs("div", {
-              className: "flex items-center gap-1.5",
-              children: [
-                n.jsx("span", {
-                  id: "stock-match-flash" + sfx,
-                  className: "text-[10px] text-emerald-400 font-bold transition-opacity",
-                  style: { display: "none" },
-                  children: "✓ อัปเดตสภาวะล่าสุดแล้ว"
-                }),
-                n.jsx("button", {
-                  type: "button",
-                  onClick: async (e) => {
-                    const btn = e.currentTarget;
-                    const flash = document.getElementById("stock-match-flash" + sfx);
-                    btn.innerText = "⏳ รีเฟรช...";
-                    btn.disabled = true;
-                    try {
-                      const res = await fetch("/api/draws");
-                      if (res.ok) {
-                        const json = await res.json();
-                        if (json && json.datasets && typeof window !== "undefined") {
-                          window.__KV_DRAWS__ = Object.assign({}, window.__KV_DRAWS__, json.datasets);
-                        }
-                      }
-                    } catch(err) {}
-                    btn.innerText = "✓ อัปเดตแล้ว";
-                    if (flash) {
-                      flash.style.display = "inline";
-                      setTimeout(() => { flash.style.display = "none"; }, 2500);
-                    }
-                    setTimeout(() => {
-                      btn.innerText = "🔄 รีเฟรชคู่หุ้น";
-                      btn.disabled = false;
-                      const tab = document.getElementById("win4-tab-reg");
-                      if (tab) tab.click();
-                    }, 1000);
-                  },
-                  className: "text-[11px] bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-2.5 py-1 rounded-lg transition-all cursor-pointer shadow-sm active:scale-95 flex items-center gap-1",
-                  children: "🔄 รีเฟรชคู่หุ้น"
-                })
-              ]
-            })
-          ]
-        }),
 
-        // 2. Mode Selector Tabs + Copy Toolbar
-        n.jsxs("div", {
-          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-gray-900/60 p-2 rounded-lg border border-gray-800",
-          children: [
-            // Mode Tabs: Top Win vs Bottom Win
+            // Mode Selector Toggle Buttons
             n.jsxs("div", {
-              className: "flex items-center gap-1 bg-black/60 p-1 rounded-lg border border-gray-700/60 self-start sm:self-auto",
+              className: "flex items-center gap-1.5 bg-black/60 p-1 rounded-xl border border-gray-700/70 self-start sm:self-auto shadow-inner",
               children: [
                 n.jsx("button", {
-                  id: tabTopId,
                   type: "button",
                   onClick: () => {
-                    const topT = document.getElementById(topTableId);
-                    const botT = document.getElementById(botTableId);
-                    const tTab = document.getElementById(tabTopId);
-                    const bTab = document.getElementById(tabBotId);
-                    if (topT) topT.style.display = "block";
-                    if (botT) botT.style.display = "none";
-                    if (tTab) {
-                      tTab.className = "px-2.5 py-1 rounded-md text-[11px] font-black transition-all cursor-pointer bg-gradient-to-r from-amber-400 to-yellow-400 text-black shadow-sm ring-1 ring-yellow-300";
-                    }
-                    if (bTab) {
-                      bTab.className = "px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer text-gray-400 hover:text-white hover:bg-white/5";
+                    const topElem = document.getElementById(topTableId);
+                    const botElem = document.getElementById(botTableId);
+                    const btnTop = document.getElementById("stock-match-btn-top");
+                    const btnBot = document.getElementById("stock-match-btn-bot");
+                    if (topElem && botElem) {
+                      topElem.style.display = "block";
+                      botElem.style.display = "none";
+                      if (btnTop) btnTop.className = "text-xs font-black px-2.5 py-1 rounded-lg bg-amber-500 text-black shadow-glow-gold transition-all cursor-pointer";
+                      if (btnBot) btnBot.className = "text-xs font-bold px-2.5 py-1 rounded-lg text-gray-400 hover:text-white transition-all cursor-pointer";
                     }
                   },
-                  className: "px-2.5 py-1 rounded-md text-[11px] font-black transition-all cursor-pointer bg-gradient-to-r from-amber-400 to-yellow-400 text-black shadow-sm ring-1 ring-yellow-300",
+                  id: "stock-match-btn-top",
+                  className: "text-xs font-black px-2.5 py-1 rounded-lg bg-amber-500 text-black shadow-glow-gold transition-all cursor-pointer",
                   children: "⬆️ วินเข้าบน (หาล่าง)"
                 }),
                 n.jsx("button", {
-                  id: tabBotId,
                   type: "button",
                   onClick: () => {
-                    const topT = document.getElementById(topTableId);
-                    const botT = document.getElementById(botTableId);
-                    const tTab = document.getElementById(tabTopId);
-                    const bTab = document.getElementById(tabBotId);
-                    if (topT) topT.style.display = "none";
-                    if (botT) botT.style.display = "block";
-                    if (bTab) {
-                      bTab.className = "px-2.5 py-1 rounded-md text-[11px] font-black transition-all cursor-pointer bg-gradient-to-r from-cyan-400 to-teal-400 text-black shadow-sm ring-1 ring-cyan-300";
-                    }
-                    if (tTab) {
-                      tTab.className = "px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer text-gray-400 hover:text-white hover:bg-white/5";
+                    const topElem = document.getElementById(topTableId);
+                    const botElem = document.getElementById(botTableId);
+                    const btnTop = document.getElementById("stock-match-btn-top");
+                    const btnBot = document.getElementById("stock-match-btn-bot");
+                    if (topElem && botElem) {
+                      topElem.style.display = "none";
+                      botElem.style.display = "block";
+                      if (btnBot) btnBot.className = "text-xs font-black px-2.5 py-1 rounded-lg bg-cyan-400 text-black shadow-glow-cyan transition-all cursor-pointer";
+                      if (btnTop) btnTop.className = "text-xs font-bold px-2.5 py-1 rounded-lg text-gray-400 hover:text-white transition-all cursor-pointer";
                     }
                   },
-                  className: "px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer text-gray-400 hover:text-white hover:bg-white/5",
+                  id: "stock-match-btn-bot",
+                  className: "text-xs font-bold px-2.5 py-1 rounded-lg text-gray-400 hover:text-white transition-all cursor-pointer",
                   children: "⬇️ วินเข้าล่าง (หาบน)"
-                })
-              ]
-            }),
-
-            // Copy Toolbar
-            n.jsxs("div", {
-              className: "flex items-center gap-1 flex-wrap",
-              children: [
-                // Copy Nikkei
-                n.jsx("button", {
-                  type: "button",
-                  onClick: (e) => {
-                    const btn = e.currentTarget;
-                    const isBotVisible = document.getElementById(botTableId)?.style.display !== "none";
-                    const rows = isBotVisible ? botWinRows : topWinRows;
-                    const text = formatCopy(rows, isBotVisible, 0);
-                    if (navigator.clipboard) {
-                      navigator.clipboard.writeText(text);
-                      const old = btn.innerText;
-                      btn.innerText = "✓ นิเคอิแล้ว!";
-                      setTimeout(() => { btn.innerText = old; }, 1500);
-                    }
-                  },
-                  className: "text-[10px] bg-amber-950/60 hover:bg-amber-900/80 text-amber-300 border border-amber-600/50 font-bold px-2 py-1 rounded transition-all active:scale-95",
-                  children: "📋 คัดลอกนิเคอิ"
-                }),
-
-                // Copy China
-                n.jsx("button", {
-                  type: "button",
-                  onClick: (e) => {
-                    const btn = e.currentTarget;
-                    const isBotVisible = document.getElementById(botTableId)?.style.display !== "none";
-                    const rows = isBotVisible ? botWinRows : topWinRows;
-                    const text = formatCopy(rows, isBotVisible, 1);
-                    if (navigator.clipboard) {
-                      navigator.clipboard.writeText(text);
-                      const old = btn.innerText;
-                      btn.innerText = "✓ จีนแล้ว!";
-                      setTimeout(() => { btn.innerText = old; }, 1500);
-                    }
-                  },
-                  className: "text-[10px] bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 border border-rose-600/50 font-bold px-2 py-1 rounded transition-all active:scale-95",
-                  children: "📋 คัดลอกจีน"
-                }),
-
-                // Copy Hangseng
-                n.jsx("button", {
-                  type: "button",
-                  onClick: (e) => {
-                    const btn = e.currentTarget;
-                    const isBotVisible = document.getElementById(botTableId)?.style.display !== "none";
-                    const rows = isBotVisible ? botWinRows : topWinRows;
-                    const text = formatCopy(rows, isBotVisible, 2);
-                    if (navigator.clipboard) {
-                      navigator.clipboard.writeText(text);
-                      const old = btn.innerText;
-                      btn.innerText = "✓ ฮั่งเส็งแล้ว!";
-                      setTimeout(() => { btn.innerText = old; }, 1500);
-                    }
-                  },
-                  className: "text-[10px] bg-cyan-950/60 hover:bg-cyan-900/80 text-cyan-300 border border-cyan-600/50 font-bold px-2 py-1 rounded transition-all active:scale-95",
-                  children: "📋 คัดลอกฮั่งเส็ง"
-                }),
-
-                // Copy All Table
-                n.jsx("button", {
-                  type: "button",
-                  onClick: (e) => {
-                    const btn = e.currentTarget;
-                    const isBotVisible = document.getElementById(botTableId)?.style.display !== "none";
-                    const rows = isBotVisible ? botWinRows : topWinRows;
-                    const text = formatCopy(rows, isBotVisible);
-                    if (navigator.clipboard) {
-                      navigator.clipboard.writeText(text);
-                      const old = btn.innerText;
-                      btn.innerText = "✓ คัดลอกหมดแล้ว!";
-                      setTimeout(() => { btn.innerText = old; }, 1500);
-                    }
-                  },
-                  className: "text-[10px] bg-gray-800 hover:bg-gray-700 text-white border border-gray-600 font-bold px-2.5 py-1 rounded transition-all active:scale-95",
-                  children: "📋 คัดลอกตารางนี้ทั้งหมด"
                 })
               ]
             })
           ]
         }),
 
-        // 3. Render BOTH tables (Default: Top Win visible, Bottom Win hidden)
+        // 2. Action Bar with Selective Copy Buttons
+        n.jsxs("div", {
+          className: "flex items-center justify-between flex-wrap gap-2 pt-0.5",
+          children: [
+            n.jsxs("div", {
+              className: "flex items-center gap-1.5 flex-wrap",
+              children: [
+                n.jsx("button", {
+                  type: "button",
+                  onClick: (e) => {
+                    const btn = e.currentTarget;
+                    const isBotVisible = document.getElementById(botTableId)?.style.display !== "none";
+                    const rows = isBotVisible ? botWinRows : topWinRows;
+                    const text = formatCopy(rows, isBotVisible, "plus");
+                    if (navigator.clipboard) {
+                      navigator.clipboard.writeText(text);
+                      const old = btn.innerText;
+                      btn.innerText = "✓ คัดลอกฝั่งบวกแล้ว!";
+                      setTimeout(() => { btn.innerText = old; }, 1500);
+                    }
+                  },
+                  className: "text-[10px] bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/50 font-bold px-2 py-1 rounded transition-all active:scale-95 shadow-sm",
+                  children: "📋 คัดลอกฝั่งคู่บวก (+) ทั้งหมด"
+                }),
+                n.jsx("button", {
+                  type: "button",
+                  onClick: (e) => {
+                    const btn = e.currentTarget;
+                    const isBotVisible = document.getElementById(botTableId)?.style.display !== "none";
+                    const rows = isBotVisible ? botWinRows : topWinRows;
+                    const text = formatCopy(rows, isBotVisible, "minus");
+                    if (navigator.clipboard) {
+                      navigator.clipboard.writeText(text);
+                      const old = btn.innerText;
+                      btn.innerText = "✓ คัดลอกฝั่งลบแล้ว!";
+                      setTimeout(() => { btn.innerText = old; }, 1500);
+                    }
+                  },
+                  className: "text-[10px] bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/50 font-bold px-2 py-1 rounded transition-all active:scale-95 shadow-sm",
+                  children: "📋 คัดลอกฝั่งคู่ลบ (-) ทั้งหมด"
+                })
+              ]
+            }),
+
+            n.jsx("button", {
+              type: "button",
+              onClick: (e) => {
+                const btn = e.currentTarget;
+                const isBotVisible = document.getElementById(botTableId)?.style.display !== "none";
+                const rows = isBotVisible ? botWinRows : topWinRows;
+                const text = formatCopy(rows, isBotVisible, "all");
+                if (navigator.clipboard) {
+                  navigator.clipboard.writeText(text);
+                  const old = btn.innerText;
+                  btn.innerText = "✓ คัดลอกหมดแล้ว!";
+                  setTimeout(() => { btn.innerText = old; }, 1500);
+                }
+              },
+              className: "text-[10px] bg-gray-800 hover:bg-gray-700 text-white border border-gray-600 font-bold px-2.5 py-1 rounded transition-all active:scale-95 shadow-sm",
+              children: "📋 คัดลอกตารางนี้ทั้งหมด"
+            })
+          ]
+        }),
+
+        // 3. Render Both Tables (Top visible, Bot hidden)
         renderTableElement(topWinRows, false, topTableId, "block"),
         renderTableElement(botWinRows, true, botTableId, "none")
       ]
