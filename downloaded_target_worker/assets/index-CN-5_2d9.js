@@ -3118,16 +3118,22 @@ Error generating stack: `+r.message+`
 
     const currentDay = dayCode || "Thu";
     const dayFbs = DAY_FALLBACKS[currentDay] || DAY_FALLBACKS.Thu;
-    const targetDate = DAY_DATES[currentDay];
+    let targetDate = DAY_DATES[currentDay];
+    if (O && O.length > 0 && O[0]?.date) {
+      targetDate = O[0].date;
+    }
 
     return defs.map((d, idx) => {
       let chosen = null;
       let list = (typeof window !== "undefined" && window.__KV_DRAWS__ && window.__KV_DRAWS__[d.key]);
       if (Array.isArray(list) && list.length > 0) {
-        if (currentDay === "Thu") {
-          chosen = list.find(x => x && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
-        } else if (targetDate) {
+        if (targetDate) {
+          // Strictly preceding afternoon draw (ผลเลขบนบ่ายย้อนหลัง 1 วันทำการ)
           chosen = list.find(x => x && x.date < targetDate && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
+        }
+        if (!chosen) {
+          const todayIso = new Date().toISOString().slice(0, 10);
+          chosen = list.find(x => x && x.date < todayIso && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
         }
       }
       if (!chosen) chosen = dayFbs[idx];
