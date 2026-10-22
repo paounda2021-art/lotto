@@ -3074,7 +3074,7 @@ Error generating stack: `+r.message+`
 
   
   const getLatestAfternoonStocks = (dayCode) => {
-    // ฐานผลรางวัล 2 ตัวบนบ่ายย้อนหลัง 1 วันทำการ สำหรับแต่ละวัน
+    // ฐานผลรางวัล 2 ตัวบนบ่ายย้อนหลังล่าสุด สำหรับแต่ละวัน (เนื่องจากบางวันตลาดปิด จึงต้องใช้ผลย้อนหลังล่าสุดของแต่ละหุ้น)
     // วันศุกร์ (Fri 23 ต.ค.) ➔ ใช้ผลบ่ายวันพฤหัสบดี (Thu 22 ต.ค.): นิเคอิ 84, จีน 32, ฮั่งเส็ง 68
     // วันพฤหัสบดี (Thu 22 ต.ค.) ➔ ใช้ผลบ่ายวันพุธ (Wed 21 ต.ค.): นิเคอิ 24, จีน 35, ฮั่งเส็ง 87
     // วันพุธ (Wed 21 ต.ค.) ➔ ใช้ผลบ่ายวันอังคาร (Tue 20 ต.ค.): นิเคอิ 42, จีน 29, ฮั่งเส็ง 74
@@ -3140,7 +3140,7 @@ Error generating stack: `+r.message+`
       let list = (typeof window !== "undefined" && window.__KV_DRAWS__ && window.__KV_DRAWS__[d.key]);
       if (Array.isArray(list) && list.length > 0) {
         if (targetDate) {
-          // Strictly preceding afternoon draw (ผลเลขบนบ่ายย้อนหลัง 1 วันทำการ)
+          // Strictly preceding afternoon draw (ผลเลขบนบ่ายย้อนหลังล่าสุดของแต่ละหุ้น)
           chosen = list.find(x => x && x.date < targetDate && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
         }
         if (!chosen && targetPrevDay) {
@@ -3269,7 +3269,7 @@ Error generating stack: `+r.message+`
       let out = "";
       const modeLabel = isBotMode ? "วินล่าง - บนตรง" : "วินบน - ล่างตรง";
       const sessLabel = isM ? "☀️ รอบเช้า" : "🌙 รอบบ่าย";
-      out += "📊 ตารางคู่หุ้นบวก-ลบ " + sessLabel + " [" + modeLabel + "] (ครบ 12 เลขวิน)\n";
+      out += "📊 ตารางคู่หุ้นบวก-ลบ " + sessLabel + " [" + modeLabel + "] (ครบ 12 เลขวิน / ฐานผลบ่ายย้อนหลังล่าสุด)\n";
       out += "========================================\n";
 
       rows.forEach(r => {
@@ -3358,7 +3358,7 @@ Error generating stack: `+r.message+`
                       children: [
                         n.jsx("span", { className: "mr-1", children: stockItems[0].flag }),
                         "นิเคอิ (+)",
-                        n.jsx("span", { className: "text-[9px] text-amber-400/80 block", children: "(ฐาน " + stockItems[0].top2 + ")" })
+                        n.jsx("span", { className: "text-[9px] text-amber-400/80 block", title: "ผลบ่ายย้อนหลังล่าสุด (" + stockItems[0].date + ")", children: "(ฐาน " + stockItems[0].top2 + ")" })
                       ]
                     }),
                     // 2. China Plus
@@ -3367,7 +3367,7 @@ Error generating stack: `+r.message+`
                       children: [
                         n.jsx("span", { className: "mr-1", children: stockItems[1].flag }),
                         "จีน (+)",
-                        n.jsx("span", { className: "text-[9px] text-rose-400/80 block", children: "(ฐาน " + stockItems[1].top2 + ")" })
+                        n.jsx("span", { className: "text-[9px] text-rose-400/80 block", title: "ผลบ่ายย้อนหลังล่าสุด (" + stockItems[1].date + ")", children: "(ฐาน " + stockItems[1].top2 + ")" })
                       ]
                     }),
                     // 3. Hangseng Plus
@@ -3376,7 +3376,7 @@ Error generating stack: `+r.message+`
                       children: [
                         n.jsx("span", { className: "mr-1", children: stockItems[2].flag }),
                         "ฮั่งเส็ง (+)",
-                        n.jsx("span", { className: "text-[9px] text-cyan-400/80 block", children: "(ฐาน " + stockItems[2].top2 + ")" })
+                        n.jsx("span", { className: "text-[9px] text-cyan-400/80 block", title: "ผลบ่ายย้อนหลังล่าสุด (" + stockItems[2].date + ")", children: "(ฐาน " + stockItems[2].top2 + ")" })
                       ]
                     }),
 
@@ -3515,7 +3515,7 @@ Error generating stack: `+r.message+`
                 }),
                 n.jsx("span", {
                   className: "text-[10px] text-gray-400 font-bold hidden sm:inline",
-                  children: "ซ้าย = 🟢 คู่บวก (+) | กลาง = 🎯 บล (เลขหลัก) | ขวา = 🔴 คู่ลบ (-)"
+                  children: "ซ้าย = 🟢 คู่บวก (+) | กลาง = 🎯 บล (เลขหลัก) | ขวา = 🔴 คู่ลบ (-) | ฐาน = ผลบ่ายย้อนหลังล่าสุด"
                 })
               ]
             }),
