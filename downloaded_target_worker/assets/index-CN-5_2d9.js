@@ -2001,7 +2001,600 @@ Error generating stack: `+r.message+`
       ]
     });
 
-    const cards = [card1, card2, card3].filter(Boolean);
+    // ----------------------------------------------------
+    // CARD 4: การ์ดคำนวณแยกมิติเลข 00-99 (บวก & คูณ) ต่อยอดเลขเด่น
+    // ----------------------------------------------------
+    const HanoiDecompCard = ({ purpleWin2D, allDForDay, isUpcoming }) => {
+      const [selectedNum, setSelectedNum] = W.useState("77");
+      const [inputVal, setInputVal] = W.useState("");
+      const [showTable, setShowTable] = W.useState(false);
+      const [filterQuery, setFilterQuery] = W.useState("");
+      const [copyToast, setCopyToast] = W.useState("");
+
+      const showToast = (msg) => {
+        setCopyToast(msg);
+        setTimeout(() => setCopyToast(""), 2200);
+      };
+
+      const decomp = W.useMemo(() => {
+        const nStr = String(selectedNum || "77").padStart(2, "0").slice(-2);
+        const d1 = Number(nStr[0]);
+        const d2 = Number(nStr[1]);
+
+        const sumVal = d1 + d2;
+        const sumStr = String(sumVal).padStart(2, "0");
+        const sumRev = sumStr[1] + sumStr[0];
+
+        const prodVal = d1 * d2;
+        const prodStr = String(prodVal).padStart(2, "0");
+        const prodRev = prodStr[1] + prodStr[0];
+
+        const uSet = new Set();
+        uSet.add(Number(sumStr[0]));
+        uSet.add(Number(sumStr[1]));
+        uSet.add(Number(prodStr[0]));
+        uSet.add(Number(prodStr[1]));
+        const uniqueDigits = Array.from(uSet).sort((a, b) => a - b);
+
+        const directPairs = Array.from(new Set([sumStr, sumRev, prodStr, prodRev]));
+
+        const win2DPairs = [];
+        for (let i = 0; i < uniqueDigits.length; i++) {
+          for (let j = 0; j < uniqueDigits.length; j++) {
+            if (i !== j) win2DPairs.push(String(uniqueDigits[i]) + String(uniqueDigits[j]));
+          }
+        }
+        const doublePairs = uniqueDigits.map(d => String(d) + String(d));
+        const full2DPairs = Array.from(new Set([...directPairs, ...win2DPairs, ...doublePairs]));
+
+        const triples3D = [];
+        for (let i = 0; i < uniqueDigits.length; i++) {
+          for (let j = i + 1; j < uniqueDigits.length; j++) {
+            for (let k = j + 1; k < uniqueDigits.length; k++) {
+              triples3D.push(String(uniqueDigits[i]) + String(uniqueDigits[j]) + String(uniqueDigits[k]));
+            }
+          }
+        }
+
+        const g2Sum_plus = String(Number(sumStr[0]) + Number(sumStr[1])).padStart(2, "0");
+        const g2Sum_mult = String(Number(sumStr[0]) * Number(sumStr[1])).padStart(2, "0");
+        const g2Prod_plus = String(Number(prodStr[0]) + Number(prodStr[1])).padStart(2, "0");
+        const g2Prod_mult = String(Number(prodStr[0]) * Number(prodStr[1])).padStart(2, "0");
+
+        const gen2Pairs = Array.from(new Set([
+          g2Sum_plus, g2Sum_plus[1] + g2Sum_plus[0],
+          g2Sum_mult, g2Sum_mult[1] + g2Sum_mult[0],
+          g2Prod_plus, g2Prod_plus[1] + g2Prod_plus[0],
+          g2Prod_mult, g2Prod_mult[1] + g2Prod_mult[0]
+        ])).filter(x => x !== "00" || (d1 === 0 && d2 === 0));
+
+        return {
+          num: nStr, d1, d2,
+          sumVal, sumStr, sumRev,
+          prodVal, prodStr, prodRev,
+          uniqueDigits, directPairs, win2DPairs, doublePairs, full2DPairs,
+          triples3D,
+          gen2: {
+            sum_plus: g2Sum_plus,
+            sum_mult: g2Sum_mult,
+            prod_plus: g2Prod_plus,
+            prod_mult: g2Prod_mult,
+            pairs: gen2Pairs
+          }
+        };
+      }, [selectedNum]);
+
+      const checkHit = (p) => {
+        if (isUpcoming || !purpleWin2D) return false;
+        return purpleWin2D.has(p);
+      };
+
+      const getHitRound = (p) => {
+        if (isUpcoming || !allDForDay || allDForDay.length === 0) return null;
+        const hits = [];
+        allDForDay.forEach(dr => {
+          const s = dr.session && dr.session.includes("VIP") ? "VIP" : dr.session && dr.session.includes("SPECIAL") ? "พิเศษ" : "ปกติ";
+          const t2 = dr.top2 || (dr.top3 && dr.top3.length >= 2 ? dr.top3.slice(-2) : "");
+          const b2 = dr.bottom2 || "";
+          if (t2 === p) hits.push(s + " บน " + t2);
+          if (b2 === p) hits.push(s + " ล่าง " + b2);
+        });
+        return hits.length > 0 ? hits.join(", ") : null;
+      };
+
+      const handleSelectQuick = (n) => {
+        setSelectedNum(n);
+        setInputVal("");
+      };
+
+      const handleCustomSubmit = (e) => {
+        if (e) e.preventDefault();
+        const clean = inputVal.trim();
+        if (/^[0-9]{1,2}$/.test(clean)) {
+          setSelectedNum(clean.padStart(2, "0"));
+        }
+      };
+
+      // Precompute 00-99 table
+      const table99 = W.useMemo(() => {
+        const rows = [];
+        for (let i = 0; i <= 99; i++) {
+          const nStr = String(i).padStart(2, "0");
+          const a = Number(nStr[0]);
+          const b = Number(nStr[1]);
+          const sVal = a + b;
+          const sStr = String(sVal).padStart(2, "0");
+          const pVal = a * b;
+          const pStr = String(pVal).padStart(2, "0");
+          const u = Array.from(new Set([Number(sStr[0]), Number(sStr[1]), Number(pStr[0]), Number(pStr[1])])).sort((x, y) => x - y);
+          const pairs = Array.from(new Set([sStr, sStr[1] + sStr[0], pStr, pStr[1] + pStr[0]]));
+          const isAnyHit = !isUpcoming && purpleWin2D ? pairs.some(p => purpleWin2D.has(p)) : false;
+          rows.push({
+            num: nStr, a, b,
+            sum: sStr, prod: pStr,
+            u, pairs, isAnyHit
+          });
+        }
+        return rows;
+      }, [isUpcoming, purpleWin2D]);
+
+      const filtered99 = W.useMemo(() => {
+        if (!filterQuery.trim()) return table99;
+        const q = filterQuery.trim();
+        return table99.filter(r => r.num.includes(q) || r.sum.includes(q) || r.prod.includes(q) || r.pairs.some(p => p.includes(q)));
+      }, [table99, filterQuery]);
+
+      return n.jsxs("div", {
+        className: "border-2 border-cyan-500/50 rounded-2xl p-4 sm:p-5 bg-black/55 shadow-[0_0_20px_rgba(6,182,212,0.22)] relative overflow-hidden space-y-4",
+        children: [
+          // Decorative ambient glow
+          n.jsx("div", {
+            className: "absolute -top-12 -right-12 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"
+          }),
+
+          // Header
+          n.jsxs("div", {
+            className: "flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-cyan-500/30 pb-3",
+            children: [
+              n.jsxs("div", {
+                className: "space-y-1",
+                children: [
+                  n.jsxs("div", {
+                    className: "flex items-center gap-2",
+                    children: [
+                      n.jsx("span", {
+                        className: "px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm",
+                        children: "⚡ การ์ดคำนวณ 4 (ต่อยอดม่วง)"
+                      }),
+                      n.jsx("span", {
+                        className: "text-xs font-bold text-gray-400 font-mono",
+                        children: "00-99 DECOMPOSITION"
+                      })
+                    ]
+                  }),
+                  n.jsx("h3", {
+                    className: "text-base sm:text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-teal-200 to-sky-400",
+                    children: "สูตรแยกมิติเลข 00-99 (บวก & คูณ) ต่อยอดเลขเด่น"
+                  }),
+                  n.jsx("p", {
+                    className: "text-xs text-cyan-200/70 font-medium",
+                    children: "คำนวณผลรวม (+) ผลคูณ (*) และกระจายชุดวิน 2 ตัว / 3 ตัว / แตกชั้นที่ 2 อัตโนมัติ"
+                  })
+                ]
+              }),
+              n.jsxs("div", {
+                className: "flex items-center gap-2 self-start sm:self-auto",
+                children: [
+                  n.jsxs("form", {
+                    onSubmit: handleCustomSubmit,
+                    className: "flex items-center gap-1.5",
+                    children: [
+                      n.jsx("input", {
+                        type: "text",
+                        maxLength: 2,
+                        value: inputVal,
+                        onChange: (e) => {
+                          const val = e.target.value.replace(/[^0-9]/g, "");
+                          setInputVal(val);
+                          if (val.length === 2) setSelectedNum(val);
+                        },
+                        placeholder: "เลข 00-99",
+                        style: { backgroundColor: "#ffffff", color: "#000000", WebkitTextFillColor: "#000000" },
+                        className: "w-24 text-center px-2 py-1 rounded-lg border-2 border-cyan-400 bg-white text-black font-black font-mono text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-300"
+                      }),
+                      n.jsx("button", {
+                        type: "submit",
+                        className: "px-2.5 py-1 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs transition-colors shadow-sm cursor-pointer",
+                        children: "คำนวณ"
+                      })
+                    ]
+                  })
+                ]
+              })
+            ]
+          }),
+
+          // Quick Select Numbers
+          n.jsxs("div", {
+            className: "flex items-center gap-1.5 flex-wrap",
+            children: [
+              n.jsx("span", {
+                className: "text-[11px] font-bold text-gray-400 mr-1",
+                children: "เลือกเลขด่วน:"
+              }),
+              ["77", "63", "24", "39", "85", "96", "18", "55", "04", "11"].map(num => {
+                const isAct = selectedNum === num;
+                return n.jsx("button", {
+                  key: num,
+                  type: "button",
+                  onClick: () => handleSelectQuick(num),
+                  className: "px-2 py-0.5 rounded-md text-xs font-mono font-black transition-all cursor-pointer " +
+                    (isAct
+                      ? "bg-cyan-400 text-black shadow-[0_0_10px_rgba(6,182,212,0.5)] scale-105 border border-cyan-200"
+                      : "bg-cyan-950/40 text-cyan-300 hover:bg-cyan-900/60 border border-cyan-500/30"),
+                  children: num
+                });
+              })
+            ]
+          }),
+
+          // Highlight Box: Selected Number & Direct Formulas
+          n.jsxs("div", {
+            className: "bg-gradient-to-r from-cyan-950/60 via-black/80 to-teal-950/60 border border-cyan-500/40 rounded-xl p-3 sm:p-4 space-y-3",
+            children: [
+              n.jsxs("div", {
+                className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-cyan-500/20 pb-3",
+                children: [
+                  n.jsxs("div", {
+                    className: "flex items-center gap-3",
+                    children: [
+                      n.jsxs("div", {
+                        className: "flex flex-col items-center justify-center bg-cyan-500/20 border-2 border-cyan-400/80 rounded-xl px-3.5 py-1.5 shadow-[0_0_15px_rgba(6,182,212,0.3)]",
+                        children: [
+                          n.jsx("span", { className: "text-[10px] text-cyan-300 font-bold", children: "เลขตั้งต้น" }),
+                          n.jsx("span", { className: "text-2xl font-black text-cyan-200 font-mono tracking-wider", children: decomp.num })
+                        ]
+                      }),
+                      n.jsxs("div", {
+                        className: "space-y-1",
+                        children: [
+                          n.jsxs("div", {
+                            className: "flex items-center gap-2 text-xs font-mono",
+                            children: [
+                              n.jsx("span", { className: "text-emerald-400 font-bold", children: "➕ ผลบวก:" }),
+                              n.jsx("span", { className: "font-black text-white bg-emerald-950/60 border border-emerald-500/40 px-2 py-0.5 rounded", children: decomp.d1 + " + " + decomp.d2 + " = " + decomp.sumStr }),
+                              n.jsx("span", { className: "text-gray-400 text-[11px]", children: "(กลับ: " + decomp.sumRev + ")" })
+                            ]
+                          }),
+                          n.jsxs("div", {
+                            className: "flex items-center gap-2 text-xs font-mono",
+                            children: [
+                              n.jsx("span", { className: "text-purple-400 font-bold", children: "✖️ ผลคูณ:" }),
+                              n.jsx("span", { className: "font-black text-white bg-purple-950/60 border border-purple-500/40 px-2 py-0.5 rounded", children: decomp.d1 + " × " + decomp.d2 + " = " + decomp.prodStr }),
+                              n.jsx("span", { className: "text-gray-400 text-[11px]", children: "(กลับ: " + decomp.prodRev + ")" })
+                            ]
+                          })
+                        ]
+                      })
+                    ]
+                  }),
+
+                  // Unique Digits
+                  n.jsxs("div", {
+                    className: "flex flex-col sm:items-end space-y-1",
+                    children: [
+                      n.jsx("span", { className: "text-[11px] font-bold text-amber-300", children: "⭐ เลขเด่นที่ได้ (" + decomp.uniqueDigits.length + " ตัว):" }),
+                      n.jsx("div", {
+                        className: "flex items-center gap-1.5 flex-wrap",
+                        children: decomp.uniqueDigits.map(d => n.jsx("span", {
+                          key: d,
+                          className: "w-7 h-7 flex items-center justify-center rounded-lg bg-gradient-to-b from-amber-400 to-amber-600 text-black font-black text-sm font-mono shadow-md",
+                          children: d
+                        }))
+                      })
+                    ]
+                  })
+                ]
+              }),
+
+              // Section 1: Direct & Reverse Pairs
+              n.jsxs("div", {
+                className: "space-y-1.5",
+                children: [
+                  n.jsxs("div", {
+                    className: "flex items-center justify-between",
+                    children: [
+                      n.jsx("span", { className: "text-xs font-bold text-cyan-300", children: "🎯 คู่ตรง - กลับ จากผลบวก/ผลคูณ:" }),
+                      n.jsx("span", { className: "text-[10px] text-gray-400", children: "(" + decomp.directPairs.length + " ชุด)" })
+                    ]
+                  }),
+                  n.jsx("div", {
+                    className: "flex items-center gap-2 flex-wrap",
+                    children: decomp.directPairs.map(p => {
+                      const hit = checkHit(p);
+                      const round = hit ? getHitRound(p) : null;
+                      return n.jsxs("div", {
+                        key: p,
+                        className: "flex items-center gap-1 px-2.5 py-1 rounded-lg font-mono text-xs font-black " +
+                          (hit ? "bg-emerald-500/30 text-emerald-200 border border-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.4)]"
+                               : "bg-cyan-950/40 text-cyan-100 border border-cyan-500/40"),
+                        children: [
+                          n.jsx("span", { className: "text-sm", children: p }),
+                          hit ? n.jsx("span", { className: "text-[10px] bg-emerald-500 text-black px-1 rounded font-bold", children: round || "เข้า!" }) : null
+                        ]
+                      });
+                    })
+                  })
+                ]
+              }),
+
+              // Section 2: Full 2D Win Pairs
+              n.jsxs("div", {
+                className: "space-y-1.5 pt-2 border-t border-cyan-500/20",
+                children: [
+                  n.jsxs("div", {
+                    className: "flex items-center justify-between",
+                    children: [
+                      n.jsx("span", { className: "text-xs font-bold text-teal-300", children: "🎲 ชุดวิน 2 ตัวเต็มระบบ (รวมเบิ้ล):" }),
+                      n.jsx("span", { className: "text-[10px] text-gray-400", children: "(" + decomp.full2DPairs.length + " ชุด)" })
+                    ]
+                  }),
+                  n.jsx("div", {
+                    className: "flex items-center gap-1.5 flex-wrap",
+                    children: decomp.full2DPairs.map(p => {
+                      const hit = checkHit(p);
+                      const round = hit ? getHitRound(p) : null;
+                      return n.jsxs("span", {
+                        key: p,
+                        className: "px-2 py-0.5 rounded text-xs font-mono font-bold " +
+                          (hit ? "bg-emerald-500/30 text-emerald-200 border border-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.3)] font-black"
+                               : "bg-black/60 text-gray-200 border border-gray-700"),
+                        children: [
+                          p,
+                          hit ? (" " + (round ? "(" + round + ")" : "✓")) : ""
+                        ]
+                      });
+                    })
+                  })
+                ]
+              }),
+
+              // Section 3: 3D Triples
+              decomp.triples3D.length > 0 ? n.jsxs("div", {
+                className: "space-y-1.5 pt-2 border-t border-cyan-500/20",
+                children: [
+                  n.jsxs("div", {
+                    className: "flex items-center justify-between",
+                    children: [
+                      n.jsx("span", { className: "text-xs font-bold text-amber-300", children: "👑 ชุด 3 ตัว (จัดวิน 3 หลัก / โต๊ด 6 กลับ):" }),
+                      n.jsx("span", { className: "text-[10px] text-gray-400", children: "(" + decomp.triples3D.length + " ชุดหลัก)" })
+                    ]
+                  }),
+                  n.jsx("div", {
+                    className: "flex items-center gap-2 flex-wrap",
+                    children: decomp.triples3D.map(t => n.jsxs("span", {
+                      key: t,
+                      className: "px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-200 text-xs font-mono font-black",
+                      children: [
+                        "ชุด " + t,
+                        n.jsx("span", { className: "text-[10px] text-amber-400/80 font-normal ml-1", children: "(กลับ 6 ประตู)" })
+                      ]
+                    }))
+                  })
+                ]
+              }) : null,
+
+              // Section 4: Gen-2 Breakdown
+              n.jsxs("div", {
+                className: "space-y-1.5 pt-2 border-t border-cyan-500/20",
+                children: [
+                  n.jsxs("div", {
+                    className: "flex items-center justify-between",
+                    children: [
+                      n.jsx("span", { className: "text-xs font-bold text-fuchsia-300", children: "🧬 แตกมิติต่อเนื่อง ชั้นที่ 2 (Gen-2 Expansion):" }),
+                      n.jsx("span", { className: "text-[10px] text-gray-400", children: "(" + decomp.gen2.pairs.length + " ชุด)" })
+                    ]
+                  }),
+                  n.jsxs("div", {
+                    className: "text-[11px] text-gray-400 font-mono space-y-1",
+                    children: [
+                      n.jsxs("div", {
+                        className: "flex items-center gap-2 flex-wrap",
+                        children: [
+                          n.jsx("span", { className: "text-emerald-300/80", children: "จาก " + decomp.sumStr + " ➜" }),
+                          n.jsx("span", { children: "บวก: " + decomp.gen2.sum_plus }),
+                          n.jsx("span", { children: "| คูณ: " + decomp.gen2.sum_mult }),
+                          n.jsx("span", { className: "text-purple-300/80 ml-2", children: "จาก " + decomp.prodStr + " ➜" }),
+                          n.jsx("span", { children: "บวก: " + decomp.gen2.prod_plus }),
+                          n.jsx("span", { children: "| คูณ: " + decomp.gen2.prod_mult })
+                        ]
+                      }),
+                      n.jsx("div", {
+                        className: "flex items-center gap-1.5 flex-wrap pt-1",
+                        children: decomp.gen2.pairs.map(p => {
+                          const hit = checkHit(p);
+                          const round = hit ? getHitRound(p) : null;
+                          return n.jsxs("span", {
+                            key: p,
+                            className: "px-2 py-0.5 rounded text-xs font-mono font-bold " +
+                              (hit ? "bg-emerald-500/30 text-emerald-200 border border-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.3)] font-black"
+                                   : "bg-fuchsia-950/40 text-fuchsia-200 border border-fuchsia-500/30"),
+                            children: [
+                              p,
+                              hit ? (" " + (round ? "(" + round + ")" : "✓")) : ""
+                            ]
+                          });
+                        })
+                      })
+                    ]
+                  })
+                ]
+              }),
+
+              // Action Bar: Copy All Sets
+              n.jsxs("div", {
+                className: "flex items-center justify-between pt-2 border-t border-cyan-500/20 flex-wrap gap-2",
+                children: [
+                  n.jsxs("div", {
+                    className: "flex items-center gap-2",
+                    children: [
+                      n.jsx("button", {
+                        type: "button",
+                        onClick: () => {
+                          if (typeof navigator !== "undefined" && navigator.clipboard) {
+                            const allTxt = "เลข " + decomp.num + " แตกบวก/คูณ:\n" +
+                              "➕ ผลบวก: " + decomp.sumStr + " (กลับ " + decomp.sumRev + ")\n" +
+                              "✖️ ผลคูณ: " + decomp.prodStr + " (กลับ " + decomp.prodRev + ")\n" +
+                              "⭐ เลขเด่น: " + decomp.uniqueDigits.join(", ") + "\n" +
+                              "🎯 ชุด 2 ตัว: " + decomp.full2DPairs.join(", ") + "\n" +
+                              (decomp.triples3D.length > 0 ? ("👑 ชุด 3 ตัว: " + decomp.triples3D.join(", ") + "\n") : "") +
+                              "🧬 แตกชั้น 2: " + decomp.gen2.pairs.join(", ");
+                            navigator.clipboard.writeText(allTxt);
+                            showToast("✓ คัดลอกชุดตัวเลขทั้งหมดแล้ว!");
+                          }
+                        },
+                        className: "text-[11px] bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-200 font-bold px-2.5 py-1 rounded-md transition-all cursor-pointer",
+                        children: "📋 คัดลอกทุกชุด"
+                      })
+                    ]
+                  }),
+                  copyToast ? n.jsx("span", {
+                    className: "text-[11px] text-amber-300 font-black bg-amber-500/20 border border-amber-500/40 px-2 py-0.5 rounded animate-pulse",
+                    children: copyToast
+                  }) : null
+                ]
+              })
+            ]
+          }),
+
+          // Expandable 00-99 Lookup Table Button
+          n.jsxs("div", {
+            className: "pt-1 border-t border-cyan-500/20",
+            children: [
+              n.jsxs("button", {
+                type: "button",
+                onClick: () => setShowTable(!showTable),
+                className: "w-full py-2 px-3 rounded-xl bg-gradient-to-r from-cyan-950/80 via-black/80 to-cyan-950/80 hover:from-cyan-900/80 hover:to-cyan-900/80 border border-cyan-500/40 text-cyan-200 font-black text-xs flex items-center justify-between transition-all cursor-pointer shadow-sm",
+                children: [
+                  n.jsxs("span", {
+                    className: "flex items-center gap-1.5",
+                    children: [
+                      n.jsx("span", { children: "📊" }),
+                      "ตารางแยกมิติเลข ครบทุกตัว 00-99 (100 ตัว)",
+                      n.jsx("span", { className: "text-[10px] text-cyan-400 font-normal", children: "(คลิกเปิด/ปิด)" })
+                    ]
+                  }),
+                  n.jsx("span", { className: "text-sm", children: showTable ? "▲ ย่อตาราง" : "▼ เปิดดูตาราง 100 ตัว" })
+                ]
+              }),
+
+              // 00-99 Table Content
+              showTable ? n.jsxs("div", {
+                className: "mt-3 bg-black/80 border border-cyan-500/40 rounded-xl p-3 space-y-2.5 animate-in fade-in duration-200",
+                children: [
+                  // Search Filter
+                  n.jsxs("div", {
+                    className: "flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-gray-800",
+                    children: [
+                      n.jsxs("div", {
+                        className: "flex items-center gap-2",
+                        children: [
+                          n.jsx("span", { className: "text-xs font-bold text-gray-300", children: "ค้นหาเลข:" }),
+                          n.jsx("input", {
+                            type: "text",
+                            value: filterQuery,
+                            onChange: (e) => setFilterQuery(e.target.value),
+                            placeholder: "ค้นหาเลข เช่น 77 หรือ 14",
+                            style: { backgroundColor: "#ffffff", color: "#000000", WebkitTextFillColor: "#000000" },
+                            className: "w-44 bg-white border border-cyan-400 rounded-lg px-2.5 py-1 text-xs text-black font-black font-mono shadow-sm focus:outline-none"
+                          }),
+                          filterQuery ? n.jsx("button", {
+                            type: "button",
+                            onClick: () => setFilterQuery(""),
+                            className: "text-[10px] text-rose-300 hover:text-white px-1.5 py-0.5 rounded bg-rose-950/60 border border-rose-500/40",
+                            children: "✕ ล้าง"
+                          }) : null
+                        ]
+                      }),
+                      n.jsx("span", {
+                        className: "text-[10px] text-gray-400 font-medium",
+                        children: "คลิกที่แถวเพื่อเลือกเลขนั้นมาคำนวณด้านบน"
+                      })
+                    ]
+                  }),
+
+                  // Table
+                  n.jsx("div", {
+                    className: "overflow-x-auto max-h-96 overflow-y-auto rounded-lg border border-gray-800",
+                    children: n.jsxs("table", {
+                      className: "w-full text-xs text-left border-collapse font-mono",
+                      children: [
+                        n.jsx("thead", {
+                          className: "sticky top-0 bg-[#0d131f] text-cyan-300 border-b border-cyan-500/40 text-[11px] font-black uppercase tracking-wider",
+                          children: n.jsxs("tr", {
+                            children: [
+                              n.jsx("th", { className: "py-2 px-2.5 text-center", children: "เลข" }),
+                              n.jsx("th", { className: "py-2 px-2 text-center", children: "บวก (+)" }),
+                              n.jsx("th", { className: "py-2 px-2 text-center", children: "คูณ (*)" }),
+                              n.jsx("th", { className: "py-2 px-2 text-center", children: "เลขเด่น" }),
+                              n.jsx("th", { className: "py-2 px-2.5 text-left", children: "ชุด 2 ตัว ตรง-กลับ" }),
+                              n.jsx("th", { className: "py-2 px-2 text-center", children: "เข้าฮานอยวันนี้" })
+                            ]
+                          })
+                        }),
+                        n.jsx("tbody", {
+                          className: "divide-y divide-gray-800 text-gray-200",
+                          children: filtered99.map((item, idx) => {
+                            const isSelected = item.num === selectedNum;
+                            return n.jsxs("tr", {
+                              key: item.num,
+                              onClick: () => handleSelectQuick(item.num),
+                              className: (isSelected ? "bg-cyan-950/70 border-l-4 border-cyan-400 font-black" : (idx % 2 === 0 ? "bg-[#0b0f19]" : "bg-[#111726]")) + " hover:bg-cyan-900/40 transition-colors cursor-pointer",
+                              children: [
+                                n.jsx("td", {
+                                  className: "py-1.5 px-2.5 text-center font-black",
+                                  children: n.jsx("span", {
+                                    className: "px-2 py-0.5 rounded " + (isSelected ? "bg-cyan-400 text-black font-black" : "bg-cyan-950/60 text-cyan-300 border border-cyan-500/40"),
+                                    children: item.num
+                                  })
+                                }),
+                                n.jsx("td", {
+                                  className: "py-1.5 px-2 text-center text-emerald-300 font-bold",
+                                  children: item.a + "+" + item.b + " = " + item.sum
+                                }),
+                                n.jsx("td", {
+                                  className: "py-1.5 px-2 text-center text-purple-300 font-bold",
+                                  children: item.a + "×" + item.b + " = " + item.prod
+                                }),
+                                n.jsx("td", {
+                                  className: "py-1.5 px-2 text-center text-amber-300 font-bold",
+                                  children: item.u.join(",")
+                                }),
+                                n.jsx("td", {
+                                  className: "py-1.5 px-2.5 text-left text-gray-300 font-bold",
+                                  children: item.pairs.join(", ")
+                                }),
+                                n.jsx("td", {
+                                  className: "py-1.5 px-2 text-center",
+                                  children: item.isAnyHit ? n.jsx("span", { className: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-1.5 py-0.5 rounded text-[10px] font-black", children: "✓ เข้าเป้า" }) : n.jsx("span", { className: "text-gray-600", children: "-" })
+                                })
+                              ]
+                            });
+                          })
+                        })
+                      ]
+                    })
+                  })
+                ]
+              }) : null
+            ]
+          })
+        ]
+      });
+    };
+
+    const card4 = n.jsx(HanoiDecompCard, { purpleWin2D, allDForDay, isUpcoming });
+    const cards = [card1, card2, card3, card4].filter(Boolean);
     if (cards.length === 0) return null;
     if (cards.length === 1) return cards[0];
 
