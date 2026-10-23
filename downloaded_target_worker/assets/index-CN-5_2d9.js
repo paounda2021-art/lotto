@@ -3516,7 +3516,8 @@ Error generating stack: `+r.message+`
                     }
                   },
                   placeholder: "พิมพ์เลข 2 ตัวที่ต้องการ เช่น 14, 89, 99 (แล้วกด Enter หรือกดปุ่มเพิ่มเลข)...",
-                  className: "flex-1 bg-black/80 border " + (isM ? "focus:border-amber-400" : "focus:border-purple-400") + " border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white placeholder-gray-500 font-mono focus:outline-none transition-colors"
+                  style: { color: "#fde047", WebkitTextFillColor: "#fde047" },
+                  className: "flex-1 bg-black/90 border-2 " + (isM ? "border-amber-500/70 focus:border-amber-400" : "border-purple-500/70 focus:border-purple-400") + " rounded-lg px-3 py-1.5 text-sm text-yellow-300 font-black font-mono tracking-wider placeholder-gray-400 focus:outline-none transition-colors shadow-inner"
                 }),
                 n.jsx("button", {
                   type: "button",
