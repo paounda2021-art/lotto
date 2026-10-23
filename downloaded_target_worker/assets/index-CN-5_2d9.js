@@ -2002,7 +2002,7 @@ Error generating stack: `+r.message+`
     });
 
     // ----------------------------------------------------
-    // CARD 4: การ์ดคำนวณเงาตัวเลข 00-99 (บวก & คูณ)
+    // CARD 4: การ์ดคำนวณเงาตัวเลข 00-99 (บวก & คูณ) สีสว่างคมชัดสูง
     // ----------------------------------------------------
     const SHADOW_TABLE_DATA = [["00",0,0,[],[],[],"",[],"","676",["34","76","67","43"]],["01",1,0,["11"],["10"],[],"",[],"","093",["22","93","39"]],["02",2,0,["12","21"],["11","20"],[],"",[],"","408",["81","08","80","18"]],["03",3,0,["13","31"],["12","21","30"],[],"",[],"","802",["44","02","20"]],["04",4,0,["14","22","41"],["13","22","31","40"],[],"",[],"","276",["57","76","67","75"]],["05",5,0,["15","51"],["14","23","32","41","50"],[],"",[],"","659",["60","59","95","06"]],["06",6,0,["16","23","32","61"],["15","24","33","42","51","60"],[],"",[],"","930",["05","30","03","50"]],["07",7,0,["17","71"],["16","25","34","43","52","61","70"],[],"",[],"","263",["25","63","36","52"]],["08",8,0,["18","24","42","81"],["17","26","35","44","53","62","71","80"],[],"",[],"","021",["73","21","12","37"]],["09",9,0,["19","33","91"],["18","27","36","45","54","63","72","81","90"],[],"",[],"","296",["23","96","69","32"]],["10",1,0,["11"],["01"],[],"",[],"","015",["38","15","51","83"]],["11",2,1,["12","21"],["02","20"],[],"",[],"","306",["53","06","60","35"]],["12",3,2,["13","31"],["03","21","30"],["21"],"",[],"26-34(93,84,75,66)","095",["66","95","59"]],["13",4,3,["14","22","41"],["04","22","31","40"],["31"],"",[],"","269",["73","69","96","37"]],["14",5,4,["15","51"],["05","23","32","41","50"],["22","41"],"",[],"27","120",["88","20","02"]],["15",6,5,["16","23","32","61"],["06","24","33","42","51","60"],["51"],"",[],"35","106",["42","06","60","24"]],["16",7,6,["17","71"],["07","25","34","43","52","61","70"],["23","32","61"],"",[],"28-44","190",["49","90","09","94"]],["17",8,7,["18","24","42","81"],["08","26","35","44","53","62","71","80"],["71"],"",[],"","270",["40","70","07","04"]],["18",9,8,["19","33","91"],["09","27","36","45","54","63","72","81","90"],["24","42","81"],"",[],"29-36 (11)","108",["92","08","80","29"]],["19",10,9,["25","52"],["28","37","46","55","64","73","82","91"],["33","91"],"",[],"","707",["47","07","70","74"]],["20",2,0,["12","21"],["02","11"],[],"",[],"45","729",["09","29","92","90"]],["21",3,2,["13","31"],["03","12","30"],["12"],"",[],"37","924",["72","24","42","27"]],["22",4,4,["14","22","41"],["04","13","31","40"],["14","41"],"",[],"","144",["36","44","63"]],["23",5,6,["15","51"],["05","14","32","41","50"],["16","32","61"],"",[],"","039",["02","39","93","20"]],["24",6,8,["16","23","32","61"],["06","15","33","42","51","60"],["18","42","81"],"",[],"38-46 (11,10)","767",["59","67","76","95"]],["25",7,10,["17","71"],["07","16","34","43","52","61","70"],["52"],"1×0=0, 1+0=1",[],"55-10","846",["24","46","64","42"]],["26",8,12,["18","24","42","81"],["08","17","35","44","53","62","71","80"],["34","43","62"],"1×2=2, 1+2=3",["12","21"],"12","130",["77","30","03"]],["27",9,14,["19","33","91"],["09","18","36","45","54","63","72","81","90"],["72"],"1×4=4, 1+4=5",["14","22","41"],"39-14","232",["66","32","23"]],["28",10,16,["25","52"],["19","37","46","55","64","73","82","91"],["44","82"],"1×6=6, 1+6=7",["16","23","32","61"],"16-47","787",["18","87","78","81"]],["29",11,18,[],["38","47","56","65","74","83","92"],["36","63","92"],"1×8=8, 1+8=9",["18","24","42","81"],"18(11)","412",["18","12","21","81"]],["30",3,0,["13","31"],["03","12","21"],[],"",[],"56(11)","727",["28","27","72","82"]],["31",4,3,["14","22","41"],["04","13","22","40"],["13"],"",[],"","594",["19","94","49","91"]],["32",5,6,["15","51"],["05","14","23","41","50"],["16","23","61"],"",[],"84","511",["64","11","46"]],["33",6,9,["16","23","32","61"],["06","15","24","42","51","60"],["19","91"],"",[],"","599",["53","99","35"]],["34",7,12,["17","71"],["07","16","25","43","52","61","70"],["26","43","62"],"1×2=2, 1+2=3",["12","21"],"12","812",["41","12","21","14"]],["35",8,15,["18","24","42","81"],["08","17","26","44","53","62","71","80"],["53"],"1×5=5, 1+5=6",["15","51"],"15","836",["26","36","63","62"]],["36",9,18,["19","33","91"],["09","18","27","45","54","63","72","81","90"],["29","63","92"],"1×8=8, 1+8=9",["18","24","42","81"],"43-66-18","920",["76","20","02","67"]],["37",10,21,["25","52"],["19","28","46","55","64","73","82","91"],["73"],"2×1=2, 2+1=3",["12","21"],"21","287",["68","87","78","86"]],["38",11,24,[],["29","47","56","65","74","83","92"],["46","64","83"],"2×4=8, 2+4=6",["18","24","42","81"],"24","675",["73","75","57","37"]],["39",12,27,["26","34","43","62"],["48","57","66","75","84","93"],["93"],"2×7=14, 2+7=9",["27","72"],"27(12)","928",["70","28","82","07"]],["40",4,0,["14","22","41"],["04","13","22","31"],[],"",[],"85","670",["94","70","07","49"]],["41",5,4,["15","51"],["05","14","23","32","50"],["14","22"],"",[],"","726",["24","26","62","42"]],["42",6,8,["16","23","32","61"],["06","15","24","33","51","60"],["18","24","81"],"",[],"67","153",["95","53","35","59"]],["43",7,12,["17","71"],["07","16","25","34","52","61","70"],["26","34","62"],"1×2=2, 1+2=3",["12","21"],"12-26","787",["21","87","78","12"]],["44",8,16,["18","24","42","81"],["08","17","26","35","53","62","71","80"],["28","82"],"1×6=6, 1+6=7",["16","23","32","61"],"16","933",["57","33","75"]],["45",9,20,["19","33","91"],["09","18","27","36","54","63","72","81","90"],["54"],"2×0=0, 2+0=2",[],"20-59(14)","107",["43","07","70","34"]],["46",10,24,["25","52"],["19","28","37","55","64","73","82","91"],["38","64","83"],"2×4=8, 2+4=6",["18","24","42","81"],"24-83","589",["61","89","98","16"]],["47",11,28,[],["29","38","56","65","74","83","92"],["74"],"2×8=16, 2+8=10",["28","44","82"],"28-16(10)","458",["93","58","85","39"]],["48",12,32,["26","34","43","62"],["39","57","66","75","84","93"],["84"],"3×2=6, 3+2=5",["16","23","32","61"],"32-68(14)","211",["20","11","02"]],["49",13,36,[],["58","67","76","85","94"],["66","94"],"3×6=18, 3+6=9",["29","36","63","92"],"36-77(14)","996",["32","96","69","23"]],["50",5,0,["15","51"],["05","14","23","32","41"],[],"",[],"","161",["31","61","16","13"]],["51",6,5,["16","23","32","61"],["06","15","24","33","42","60"],["15"],"",[],"","080",["70","80","08","07"]],["52",7,10,["17","71"],["07","16","25","34","43","61","70"],["25"],"1×0=0, 1+0=1",[],"10","554",["23","54","45","32"]],["53",8,15,["18","24","42","81"],["08","17","26","35","44","62","71","80"],["35"],"1×5=5, 1+5=6",["15","51"],"15","593",["45","93","39","54"]],["54",9,20,["19","33","91"],["09","18","27","36","45","63","72","81","90"],["45"],"2×0=0, 2+0=2",[],"20-69(15)","361",["02","61","16","20"]],["55",10,25,["25","52"],["19","28","37","46","64","73","82","91"],[],"2×5=10, 2+5=7",["25","52"],"25(10)","244",["65","44","56"]],["56",11,30,[],["29","38","47","65","74","83","92"],["65"],"3×0=0, 3+0=3",[],"30-78-56(15,11)","542",["76","42","24","67"]],["57",12,35,["26","34","43","62"],["39","48","66","75","84","93"],["75"],"3×5=15, 3+5=8",["35","53"],"35-15(12)","581",["54","81","18","45"]],["58",13,40,[],["49","67","76","85","94"],["85"],"4×0=0, 4+0=4",[],"40(13)","840",["05","40","04","50"]],["59",14,45,["27","72"],["68","77","86","95"],["95"],"4×5=20, 4+5=9",["45","54"],"45-20(14)","639",["91","39","93","19"]],["60",6,0,["16","23","32","61"],["06","15","24","33","42","51"],[],"",[],"","377",["50","77","05"]],["61",7,6,["17","71"],["07","16","25","34","43","52","70"],["16","23","32"],"",[],"","699",["28","99","82"]],["62",8,12,["18","24","42","81"],["08","17","26","35","44","53","71","80"],["26","34","43"],"1×2=2, 1+2=3",["12","21"],"12-43(93,84,75,66)","817",["41","17","71","14"]],["63",9,18,["19","33","91"],["09","18","27","36","45","54","72","81","90"],["29","36","92"],"1×8=8, 1+8=9",["18","24","42","81"],"18-79(16)","351",["65","51","15","56"]],["64",10,24,["25","52"],["19","28","37","46","55","73","82","91"],["38","46","83"],"2×4=8, 2+4=6",["18","24","42","81"],"88-24-38(11,16)","392",["13","92","29","31"]],["65",11,30,[],["29","38","47","56","74","83","92"],["56"],"3×0=0, 3+0=3",[],"30-56(11)","176",["89","76","67","98"]],["66",12,36,["26","34","43","62"],["39","48","57","75","84","93"],["49","94"],"3×6=18, 3+6=9",["29","36","63","92"],"36(12)","482",["53","82","28","35"]],["67",13,42,[],["49","58","76","85","94"],["76"],"4×2=8, 4+2=6",["18","24","42","81"],"42-83-46(13)","064",["28","64","46","82"]],["68",14,48,["27","72"],["59","77","86","95"],["86"],"4×8=32, 4+8=12",["48","84"],"48-32(12,14)","061",["62","61","16","26"]],["69",15,54,["35","53"],["78","87","96"],["96"],"5×4=20, 5+4=9",["45","54"],"54-20","501",["30","01","10","03"]],["70",7,0,["17","71"],["07","16","25","34","43","52","61"],[],"",[],"","995",["19","95","59","91"]],["71",8,7,["18","24","42","81"],["08","17","26","35","44","53","62","80"],["17"],"",[],"","881",["87","81","18","78"]],["72",9,14,["19","33","91"],["09","18","27","36","45","54","63","81","90"],["27"],"1×4=4, 1+4=5",["14","22","41"],"89-14(17)","341",["71","41","14","17"]],["73",10,21,["25","52"],["19","28","37","46","55","64","82","91"],["37"],"2×1=2, 2+1=3",["12","21"],"21","675",["39","75","57","93"]],["74",11,28,[],["29","38","47","56","65","83","92"],["47"],"2×8=16, 2+8=10",["28","44","82"],"28-16(11)","454",["49","54","45","94"]],["75",12,35,["26","34","43","62"],["39","48","57","66","84","93"],["57"],"3×5=15, 3+5=8",["35","53"],"35-15(12)","256",["95","56","65","59"]],["76",13,42,[],["49","58","67","85","94"],["67"],"4×2=8, 4+2=6",["18","24","42","81"],"42-38(13)","992",["49","92","29","94"]],["77",14,49,["27","72"],["59","68","86","95"],[],"4×9=36, 4+9=13",["49","66","94"],"49-36(13,14)","642",["21","42","24","12"]],["78",15,56,["35","53"],["69","87","96"],["87"],"5×6=30, 5+6=11",["56","65"],"56-30(15)","391",["24","91","19","42"]],["79",16,63,["28","44","82"],["88","97"],["97"],"6×3=18, 6+3=9",["29","36","63","92"],"63-18(16)","650",["07","50","05","70"]],["80",8,0,["18","24","42","81"],["08","17","26","35","44","53","62","71"],[],"",[],"","747",["48","47","74","84"]],["81",9,8,["19","33","91"],["09","18","27","36","45","54","63","72","90"],["18","24","42"],"",[],"99-18","371",["43","71","17","34"]],["82",10,16,["25","52"],["19","28","37","46","55","64","73","91"],["28","44"],"1×6=6, 1+6=7",["16","23","32","61"],"16-44","518",["17","18","81","71"]],["83",11,24,[],["29","38","47","56","65","74","92"],["38","46","64"],"2×4=8, 2+4=6",["18","24","42","81"],"24-38-46","559",["64","59","95","46"]],["84",12,32,["26","34","43","62"],["39","48","57","66","75","93"],["48"],"3×2=6, 3+2=5",["16","23","32","61"],"32(12)26","918",["51","18","81","15"]],["85",13,40,[],["49","58","67","76","94"],["58"],"4×0=0, 4+0=4",[],"40(13)","412",["66","12","21"]],["86",14,48,["27","72"],["59","68","77","95"],["68"],"4×8=32, 4+8=12",["48","84"],"48-32(14,12)","617",["72","17","71","27"]],["87",15,56,["35","53"],["69","78","96"],["78"],"5×6=30, 5+6=11",["56","65"],"56-30-15-35","353",["10","53","35","01"]],["88",16,64,["28","44","82"],["79","97"],[],"6×4=24, 6+4=10",["38","46","64","83"],"64-24(16)","764",["58","64","46","85"]],["89",17,72,[],["98"],["98"],"7×2=14, 7+2=9",["27","72"],"72-14(17)","791",["81","91","19","18"]],["90",9,0,["19","33","91"],["09","18","27","36","45","54","63","72","81"],[],"",[],"","879",["76","79","97","67"]],["91",10,9,["25","52"],["19","28","37","46","55","64","73","82"],["19","33"],"",[],"","844",["13","44","31"]],["92",11,18,[],["29","38","47","56","65","74","83"],["29","36","63"],"1×8=8, 1+8=9",["18","24","42","81"],"18-99-36","539",["83","39","93","38"]],["93",12,27,["26","34","43","62"],["39","48","57","66","75","84"],["39"],"2×7=14, 2+7=9",["27","72"],"12","917",["55","17","71"]],["94",13,36,[],["49","58","67","76","85"],["49","66"],"3×6=18, 3+6=9",["29","36","63","92"],"13","498",["79","98","89","97"]],["95",14,45,["27","72"],["59","68","77","86"],["59"],"4×5=20, 4+5=9",["45","54"],"45-20(14)","731",["86","31","13","68"]],["96",15,54,["35","53"],["69","78","87"],["69"],"5×4=20, 5+4=9",["45","54"],"54-20(15)","334",["99","34","43"]],["97",16,63,["28","44","82"],["79","88"],["79"],"6×3=18, 6+3=9",["29","36","63","92"],"63-18(16)44","750",["08","50","05","80"]],["98",17,72,[],["89"],["89"],"7×2=14, 7+2=9",["27","72"],"72-14(17)","436",["74","36","63","47"]],["99",18,81,["29","36","63","92"],[],[],"8×1=8, 8+1=9",["18","24","42","81"],"81-36-29(11)","660",["80","60","06","08"]]];
 
@@ -2072,16 +2072,16 @@ Error generating stack: `+r.message+`
       }, [shadowMap, filterQuery]);
 
       return n.jsxs("div", {
-        className: "border-2 border-cyan-500/50 rounded-2xl p-4 sm:p-5 bg-black/55 shadow-[0_0_20px_rgba(6,182,212,0.22)] relative overflow-hidden space-y-4",
+        className: "border-2 border-cyan-400/80 rounded-2xl p-4 sm:p-5 bg-[#0b101b] shadow-[0_0_25px_rgba(6,182,212,0.3)] relative overflow-hidden space-y-4",
         children: [
-          // Ambient neon blur
+          // Ambient neon glow
           n.jsx("div", {
-            className: "absolute -top-12 -right-12 w-44 h-44 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"
+            className: "absolute -top-12 -right-12 w-48 h-48 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"
           }),
 
           // Header
           n.jsxs("div", {
-            className: "flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-cyan-500/30 pb-3",
+            className: "flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-cyan-500/40 pb-3",
             children: [
               n.jsxs("div", {
                 className: "space-y-1",
@@ -2090,21 +2090,21 @@ Error generating stack: `+r.message+`
                     className: "flex items-center gap-2",
                     children: [
                       n.jsx("span", {
-                        className: "px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm",
+                        className: "px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-cyan-500/25 text-cyan-200 border border-cyan-400 shadow-sm",
                         children: "⚡ การ์ดที่ 4 (ต่อยอดม่วง)"
                       }),
                       n.jsx("span", {
-                        className: "text-xs font-bold text-gray-400 font-mono",
+                        className: "text-xs font-bold text-gray-300 font-mono",
                         children: "สูตรถอดรหัสเงาตัวเลข 00-99"
                       })
                     ]
                   }),
                   n.jsx("h3", {
-                    className: "text-base sm:text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-teal-200 to-sky-400",
+                    className: "text-base sm:text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-teal-100 to-sky-300",
                     children: "สูตรคำนวณถอดรหัสเงาตัวเลข 00-99 (บวก & คูณ)"
                   }),
                   n.jsx("p", {
-                    className: "text-xs text-cyan-200/70 font-medium",
+                    className: "text-xs text-cyan-200 font-medium",
                     children: "หาตัวเลข 2 ตัวที่คูณหรือบวกกันได้ค่าผลลัพธ์เท่ากัน เชื่อมโยงรหัสเงาตัวเลขครบ 100 ตัว"
                   })
                 ]
@@ -2127,11 +2127,11 @@ Error generating stack: `+r.message+`
                         },
                         placeholder: "เลข 00-99",
                         style: { backgroundColor: "#ffffff", color: "#000000", WebkitTextFillColor: "#000000" },
-                        className: "w-24 text-center px-2 py-1 rounded-lg border-2 border-cyan-400 bg-white text-black font-black font-mono text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-300"
+                        className: "w-24 text-center px-2 py-1.5 rounded-lg border-2 border-cyan-400 bg-white text-black font-black font-mono text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-300"
                       }),
                       n.jsx("button", {
                         type: "submit",
-                        className: "px-2.5 py-1 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs transition-colors shadow-sm cursor-pointer",
+                        className: "px-3 py-1.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-black font-black text-xs transition-colors shadow-sm cursor-pointer",
                         children: "คำนวณ"
                       })
                     ]
@@ -2146,7 +2146,7 @@ Error generating stack: `+r.message+`
             className: "flex items-center gap-1.5 flex-wrap",
             children: [
               n.jsx("span", {
-                className: "text-[11px] font-bold text-gray-400 mr-1",
+                className: "text-xs font-bold text-gray-300 mr-1",
                 children: "เลือกเลขด่วน:"
               }),
               ["77", "12", "14", "16", "24", "36", "49", "63", "78", "88", "99"].map(num => {
@@ -2155,10 +2155,10 @@ Error generating stack: `+r.message+`
                   key: num,
                   type: "button",
                   onClick: () => handleSelectQuick(num),
-                  className: "px-2 py-0.5 rounded-md text-xs font-mono font-black transition-all cursor-pointer " +
+                  className: "px-2.5 py-1 rounded-md text-xs font-mono font-black transition-all cursor-pointer " +
                     (isAct
-                      ? "bg-cyan-400 text-black shadow-[0_0_10px_rgba(6,182,212,0.5)] scale-105 border border-cyan-200"
-                      : "bg-cyan-950/40 text-cyan-300 hover:bg-cyan-900/60 border border-cyan-500/30"),
+                      ? "bg-cyan-400 text-black shadow-[0_0_12px_rgba(6,182,212,0.6)] scale-105 border-2 border-white"
+                      : "bg-[#132238] text-cyan-200 hover:bg-cyan-900/60 border border-cyan-500/50"),
                   children: num
                 });
               })
@@ -2167,37 +2167,37 @@ Error generating stack: `+r.message+`
 
           // Active Hero Box
           n.jsxs("div", {
-            className: "bg-gradient-to-r from-cyan-950/60 via-black/85 to-teal-950/60 border border-cyan-500/40 rounded-xl p-3 sm:p-4 space-y-3.5",
+            className: "bg-[#0d1627] border-2 border-cyan-500/60 rounded-xl p-3.5 sm:p-4 space-y-4 shadow-lg",
             children: [
               // Row 1: Selected Number and Master Header
               n.jsxs("div", {
-                className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-cyan-500/20 pb-3",
+                className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-cyan-500/30 pb-3",
                 children: [
                   n.jsxs("div", {
-                    className: "flex items-center gap-3",
+                    className: "flex items-center gap-3.5",
                     children: [
                       n.jsxs("div", {
-                        className: "flex flex-col items-center justify-center bg-cyan-500/20 border-2 border-cyan-400/80 rounded-xl px-3.5 py-1.5 shadow-[0_0_15px_rgba(6,182,212,0.3)]",
+                        className: "flex flex-col items-center justify-center bg-cyan-500/25 border-2 border-cyan-300 rounded-xl px-4 py-1.5 shadow-[0_0_15px_rgba(6,182,212,0.4)]",
                         children: [
-                          n.jsx("span", { className: "text-[10px] text-cyan-300 font-bold", children: "เลขตั้งต้น" }),
-                          n.jsx("span", { className: "text-2xl font-black text-cyan-200 font-mono tracking-wider", children: active.num })
+                          n.jsx("span", { className: "text-[11px] text-cyan-200 font-bold", children: "เลขตั้งต้น" }),
+                          n.jsx("span", { className: "text-3xl font-black text-white font-mono tracking-wider", children: active.num })
                         ]
                       }),
                       n.jsxs("div", {
-                        className: "space-y-1",
+                        className: "space-y-1.5",
                         children: [
                           n.jsxs("div", {
                             className: "flex items-center gap-2 text-xs",
                             children: [
-                              n.jsx("span", { className: "text-emerald-400 font-bold", children: "➕ บวกกันได้:" }),
-                              n.jsx("span", { className: "font-mono font-black text-white bg-emerald-950/60 border border-emerald-500/40 px-2 py-0.5 rounded", children: active.num[0] + " + " + active.num[1] + " = " + active.sum })
+                              n.jsx("span", { className: "text-emerald-300 font-black", children: "➕ บวกกันได้:" }),
+                              n.jsx("span", { className: "font-mono font-black text-white text-sm bg-emerald-950 border border-emerald-400 px-2.5 py-0.5 rounded-lg", children: active.num[0] + " + " + active.num[1] + " = " + active.sum })
                             ]
                           }),
                           n.jsxs("div", {
                             className: "flex items-center gap-2 text-xs",
                             children: [
-                              n.jsx("span", { className: "text-purple-400 font-bold", children: "✖️ คูณกันได้:" }),
-                              n.jsx("span", { className: "font-mono font-black text-white bg-purple-950/60 border border-purple-500/40 px-2 py-0.5 rounded", children: active.num[0] + " × " + active.num[1] + " = " + active.prod })
+                              n.jsx("span", { className: "text-purple-300 font-black", children: "✖️ คูณกันได้:" }),
+                              n.jsx("span", { className: "font-mono font-black text-white text-sm bg-purple-950 border border-purple-400 px-2.5 py-0.5 rounded-lg", children: active.num[0] + " × " + active.num[1] + " = " + active.prod })
                             ]
                           })
                         ]
@@ -2207,11 +2207,11 @@ Error generating stack: `+r.message+`
 
                   // Master Formula Badge
                   active.masterFormula ? n.jsxs("div", {
-                    className: "flex flex-col sm:items-end space-y-1 bg-cyan-900/30 border border-cyan-400/40 rounded-xl p-2.5",
+                    className: "flex flex-col sm:items-end space-y-1 bg-[#101b2e] border-2 border-amber-400 rounded-xl p-2.5 shadow-md",
                     children: [
-                      n.jsx("span", { className: "text-[11px] font-bold text-cyan-300", children: "⭐ รหัสสูตรมาสเตอร์ ผล*กับ(+):" }),
+                      n.jsx("span", { className: "text-xs font-black text-amber-300", children: "⭐ รหัสสูตรมาสเตอร์ ผล*กับ(+):" }),
                       n.jsx("span", {
-                        className: "text-sm sm:text-base font-black font-mono text-white bg-black/70 border border-cyan-400/60 px-3 py-1 rounded-lg tracking-wider",
+                        className: "text-base sm:text-lg font-black font-mono text-yellow-300 bg-black/90 border border-amber-400/80 px-3.5 py-1 rounded-lg tracking-wider",
                         children: active.masterFormula
                       })
                     ]
@@ -2219,35 +2219,35 @@ Error generating stack: `+r.message+`
                 ]
               }),
 
-              // Section A: เลข 2 ตัวที่คูณกันแล้วได้เท่ากับผลบวก (The User's Core Example!)
+              // Section A: เลข 2 ตัวที่คูณกันแล้วได้เท่ากับผลบวก
               n.jsxs("div", {
-                className: "space-y-1.5",
+                className: "space-y-2",
                 children: [
                   n.jsxs("div", {
                     className: "flex items-center justify-between",
                     children: [
                       n.jsxs("span", {
-                        className: "text-xs font-bold text-amber-300 flex items-center gap-1.5",
+                        className: "text-sm font-black text-amber-300 flex items-center gap-1.5",
                         children: [
                           n.jsx("span", { children: "🎯" }),
                           "เลข 2 ตัวที่ * คูณกันแล้วได้เท่ากับผลบวก (" + active.sum + "):"
                         ]
                       }),
-                      n.jsx("span", { className: "text-[10px] text-gray-400", children: "(" + active.multToSum.length + " ชุด)" })
+                      n.jsx("span", { className: "text-xs text-gray-300 font-bold", children: "(" + active.multToSum.length + " ชุด)" })
                     ]
                   }),
                   active.multToSum.length > 0 ? n.jsx("div", {
-                    className: "flex items-center gap-2 flex-wrap",
+                    className: "flex items-center gap-2.5 flex-wrap",
                     children: active.multToSum.map(pair => n.jsxs("div", {
                       key: pair,
-                      className: "flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/80 text-amber-200 font-mono shadow-sm",
+                      className: "flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#2e1d05] border-2 border-amber-400 text-white font-mono shadow-md",
                       children: [
-                        n.jsx("span", { className: "text-base font-black", children: pair }),
-                        n.jsx("span", { className: "text-[11px] text-amber-300/80 font-normal", children: "(" + pair[0] + "×" + pair[1] + "=" + active.sum + ")" })
+                        n.jsx("span", { className: "text-lg font-black text-amber-200", children: pair }),
+                        n.jsx("span", { className: "text-xs text-white font-bold", children: "(" + pair[0] + "×" + pair[1] + "=" + active.sum + ")" })
                       ]
                     }))
                   }) : n.jsx("span", {
-                    className: "text-xs text-gray-500 italic",
+                    className: "text-xs text-gray-400 font-bold italic",
                     children: "ไม่มีเลขโดด 1-9 ที่คูณกันได้ " + active.sum
                   })
                 ]
@@ -2255,69 +2255,72 @@ Error generating stack: `+r.message+`
 
               // Section B: เลข 2 ตัวที่บวกกันแล้วได้เท่ากับผลบวก
               active.addToSum.length > 0 ? n.jsxs("div", {
-                className: "space-y-1.5 pt-2 border-t border-cyan-500/20",
+                className: "space-y-2 pt-2.5 border-t border-cyan-500/30",
                 children: [
                   n.jsxs("div", {
                     className: "flex items-center justify-between",
                     children: [
                       n.jsxs("span", {
-                        className: "text-xs font-bold text-emerald-300 flex items-center gap-1.5",
+                        className: "text-sm font-black text-emerald-300 flex items-center gap-1.5",
                         children: [
                           n.jsx("span", { children: "➕" }),
                           "เลข 2 ตัวอื่นๆ ที่ + บวกกันแล้วได้เท่ากับ " + active.sum + ":"
                         ]
                       }),
-                      n.jsx("span", { className: "text-[10px] text-gray-400", children: "(" + active.addToSum.length + " ชุด)" })
+                      n.jsx("span", { className: "text-xs text-gray-300 font-bold", children: "(" + active.addToSum.length + " ชุด)" })
                     ]
                   }),
                   n.jsx("div", {
-                    className: "flex items-center gap-1.5 flex-wrap",
+                    className: "flex items-center gap-2 flex-wrap",
                     children: active.addToSum.map(pair => n.jsxs("span", {
                       key: pair,
-                      className: "px-2 py-0.5 rounded bg-emerald-950/40 border border-emerald-500/30 text-emerald-200 font-mono text-xs font-bold",
+                      className: "px-2.5 py-1 rounded-lg bg-[#0a2e1d] border-2 border-emerald-400 text-white font-mono text-sm font-black shadow-sm",
                       children: [
                         pair,
-                        n.jsx("span", { className: "text-[10px] text-emerald-400/70 ml-1", children: "(" + pair[0] + "+" + pair[1] + ")" })
+                        n.jsx("span", { className: "text-xs text-emerald-200 font-bold ml-1", children: "(" + pair[0] + "+" + pair[1] + ")" })
                       ]
                     }))
                   })
                 ]
               }) : null,
 
-              // Section C: เงาของผลคูณ (ถ้ามีเลขคูณได้ prod หรือแตกหลักได้)
+              // Section C: เงาของผลคูณ (BRIGHT COLORS!)
               (active.multToProd.length > 0 || active.prodBreakdownText) ? n.jsxs("div", {
-                className: "space-y-1.5 pt-2 border-t border-cyan-500/20",
+                className: "space-y-2 pt-2.5 border-t border-cyan-500/30",
                 children: [
                   n.jsxs("div", {
                     className: "flex items-center justify-between",
                     children: [
                       n.jsxs("span", {
-                        className: "text-xs font-bold text-fuchsia-300 flex items-center gap-1.5",
+                        className: "text-sm font-black text-pink-300 flex items-center gap-1.5",
                         children: [
                           n.jsx("span", { children: "✖️" }),
                           "เงาและการแตกมิติของผลคูณ (" + active.prod + "):"
                         ]
                       }),
-                      active.prodBreakdownText ? n.jsx("span", { className: "text-[11px] text-fuchsia-200 font-mono", children: active.prodBreakdownText }) : null
+                      active.prodBreakdownText ? n.jsx("span", {
+                        className: "text-xs font-black text-yellow-300 bg-black/80 px-2.5 py-1 rounded-lg border border-pink-400 font-mono shadow-sm",
+                        children: active.prodBreakdownText
+                      }) : null
                     ]
                   }),
                   n.jsxs("div", {
-                    className: "flex items-center gap-2 flex-wrap",
+                    className: "flex items-center gap-2.5 flex-wrap",
                     children: [
                       active.multToProd.map(pair => n.jsxs("span", {
                         key: pair,
-                        className: "px-2.5 py-1 rounded-lg bg-fuchsia-950/50 border border-fuchsia-500/40 text-fuchsia-200 font-mono text-xs font-bold",
+                        className: "px-3 py-1.5 rounded-xl bg-[#2a133d] border-2 border-pink-400 text-white font-mono text-sm font-black shadow-sm",
                         children: [
                           pair,
-                          n.jsx("span", { className: "text-[10px] text-fuchsia-300/70 ml-1", children: "(" + pair[0] + "×" + pair[1] + "=" + active.prod + ")" })
+                          n.jsx("span", { className: "text-xs text-pink-200 font-bold ml-1.5", children: "(" + pair[0] + "×" + pair[1] + "=" + active.prod + ")" })
                         ]
                       })),
                       active.subMultPairs.map(pair => n.jsxs("span", {
                         key: "sub-" + pair,
-                        className: "px-2.5 py-1 rounded-lg bg-indigo-950/50 border border-indigo-500/40 text-indigo-200 font-mono text-xs font-bold",
+                        className: "px-3 py-1.5 rounded-xl bg-[#1e1b4b] border-2 border-indigo-400 text-white font-mono text-sm font-black shadow-sm",
                         children: [
                           pair,
-                          n.jsx("span", { className: "text-[10px] text-indigo-300/70 ml-1", children: "(คูณย่อย)" })
+                          n.jsx("span", { className: "text-xs text-cyan-200 font-bold ml-1.5", children: "(คูณย่อย)" })
                         ]
                       }))
                     ]
@@ -2325,22 +2328,25 @@ Error generating stack: `+r.message+`
                 ]
               }) : null,
 
-              // Section D: ชุด 3 ตัว และ 2 ตัว จากตารางมาตรฐาน
+              // Section D: ชุด 3 ตัว และ 2 ตัว จากตารางมาตรฐาน (BRIGHT COLORS!)
               (active.threeD || active.pairs2D.length > 0) ? n.jsxs("div", {
-                className: "space-y-1.5 pt-2 border-t border-cyan-500/20",
+                className: "space-y-2 pt-2.5 border-t border-cyan-500/30",
                 children: [
                   n.jsxs("div", {
                     className: "flex items-center justify-between",
                     children: [
-                      n.jsx("span", { className: "text-xs font-bold text-cyan-300", children: "👑 ชุด 3 ตัว และคู่ 2 ตัว ตรง-กลับ จากตาราง:" }),
-                      active.threeD ? n.jsx("span", { className: "text-xs font-black font-mono text-amber-300 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-500/40", children: "3 ตัว: " + active.threeD }) : null
+                      n.jsx("span", { className: "text-sm font-black text-cyan-300", children: "👑 ชุด 3 ตัว และคู่ 2 ตัว ตรง-กลับ จากตาราง:" }),
+                      active.threeD ? n.jsx("span", {
+                        className: "text-sm font-black font-mono text-black bg-amber-400 px-3 py-1 rounded-lg border border-amber-300 shadow-md",
+                        children: "3 ตัว: " + active.threeD
+                      }) : null
                     ]
                   }),
                   active.pairs2D.length > 0 ? n.jsx("div", {
-                    className: "flex items-center gap-1.5 flex-wrap",
+                    className: "flex items-center gap-2 flex-wrap",
                     children: active.pairs2D.map(p => n.jsx("span", {
                       key: p,
-                      className: "px-2.5 py-0.5 rounded bg-cyan-950/50 border border-cyan-500/40 text-cyan-100 font-mono text-xs font-bold",
+                      className: "px-3.5 py-1.5 rounded-xl bg-[#0f2438] border-2 border-cyan-400 text-white font-mono text-base font-black shadow-sm",
                       children: p
                     }))
                   }) : null
@@ -2349,7 +2355,7 @@ Error generating stack: `+r.message+`
 
               // Action Bar
               n.jsxs("div", {
-                className: "flex items-center justify-between pt-2 border-t border-cyan-500/20 flex-wrap gap-2",
+                className: "flex items-center justify-between pt-2.5 border-t border-cyan-500/30 flex-wrap gap-2",
                 children: [
                   n.jsx("button", {
                     type: "button",
@@ -2366,11 +2372,11 @@ Error generating stack: `+r.message+`
                         showToast("✓ คัดลอกเงาเลขชุด " + active.num + " แล้ว!");
                       }
                     },
-                    className: "text-[11px] bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-200 font-bold px-2.5 py-1 rounded-md transition-all cursor-pointer",
+                    className: "text-xs bg-emerald-500 hover:bg-emerald-400 text-black font-black px-3 py-1.5 rounded-lg transition-all cursor-pointer shadow-md",
                     children: "📋 คัดลอกเลขเงาชุดนี้"
                   }),
                   copyToast ? n.jsx("span", {
-                    className: "text-[11px] text-amber-300 font-black bg-amber-500/20 border border-amber-500/40 px-2 py-0.5 rounded animate-pulse",
+                    className: "text-xs text-amber-200 font-black bg-amber-500/30 border border-amber-400 px-2.5 py-1 rounded-md animate-pulse",
                     children: copyToast
                   }) : null
                 ]
@@ -2380,34 +2386,34 @@ Error generating stack: `+r.message+`
 
           // Full 00-99 Table
           n.jsxs("div", {
-            className: "bg-black/75 border border-cyan-500/40 rounded-xl p-3 space-y-2.5",
+            className: "bg-[#0b101b] border-2 border-cyan-500/50 rounded-xl p-3.5 space-y-3 shadow-md",
             children: [
               // Table Header & Search Filter
               n.jsxs("div", {
-                className: "flex items-center justify-between gap-2 flex-wrap pb-2 border-b border-gray-800",
+                className: "flex items-center justify-between gap-2 flex-wrap pb-2.5 border-b border-gray-750",
                 children: [
                   n.jsxs("div", {
-                    className: "flex items-center gap-2",
+                    className: "flex items-center gap-2.5",
                     children: [
-                      n.jsx("span", { className: "text-xs font-bold text-cyan-300", children: "📊 ตารางเงาตัวเลข 00-99 ครบ 100 ตัว:" }),
+                      n.jsx("span", { className: "text-sm font-black text-cyan-300", children: "📊 ตารางเงาตัวเลข 00-99 ครบ 100 ตัว:" }),
                       n.jsx("input", {
                         type: "text",
                         value: filterQuery,
                         onChange: (e) => setFilterQuery(e.target.value),
                         placeholder: "ค้นหาเลข เช่น 77, 72, 14",
                         style: { backgroundColor: "#ffffff", color: "#000000", WebkitTextFillColor: "#000000" },
-                        className: "w-44 bg-white border border-cyan-400 rounded-lg px-2.5 py-1 text-xs text-black font-black font-mono shadow-sm focus:outline-none"
+                        className: "w-48 bg-white border-2 border-cyan-400 rounded-lg px-2.5 py-1.5 text-xs text-black font-black font-mono shadow-sm focus:outline-none"
                       }),
                       filterQuery ? n.jsx("button", {
                         type: "button",
                         onClick: () => setFilterQuery(""),
-                        className: "text-[10px] text-rose-300 hover:text-white px-1.5 py-0.5 rounded bg-rose-950/60 border border-rose-500/40",
+                        className: "text-xs text-rose-200 hover:text-white px-2 py-0.5 rounded bg-rose-900 border border-rose-400 font-bold",
                         children: "✕ ล้าง"
                       }) : null
                     ]
                   }),
                   n.jsx("span", {
-                    className: "text-[10px] text-gray-400 font-medium",
+                    className: "text-xs text-gray-300 font-bold",
                     children: "คลิกที่แถวเพื่อเลือกเลขนั้นขึ้นมาคำนวณด้านบน"
                   })
                 ]
@@ -2415,62 +2421,62 @@ Error generating stack: `+r.message+`
 
               // Table Body
               n.jsx("div", {
-                className: "overflow-x-auto max-h-96 overflow-y-auto rounded-lg border border-gray-800",
+                className: "overflow-x-auto max-h-96 overflow-y-auto rounded-lg border border-gray-700",
                 children: n.jsxs("table", {
                   className: "w-full text-xs text-left border-collapse font-mono",
                   children: [
                     n.jsx("thead", {
-                      className: "sticky top-0 bg-[#0d131f] text-cyan-300 border-b border-cyan-500/40 text-[11px] font-black uppercase tracking-wider",
+                      className: "sticky top-0 bg-[#101b2e] text-cyan-200 border-b-2 border-cyan-400 text-xs font-black uppercase tracking-wider",
                       children: n.jsxs("tr", {
                         children: [
-                          n.jsx("th", { className: "py-2 px-2 text-center", children: "เลข" }),
-                          n.jsx("th", { className: "py-2 px-2.5 text-center", children: "ผลบวก (+)" }),
-                          n.jsx("th", { className: "py-2 px-3 text-left", children: "เงาคูณที่ได้ผลบวก (*)" }),
-                          n.jsx("th", { className: "py-2 px-2.5 text-center", children: "ผลคูณ (*)" }),
-                          n.jsx("th", { className: "py-2 px-3 text-left", children: "เงาแตกมิติผลคูณ" }),
-                          n.jsx("th", { className: "py-2 px-3 text-left", children: "รหัสสูตรมาสเตอร์" }),
-                          n.jsx("th", { className: "py-2 px-2.5 text-left", children: "3 ตัว & 2 ตัว" })
+                          n.jsx("th", { className: "py-2.5 px-2 text-center", children: "เลข" }),
+                          n.jsx("th", { className: "py-2.5 px-2.5 text-center", children: "ผลบวก (+)" }),
+                          n.jsx("th", { className: "py-2.5 px-3 text-left", children: "เงาคูณที่ได้ผลบวก (*)" }),
+                          n.jsx("th", { className: "py-2.5 px-2.5 text-center", children: "ผลคูณ (*)" }),
+                          n.jsx("th", { className: "py-2.5 px-3 text-left", children: "เงาแตกมิติผลคูณ" }),
+                          n.jsx("th", { className: "py-2.5 px-3 text-left", children: "รหัสสูตรมาสเตอร์" }),
+                          n.jsx("th", { className: "py-2.5 px-2.5 text-left", children: "3 ตัว & 2 ตัว" })
                         ]
                       })
                     }),
                     n.jsx("tbody", {
-                      className: "divide-y divide-gray-800 text-gray-200",
+                      className: "divide-y divide-gray-800 text-white",
                       children: filteredList.map((item, idx) => {
                         const isSelected = item.num === selectedNum;
                         return n.jsxs("tr", {
                           key: item.num,
                           onClick: () => handleSelectQuick(item.num),
-                          className: (isSelected ? "bg-cyan-950/70 border-l-4 border-cyan-400 font-black" : (idx % 2 === 0 ? "bg-[#0b0f19]" : "bg-[#111726]")) + " hover:bg-cyan-900/40 transition-colors cursor-pointer",
+                          className: (isSelected ? "bg-cyan-950 border-l-4 border-cyan-300 font-black" : (idx % 2 === 0 ? "bg-[#0c121e]" : "bg-[#131c2e]")) + " hover:bg-cyan-900/50 transition-colors cursor-pointer",
                           children: [
                             n.jsx("td", {
-                              className: "py-1.5 px-2 text-center font-black",
+                              className: "py-2 px-2 text-center font-black",
                               children: n.jsx("span", {
-                                className: "px-2 py-0.5 rounded " + (isSelected ? "bg-cyan-400 text-black font-black" : "bg-cyan-950/60 text-cyan-300 border border-cyan-500/40"),
+                                className: "px-2 py-0.5 rounded text-sm " + (isSelected ? "bg-cyan-300 text-black font-black" : "bg-[#1d2d47] text-cyan-200 border border-cyan-400"),
                                 children: item.num
                               })
                             }),
                             n.jsx("td", {
-                              className: "py-1.5 px-2.5 text-center font-bold text-emerald-300",
+                              className: "py-2 px-2.5 text-center font-black text-emerald-300",
                               children: item.num[0] + "+" + item.num[1] + " = " + item.sum
                             }),
                             n.jsx("td", {
-                              className: "py-1.5 px-3 text-left font-bold text-amber-300",
+                              className: "py-2 px-3 text-left font-black text-yellow-300 text-sm",
                               children: item.multToSum.length > 0 ? item.multToSum.join(", ") : "-"
                             }),
                             n.jsx("td", {
-                              className: "py-1.5 px-2.5 text-center font-bold text-purple-300",
+                              className: "py-2 px-2.5 text-center font-black text-purple-300",
                               children: item.num[0] + "×" + item.num[1] + " = " + item.prod
                             }),
                             n.jsx("td", {
-                              className: "py-1.5 px-3 text-left text-fuchsia-200 font-bold",
+                              className: "py-2 px-3 text-left text-pink-200 font-bold",
                               children: item.prodBreakdownText || (item.multToProd.length > 0 ? item.multToProd.join(", ") : "-")
                             }),
                             n.jsx("td", {
-                              className: "py-1.5 px-3 text-left text-gray-300 font-bold",
+                              className: "py-2 px-3 text-left text-amber-300 font-bold",
                               children: item.masterFormula || "-"
                             }),
                             n.jsx("td", {
-                              className: "py-1.5 px-2.5 text-left text-gray-400 text-[11px]",
+                              className: "py-2 px-2.5 text-left text-white font-bold text-[11px]",
                               children: (item.threeD ? item.threeD + " | " : "") + item.pairs2D.join(",")
                             })
                           ]
