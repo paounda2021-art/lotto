@@ -3487,10 +3487,6 @@ Error generating stack: `+r.message+`
                     n.jsx("span", {
                       className: "text-xs font-black " + (isM ? "text-amber-300" : "text-purple-300"),
                       children: "🔍 ป้อนเลขอื่นที่ต้องการหาคู่เพิ่ม:"
-                    }),
-                    n.jsx("span", {
-                      className: "text-[10px] text-gray-400 font-medium hidden sm:inline",
-                      children: "(พิมพ์เลข 2 ตัว เช่น 14, 89, 00 หรือใส่หลายตัวคั่นด้วยเว้นวรรค/จุลภาค)"
                     })
                   ]
                 }),
@@ -3515,9 +3511,9 @@ Error generating stack: `+r.message+`
                       handleAddCustom();
                     }
                   },
-                  placeholder: "พิมพ์เลข 2 ตัวที่ต้องการ เช่น 14, 89, 99 (แล้วกด Enter หรือกดปุ่มเพิ่มเลข)...",
-                  style: { color: "#fde047", WebkitTextFillColor: "#fde047" },
-                  className: "flex-1 bg-black/90 border-2 " + (isM ? "border-amber-500/70 focus:border-amber-400" : "border-purple-500/70 focus:border-purple-400") + " rounded-lg px-3 py-1.5 text-sm text-yellow-300 font-black font-mono tracking-wider placeholder-gray-400 focus:outline-none transition-colors shadow-inner"
+                  placeholder: "พิมพ์เลข 2 ตัว เช่น 14, 89, 99",
+                  style: { backgroundColor: "#ffffff", color: "#000000", WebkitTextFillColor: "#000000" },
+                  className: "flex-1 bg-white border-2 " + (isM ? "border-amber-500 focus:border-amber-600" : "border-purple-500 focus:border-purple-600") + " rounded-lg px-3 py-1.5 text-sm text-black font-black font-mono tracking-wider placeholder-gray-500 focus:outline-none transition-colors shadow-sm"
                 }),
                 n.jsx("button", {
                   type: "button",
@@ -3738,34 +3734,7 @@ Error generating stack: `+r.message+`
               n.jsxs("tbody", {
                 className: "divide-y divide-gray-800/80 font-mono",
                 children: [
-                  // Section 1: Custom Entered Numbers (If any)
-                  customRows.length > 0 ? n.jsx("tr", {
-                    className: "bg-cyan-950/50 border-y border-cyan-500/50 text-cyan-300 text-[10px] font-black tracking-wide",
-                    children: n.jsxs("td", {
-                      colSpan: 7,
-                      className: "py-1.5 px-3 text-left flex items-center justify-between",
-                      children: [
-                        n.jsxs("span", {
-                          children: ["⭐ เลขที่ป้อนเพิ่ม (", customRows.length, " ชุด) — คำนวณคู่บวก/ลบเรียบร้อย"]
-                        }),
-                        n.jsx("span", {
-                          className: "text-[9px] text-cyan-400 font-normal",
-                          children: "(คลิก ✕ ที่เลขเพื่อลบออกได้)"
-                        })
-                      ]
-                    })
-                  }) : null,
                   customRows.map((row, rIdx) => renderTableRow(row, rIdx, true)),
-
-                  // Section 2: Standard Formula Win Numbers
-                  customRows.length > 0 ? n.jsx("tr", {
-                    className: "bg-gray-900/70 border-y border-gray-700/60 text-gray-400 text-[10px] font-black tracking-wide",
-                    children: n.jsx("td", {
-                      colSpan: 7,
-                      className: "py-1.5 px-3 text-left",
-                      children: "🎯 ชุดเลขวินประจำวัน (12 ชุด)"
-                    })
-                  }) : null,
                   standardRows.map((row, rIdx) => renderTableRow(row, rIdx, false))
                 ]
               })
