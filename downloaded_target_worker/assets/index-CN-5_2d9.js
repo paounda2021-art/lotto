@@ -4673,9 +4673,9 @@ Error generating stack: `+r.message+`
         children: [
           n.jsx("div", { className: "absolute -right-6 -bottom-6 w-32 h-32 bg-cyan-500/15 rounded-full blur-2xl pointer-events-none" }),
           
-          // Header with Day Selector Toolbar
+          // Header with Day Selector Toolbar (Aligned right like top card)
           n.jsxs("div", {
-            className: "flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 border-b border-cyan-500/30 pb-2.5",
+            className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-500/30 pb-2.5",
             children: [
               n.jsxs("div", {
                 className: "flex items-center gap-2 flex-wrap",
@@ -4693,11 +4693,11 @@ Error generating stack: `+r.message+`
                 ]
               }),
               n.jsxs("div", {
-                className: "flex flex-col sm:flex-row sm:items-center gap-2 self-start lg:self-auto flex-wrap",
+                className: "flex flex-col items-start sm:items-end gap-1.5 self-start sm:self-auto",
                 children: [
                   n.jsx("span", {
                     style: { color: "#a5f3fc" },
-                    className: "text-[10px] sm:text-xs font-bold bg-cyan-950/80 border border-cyan-400/50 px-2.5 py-1 rounded-lg self-start sm:self-auto shadow-sm",
+                    className: "text-[10px] sm:text-xs font-bold bg-cyan-950/80 border border-cyan-400/50 px-2.5 py-1 rounded-lg shadow-sm",
                     children: "⚡ 2 ตัว (บน-ล่าง): " + pairs2D.length + " ชุด | 3 ตัวตรง: " + triples3D.length + " ชุด (24 โต๊ด)"
                   }),
                   n.jsxs("div", {
