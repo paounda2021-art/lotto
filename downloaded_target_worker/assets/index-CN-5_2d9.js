@@ -4593,7 +4593,7 @@ Error generating stack: `+r.message+`
       Wed: { raw: [1, 9, 3, 7], digits: [1, 3, 7, 9], replacements: [] },
       Thu: { raw: [5, 6, 2, 2], digits: [0, 2, 5, 6], replacements: [{ pos: 3, original: 2, replacement: 0 }] },
       Fri: { raw: [8, 3, 4, 0], digits: [0, 3, 4, 8], replacements: [] },
-      Sat: { raw: [2, 2, 3, 4], digits: [0, 2, 3, 4], replacements: [{ pos: 1, original: 2, replacement: 0 }] },
+      Sat: { raw: [3, 2, 3, 4], digits: [0, 2, 3, 4], replacements: [{ pos: 2, original: 3, replacement: 0 }] },
       Sun: { raw: [5, 9, 1, 4], digits: [1, 4, 5, 9], replacements: [] }
     };
 
@@ -4623,6 +4623,28 @@ Error generating stack: `+r.message+`
       return { digits: resolved.slice(0, 4).sort((x, y) => x - y), replacements };
     };
 
+    const getLiveVipSessionDraws = (type) => {
+      try {
+        let key = "";
+        let fallbackArr = [];
+        if (type === "CHINA_VIP_MORNING") { key = "lotto_data_china_vip_morning"; fallbackArr = typeof wr !== "undefined" ? wr : []; }
+        else if (type === "CHINA_VIP_AFTERNOON") { key = "lotto_data_china_vip_afternoon"; fallbackArr = typeof jr !== "undefined" ? jr : []; }
+        else if (type === "HANGSENG_VIP_MORNING") { key = "lotto_data_hangseng_vip_morning"; fallbackArr = typeof Lr !== "undefined" ? Lr : []; }
+        else if (type === "HANGSENG_VIP_AFTERNOON") { key = "lotto_data_hangseng_vip_afternoon"; fallbackArr = typeof Dr !== "undefined" ? Dr : []; }
+        
+        if (typeof localStorage !== "undefined") {
+          const stored = localStorage.getItem(key);
+          if (stored) {
+            const parsed = JSON.parse(stored);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        }
+        return fallbackArr;
+      } catch (e) {
+        return [];
+      }
+    };
+
     const getVipTopDigits = (drawList, dCode) => {
       if (!drawList || !Array.isArray(drawList) || drawList.length === 0) return [null, null];
       const filtered = drawList.filter(d => dCode === "ALL" || d.dayOfWeek === dCode);
@@ -4645,17 +4667,24 @@ Error generating stack: `+r.message+`
       let digits = fallback.digits;
       let replacements = fallback.replacements;
 
-      if (typeof Yt !== "undefined" && typeof _ !== "undefined" && typeof ho !== "undefined" && typeof S !== "undefined") {
-        const dyn0 = getVipTopDigits(Yt, dayCode)[1];
-        const dyn1 = getVipTopDigits(_, dayCode)[1];
-        const dyn2 = getVipTopDigits(ho, dayCode)[0];
-        const dyn3 = getVipTopDigits(S, dayCode)[0];
-        if (dyn0 !== null && dyn1 !== null && dyn2 !== null && dyn3 !== null) {
-          raw4 = [dyn0, dyn1, dyn2, dyn3];
-          const res = resolveCard1Dups(raw4);
-          digits = res.digits;
-          replacements = res.replacements;
-        }
+      const liveChinaM = getLiveVipSessionDraws("CHINA_VIP_MORNING");
+      const liveChinaA = getLiveVipSessionDraws("CHINA_VIP_AFTERNOON");
+      const liveChinaBoth = liveChinaM.concat(liveChinaA);
+
+      const liveHangM = getLiveVipSessionDraws("HANGSENG_VIP_MORNING");
+      const liveHangA = getLiveVipSessionDraws("HANGSENG_VIP_AFTERNOON");
+      const liveHangBoth = liveHangM.concat(liveHangA);
+
+      const dyn0 = getVipTopDigits(liveChinaBoth, dayCode)[1];
+      const dyn1 = getVipTopDigits(liveChinaM, dayCode)[1];
+      const dyn2 = getVipTopDigits(liveHangBoth, dayCode)[0];
+      const dyn3 = getVipTopDigits(liveHangM, dayCode)[0];
+
+      if (dyn0 !== null && dyn1 !== null && dyn2 !== null && dyn3 !== null) {
+        raw4 = [dyn0, dyn1, dyn2, dyn3];
+        const res = resolveCard1Dups(raw4);
+        digits = res.digits;
+        replacements = res.replacements;
       }
 
       const pairs2D = [];
