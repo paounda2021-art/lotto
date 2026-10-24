@@ -4662,7 +4662,7 @@ Error generating stack: `+r.message+`
 
       const isWaiting = (vipDraws.length === 0) || !vipDraws.some(dr => dr.top2 || dr.bottom2);
       let hitCount2D = 0;
-      pairs2D.forEach(p => { if (winning2D.has(p)) hitCount2D++; });
+      pairs2D.forEach(p2 => { if (winning2D.has(p2)) hitCount2D++; });
       let hitCount3D = 0;
       triples3D.forEach(t => { if (winning3D.has(t) || winning3D.has(t.split("").sort().join(""))) hitCount3D++; });
 
@@ -4673,9 +4673,9 @@ Error generating stack: `+r.message+`
         children: [
           n.jsx("div", { className: "absolute -right-6 -bottom-6 w-32 h-32 bg-cyan-500/15 rounded-full blur-2xl pointer-events-none" }),
           
-          // Header
+          // Header with Day Selector Toolbar
           n.jsxs("div", {
-            className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-500/30 pb-2.5",
+            className: "flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 border-b border-cyan-500/30 pb-2.5",
             children: [
               n.jsxs("div", {
                 className: "flex items-center gap-2 flex-wrap",
@@ -4692,10 +4692,53 @@ Error generating stack: `+r.message+`
                   })
                 ]
               }),
-              n.jsx("span", {
-                style: { color: "#a5f3fc" },
-                className: "text-[10px] sm:text-xs font-bold bg-cyan-950/80 border border-cyan-400/50 px-2.5 py-1 rounded-lg self-start sm:self-auto shadow-sm",
-                children: "⚡ 2 ตัว (บน-ล่าง): " + pairs2D.length + " ชุด | 3 ตัวตรง: " + triples3D.length + " ชุด (24 โต๊ด)"
+              n.jsxs("div", {
+                className: "flex flex-col sm:flex-row sm:items-center gap-2 self-start lg:self-auto flex-wrap",
+                children: [
+                  n.jsx("span", {
+                    style: { color: "#a5f3fc" },
+                    className: "text-[10px] sm:text-xs font-bold bg-cyan-950/80 border border-cyan-400/50 px-2.5 py-1 rounded-lg self-start sm:self-auto shadow-sm",
+                    children: "⚡ 2 ตัว (บน-ล่าง): " + pairs2D.length + " ชุด | 3 ตัวตรง: " + triples3D.length + " ชุด (24 โต๊ด)"
+                  }),
+                  n.jsxs("div", {
+                    className: "flex items-center gap-1.5 bg-black/60 border border-cyan-500/40 px-2.5 py-1 rounded-xl shadow-inner flex-wrap",
+                    children: [
+                      n.jsxs("span", {
+                        style: { color: "#67e8f9" },
+                        className: "text-[11px] font-black flex items-center gap-1 pr-1",
+                        children: ["🗓️ ย้อนดูวัน (วัน", n.jsx("strong", { style: { color: "#ffffff" }, className: "underline decoration-cyan-400 underline-offset-2", children: dayThai }), "):"]
+                      }),
+                      n.jsx("div", {
+                        className: "flex items-center gap-1",
+                        children: [
+                          { code: "Mon", label: "จ." },
+                          { code: "Tue", label: "อ." },
+                          { code: "Wed", label: "พ." },
+                          { code: "Thu", label: "พฤ." },
+                          { code: "Fri", label: "ศ." },
+                          { code: "Sat", label: "ส." },
+                          { code: "Sun", label: "อา." }
+                        ].map(dItem => {
+                          const isSel = (dayCode === dItem.code);
+                          return n.jsx("button", {
+                            key: dItem.code,
+                            type: "button",
+                            onClick: () => {
+                              if (typeof p === "function") {
+                                p(dItem.code);
+                              } else if (typeof d === "function") {
+                                d(dItem.code);
+                              }
+                            },
+                            title: "คลิกเพื่อย้อนดูสถิติและชุดวินเด่น วัน" + ({ Mon:"จันทร์", Tue:"อังคาร", Wed:"พุธ", Thu:"พฤหัสบดี", Fri:"ศุกร์", Sat:"เสาร์", Sun:"อาทิตย์" }[dItem.code]),
+                            className: "px-2 py-0.5 rounded-lg text-xs font-black transition-all cursor-pointer " + (isSel ? "bg-gradient-to-r from-cyan-400 to-teal-300 text-black shadow-[0_0_12px_rgba(6,182,212,0.8)] scale-105" : "text-gray-400 hover:text-white hover:bg-white/10"),
+                            children: dItem.label
+                          });
+                        })
+                      })
+                    ]
+                  })
+                ]
               })
             ]
           }),
@@ -4746,7 +4789,7 @@ Error generating stack: `+r.message+`
                   n.jsx("div", {
                     className: "flex items-center gap-2 sm:gap-2.5 shrink-0",
                     children: digits.map((digit) => {
-                      const isDigitHit = !isWaiting && (winning2D.has(String(digit)) || Array.from(winning2D).some(p => p.includes(String(digit))));
+                      const isDigitHit = !isWaiting && (winning2D.has(String(digit)) || Array.from(winning2D).some(p2 => p2.includes(String(digit))));
                       return n.jsx("div", {
                         key: digit,
                         style: isDigitHit ? {
@@ -4841,11 +4884,11 @@ Error generating stack: `+r.message+`
               }),
               n.jsx("div", {
                 className: "flex flex-wrap gap-1.5 pt-0.5",
-                children: pairs2D.map(p => {
-                  const isHit = !isWaiting && winning2D.has(p);
-                  const rTxt = isHit && typeof _getHitRoundText === "function" ? _getHitRoundText(p, winning2DRounds) : "";
+                children: pairs2D.map(p2 => {
+                  const isHit = !isWaiting && winning2D.has(p2);
+                  const rTxt = isHit && typeof _getHitRoundText === "function" ? _getHitRoundText(p2, winning2DRounds) : "";
                   return n.jsxs("span", {
-                    key: p,
+                    key: p2,
                     style: isHit ? {
                       background: "linear-gradient(135deg, #06b6d4 0%, #0284c7 100%)",
                       color: "#ffffff",
@@ -4859,7 +4902,7 @@ Error generating stack: `+r.message+`
                     },
                     className: (isHit ? "inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-cyan-300 animate-pulse" : "inline-flex items-center justify-center px-2.5 py-1 hover:bg-cyan-900/60 shadow-sm") + " rounded-lg font-black font-mono text-xs sm:text-sm tracking-wider transition-all",
                     children: [
-                      n.jsx("span", { className: "leading-tight", children: p }),
+                      n.jsx("span", { className: "leading-tight", children: p2 }),
                       isHit && rTxt ? n.jsx("span", { className: "text-[9px] font-extrabold leading-none mt-0.5 px-1 py-0.5 rounded bg-black/85 text-white shadow-sm border border-white/30 whitespace-nowrap", children: rTxt }) : null
                     ]
                   });
