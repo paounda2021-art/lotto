@@ -4588,13 +4588,13 @@ Error generating stack: `+r.message+`
 
   
     const CYAN_WIN4_DATA = {
-      Mon: { raw: [8, 9, 4, 7], digits: [4, 7, 8, 9], replacements: [] },
-      Tue: { raw: [1, 1, 8, 6], digits: [0, 1, 6, 8], replacements: [{ pos: 1, original: 1, replacement: 0 }] },
-      Wed: { raw: [1, 9, 3, 7], digits: [1, 3, 7, 9], replacements: [] },
-      Thu: { raw: [5, 6, 2, 2], digits: [0, 2, 5, 6], replacements: [{ pos: 3, original: 2, replacement: 0 }] },
-      Fri: { raw: [8, 3, 4, 0], digits: [0, 3, 4, 8], replacements: [] },
-      Sat: { raw: [3, 2, 3, 4], digits: [0, 2, 3, 4], replacements: [{ pos: 2, original: 3, replacement: 0 }] },
-      Sun: { raw: [5, 9, 1, 4], digits: [1, 4, 5, 9], replacements: [] }
+      Mon: { raw: [8, 8, 3, 4], digits: [0, 3, 4, 8], replacements: [{ pos: 1, original: 8, replacement: 0 }] },
+      Tue: { raw: [1, 1, 2, 6], digits: [0, 1, 2, 6], replacements: [{ pos: 1, original: 1, replacement: 0 }] },
+      Wed: { raw: [1, 9, 2, 7], digits: [1, 2, 7, 9], replacements: [] },
+      Thu: { raw: [4, 6, 4, 2], digits: [0, 2, 4, 6], replacements: [{ pos: 2, original: 4, replacement: 0 }] },
+      Fri: { raw: [2, 1, 4, 0], digits: [0, 1, 2, 4], replacements: [] },
+      Sat: { raw: [3, 2, 0, 4], digits: [0, 2, 3, 4], replacements: [] },
+      Sun: { raw: [5, 5, 3, 4], digits: [0, 3, 4, 5], replacements: [{ pos: 1, original: 5, replacement: 0 }] }
     };
 
     const renderCyanGlassVipCard = (dayCode) => {
@@ -4756,8 +4756,8 @@ Error generating stack: `+r.message+`
                 children: ["🇨🇳 จีน VIP เช้า (รอง): ", n.jsx("strong", { style: { color: "#fef08a" }, className: "font-black text-xs", children: raw4[1] })]
               }),
               n.jsxs("span", {
-                className: "bg-sky-900/50 text-sky-200 border border-sky-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
-                children: ["🇭🇰 ฮั่งเส็ง VIP ควบ (เด่น): ", n.jsx("strong", { style: { color: "#fef08a" }, className: "font-black text-xs", children: raw4[2] })]
+                className: "bg-purple-900/50 text-purple-200 border border-purple-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
+                children: ["🇯🇵 นิเคอิ VIP ควบ (เด่น): ", n.jsx("strong", { style: { color: "#fef08a" }, className: "font-black text-xs", children: raw4[2] })]
               }),
               n.jsxs("span", {
                 className: "bg-sky-900/50 text-sky-200 border border-sky-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
