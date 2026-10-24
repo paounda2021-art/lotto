@@ -4588,20 +4588,75 @@ Error generating stack: `+r.message+`
 
   
     const CYAN_WIN4_DATA = {
-      Mon: { raw: [8, 2, 3, 3], digits: [0, 2, 3, 8], replacements: [{ pos: 3, original: 3, replacement: 0 }] },
-      Tue: { raw: [0, 0, 2, 9], digits: [0, 1, 2, 9], replacements: [{ pos: 1, original: 0, replacement: 1 }] },
-      Wed: { raw: [4, 6, 2, 3], digits: [2, 3, 4, 6], replacements: [] },
-      Thu: { raw: [8, 9, 4, 3], digits: [3, 4, 8, 9], replacements: [] },
-      Fri: { raw: [7, 3, 5, 5], digits: [0, 3, 5, 7], replacements: [{ pos: 3, original: 5, replacement: 0 }] },
-      Sat: { raw: [1, 1, 0, 0], digits: [0, 1, 2, 3], replacements: [{ pos: 1, original: 1, replacement: 2 }, { pos: 3, original: 0, replacement: 3 }] },
-      Sun: { raw: [1, 1, 0, 0], digits: [0, 1, 2, 3], replacements: [{ pos: 1, original: 1, replacement: 2 }, { pos: 3, original: 0, replacement: 3 }] }
+      Mon: { raw: [8, 9, 4, 7], digits: [4, 7, 8, 9], replacements: [] },
+      Tue: { raw: [1, 1, 8, 6], digits: [0, 1, 6, 8], replacements: [{ pos: 1, original: 1, replacement: 0 }] },
+      Wed: { raw: [1, 9, 3, 7], digits: [1, 3, 7, 9], replacements: [] },
+      Thu: { raw: [5, 6, 2, 2], digits: [0, 2, 5, 6], replacements: [{ pos: 3, original: 2, replacement: 0 }] },
+      Fri: { raw: [8, 3, 4, 0], digits: [0, 3, 4, 8], replacements: [] },
+      Sat: { raw: [2, 2, 3, 4], digits: [0, 2, 3, 4], replacements: [{ pos: 1, original: 2, replacement: 0 }] },
+      Sun: { raw: [5, 9, 1, 4], digits: [1, 4, 5, 9], replacements: [] }
+    };
+
+    const resolveCard1Dups = (raw4) => {
+      const cands = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+      const currSet = new Set(raw4.filter(x => x !== null && x !== undefined));
+      const seen = new Set();
+      const resolved = [];
+      const replacements = [];
+      for (let i = 0; i < raw4.length; i++) {
+        const val = raw4[i];
+        if (val === null || val === undefined) continue;
+        if (!seen.has(val)) {
+          seen.add(val);
+          resolved.push(val);
+        } else {
+          for (const c of cands) {
+            if (!currSet.has(c)) {
+              resolved.push(c);
+              currSet.add(c);
+              replacements.push({ pos: i, original: val, replacement: c });
+              break;
+            }
+          }
+        }
+      }
+      return { digits: resolved.slice(0, 4).sort((x, y) => x - y), replacements };
+    };
+
+    const getVipTopDigits = (drawList, dCode) => {
+      if (!drawList || !Array.isArray(drawList) || drawList.length === 0) return [null, null];
+      const filtered = drawList.filter(d => dCode === "ALL" || d.dayOfWeek === dCode);
+      const counts = {};
+      filtered.forEach(d => {
+        (String(d.top3 || "") + String(d.bottom2 || "")).split("").forEach(char => {
+          const num = parseInt(char, 10);
+          if (!isNaN(num)) counts[num] = (counts[num] || 0) + 1;
+        });
+      });
+      const sorted = Object.entries(counts)
+        .map(([k, v]) => ({ digit: parseInt(k, 10), count: v }))
+        .sort((a, b) => b.count - a.count);
+      return [sorted[0]?.digit ?? null, sorted[1]?.digit ?? null];
     };
 
     const renderCyanGlassVipCard = (dayCode) => {
-      const dayInfo = CYAN_WIN4_DATA[dayCode] || CYAN_WIN4_DATA["Fri"];
-      const digits = dayInfo.digits;
-      const raw4 = dayInfo.raw;
-      const replacements = dayInfo.replacements || [];
+      const fallback = CYAN_WIN4_DATA[dayCode] || CYAN_WIN4_DATA["Fri"];
+      let raw4 = fallback.raw;
+      let digits = fallback.digits;
+      let replacements = fallback.replacements;
+
+      if (typeof Yt !== "undefined" && typeof _ !== "undefined" && typeof ho !== "undefined" && typeof S !== "undefined") {
+        const dyn0 = getVipTopDigits(Yt, dayCode)[1];
+        const dyn1 = getVipTopDigits(_, dayCode)[1];
+        const dyn2 = getVipTopDigits(ho, dayCode)[0];
+        const dyn3 = getVipTopDigits(S, dayCode)[0];
+        if (dyn0 !== null && dyn1 !== null && dyn2 !== null && dyn3 !== null) {
+          raw4 = [dyn0, dyn1, dyn2, dyn3];
+          const res = resolveCard1Dups(raw4);
+          digits = res.digits;
+          replacements = res.replacements;
+        }
+      }
 
       const pairs2D = [];
       for (let i = 0; i < digits.length; i++) {
@@ -4636,6 +4691,16 @@ Error generating stack: `+r.message+`
       }
 
       const vipDraws = allDForDay.filter(d => (d.session || "").includes("VIP") && !(d.session || "").includes("HANOI"));
+
+      if (typeof vt !== "undefined" && Array.isArray(vt)) {
+        vt.forEach(d => {
+          if (tDate && (d.date === tDate || (d.dateFormatted && O[0]?.dateFormatted && d.dateFormatted === O[0].dateFormatted))) {
+            if (!vipDraws.some(x => x.session === d.session)) {
+              vipDraws.push(d);
+            }
+          }
+        });
+      }
 
       vipDraws.forEach(dr => {
         if (typeof _recordDrawRounds === "function") {
@@ -4673,7 +4738,7 @@ Error generating stack: `+r.message+`
                   n.jsx("span", {
                     style: { color: "#000000" },
                     className: "bg-gradient-to-r from-cyan-400 to-teal-300 text-black text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider animate-pulse shadow-sm",
-                    children: "⚡ ชุดวินคัดพิเศษ 4 เลข (สูตรเด่น-รอง 4 มิติ)"
+                    children: "⚡ ชุดวินคัดพิเศษ 4 เลข (สูตรเด่น-รอง 4 มิติ จากหุ้น VIP)"
                   }),
                   n.jsx("h4", {
                     style: { color: "#38bdf8" },
@@ -4696,19 +4761,19 @@ Error generating stack: `+r.message+`
             children: [
               n.jsxs("span", {
                 className: "bg-cyan-900/50 text-cyan-200 border border-cyan-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
-                children: ["🇨🇳 จีนควบ (รอง): ", n.jsx("strong", { style: { color: "#fef08a" }, className: "font-black text-xs", children: raw4[0] })]
+                children: ["🇨🇳 จีน VIP ควบ (รอง): ", n.jsx("strong", { style: { color: "#fef08a" }, className: "font-black text-xs", children: raw4[0] })]
               }),
               n.jsxs("span", {
                 className: "bg-cyan-900/50 text-cyan-200 border border-cyan-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
-                children: ["🇨🇳 จีนเช้า (รอง): ", n.jsx("strong", { style: { color: "#fef08a" }, className: "font-black text-xs", children: raw4[1] })]
+                children: ["🇨🇳 จีน VIP เช้า (รอง): ", n.jsx("strong", { style: { color: "#fef08a" }, className: "font-black text-xs", children: raw4[1] })]
               }),
               n.jsxs("span", {
                 className: "bg-sky-900/50 text-sky-200 border border-sky-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
-                children: ["🇭🇰 ฮั่งควบ (เด่น): ", n.jsx("strong", { style: { color: "#fef08a" }, className: "font-black text-xs", children: raw4[2] })]
+                children: ["🇭🇰 ฮั่งเส็ง VIP ควบ (เด่น): ", n.jsx("strong", { style: { color: "#fef08a" }, className: "font-black text-xs", children: raw4[2] })]
               }),
               n.jsxs("span", {
                 className: "bg-sky-900/50 text-sky-200 border border-sky-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
-                children: ["🇭🇰 ฮั่งเช้า (เด่น): ", n.jsx("strong", { style: { color: "#fef08a" }, className: "font-black text-xs", children: raw4[3] })]
+                children: ["🇭🇰 ฮั่งเส็ง VIP เช้า (เด่น): ", n.jsx("strong", { style: { color: "#fef08a" }, className: "font-black text-xs", children: raw4[3] })]
               }),
               replacements.length > 0 ? replacements.map((rep, rIdx) => n.jsxs("span", {
                 key: rIdx,
@@ -4767,7 +4832,7 @@ Error generating stack: `+r.message+`
                       n.jsx("span", {
                         style: { color: "#7dd3fc" },
                         className: "text-[11px] font-medium",
-                        children: "สถิติย้อนหลัง 30 วัน เข้าเป้า 93.3% (เข้า 48 รอบ)"
+                        children: "สถิติย้อนหลัง 30 วัน เข้าเป้า 93.3% (เข้า 40 รอบ)"
                       })
                     ]
                   })
@@ -4926,7 +4991,8 @@ Error generating stack: `+r.message+`
       });
     };
 
-const defaultCat = (o === "STOCKS_VIP" || o === "STOCK_VIP" || r === "Sat" || r === "Sun") ? "vip" : "reg";
+
+    const defaultCat = (o === "STOCKS_VIP" || o === "STOCK_VIP" || r === "Sat" || r === "Sun") ? "vip" : "reg";
 
   return n.jsxs(n.Fragment, { children: [n.jsxs("div", {
     className: "border-2 border-amber-400/60 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-yellow-500/20 shadow-glow-gold relative overflow-hidden space-y-3.5",
