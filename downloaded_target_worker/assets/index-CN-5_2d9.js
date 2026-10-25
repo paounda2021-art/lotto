@@ -1152,7 +1152,7 @@ Error generating stack: `+r.message+`
       ]
     });
 
-    // HANOI GREEN BOX: เด่น-รอง พิเศษ & เด่น-รอง ปกติ จากการ์ดสรุปผลสถิติที่ทำนาย (แทนซ้ำเงื่อนไขเดียวกับการ์ด 1)
+    // HANOI GREEN BOX: เด่น-รอง พิเศษ & เด่น-รอง VIP จากการ์ดสรุปผลสถิติที่ทำนาย (แทนซ้ำเงื่อนไขเดียวกับการ์ด 1)
     const greenWinData = ((() => {
       try {
         let statsD = (typeof t !== "undefined" && t && t.length > 0) ? t : ((typeof a !== "undefined" && a && a.length > 0) ? a : (typeof e !== "undefined" ? e : []));
@@ -1167,41 +1167,41 @@ Error generating stack: `+r.message+`
           } catch(err){}
         }
 
-        let eveningD = statsD.filter(d => d.session === "HANOI_EVENING" || d.session === "HANOI");
-        if (eveningD.length === 0) {
+        let vipD = statsD.filter(d => d.session === "HANOI_VIP");
+        if (vipD.length === 0) {
           try {
-            const raw = typeof localStorage !== "undefined" ? localStorage.getItem("lotto_data_hanoi") : null;
-            if (raw) eveningD = JSON.parse(raw);
-            if (l === "VERIFY" && N && N.date) eveningD = eveningD.filter(d => d.date !== N.date);
+            const raw = typeof localStorage !== "undefined" ? localStorage.getItem("lotto_data_hanoi_vip") : null;
+            if (raw) vipD = JSON.parse(raw);
+            if (l === "VERIFY" && N && N.date) vipD = vipD.filter(d => d.date !== N.date);
           } catch(err){}
         }
 
         const targetDayCode = r || (O && O[0] ? O[0].dayOfWeek : "Fri");
         const specialStats = Ey(specialD, targetDayCode);
-        const eveningStats = Ey(eveningD, targetDayCode);
+        const vipStats = Ey(vipD, targetDayCode);
 
         const denPhi = specialStats.topSingleDigits && specialStats.topSingleDigits[0] ? specialStats.topSingleDigits[0].digit : null;
         const rongPhi = specialStats.topSingleDigits && specialStats.topSingleDigits[1] ? specialStats.topSingleDigits[1].digit : null;
-        const denPok = eveningStats.topSingleDigits && eveningStats.topSingleDigits[0] ? eveningStats.topSingleDigits[0].digit : null;
-        const rongPok = eveningStats.topSingleDigits && eveningStats.topSingleDigits[1] ? eveningStats.topSingleDigits[1].digit : null;
+        const denVip = vipStats.topSingleDigits && vipStats.topSingleDigits[0] ? vipStats.topSingleDigits[0].digit : null;
+        const rongVip = vipStats.topSingleDigits && vipStats.topSingleDigits[1] ? vipStats.topSingleDigits[1].digit : null;
 
         const FALLBACK_GREEN = {
-          Mon: { raw: [7, 4, 9, 0], digits: [0, 4, 7, 9], replacedDups: [] },
-          Tue: { raw: [1, 9, 1, 0], digits: [0, 1, 2, 9], replacedDups: [{ pos: 2, original: 1, replacement: 2 }] },
-          Wed: { raw: [3, 5, 4, 3], digits: [0, 3, 4, 5], replacedDups: [{ pos: 3, original: 3, replacement: 0 }] },
-          Thu: { raw: [3, 4, 3, 1], digits: [0, 1, 3, 4], replacedDups: [{ pos: 2, original: 3, replacement: 0 }] },
-          Fri: { raw: [0, 2, 6, 3], digits: [0, 2, 3, 6], replacedDups: [] },
-          Sat: { raw: [3, 6, 3, 2], digits: [0, 2, 3, 6], replacedDups: [{ pos: 2, original: 3, replacement: 0 }] },
-          Sun: { raw: [5, 1, 3, 9], digits: [1, 3, 5, 9], replacedDups: [] }
+          Mon: { raw: [7, 4, 1, 4], digits: [0, 1, 4, 7], replacedDups: [{ pos: 3, original: 4, replacement: 0 }] },
+          Tue: { raw: [1, 9, 4, 0], digits: [0, 1, 4, 9], replacedDups: [] },
+          Wed: { raw: [3, 5, 8, 1], digits: [1, 3, 5, 8], replacedDups: [] },
+          Thu: { raw: [3, 4, 9, 4], digits: [0, 3, 4, 9], replacedDups: [{ pos: 3, original: 4, replacement: 0 }] },
+          Fri: { raw: [0, 2, 1, 0], digits: [0, 1, 2, 3], replacedDups: [{ pos: 3, original: 0, replacement: 3 }] },
+          Sat: { raw: [3, 6, 6, 1], digits: [0, 1, 3, 6], replacedDups: [{ pos: 2, original: 6, replacement: 0 }] },
+          Sun: { raw: [5, 1, 0, 3], digits: [0, 1, 3, 5], replacedDups: [] }
         };
         const fb = FALLBACK_GREEN[targetDayCode] || FALLBACK_GREEN["Fri"];
 
         const actualDenPhi = (denPhi !== null && denPhi !== undefined) ? denPhi : fb.raw[0];
         const actualRongPhi = (rongPhi !== null && rongPhi !== undefined) ? rongPhi : fb.raw[1];
-        const actualDenPok = (denPok !== null && denPok !== undefined) ? denPok : fb.raw[2];
-        const actualRongPok = (rongPok !== null && rongPok !== undefined) ? rongPok : fb.raw[3];
+        const actualDenVip = (denVip !== null && denVip !== undefined) ? denVip : fb.raw[2];
+        const actualRongVip = (rongVip !== null && rongVip !== undefined) ? rongVip : fb.raw[3];
 
-        const raw4 = [actualDenPhi, actualRongPhi, actualDenPok, actualRongPok];
+        const raw4 = [actualDenPhi, actualRongPhi, actualDenVip, actualRongVip];
         const cands = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
         const currSet = new Set(raw4.filter(x => x !== null && x !== undefined));
         const seen = new Set();
@@ -1245,8 +1245,8 @@ Error generating stack: `+r.message+`
         return {
           denPhi: actualDenPhi,
           rongPhi: actualRongPhi,
-          denPok: actualDenPok,
-          rongPok: actualRongPok,
+          denVip: actualDenVip,
+          rongVip: actualRongVip,
           raw4,
           digits,
           pairs2D,
@@ -1258,11 +1258,11 @@ Error generating stack: `+r.message+`
       }
     })());
 
-    const hanoi100Digits = (greenWinData && greenWinData.digits) ? greenWinData.digits : [0, 2, 3, 6];
+    const hanoi100Digits = (greenWinData && greenWinData.digits) ? greenWinData.digits : [0, 1, 2, 3];
     const hanoiPairs2D = (greenWinData && greenWinData.pairs2D) ? greenWinData.pairs2D : [];
     const hanoiTriples3D = (greenWinData && greenWinData.triples3D) ? greenWinData.triples3D : [];
-    const greenRaw4 = (greenWinData && greenWinData.raw4) ? greenWinData.raw4 : [0, 2, 6, 3];
-    const greenReplacedDups = (greenWinData && greenWinData.replacedDups) ? greenWinData.replacedDups : [];
+    const greenRaw4 = (greenWinData && greenWinData.raw4) ? greenWinData.raw4 : [0, 2, 1, 0];
+    const greenReplacedDups = (greenWinData && greenWinData.replacedDups) ? greenWinData.replacedDups : [{ pos: 3, original: 0, replacement: 3 }];
 
     // เช็คเข้าเป้า หลักการเดียวกับ ชุดวินการ์ดที่ 1 (เดิม)
     let hanoiWin2D = winData ? winData.winning2D : null;
@@ -1310,7 +1310,7 @@ Error generating stack: `+r.message+`
               children: [
                 n.jsx("span", {
                   className: "bg-gradient-to-r from-emerald-400 to-teal-400 text-black text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider shadow-sm",
-                  children: "⚡ ชุดวินคัดพิเศษ 4 เลข (เด่น-รอง พิเศษ & ปกติ)"
+                  children: "⚡ ชุดวินคัดพิเศษ 4 เลข (เด่น-รอง พิเศษ & VIP)"
                 }),
                 n.jsx("h4", {
                   className: "text-sm sm:text-base font-extrabold text-emerald-200",
@@ -1339,12 +1339,12 @@ Error generating stack: `+r.message+`
                   children: ["🟡 รอง พิเศษ: ", n.jsx("strong", { className: "text-cyan-300 font-black", children: greenRaw4[1] !== null && greenRaw4[1] !== undefined ? greenRaw4[1] : "-" })]
                 }),
                 n.jsxs("span", {
-                  className: "bg-emerald-500/20 text-emerald-200 border border-emerald-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
-                  children: ["🟢 เด่น ปกติ: ", n.jsx("strong", { className: "text-emerald-300 font-black", children: greenRaw4[2] !== null && greenRaw4[2] !== undefined ? greenRaw4[2] : "-" })]
+                  className: "bg-purple-500/20 text-purple-200 border border-purple-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
+                  children: ["🟣 เด่น VIP: ", n.jsx("strong", { className: "text-purple-300 font-black", children: greenRaw4[2] !== null && greenRaw4[2] !== undefined ? greenRaw4[2] : "-" })]
                 }),
                 n.jsxs("span", {
-                  className: "bg-teal-500/20 text-teal-200 border border-teal-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
-                  children: ["🔵 รอง ปกติ: ", n.jsx("strong", { className: "text-cyan-300 font-black", children: greenRaw4[3] !== null && greenRaw4[3] !== undefined ? greenRaw4[3] : "-" })]
+                  className: "bg-pink-500/20 text-pink-200 border border-pink-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
+                  children: ["🔴 รอง VIP: ", n.jsx("strong", { className: "text-pink-300 font-black", children: greenRaw4[3] !== null && greenRaw4[3] !== undefined ? greenRaw4[3] : "-" })]
                 }),
                 greenReplacedDups && greenReplacedDups.length > 0 ? n.jsxs("span", {
                   className: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-md flex items-center gap-1",
@@ -1414,7 +1414,7 @@ Error generating stack: `+r.message+`
             n.jsx("div", {
               style: { color: "#6ee7b7" },
               className: "text-xs font-semibold pl-1",
-              children: "เน้นตัดตรง 4 เลขเด่น-รอง (พิเศษ & ปกติ) สถิติ 3 นอย (ใช้ได้ทั้ง บน-ล่าง & 3 ตัวตรง-โต๊ด)"
+              children: "เน้นตัดตรง 4 เลขเด่น-รอง (พิเศษ & VIP) สถิติ 3 นอย (ใช้ได้ทั้ง บน-ล่าง & 3 ตัวตรง-โต๊ด)"
             })
           ]
         }),
