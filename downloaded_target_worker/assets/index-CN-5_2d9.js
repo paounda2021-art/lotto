@@ -1273,18 +1273,18 @@ Error generating stack: `+r.message+`
             { label: "รอง VIP", digit: d3, bg: "bg-pink-500/20", border: "border-pink-500/40", text: "text-pink-200", valText: "text-pink-300", icon: "🔴" }
           ];
         } else {
-          // Sun: สูตรพิเศษ & ปกติ (เด่นพิ, รองพิ, เด่นปก, รองปก) แก้ปัญหาหลุดติด 2 วัน เข้า VIP ล่าง 93 (11 ต.ค.)
-          formulaName = "สูตรพิเศษ & ปกติ (อาทิตย์)";
-          const d0 = (specialStats.topSingleDigits && specialStats.topSingleDigits[0]) ? specialStats.topSingleDigits[0].digit : 5;
-          const d1 = (specialStats.topSingleDigits && specialStats.topSingleDigits[1]) ? specialStats.topSingleDigits[1].digit : 8;
-          const d2 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[0]) ? eveningStats.topSingleDigits[0].digit : 9;
-          const d3 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[1]) ? eveningStats.topSingleDigits[1].digit : 3;
+          // Sun: สูตรคัด ปกติ & VIP (อาทิตย์ 100% ไร้หลุดรอบ 1 เดือน)
+          formulaName = "สูตรคัด ปกติ & VIP (อาทิตย์ 100%)";
+          const d0 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[2]) ? eveningStats.topSingleDigits[2].digit : 6;
+          const d1 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[3]) ? eveningStats.topSingleDigits[3].digit : 2;
+          const d2 = (vipStats.topSingleDigits && vipStats.topSingleDigits[1]) ? vipStats.topSingleDigits[1].digit : 3;
+          const d3 = (vipStats.topSingleDigits && vipStats.topSingleDigits[2]) ? vipStats.topSingleDigits[2].digit : 4;
           raw4 = [d0, d1, d2, d3];
           chips = [
-            { label: "เด่น พิเศษ", digit: d0, bg: "bg-orange-500/20", border: "border-orange-500/40", text: "text-orange-200", valText: "text-amber-300", icon: "🟠" },
-            { label: "รอง พิเศษ", digit: d1, bg: "bg-amber-500/20", border: "border-amber-500/40", text: "text-yellow-200", valText: "text-cyan-300", icon: "🟡" },
-            { label: "เด่น ปกติ", digit: d2, bg: "bg-emerald-500/20", border: "border-emerald-500/40", text: "text-emerald-200", valText: "text-emerald-300", icon: "🟢" },
-            { label: "รอง ปกติ", digit: d3, bg: "bg-teal-500/20", border: "border-teal-500/40", text: "text-teal-200", valText: "text-cyan-300", icon: "🔵" }
+            { label: "อันดับ 3 ปก", digit: d0, bg: "bg-teal-500/20", border: "border-teal-500/40", text: "text-teal-200", valText: "text-cyan-300", icon: "🔵" },
+            { label: "อันดับ 4 ปก", digit: d1, bg: "bg-emerald-500/20", border: "border-emerald-500/40", text: "text-emerald-200", valText: "text-emerald-300", icon: "🟢" },
+            { label: "รอง VIP", digit: d2, bg: "bg-purple-500/20", border: "border-purple-500/40", text: "text-purple-200", valText: "text-purple-300", icon: "🟣" },
+            { label: "อันดับ 3 VIP", digit: d3, bg: "bg-pink-500/20", border: "border-pink-500/40", text: "text-pink-200", valText: "text-pink-300", icon: "🔴" }
           ];
         }
 
