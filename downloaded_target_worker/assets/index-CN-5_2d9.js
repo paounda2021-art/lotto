@@ -4014,14 +4014,45 @@ Error generating stack: `+r.message+`
             children: renderCell(row.stockPairs[2], true)
           }),
 
-          // Col 4: CENTER WIN NUMBER (บล) - เลขหลัก
+          // Col 4: CENTER WIN NUMBER (บล) - เลขหลัก (สีปรับเข้ากับชุดที่เลือก)
           n.jsx("td", {
-            className: "p-1.5 text-center font-black text-xs border-x-2 " + centerBorder + " " + centerCellBg + " shadow-md",
+            style: isRuby ? {
+              background: "rgba(74, 5, 32, 0.35)",
+              borderLeft: "2px solid rgba(204, 13, 87, 0.5)",
+              borderRight: "2px solid rgba(204, 13, 87, 0.5)"
+            } : (isM ? {
+              background: "rgba(69, 26, 3, 0.25)",
+              borderLeft: "2px solid rgba(245, 158, 11, 0.5)",
+              borderRight: "2px solid rgba(245, 158, 11, 0.5)"
+            } : {
+              background: "rgba(59, 7, 100, 0.25)",
+              borderLeft: "2px solid rgba(168, 85, 247, 0.5)",
+              borderRight: "2px solid rgba(168, 85, 247, 0.5)"
+            }),
+            className: "p-1.5 text-center font-black text-xs shadow-md",
             children: n.jsxs("span", {
-              className: "inline-flex items-center justify-center gap-1 px-2 py-0.5 rounded-md " +
+              style: isCustom ? {} : (isRuby ? {
+                background: "linear-gradient(135deg, #CC0D57 0%, #99003d 100%)",
+                color: "#ffffff",
+                border: "1.5px solid #fbcfe8",
+                boxShadow: "0 0 10px rgba(204, 13, 87, 0.85)",
+                textShadow: "0 1px 2px rgba(0,0,0,0.6)"
+              } : (isM ? {
+                background: "linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%)",
+                color: "#000000",
+                border: "1.5px solid #fef08a",
+                boxShadow: "0 0 8px rgba(245, 158, 11, 0.7)",
+                fontWeight: "900"
+              } : {
+                background: "linear-gradient(135deg, #9333ea 0%, #c026d3 50%, #7c3aed 100%)",
+                color: "#ffffff",
+                border: "1.5px solid #e9d5ff",
+                boxShadow: "0 0 8px rgba(168, 85, 247, 0.7)"
+              })),
+              className: "inline-flex items-center justify-center gap-1 px-2 py-0.5 rounded-md font-mono tracking-wider " +
                 (isCustom
                   ? "bg-gradient-to-tr from-cyan-500 via-teal-400 to-cyan-300 text-black font-black text-xs shadow-md border border-cyan-200"
-                  : centerNumBadge),
+                  : ""),
               children: [
                 row.num,
                 isCustom ? n.jsx("button", {
@@ -4065,7 +4096,24 @@ Error generating stack: `+r.message+`
               className: "flex items-center gap-2 flex-wrap",
               children: [
                 n.jsx("span", {
-                  className: "text-xs font-black px-2 py-0.5 rounded " + tableTitleBadge,
+                  style: isRuby ? {
+                    background: "linear-gradient(135deg, #CC0D57 0%, #99003d 100%)",
+                    color: "#ffffff",
+                    border: "1px solid #fbcfe8",
+                    boxShadow: "0 0 10px rgba(204, 13, 87, 0.7)"
+                  } : (isM ? {
+                    background: "linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)",
+                    color: "#000000",
+                    border: "1px solid #fef08a",
+                    boxShadow: "0 0 8px rgba(245, 158, 11, 0.5)",
+                    fontWeight: "900"
+                  } : {
+                    background: "linear-gradient(135deg, #9333ea 0%, #c026d3 100%)",
+                    color: "#ffffff",
+                    border: "1px solid #e9d5ff",
+                    boxShadow: "0 0 8px rgba(168, 85, 247, 0.5)"
+                  }),
+                  className: "text-xs font-black px-2 py-0.5 rounded shadow-sm",
                   children: "🎯 ตารางคู่หุ้นบวก-ลบ (ครบทุกคู่ 12 เลขวิน)"
                 }),
                 n.jsx("span", {
@@ -4321,7 +4369,20 @@ Error generating stack: `+r.message+`
                       // Center Zone (บล)
                       n.jsx("th", {
                         rowSpan: 2,
-                        className: "py-2 px-2.5 bg-[#141b2b] text-center border-x-2 " + centerBorder + " shadow-lg text-xs w-16",
+                        style: isRuby ? {
+                          borderLeft: "2px solid rgba(204, 13, 87, 0.5)",
+                          borderRight: "2px solid rgba(204, 13, 87, 0.5)",
+                          background: "rgba(74, 5, 32, 0.45)"
+                        } : (isM ? {
+                          borderLeft: "2px solid rgba(245, 158, 11, 0.5)",
+                          borderRight: "2px solid rgba(245, 158, 11, 0.5)",
+                          background: "rgba(69, 26, 3, 0.35)"
+                        } : {
+                          borderLeft: "2px solid rgba(168, 85, 247, 0.5)",
+                          borderRight: "2px solid rgba(168, 85, 247, 0.5)",
+                          background: "rgba(59, 7, 100, 0.35)"
+                        }),
+                        className: "py-2 px-2.5 text-center shadow-lg text-xs w-16",
                         children: n.jsxs("div", {
                           className: "flex flex-col items-center justify-center leading-tight gap-0.5",
                           children: [
@@ -4331,7 +4392,24 @@ Error generating stack: `+r.message+`
                               children: isBotMode ? "เลขล่าง" : "เลขบน"
                             }),
                             n.jsx("span", {
-                              className: "text-xs font-extrabold px-1.5 py-0.2 rounded " + centerHeaderBlBadge + " shadow-sm",
+                              style: isRuby ? {
+                                background: "linear-gradient(135deg, #CC0D57 0%, #99003d 100%)",
+                                color: "#ffffff",
+                                border: "1.5px solid #fbcfe8",
+                                boxShadow: "0 0 8px rgba(204, 13, 87, 0.85)"
+                              } : (isM ? {
+                                background: "linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%)",
+                                color: "#000000",
+                                border: "1.5px solid #fef08a",
+                                boxShadow: "0 0 8px rgba(245, 158, 11, 0.7)",
+                                fontWeight: "900"
+                              } : {
+                                background: "linear-gradient(135deg, #9333ea 0%, #c026d3 50%, #7c3aed 100%)",
+                                color: "#ffffff",
+                                border: "1.5px solid #e9d5ff",
+                                boxShadow: "0 0 8px rgba(168, 85, 247, 0.7)"
+                              }),
+                              className: "text-xs font-extrabold px-1.5 py-0.2 rounded shadow-sm",
                               children: "บล"
                             })
                           ]
