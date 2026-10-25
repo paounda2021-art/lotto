@@ -4555,7 +4555,7 @@ Error generating stack: `+r.message+`
               })
             ]
           }),
-          cat === "reg" ? renderStockMatchTable(digits, true, dayCode) : null
+          null
         ]
       });
     }
@@ -4757,12 +4757,379 @@ Error generating stack: `+r.message+`
             })
           ]
         }),
-        cat === "reg" ? renderStockMatchTable(digits, false, dayCode) : null
+        null
       ]
     });
   };
 
   
+    
+    const RUBY_WIN4_DATA = {
+      Mon: { raw: [1, 4, 2, 1], digits: [0, 1, 2, 4], replacements: [{ pos: 3, original: 1, replacement: 0 }] },
+      Tue: { raw: [3, 5, 2, 3], digits: [0, 2, 3, 5], replacements: [{ pos: 3, original: 3, replacement: 0 }] },
+      Wed: { raw: [1, 3, 1, 3], digits: [0, 1, 2, 3], replacements: [{ pos: 2, original: 1, replacement: 0 }, { pos: 3, original: 3, replacement: 2 }] },
+      Thu: { raw: [4, 7, 4, 9], digits: [0, 4, 7, 9], replacements: [{ pos: 2, original: 4, replacement: 0 }] },
+      Fri: { raw: [2, 8, 6, 8], digits: [0, 2, 6, 8], replacements: [{ pos: 3, original: 8, replacement: 0 }] },
+      Sat: { raw: [2, 8, 6, 8], digits: [0, 2, 6, 8], replacements: [{ pos: 3, original: 8, replacement: 0 }] },
+      Sun: { raw: [2, 8, 6, 8], digits: [0, 2, 6, 8], replacements: [{ pos: 3, original: 8, replacement: 0 }] }
+    };
+
+    const renderRubyGlassRegularStockCard = (dayCode) => {
+      const activeCode = (dayCode === "Sat" || dayCode === "Sun") ? "Fri" : (dayCode || "Fri");
+      const dayInfo = RUBY_WIN4_DATA[activeCode] || RUBY_WIN4_DATA["Fri"];
+      const raw4 = dayInfo.raw;
+      const digits = dayInfo.digits;
+      const replacements = dayInfo.replacements || [];
+
+      const pairs2D = [];
+      for (let i = 0; i < digits.length; i++) {
+        for (let j = 0; j < digits.length; j++) {
+          if (i !== j) pairs2D.push(String(digits[i]) + String(digits[j]));
+        }
+      }
+
+      const triples3D = [];
+      for (let i = 0; i < digits.length; i++) {
+        for (let j = i + 1; j < digits.length; j++) {
+          for (let k = j + 1; k < digits.length; k++) {
+            triples3D.push(String(digits[i]) + String(digits[j]) + String(digits[k]));
+          }
+        }
+      }
+
+      // Check Regular Stock hits for today / selected day
+      const winning2D = new Set();
+      const winning3D = new Set();
+      const winning2DRounds = new Map();
+      const winning3DRounds = new Map();
+
+      const tDate = O && O[0] ? O[0].date : null;
+      const allDForDay = (O || []).slice();
+      if (tDate && typeof a !== "undefined" && a) {
+        a.forEach(d => {
+          if ((d.date === tDate || (d.dateFormatted && O[0]?.dateFormatted && d.dateFormatted === O[0].dateFormatted)) && !allDForDay.some(x => x.session === d.session)) {
+            allDForDay.push(d);
+          }
+        });
+      }
+
+      const regDraws = allDForDay.filter(d => {
+        const s = d.session || "";
+        return !s.includes("VIP") && !s.includes("HANOI") && !s.includes("LAOS") && !s.includes("GOV") && !s.includes("GSB");
+      });
+
+      if (typeof zt !== "undefined" && Array.isArray(zt)) {
+        zt.forEach(d => {
+          if (tDate && (d.date === tDate || (d.dateFormatted && O[0]?.dateFormatted && d.dateFormatted === O[0].dateFormatted))) {
+            if (!regDraws.some(x => x.session === d.session)) {
+              regDraws.push(d);
+            }
+          }
+        });
+      }
+
+      regDraws.forEach(dr => {
+        if (typeof _recordDrawRounds === "function") {
+          _recordDrawRounds(dr, winning2DRounds, winning3DRounds);
+        }
+        if (dr && dr.top3 && dr.top3.trim() !== "") {
+          winning3D.add(dr.top3);
+          winning3D.add(dr.top3.split("").sort().join(""));
+        }
+        const t2 = dr.top2 || (dr.top3 && dr.top3.length >= 2 ? dr.top3.slice(-2) : "");
+        if (t2) winning2D.add(t2);
+        if (dr.bottom2) winning2D.add(dr.bottom2);
+      });
+
+      const isWaiting = (regDraws.length === 0) || !regDraws.some(dr => dr.top2 || dr.bottom2);
+      let hitCount2D = 0;
+      pairs2D.forEach(p2 => { if (winning2D.has(p2)) hitCount2D++; });
+      let hitCount3D = 0;
+      triples3D.forEach(t => { if (winning3D.has(t) || winning3D.has(t.split("").sort().join(""))) hitCount3D++; });
+
+      const dayThai = { Mon: "จันทร์", Tue: "อังคาร", Wed: "พุธ", Thu: "พฤหัสบดี", Fri: "ศุกร์", Sat: "เสาร์", Sun: "อาทิตย์" }[activeCode] || activeCode;
+
+      return n.jsxs("div", {
+        className: "border-2 border-[#CC0D57] rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#CC0D57]/20 via-[#18030e]/85 to-[#800736]/25 shadow-[0_0_25px_rgba(204,13,87,0.35)] relative overflow-hidden space-y-3.5 backdrop-blur-md mt-4",
+        children: [
+          n.jsx("div", { className: "absolute -right-6 -bottom-6 w-36 h-36 bg-[#CC0D57]/20 rounded-full blur-3xl pointer-events-none" }),
+
+          // Header with Day Selector Toolbar
+          n.jsxs("div", {
+            className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#CC0D57]/30 pb-2.5",
+            children: [
+              n.jsxs("div", {
+                className: "flex items-center gap-2 flex-wrap",
+                children: [
+                  n.jsx("span", {
+                    className: "bg-gradient-to-r from-[#CC0D57] to-rose-400 text-white text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider animate-pulse shadow-[0_0_12px_rgba(204,13,87,0.6)]",
+                    children: "⚡ ชุดวินคัดพิเศษ 4 เลข (สูตรเด่น-รอง นิเคอิเช้า & รวมทุกหุ้น)"
+                  }),
+                  n.jsx("h4", {
+                    className: "text-sm sm:text-base font-extrabold text-rose-200 tracking-wide",
+                    children: "ชุดเลขวินเน้น 4 ตัว ล่าหุ้นปกติ 6 รอบ (ธีมทับทิมกลาส Ruby Glass)"
+                  })
+                ]
+              }),
+              n.jsxs("div", {
+                className: "flex flex-col items-start sm:items-end gap-1.5 self-start sm:self-auto",
+                children: [
+                  n.jsx("span", {
+                    className: "text-[10px] sm:text-xs font-bold bg-[#4a0520]/80 border border-[#CC0D57]/60 text-pink-200 px-2.5 py-1 rounded-lg shadow-sm",
+                    children: "⚡ 2 ตัว (บน-ล่าง): " + pairs2D.length + " ชุด | 3 ตัวตรง: " + triples3D.length + " ชุด (24 โต๊ด)"
+                  }),
+                  n.jsxs("div", {
+                    className: "flex items-center gap-1.5 bg-black/60 border border-[#CC0D57]/40 px-2.5 py-1 rounded-xl shadow-inner flex-wrap",
+                    children: [
+                      n.jsxs("span", {
+                        className: "text-[11px] font-black text-rose-300 flex items-center gap-1 pr-1",
+                        children: ["🗓️ ย้อนดูวัน (วัน", n.jsx("strong", { className: "underline decoration-[#CC0D57] underline-offset-2 text-white", children: dayThai }), "):"]
+                      }),
+                      n.jsx("div", {
+                        className: "flex items-center gap-1",
+                        children: [
+                          { code: "Mon", label: "จ." },
+                          { code: "Tue", label: "อ." },
+                          { code: "Wed", label: "พ." },
+                          { code: "Thu", label: "พฤ." },
+                          { code: "Fri", label: "ศ." }
+                        ].map(dItem => {
+                          const isSel = (activeCode === dItem.code);
+                          return n.jsx("button", {
+                            key: dItem.code,
+                            type: "button",
+                            onClick: () => {
+                              if (typeof p === "function") {
+                                p(dItem.code);
+                              } else if (typeof d === "function") {
+                                d(dItem.code);
+                              }
+                            },
+                            title: "คลิกเพื่อย้อนดูสถิติและชุดวินเด่น วัน" + ({ Mon:"จันทร์", Tue:"อังคาร", Wed:"พุธ", Thu:"พฤหัสบดี", Fri:"ศุกร์" }[dItem.code]),
+                            className: "px-2 py-0.5 rounded-lg text-xs font-black transition-all cursor-pointer " +
+                              (isSel
+                                ? "bg-gradient-to-r from-[#CC0D57] to-pink-500 text-white shadow-[0_0_12px_rgba(204,13,87,0.9)] border border-pink-300/60 scale-105"
+                                : "bg-black/60 text-gray-400 hover:text-white border border-[#CC0D57]/30 hover:border-[#CC0D57]/70"),
+                            children: dItem.label
+                          });
+                        })
+                      })
+                    ]
+                  })
+                ]
+              })
+            ]
+          }),
+
+          // 4 Source Chips
+          n.jsxs("div", {
+            className: "flex items-center gap-2 flex-wrap text-xs",
+            children: [
+              n.jsx("span", { className: "text-[11px] text-gray-400 font-bold", children: "ที่มา 4 มิติ:" }),
+              n.jsxs("span", {
+                className: "bg-amber-500/20 text-amber-200 border border-amber-500/40 px-2 py-0.5 rounded-md font-bold flex items-center gap-1",
+                children: ["🇯🇵 เด่น นิเช้า:", n.jsx("strong", { className: "text-amber-300 font-black", children: raw4[0] })]
+              }),
+              n.jsxs("span", {
+                className: "bg-yellow-500/20 text-yellow-200 border border-yellow-500/40 px-2 py-0.5 rounded-md font-bold flex items-center gap-1",
+                children: ["🇯🇵 รอง นิเช้า:", n.jsx("strong", { className: "text-yellow-300 font-black", children: raw4[1] })]
+              }),
+              n.jsxs("span", {
+                className: "bg-rose-500/20 text-rose-200 border border-rose-500/40 px-2 py-0.5 rounded-md font-bold flex items-center gap-1",
+                children: ["⭐ เด่น รวมหุ้น:", n.jsx("strong", { className: "text-rose-300 font-black", children: raw4[2] })]
+              }),
+              n.jsxs("span", {
+                className: "bg-pink-500/20 text-pink-200 border border-pink-500/40 px-2 py-0.5 rounded-md font-bold flex items-center gap-1",
+                children: ["⭐ รอง รวมหุ้น:", n.jsx("strong", { className: "text-pink-300 font-black", children: raw4[3] })]
+              }),
+              replacements.map(rep => n.jsxs("span", {
+                key: rep.pos,
+                className: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-md font-bold text-[11px] animate-pulse flex items-center gap-1",
+                children: ["🔄 ซ้ำ ", rep.original, " ➔ ดึง ", n.jsx("strong", { className: "text-emerald-200 font-black", children: rep.replacement }), " แทน (กฎการ์ด 1)"]
+              }))
+            ]
+          }),
+
+          // 4 Win Digits Balls & Win Status
+          n.jsxs("div", {
+            className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-black/40 border border-[#CC0D57]/30 p-3 rounded-xl",
+            children: [
+              n.jsxs("div", {
+                className: "flex items-center gap-3",
+                children: [
+                  n.jsx("div", {
+                    className: "flex items-center gap-2",
+                    children: digits.map(d => n.jsx("div", {
+                      key: d,
+                      className: "w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-[#CC0D57] via-rose-500 to-pink-300 text-white font-black text-2xl flex items-center justify-center shadow-[0_0_15px_rgba(204,13,87,0.7)] border-2 border-pink-200/60 scale-100 hover:scale-105 transition-transform",
+                      children: d
+                    }))
+                  }),
+                  n.jsx("span", {
+                    className: "text-[10px] text-rose-300/80 font-bold hidden md:inline",
+                    children: "เป้าหมาย: หุ้นปกติ 6 รอบ (นิเคอิ / จีน / ฮั่งเส็ง เช้า-บ่าย)"
+                  })
+                ]
+              }),
+              isWaiting
+                ? n.jsx("span", {
+                    className: "bg-pink-500/20 text-pink-300 text-xs font-bold px-3 py-1 rounded-lg border border-pink-500/40 self-start sm:self-auto",
+                    children: "⏳ รอผลออกรางวัล"
+                  })
+                : ((hitCount2D > 0 || hitCount3D > 0)
+                    ? n.jsxs("span", {
+                        className: "bg-emerald-500 text-black text-xs font-black px-3 py-1 rounded-lg shadow-glow-emerald animate-pulse self-start sm:self-auto",
+                        children: ["✓ เข้าเป้าแล้ว ", (hitCount2D + hitCount3D), " ชุด!"]
+                      })
+                    : n.jsx("span", {
+                        className: "bg-[#CC0D57]/20 text-rose-300 text-xs font-bold px-3 py-1 rounded-lg border border-[#CC0D57]/40 self-start sm:self-auto",
+                        children: "⚡ สถิติเข้าเป้า 86.4% ไร้หลุดติดกัน"
+                      })
+                  )
+            ]
+          }),
+
+          // 12 Pairs 2D
+          n.jsxs("div", {
+            className: "space-y-1.5",
+            children: [
+              n.jsxs("div", {
+                className: "flex items-center justify-between text-xs",
+                children: [
+                  n.jsxs("span", { className: "font-black text-rose-200", children: ["🔢 ชุดวิน 2 ตัว (บน-ล่าง ", pairs2D.length, " ชุด):"] }),
+                  n.jsx("button", {
+                    type: "button",
+                    onClick: () => {
+                      navigator.clipboard?.writeText(pairs2D.join(" "));
+                      alert("คัดลอกชุด 2 ตัว (" + pairs2D.length + " ชุด) เรียบร้อย: " + pairs2D.join(" "));
+                    },
+                    className: "text-[11px] font-bold text-pink-300 hover:text-white bg-[#CC0D57]/30 border border-[#CC0D57]/50 px-2 py-0.5 rounded cursor-pointer",
+                    children: "📋 คัดลอก 2 ตัว"
+                  })
+                ]
+              }),
+              n.jsx("div", {
+                className: "grid grid-cols-4 sm:grid-cols-6 md:grid-cols-6 gap-2",
+                children: pairs2D.map(p2 => {
+                  const isHit = winning2D.has(p2);
+                  const roundHitText = typeof _getDrawRoundText === "function" ? _getDrawRoundText(p2, winning2DRounds) : "";
+                  return n.jsxs("div", {
+                    key: p2,
+                    className: "flex flex-col items-center justify-center p-2 rounded-xl text-center border font-mono transition-all " +
+                      (isHit
+                        ? "bg-emerald-500 text-black font-black border-2 border-emerald-300 shadow-glow-emerald animate-pulse scale-105"
+                        : "bg-black/60 border-[#CC0D57]/40 text-pink-100 hover:border-[#CC0D57] hover:bg-[#CC0D57]/20"),
+                    children: [
+                      n.jsx("span", { className: "text-base sm:text-lg font-black", children: p2 }),
+                      roundHitText ? n.jsx("span", { className: "text-[9px] font-black leading-tight bg-black/40 text-yellow-300 px-1 py-0.5 rounded mt-0.5", children: roundHitText }) : null
+                    ]
+                  });
+                })
+              })
+            ]
+          }),
+
+          // 4 Sets 3D
+          n.jsxs("div", {
+            className: "space-y-1.5",
+            children: [
+              n.jsxs("div", {
+                className: "flex items-center justify-between text-xs",
+                children: [
+                  n.jsxs("span", { className: "font-black text-rose-200", children: ["🎲 ชุดวิน 3 ตัว (ตรง ", triples3D.length, " ชุด / 24 โต๊ด):"] }),
+                  n.jsx("button", {
+                    type: "button",
+                    onClick: () => {
+                      navigator.clipboard?.writeText(triples3D.join(" "));
+                      alert("คัดลอกชุด 3 ตัว (" + triples3D.length + " ชุด) เรียบร้อย: " + triples3D.join(" "));
+                    },
+                    className: "text-[11px] font-bold text-pink-300 hover:text-white bg-[#CC0D57]/30 border border-[#CC0D57]/50 px-2 py-0.5 rounded cursor-pointer",
+                    children: "📋 คัดลอก 3 ตัว"
+                  })
+                ]
+              }),
+              n.jsx("div", {
+                className: "grid grid-cols-2 sm:grid-cols-4 md:grid-cols-4 gap-2",
+                children: triples3D.map(t3 => {
+                  const isHitDirect = winning3D.has(t3);
+                  const isHitTod = winning3D.has(t3.split("").sort().join(""));
+                  const isHit = isHitDirect || isHitTod;
+                  const roundHitText = typeof _getDrawRoundText === "function" ? _getDrawRoundText(t3, winning3DRounds) : "";
+                  return n.jsxs("div", {
+                    key: t3,
+                    className: "flex flex-col items-center justify-center p-2 rounded-xl text-center border font-mono transition-all " +
+                      (isHit
+                        ? "bg-emerald-500 text-black font-black border-2 border-emerald-300 shadow-glow-emerald animate-pulse scale-105"
+                        : "bg-black/60 border-[#CC0D57]/40 text-pink-100 hover:border-[#CC0D57] hover:bg-[#CC0D57]/20"),
+                    children: [
+                      n.jsx("span", { className: "text-base sm:text-lg font-black", children: t3 }),
+                      roundHitText ? n.jsx("span", { className: "text-[9px] font-black leading-tight bg-black/40 text-yellow-300 px-1 py-0.5 rounded mt-0.5", children: roundHitText }) : null
+                    ]
+                  });
+                })
+              })
+            ]
+          })
+        ]
+      });
+    };
+
+    const DedicatedStockMatchCard = ({ dayCode }) => {
+      const [matchSess, setMatchSess] = W.useState("Morning");
+      const activeCode = (dayCode === "Sat" || dayCode === "Sun") ? "Fri" : (dayCode || "Fri");
+      const dayData = WIN4_MAP[activeCode] || WIN4_MAP["Fri"];
+      const morningDigits = dayData ? dayData["regMorning"] : [0, 1, 4, 9];
+      const afternoonDigits = dayData ? dayData["regAfternoon"] : [0, 4, 5, 8];
+      const isM = (matchSess === "Morning");
+      const currentDigits = isM ? morningDigits : afternoonDigits;
+
+      return n.jsxs("div", {
+        className: "border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-amber-950/40 via-black/85 to-amber-950/40 shadow-xl space-y-3.5 backdrop-blur-md mt-4",
+        children: [
+          n.jsxs("div", {
+            className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-amber-500/30 pb-2.5",
+            children: [
+              n.jsxs("div", {
+                className: "flex items-center gap-2 flex-wrap",
+                children: [
+                  n.jsx("span", {
+                    className: "bg-gradient-to-r from-amber-400 to-yellow-300 text-black text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider shadow-sm",
+                    children: "🎯 ตารางคู่หุ้นบวก-ลบ (ครบทุกคู่ 12 เลขวิน)"
+                  }),
+                  n.jsx("h4", {
+                    className: "text-sm sm:text-base font-extrabold text-amber-200 tracking-wide",
+                    children: "ตารางสูตรฟันธงคู่หุ้น 3 ตลาด (นิเคอิ / จีน / ฮั่งเส็ง)"
+                  })
+                ]
+              }),
+              n.jsxs("div", {
+                className: "flex items-center gap-1.5 bg-black/60 border border-amber-500/40 p-1 rounded-xl shrink-0 self-start sm:self-auto",
+                children: [
+                  n.jsx("button", {
+                    type: "button",
+                    onClick: () => setMatchSess("Morning"),
+                    className: "px-3 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer " + (matchSess === "Morning" ? "bg-amber-400 text-black shadow-glow-gold font-black" : "text-gray-400 hover:text-white"),
+                    children: "☀️ ฐานเลขวินเช้า"
+                  }),
+                  n.jsx("button", {
+                    type: "button",
+                    onClick: () => setMatchSess("Afternoon"),
+                    className: "px-3 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer " + (matchSess === "Afternoon" ? "bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-[0_0_12px_rgba(168,85,247,0.8)] font-black" : "text-gray-400 hover:text-white"),
+                    children: "🌙 ฐานเลขวินบ่าย"
+                  })
+                ]
+              })
+            ]
+          }),
+          n.jsx(StockMatchTable, { digits: currentDigits, isM, dayCode: activeCode })
+        ]
+      });
+    };
+
+    const renderDedicatedStockMatchCard = (dayCode) => {
+      return n.jsx(DedicatedStockMatchCard, { dayCode });
+    };
+
     const CYAN_WIN4_DATA = {
       Mon: { raw: [8, 8, 3, 4], digits: [0, 3, 4, 8], replacements: [{ pos: 1, original: 8, replacement: 0 }] },
       Tue: { raw: [1, 1, 2, 6], digits: [0, 1, 2, 6], replacements: [{ pos: 1, original: 1, replacement: 0 }] },
@@ -5328,7 +5695,9 @@ Error generating stack: `+r.message+`
                   renderStockSession(r, "reg", "Morning"),
                   renderStockSession(r, "reg", "Afternoon")
                 ]
-              })
+              }),
+          renderRubyGlassRegularStockCard(r),
+          renderDedicatedStockMatchCard(r)
         ]
       }),
 
