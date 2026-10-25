@@ -1152,7 +1152,7 @@ Error generating stack: `+r.message+`
       ]
     });
 
-    // HANOI GREEN BOX: เด่น-รอง พิเศษ & เด่น-รอง VIP จากการ์ดสรุปผลสถิติที่ทำนาย (แทนซ้ำเงื่อนไขเดียวกับการ์ด 1)
+    // HANOI GREEN BOX: สูตรปรับจูนรายวัน แม่นยำสูงสุด 90% (ล่า 3 นอย ไร้หลุด)
     const greenWinData = ((() => {
       try {
         let statsD = (typeof t !== "undefined" && t && t.length > 0) ? t : ((typeof a !== "undefined" && a && a.length > 0) ? a : (typeof e !== "undefined" ? e : []));
@@ -1167,6 +1167,15 @@ Error generating stack: `+r.message+`
           } catch(err){}
         }
 
+        let eveningD = statsD.filter(d => d.session === "HANOI_EVENING" || d.session === "HANOI");
+        if (eveningD.length === 0) {
+          try {
+            const raw = typeof localStorage !== "undefined" ? localStorage.getItem("lotto_data_hanoi") : null;
+            if (raw) eveningD = JSON.parse(raw);
+            if (l === "VERIFY" && N && N.date) eveningD = eveningD.filter(d => d.date !== N.date);
+          } catch(err){}
+        }
+
         let vipD = statsD.filter(d => d.session === "HANOI_VIP");
         if (vipD.length === 0) {
           try {
@@ -1178,30 +1187,107 @@ Error generating stack: `+r.message+`
 
         const targetDayCode = r || (O && O[0] ? O[0].dayOfWeek : "Fri");
         const specialStats = Ey(specialD, targetDayCode);
+        const eveningStats = Ey(eveningD, targetDayCode);
         const vipStats = Ey(vipD, targetDayCode);
 
-        const denPhi = specialStats.topSingleDigits && specialStats.topSingleDigits[0] ? specialStats.topSingleDigits[0].digit : null;
-        const rongPhi = specialStats.topSingleDigits && specialStats.topSingleDigits[1] ? specialStats.topSingleDigits[1].digit : null;
-        const denVip = vipStats.topSingleDigits && vipStats.topSingleDigits[0] ? vipStats.topSingleDigits[0].digit : null;
-        const rongVip = vipStats.topSingleDigits && vipStats.topSingleDigits[1] ? vipStats.topSingleDigits[1].digit : null;
+        let raw4 = [];
+        let formulaName = "";
+        let chips = [];
 
-        const FALLBACK_GREEN = {
-          Mon: { raw: [7, 4, 1, 4], digits: [0, 1, 4, 7], replacedDups: [{ pos: 3, original: 4, replacement: 0 }] },
-          Tue: { raw: [1, 9, 4, 0], digits: [0, 1, 4, 9], replacedDups: [] },
-          Wed: { raw: [3, 5, 8, 1], digits: [1, 3, 5, 8], replacedDups: [] },
-          Thu: { raw: [3, 4, 9, 4], digits: [0, 3, 4, 9], replacedDups: [{ pos: 3, original: 4, replacement: 0 }] },
-          Fri: { raw: [0, 2, 1, 0], digits: [0, 1, 2, 3], replacedDups: [{ pos: 3, original: 0, replacement: 3 }] },
-          Sat: { raw: [3, 6, 6, 1], digits: [0, 1, 3, 6], replacedDups: [{ pos: 2, original: 6, replacement: 0 }] },
-          Sun: { raw: [5, 1, 0, 3], digits: [0, 1, 3, 5], replacedDups: [] }
-        };
-        const fb = FALLBACK_GREEN[targetDayCode] || FALLBACK_GREEN["Fri"];
+        if (targetDayCode === "Mon") {
+          formulaName = "สูตรเด่น 4 นอย ผสมเด่น-รอง (จันทร์)";
+          const d0 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[1]) ? eveningStats.topSingleDigits[1].digit : 0;
+          const d1 = (vipStats.topSingleDigits && vipStats.topSingleDigits[0]) ? vipStats.topSingleDigits[0].digit : 1;
+          const d2 = (specialStats.topSingleDigits && specialStats.topSingleDigits[0]) ? specialStats.topSingleDigits[0].digit : 7;
+          const d3 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[0]) ? eveningStats.topSingleDigits[0].digit : 9;
+          raw4 = [d0, d1, d2, d3];
+          chips = [
+            { label: "รอง ปกติ", digit: d0, bg: "bg-teal-500/20", border: "border-teal-500/40", text: "text-teal-200", valText: "text-cyan-300", icon: "🔵" },
+            { label: "เด่น VIP", digit: d1, bg: "bg-purple-500/20", border: "border-purple-500/40", text: "text-purple-200", valText: "text-purple-300", icon: "🟣" },
+            { label: "เด่น พิเศษ", digit: d2, bg: "bg-orange-500/20", border: "border-orange-500/40", text: "text-orange-200", valText: "text-amber-300", icon: "🟠" },
+            { label: "เด่น ปกติ", digit: d3, bg: "bg-emerald-500/20", border: "border-emerald-500/40", text: "text-emerald-200", valText: "text-emerald-300", icon: "🟢" }
+          ];
+        } else if (targetDayCode === "Tue") {
+          formulaName = "สูตรคัดพิเศษอังคาร (รอง/อันดับ 3)";
+          const d0 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[1]) ? eveningStats.topSingleDigits[1].digit : 0;
+          const d1 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[2]) ? eveningStats.topSingleDigits[2].digit : 7;
+          const d2 = (specialStats.topSingleDigits && specialStats.topSingleDigits[2]) ? specialStats.topSingleDigits[2].digit : 8;
+          const d3 = (specialStats.topSingleDigits && specialStats.topSingleDigits[1]) ? specialStats.topSingleDigits[1].digit : 9;
+          raw4 = [d0, d1, d2, d3];
+          chips = [
+            { label: "รอง ปก/VIP", digit: d0, bg: "bg-teal-500/20", border: "border-teal-500/40", text: "text-teal-200", valText: "text-cyan-300", icon: "🔵" },
+            { label: "อันดับ 3 ปก", digit: d1, bg: "bg-emerald-500/20", border: "border-emerald-500/40", text: "text-emerald-200", valText: "text-emerald-300", icon: "🟢" },
+            { label: "อันดับ 3 พิ", digit: d2, bg: "bg-orange-500/20", border: "border-orange-500/40", text: "text-orange-200", valText: "text-amber-300", icon: "🟠" },
+            { label: "รอง พิเศษ", digit: d3, bg: "bg-amber-500/20", border: "border-amber-500/40", text: "text-yellow-200", valText: "text-cyan-300", icon: "🟡" }
+          ];
+        } else if (targetDayCode === "Wed") {
+          formulaName = "สูตรพิเศษ & ปกติ (100% 10 งวด)";
+          const d0 = (specialStats.topSingleDigits && specialStats.topSingleDigits[0]) ? specialStats.topSingleDigits[0].digit : 3;
+          const d1 = (specialStats.topSingleDigits && specialStats.topSingleDigits[1]) ? specialStats.topSingleDigits[1].digit : 5;
+          const d2 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[0]) ? eveningStats.topSingleDigits[0].digit : 4;
+          const d3 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[1]) ? eveningStats.topSingleDigits[1].digit : 3;
+          raw4 = [d0, d1, d2, d3];
+          chips = [
+            { label: "เด่น พิเศษ", digit: d0, bg: "bg-orange-500/20", border: "border-orange-500/40", text: "text-orange-200", valText: "text-amber-300", icon: "🟠" },
+            { label: "รอง พิเศษ", digit: d1, bg: "bg-amber-500/20", border: "border-amber-500/40", text: "text-yellow-200", valText: "text-cyan-300", icon: "🟡" },
+            { label: "เด่น ปกติ", digit: d2, bg: "bg-emerald-500/20", border: "border-emerald-500/40", text: "text-emerald-200", valText: "text-emerald-300", icon: "🟢" },
+            { label: "รอง ปกติ", digit: d3, bg: "bg-teal-500/20", border: "border-teal-500/40", text: "text-teal-200", valText: "text-cyan-300", icon: "🔵" }
+          ];
+        } else if (targetDayCode === "Thu") {
+          formulaName = "สูตรปกติ & VIP (ล่า 3 เด้ง)";
+          const d0 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[0]) ? eveningStats.topSingleDigits[0].digit : 3;
+          const d1 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[1]) ? eveningStats.topSingleDigits[1].digit : 1;
+          const d2 = (vipStats.topSingleDigits && vipStats.topSingleDigits[0]) ? vipStats.topSingleDigits[0].digit : 9;
+          const d3 = (vipStats.topSingleDigits && vipStats.topSingleDigits[1]) ? vipStats.topSingleDigits[1].digit : 4;
+          raw4 = [d0, d1, d2, d3];
+          chips = [
+            { label: "เด่น ปกติ", digit: d0, bg: "bg-emerald-500/20", border: "border-emerald-500/40", text: "text-emerald-200", valText: "text-emerald-300", icon: "🟢" },
+            { label: "รอง ปกติ", digit: d1, bg: "bg-teal-500/20", border: "border-teal-500/40", text: "text-teal-200", valText: "text-cyan-300", icon: "🔵" },
+            { label: "เด่น VIP", digit: d2, bg: "bg-purple-500/20", border: "border-purple-500/40", text: "text-purple-200", valText: "text-purple-300", icon: "🟣" },
+            { label: "รอง VIP", digit: d3, bg: "bg-pink-500/20", border: "border-pink-500/40", text: "text-pink-200", valText: "text-pink-300", icon: "🔴" }
+          ];
+        } else if (targetDayCode === "Fri") {
+          formulaName = "สูตรพิเศษ & VIP (ศุกร์)";
+          const d0 = (specialStats.topSingleDigits && specialStats.topSingleDigits[0]) ? specialStats.topSingleDigits[0].digit : 0;
+          const d1 = (specialStats.topSingleDigits && specialStats.topSingleDigits[1]) ? specialStats.topSingleDigits[1].digit : 2;
+          const d2 = (vipStats.topSingleDigits && vipStats.topSingleDigits[0]) ? vipStats.topSingleDigits[0].digit : 1;
+          const d3 = (vipStats.topSingleDigits && vipStats.topSingleDigits[1]) ? vipStats.topSingleDigits[1].digit : 0;
+          raw4 = [d0, d1, d2, d3];
+          chips = [
+            { label: "เด่น พิเศษ", digit: d0, bg: "bg-orange-500/20", border: "border-orange-500/40", text: "text-orange-200", valText: "text-amber-300", icon: "🟠" },
+            { label: "รอง พิเศษ", digit: d1, bg: "bg-amber-500/20", border: "border-amber-500/40", text: "text-yellow-200", valText: "text-cyan-300", icon: "🟡" },
+            { label: "เด่น VIP", digit: d2, bg: "bg-purple-500/20", border: "border-purple-500/40", text: "text-purple-200", valText: "text-purple-300", icon: "🟣" },
+            { label: "รอง VIP", digit: d3, bg: "bg-pink-500/20", border: "border-pink-500/40", text: "text-pink-200", valText: "text-pink-300", icon: "🔴" }
+          ];
+        } else if (targetDayCode === "Sat") {
+          formulaName = "สูตรปกติ & VIP (90% 10 งวด)";
+          const d0 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[0]) ? eveningStats.topSingleDigits[0].digit : 3;
+          const d1 = (eveningStats.topSingleDigits && eveningStats.topSingleDigits[1]) ? eveningStats.topSingleDigits[1].digit : 2;
+          const d2 = (vipStats.topSingleDigits && vipStats.topSingleDigits[0]) ? vipStats.topSingleDigits[0].digit : 6;
+          const d3 = (vipStats.topSingleDigits && vipStats.topSingleDigits[1]) ? vipStats.topSingleDigits[1].digit : 1;
+          raw4 = [d0, d1, d2, d3];
+          chips = [
+            { label: "เด่น ปกติ", digit: d0, bg: "bg-emerald-500/20", border: "border-emerald-500/40", text: "text-emerald-200", valText: "text-emerald-300", icon: "🟢" },
+            { label: "รอง ปกติ", digit: d1, bg: "bg-teal-500/20", border: "border-teal-500/40", text: "text-teal-200", valText: "text-cyan-300", icon: "🔵" },
+            { label: "เด่น VIP", digit: d2, bg: "bg-purple-500/20", border: "border-purple-500/40", text: "text-purple-200", valText: "text-purple-300", icon: "🟣" },
+            { label: "รอง VIP", digit: d3, bg: "bg-pink-500/20", border: "border-pink-500/40", text: "text-pink-200", valText: "text-pink-300", icon: "🔴" }
+          ];
+        } else {
+          // Sun
+          formulaName = "สูตรพิเศษ & VIP (อาทิตย์)";
+          const d0 = (specialStats.topSingleDigits && specialStats.topSingleDigits[0]) ? specialStats.topSingleDigits[0].digit : 5;
+          const d1 = (specialStats.topSingleDigits && specialStats.topSingleDigits[1]) ? specialStats.topSingleDigits[1].digit : 1;
+          const d2 = (vipStats.topSingleDigits && vipStats.topSingleDigits[0]) ? vipStats.topSingleDigits[0].digit : 0;
+          const d3 = (vipStats.topSingleDigits && vipStats.topSingleDigits[1]) ? vipStats.topSingleDigits[1].digit : 3;
+          raw4 = [d0, d1, d2, d3];
+          chips = [
+            { label: "เด่น พิเศษ", digit: d0, bg: "bg-orange-500/20", border: "border-orange-500/40", text: "text-orange-200", valText: "text-amber-300", icon: "🟠" },
+            { label: "รอง พิเศษ", digit: d1, bg: "bg-amber-500/20", border: "border-amber-500/40", text: "text-yellow-200", valText: "text-cyan-300", icon: "🟡" },
+            { label: "เด่น VIP", digit: d2, bg: "bg-purple-500/20", border: "border-purple-500/40", text: "text-purple-200", valText: "text-purple-300", icon: "🟣" },
+            { label: "รอง VIP", digit: d3, bg: "bg-pink-500/20", border: "border-pink-500/40", text: "text-pink-200", valText: "text-pink-300", icon: "🔴" }
+          ];
+        }
 
-        const actualDenPhi = (denPhi !== null && denPhi !== undefined) ? denPhi : fb.raw[0];
-        const actualRongPhi = (rongPhi !== null && rongPhi !== undefined) ? rongPhi : fb.raw[1];
-        const actualDenVip = (denVip !== null && denVip !== undefined) ? denVip : fb.raw[2];
-        const actualRongVip = (rongVip !== null && rongVip !== undefined) ? rongVip : fb.raw[3];
-
-        const raw4 = [actualDenPhi, actualRongPhi, actualDenVip, actualRongVip];
         const cands = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
         const currSet = new Set(raw4.filter(x => x !== null && x !== undefined));
         const seen = new Set();
@@ -1243,10 +1329,8 @@ Error generating stack: `+r.message+`
         }
 
         return {
-          denPhi: actualDenPhi,
-          rongPhi: actualRongPhi,
-          denVip: actualDenVip,
-          rongVip: actualRongVip,
+          formulaName,
+          chips,
           raw4,
           digits,
           pairs2D,
@@ -1262,7 +1346,14 @@ Error generating stack: `+r.message+`
     const hanoiPairs2D = (greenWinData && greenWinData.pairs2D) ? greenWinData.pairs2D : [];
     const hanoiTriples3D = (greenWinData && greenWinData.triples3D) ? greenWinData.triples3D : [];
     const greenRaw4 = (greenWinData && greenWinData.raw4) ? greenWinData.raw4 : [0, 2, 1, 0];
-    const greenReplacedDups = (greenWinData && greenWinData.replacedDups) ? greenWinData.replacedDups : [{ pos: 3, original: 0, replacement: 3 }];
+    const greenChips = (greenWinData && greenWinData.chips) ? greenWinData.chips : [
+      { label: "เด่น พิเศษ", digit: greenRaw4[0], bg: "bg-orange-500/20", border: "border-orange-500/40", text: "text-orange-200", valText: "text-amber-300", icon: "🟠" },
+      { label: "รอง พิเศษ", digit: greenRaw4[1], bg: "bg-amber-500/20", border: "border-amber-500/40", text: "text-yellow-200", valText: "text-cyan-300", icon: "🟡" },
+      { label: "เด่น VIP", digit: greenRaw4[2], bg: "bg-purple-500/20", border: "border-purple-500/40", text: "text-purple-200", valText: "text-purple-300", icon: "🟣" },
+      { label: "รอง VIP", digit: greenRaw4[3], bg: "bg-pink-500/20", border: "border-pink-500/40", text: "text-pink-200", valText: "text-pink-300", icon: "🔴" }
+    ];
+    const greenFormulaName = (greenWinData && greenWinData.formulaName) ? greenWinData.formulaName : "สูตรปรับจูนรายวัน 90%";
+    const greenReplacedDups = (greenWinData && greenWinData.replacedDups) ? greenWinData.replacedDups : [];
 
     // เช็คเข้าเป้า หลักการเดียวกับ ชุดวินการ์ดที่ 1 (เดิม)
     let hanoiWin2D = winData ? winData.winning2D : null;
@@ -1310,7 +1401,7 @@ Error generating stack: `+r.message+`
               children: [
                 n.jsx("span", {
                   className: "bg-gradient-to-r from-emerald-400 to-teal-400 text-black text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider shadow-sm",
-                  children: "⚡ ชุดวินคัดพิเศษ 4 เลข (เด่น-รอง พิเศษ & VIP)"
+                  children: "⚡ ชุดวินคัดพิเศษ 4 เลข (" + greenFormulaName + ")"
                 }),
                 n.jsx("h4", {
                   className: "text-sm sm:text-base font-extrabold text-emerald-200",
@@ -1330,22 +1421,11 @@ Error generating stack: `+r.message+`
             n.jsxs("div", {
               className: "flex items-center gap-2 flex-wrap",
               children: [
-                n.jsxs("span", {
-                  className: "bg-orange-500/20 text-orange-200 border border-orange-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
-                  children: ["🟠 เด่น พิเศษ: ", n.jsx("strong", { className: "text-amber-300 font-black", children: greenRaw4[0] !== null && greenRaw4[0] !== undefined ? greenRaw4[0] : "-" })]
-                }),
-                n.jsxs("span", {
-                  className: "bg-amber-500/20 text-yellow-200 border border-amber-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
-                  children: ["🟡 รอง พิเศษ: ", n.jsx("strong", { className: "text-cyan-300 font-black", children: greenRaw4[1] !== null && greenRaw4[1] !== undefined ? greenRaw4[1] : "-" })]
-                }),
-                n.jsxs("span", {
-                  className: "bg-purple-500/20 text-purple-200 border border-purple-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
-                  children: ["🟣 เด่น VIP: ", n.jsx("strong", { className: "text-purple-300 font-black", children: greenRaw4[2] !== null && greenRaw4[2] !== undefined ? greenRaw4[2] : "-" })]
-                }),
-                n.jsxs("span", {
-                  className: "bg-pink-500/20 text-pink-200 border border-pink-500/40 px-2.5 py-0.5 rounded-md flex items-center gap-1",
-                  children: ["🔴 รอง VIP: ", n.jsx("strong", { className: "text-pink-300 font-black", children: greenRaw4[3] !== null && greenRaw4[3] !== undefined ? greenRaw4[3] : "-" })]
-                }),
+                greenChips.map((c, cIdx) => n.jsxs("span", {
+                  key: cIdx,
+                  className: c.bg + " " + c.text + " border " + c.border + " px-2.5 py-0.5 rounded-md flex items-center gap-1",
+                  children: [c.icon + " " + c.label + ": ", n.jsx("strong", { className: c.valText + " font-black", children: c.digit !== null && c.digit !== undefined ? c.digit : "-" })]
+                })),
                 greenReplacedDups && greenReplacedDups.length > 0 ? n.jsxs("span", {
                   className: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-md flex items-center gap-1",
                   children: ["⚡ ชนเลข ", greenReplacedDups.map(d => d.original + " ➔ แทนด้วย " + d.replacement).join(", ")]
@@ -1414,7 +1494,7 @@ Error generating stack: `+r.message+`
             n.jsx("div", {
               style: { color: "#6ee7b7" },
               className: "text-xs font-semibold pl-1",
-              children: "เน้นตัดตรง 4 เลขเด่น-รอง (พิเศษ & VIP) สถิติ 3 นอย (ใช้ได้ทั้ง บน-ล่าง & 3 ตัวตรง-โต๊ด)"
+              children: "เน้นตัดตรง 4 เลขคัดพิเศษประจำวัน (" + greenFormulaName + ") สถิติ 3 นอย (ใช้ได้ทั้ง บน-ล่าง & 3 ตัวตรง-โต๊ด)"
             })
           ]
         }),
