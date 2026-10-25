@@ -3819,7 +3819,7 @@ Error generating stack: `+r.message+`
     });
   };
 
-  const StockMatchTable = ({ digits, isM, dayCode }) => {
+  const StockMatchTable = ({ digits, isM, dayCode, matchSess, setMatchSess, morningDigits, afternoonDigits, rubyDigits }) => {
     const stockItems = getLatestAfternoonStocks(dayCode);
     const winDigits = (digits || []).map(String);
     const dSet = new Set(winDigits);
@@ -3829,23 +3829,32 @@ Error generating stack: `+r.message+`
     const [customInput, setCustomInput] = W.useState("");
     const [customNumbers, setCustomNumbers] = W.useState([]);
 
-    // Theme styling based on session (Morning = Amber/Gold, Afternoon = Purple/Fuchsia)
-    const spineBorder = isM ? "border-amber-500/50" : "border-purple-500/60";
-    const centerBorder = isM ? "border-amber-400/80" : "border-purple-400/80";
-    const centerCellBg = isM ? "bg-gradient-to-r from-amber-950/60 via-amber-900/80 to-amber-950/60" : "bg-gradient-to-r from-purple-950/70 via-purple-900/80 to-purple-950/70";
-    const centerNumBadge = isM
-      ? "bg-gradient-to-tr from-amber-400 to-yellow-300 text-black font-extrabold text-xs shadow-sm"
-      : "bg-gradient-to-tr from-purple-600 via-fuchsia-500 to-indigo-500 text-white font-black text-xs shadow-[0_2px_8px_rgba(168,85,247,0.6)] border border-purple-300/50";
-    const centerHeaderTopColor = isM ? "text-amber-300" : "text-purple-300";
-    const centerHeaderBlBadge = isM
-      ? "bg-amber-400 text-black"
-      : "bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white font-black";
-    const tableTitleBadge = isM
-      ? "bg-gradient-to-r from-amber-500 to-yellow-400 text-black shadow-sm"
-      : "bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 text-white shadow-sm";
-    const activeBtnClass = isM
-      ? "bg-amber-500 text-black shadow-glow-gold"
-      : "bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white border border-purple-400 shadow-[0_0_12px_rgba(168,85,247,0.6)]";
+    // Theme styling based on session (Morning = Amber/Gold, Afternoon = Purple/Fuchsia, Ruby = Ruby/Pink)
+    const isRuby = (matchSess === "Ruby");
+    const spineBorder = isRuby ? "border-pink-500/50" : (isM ? "border-amber-500/50" : "border-purple-500/60");
+    const centerBorder = isRuby ? "border-pink-400/80" : (isM ? "border-amber-400/80" : "border-purple-400/80");
+    const centerCellBg = isRuby ? "bg-gradient-to-r from-[#4a0520]/70 via-[#2a0412]/80 to-[#4a0520]/70" : (isM ? "bg-gradient-to-r from-amber-950/60 via-amber-900/80 to-amber-950/60" : "bg-gradient-to-r from-purple-950/70 via-purple-900/80 to-purple-950/70");
+    const centerNumBadge = isRuby
+      ? "bg-gradient-to-tr from-[#CC0D57] via-rose-500 to-pink-400 text-white font-black text-xs shadow-[0_2px_8px_rgba(204,13,87,0.7)] border border-pink-200/50"
+      : (isM
+        ? "bg-gradient-to-tr from-amber-400 to-yellow-300 text-black font-extrabold text-xs shadow-sm"
+        : "bg-gradient-to-tr from-purple-600 via-fuchsia-500 to-indigo-500 text-white font-black text-xs shadow-[0_2px_8px_rgba(168,85,247,0.6)] border border-purple-300/50");
+    const centerHeaderTopColor = isRuby ? "text-pink-300" : (isM ? "text-amber-300" : "text-purple-300");
+    const centerHeaderBlBadge = isRuby
+      ? "bg-gradient-to-r from-[#CC0D57] to-pink-500 text-white font-black"
+      : (isM
+        ? "bg-amber-400 text-black"
+        : "bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white font-black");
+    const tableTitleBadge = isRuby
+      ? "bg-gradient-to-r from-[#CC0D57] to-rose-500 text-white shadow-sm"
+      : (isM
+        ? "bg-gradient-to-r from-amber-500 to-yellow-400 text-black shadow-sm"
+        : "bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 text-white shadow-sm");
+    const activeBtnClass = isRuby
+      ? "bg-gradient-to-r from-[#CC0D57] to-rose-500 text-white border border-pink-400 shadow-[0_0_12px_rgba(204,13,87,0.6)]"
+      : (isM
+        ? "bg-amber-500 text-black shadow-glow-gold"
+        : "bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white border border-purple-400 shadow-[0_0_12px_rgba(168,85,247,0.6)]");
     const inactiveBtnClass = "text-gray-400 hover:text-white";
 
     // 12 Numbers generated from 4 win digits (order matches Excel: pairs and reverses)
@@ -3910,7 +3919,7 @@ Error generating stack: `+r.message+`
       // filterType: 'all', 'plus', 'minus', or 'custom'
       let out = "";
       const modeLabel = isBotMode ? "วินล่าง - บนตรง" : "วินบน - ล่างตรง";
-      const sessLabel = isM ? "☀️ รอบเช้า" : "🌙 รอบบ่าย";
+      const sessLabel = isRuby ? "💎 วินคัดพิเศษ (Ruby Glass)" : (isM ? "☀️ รอบเช้า" : "🌙 รอบบ่าย");
       out += "📊 ตารางคู่หุ้นบวก-ลบ " + sessLabel + " [" + modeLabel + "] (ครบ 12 เลขวิน / ฐานผลบ่ายย้อนหลังล่าสุด)\n";
       out += "========================================\n";
 
@@ -4170,7 +4179,7 @@ Error generating stack: `+r.message+`
           ]
         }),
 
-        // 3. Action Buttons with Selective Copy
+                // 3. Action Buttons with Selective Copy & 4-Digit Win Buttons
         n.jsxs("div", {
           className: "flex items-center justify-between flex-wrap gap-2 pt-1 border-t border-gray-800/80",
           children: [
@@ -4185,11 +4194,11 @@ Error generating stack: `+r.message+`
                     if (navigator.clipboard) {
                       navigator.clipboard.writeText(text);
                       const old = btn.innerText;
-                      btn.innerText = "✓ คัดลอกฝั่งบวกแล้ว!";
+                      btn.innerText = "✓ คัดลอกแล้ว!";
                       setTimeout(() => { btn.innerText = old; }, 1500);
                     }
                   },
-                  className: "text-[10px] bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-500/50 font-bold px-2 py-1 rounded transition-all active:scale-95 shadow-sm cursor-pointer",
+                  className: "text-[11px] bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/50 text-emerald-300 font-extrabold px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1 shadow-sm active:scale-95",
                   children: "📋 คัดลอกฝั่งคู่บวก (+) ทั้งหมด"
                 }),
                 n.jsx("button", {
@@ -4200,28 +4209,74 @@ Error generating stack: `+r.message+`
                     if (navigator.clipboard) {
                       navigator.clipboard.writeText(text);
                       const old = btn.innerText;
-                      btn.innerText = "✓ คัดลอกฝั่งลบแล้ว!";
+                      btn.innerText = "✓ คัดลอกแล้ว!";
                       setTimeout(() => { btn.innerText = old; }, 1500);
                     }
                   },
-                  className: "text-[10px] bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-500/50 font-bold px-2 py-1 rounded transition-all active:scale-95 shadow-sm cursor-pointer",
+                  className: "text-[11px] bg-rose-950/80 hover:bg-rose-900 border border-rose-500/50 text-rose-300 font-extrabold px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1 shadow-sm active:scale-95",
                   children: "📋 คัดลอกฝั่งคู่ลบ (-) ทั้งหมด"
-                }),
-                customNumbers.length > 0 ? n.jsx("button", {
+                })
+              ]
+            }),
+
+            // 4-Digit Win Buttons (3 Buttons matching user's Image 2 orange boxes)
+            n.jsxs("div", {
+              className: "flex items-center gap-1.5 bg-black/70 p-1 rounded-xl border border-gray-700/80 shadow-inner flex-wrap",
+              children: [
+                n.jsxs("button", {
                   type: "button",
-                  onClick: (e) => {
-                    const btn = e.currentTarget;
-                    const text = formatCopy("custom");
-                    if (navigator.clipboard) {
-                      navigator.clipboard.writeText(text);
-                      const old = btn.innerText;
-                      btn.innerText = "✓ คัดลอกเลขที่ป้อนแล้ว!";
-                      setTimeout(() => { btn.innerText = old; }, 1500);
-                    }
-                  },
-                  className: "text-[10px] bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-500/50 font-bold px-2.5 py-1 rounded transition-all active:scale-95 shadow-sm cursor-pointer",
-                  children: "📋 คัดลอกเฉพาะเลขที่ป้อน (" + customNumbers.length + " ชุด)"
-                }) : null
+                  onClick: () => typeof setMatchSess === "function" && setMatchSess("Morning"),
+                  className: "px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center gap-1 " +
+                    (matchSess === "Morning"
+                      ? "bg-amber-400 text-black shadow-glow-gold scale-105 ring-1 ring-yellow-200"
+                      : "bg-black/50 text-gray-400 hover:text-white border border-gray-800"),
+                  children: [
+                    "☀️ วินเช้า ",
+                    n.jsx("span", {
+                      className: "font-mono font-extrabold text-[11px] px-1 rounded " +
+                        (matchSess === "Morning" ? "text-amber-950 bg-amber-300/80" : "text-amber-300"),
+                      children: (morningDigits || []).join("")
+                    })
+                  ]
+                }),
+                n.jsxs("button", {
+                  type: "button",
+                  onClick: () => typeof setMatchSess === "function" && setMatchSess("Afternoon"),
+                  className: "px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center gap-1 " +
+                    (matchSess === "Afternoon"
+                      ? "bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-[0_0_12px_rgba(168,85,247,0.8)] scale-105 ring-1 ring-purple-300"
+                      : "bg-black/50 text-gray-400 hover:text-white border border-gray-800"),
+                  children: [
+                    "🌙 วินบ่าย ",
+                    n.jsx("span", {
+                      className: "font-mono font-extrabold text-[11px] px-1 rounded " +
+                        (matchSess === "Afternoon" ? "text-purple-100 bg-purple-900/80" : "text-purple-300"),
+                      children: (afternoonDigits || []).join("")
+                    })
+                  ]
+                }),
+                n.jsxs("button", {
+                  type: "button",
+                  onClick: () => typeof setMatchSess === "function" && setMatchSess("Ruby"),
+                  style: matchSess === "Ruby" ? {
+                    background: "linear-gradient(135deg, #CC0D57 0%, #99003d 100%)",
+                    color: "#ffffff",
+                    boxShadow: "0 0 14px rgba(204, 13, 87, 0.9)",
+                    borderColor: "#fbcfe8"
+                  } : {},
+                  className: "px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center gap-1 " +
+                    (matchSess === "Ruby"
+                      ? "scale-105 border ring-1 ring-pink-300"
+                      : "bg-black/50 text-gray-400 hover:text-white border border-gray-800"),
+                  children: [
+                    "💎 วินคัดพิเศษ ",
+                    n.jsx("span", {
+                      style: matchSess === "Ruby" ? { color: "#ffffff", background: "rgba(0,0,0,0.3)" } : { color: "#fda4af" },
+                      className: "font-mono font-extrabold text-[11px] px-1 rounded",
+                      children: (rubyDigits || []).join("")
+                    })
+                  ]
+                })
               ]
             }),
 
@@ -4233,11 +4288,11 @@ Error generating stack: `+r.message+`
                 if (navigator.clipboard) {
                   navigator.clipboard.writeText(text);
                   const old = btn.innerText;
-                  btn.innerText = "✓ คัดลอกหมดแล้ว!";
+                  btn.innerText = "✓ คัดลอกแล้ว!";
                   setTimeout(() => { btn.innerText = old; }, 1500);
                 }
               },
-              className: "text-[10px] bg-gray-800 hover:bg-gray-700 text-white border border-gray-600 font-bold px-2.5 py-1 rounded transition-all active:scale-95 shadow-sm cursor-pointer",
+              className: "text-[11px] bg-slate-800 hover:bg-slate-700 border border-gray-600 text-gray-200 font-extrabold px-3 py-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1 shadow-sm active:scale-95",
               children: "📋 คัดลอกตารางนี้ทั้งหมด"
             })
           ]
@@ -4856,7 +4911,7 @@ Error generating stack: `+r.message+`
 
           // Header with Day Selector Toolbar (Exact same layout as Cyan card)
           n.jsxs("div", {
-            className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#CC0D57]/30 pb-2.5",
+            style: { borderBottom: "1.5px solid rgba(204, 13, 87, 0.45)" }, className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5",
             children: [
               n.jsxs("div", {
                 className: "flex items-center gap-2 flex-wrap",
@@ -5092,7 +5147,7 @@ Error generating stack: `+r.message+`
 
           // 3D Section (Triples - Exact same layout as Cyan card)
           n.jsxs("div", {
-            className: "space-y-1.5 pt-1 border-t border-[#CC0D57]/20",
+            style: { borderTop: "1.5px solid rgba(204, 13, 87, 0.55)" }, className: "space-y-1.5 pt-2 mt-2",
             children: [
               n.jsxs("div", {
                 className: "flex items-center justify-between gap-2 flex-wrap",
@@ -5162,13 +5217,23 @@ Error generating stack: `+r.message+`
       const [matchSess, setMatchSess] = W.useState("Morning");
       const activeCode = (dayCode === "Sat" || dayCode === "Sun") ? "Fri" : (dayCode || "Fri");
       const dayData = WIN4_MAP[activeCode] || WIN4_MAP["Fri"];
-      const morningDigits = dayData ? dayData["regMorning"] : [0, 1, 4, 9];
-      const afternoonDigits = dayData ? dayData["regAfternoon"] : [0, 4, 5, 8];
+      const morningDigits = dayData ? dayData["regMorning"] : [0, 1, 4, 8];
+      const afternoonDigits = dayData ? dayData["regAfternoon"] : [0, 2, 5, 7];
+      const rubyData = RUBY_WIN4_DATA[activeCode] || RUBY_WIN4_DATA["Fri"];
+      const rubyDigits = rubyData ? rubyData.digits : [0, 1, 2, 4];
+
+      let currentDigits = morningDigits;
+      if (matchSess === "Morning") {
+        currentDigits = morningDigits;
+      } else if (matchSess === "Afternoon") {
+        currentDigits = afternoonDigits;
+      } else if (matchSess === "Ruby") {
+        currentDigits = rubyDigits;
+      }
       const isM = (matchSess === "Morning");
-      const currentDigits = isM ? morningDigits : afternoonDigits;
 
       return n.jsxs("div", {
-        className: "border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-amber-950/40 via-black/85 to-amber-950/40 shadow-xl space-y-3.5 backdrop-blur-md mt-4",
+        className: "border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-amber-950/40 via-black/85 to-amber-950/40 shadow-xl space-y-3.5 backdrop-blur-md",
         children: [
           n.jsxs("div", {
             className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-amber-500/30 pb-2.5",
@@ -5187,7 +5252,7 @@ Error generating stack: `+r.message+`
                 ]
               }),
               n.jsxs("div", {
-                className: "flex items-center gap-1.5 bg-black/60 border border-amber-500/40 p-1 rounded-xl shrink-0 self-start sm:self-auto",
+                className: "flex items-center gap-1.5 bg-black/60 border border-amber-500/40 p-1 rounded-xl shrink-0 self-start sm:self-auto flex-wrap",
                 children: [
                   n.jsx("button", {
                     type: "button",
@@ -5200,12 +5265,33 @@ Error generating stack: `+r.message+`
                     onClick: () => setMatchSess("Afternoon"),
                     className: "px-3 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer " + (matchSess === "Afternoon" ? "bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white shadow-[0_0_12px_rgba(168,85,247,0.8)] font-black" : "text-gray-400 hover:text-white"),
                     children: "🌙 ฐานเลขวินบ่าย"
+                  }),
+                  n.jsx("button", {
+                    type: "button",
+                    onClick: () => setMatchSess("Ruby"),
+                    style: matchSess === "Ruby" ? {
+                      background: "linear-gradient(135deg, #CC0D57 0%, #99003d 100%)",
+                      color: "#ffffff",
+                      boxShadow: "0 0 12px rgba(204, 13, 87, 0.8)",
+                      fontWeight: "900"
+                    } : {},
+                    className: "px-3 py-1 rounded-lg text-xs font-extrabold transition-all cursor-pointer " + (matchSess === "Ruby" ? "text-white" : "text-gray-400 hover:text-white"),
+                    children: "💎 ฐานวินคัดพิเศษ (Ruby)"
                   })
                 ]
               })
             ]
           }),
-          n.jsx(StockMatchTable, { digits: currentDigits, isM, dayCode: activeCode })
+          n.jsx(StockMatchTable, {
+            digits: currentDigits,
+            isM,
+            matchSess,
+            setMatchSess,
+            morningDigits,
+            afternoonDigits,
+            rubyDigits,
+            dayCode: activeCode
+          })
         ]
       });
     };
