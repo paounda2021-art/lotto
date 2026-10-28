@@ -58,6 +58,37 @@
     { code: 'Sun', label: 'วันอาทิตย์' },
   ];
 
+  // System 4-digit Win Card Maps
+  const WIN4_MAP_SYSTEM = {
+    Mon: { regMorning: [0, 1, 4, 8], regAfternoon: [0, 2, 5, 7], vipMorning: [0, 1, 2, 8], vipAfternoon: [1, 3, 4, 6] },
+    Tue: { regMorning: [2, 3, 5, 7], regAfternoon: [2, 5, 8, 9], vipMorning: [3, 4, 6, 7], vipAfternoon: [5, 6, 7, 9] },
+    Wed: { regMorning: [0, 1, 3, 4], regAfternoon: [0, 1, 7, 8], vipMorning: [0, 1, 3, 6], vipAfternoon: [2, 3, 4, 7] },
+    Thu: { regMorning: [0, 1, 4, 9], regAfternoon: [2, 5, 7, 9], vipMorning: [4, 5, 6, 8], vipAfternoon: [1, 2, 7, 8] },
+    Fri: { regMorning: [1, 6, 8, 9], regAfternoon: [1, 2, 4, 9], vipMorning: [1, 2, 5, 8], vipAfternoon: [0, 3, 6, 7] },
+    Sat: { regMorning: null, regAfternoon: null, vipMorning: [0, 1, 2, 6], vipAfternoon: [0, 1, 3, 7] },
+    Sun: { regMorning: null, regAfternoon: null, vipMorning: [1, 2, 7, 9], vipAfternoon: [0, 1, 3, 9] }
+  };
+
+  const RUBY_WIN4_SYSTEM = {
+    Mon: [0, 1, 2, 4],
+    Tue: [0, 2, 3, 5],
+    Wed: [0, 1, 2, 3],
+    Thu: [0, 4, 7, 9],
+    Fri: [0, 2, 6, 8],
+    Sat: [0, 2, 6, 8],
+    Sun: [0, 2, 6, 8]
+  };
+
+  const CYAN_WIN4_SYSTEM = {
+    Mon: [0, 3, 4, 8],
+    Tue: [0, 1, 2, 6],
+    Wed: [1, 2, 7, 9],
+    Thu: [0, 2, 4, 6],
+    Fri: [0, 1, 2, 4],
+    Sat: [0, 2, 3, 4],
+    Sun: [0, 3, 4, 5]
+  };
+
   function getStoredDraws(storageKey) {
     let localItems = [];
     try {
@@ -78,7 +109,6 @@
     if (localItems.length === 0) return kvItems;
     if (kvItems.length === 0) return localItems;
 
-    // Merge both sources by unique date + session/type so we have the absolute latest records
     const map = new Map();
     kvItems.forEach(it => {
       const id = it.id || (it.date + '_' + (it.session || it.lotteryType || ''));
@@ -217,6 +247,19 @@
     };
   }
 
+  function getWin4DigitsForLottery(lotteryCategory, dayCode, sessKey) {
+    const dCode = (dayCode === 'Sat' || dayCode === 'Sun') ? 'Fri' : (dayCode || 'Fri');
+    if (lotteryCategory === 'STOCK_VIP') {
+      const dKey = (sessKey && sessKey.includes('AFTERNOON')) ? 'vipAfternoon' : 'vipMorning';
+      return (WIN4_MAP_SYSTEM[dayCode] && WIN4_MAP_SYSTEM[dayCode][dKey]) ? WIN4_MAP_SYSTEM[dayCode][dKey] : (CYAN_WIN4_SYSTEM[dayCode] || [0, 1, 2, 6]);
+    }
+    if (lotteryCategory === 'NIKKEI') {
+      const dKey = (sessKey && sessKey.includes('AFTERNOON')) ? 'regAfternoon' : 'regMorning';
+      return (WIN4_MAP_SYSTEM[dCode] && WIN4_MAP_SYSTEM[dCode][dKey]) ? WIN4_MAP_SYSTEM[dCode][dKey] : (RUBY_WIN4_SYSTEM[dCode] || [0, 1, 2, 4]);
+    }
+    return null;
+  }
+
   function generateRows() {
     const allDraws = getDrawsForLottery(activeLottery);
     const filtered = filterDrawsByRange(allDraws);
@@ -232,9 +275,13 @@
     const rows = [];
     let rowNum = 1;
 
-    // Check if user is looking at CURRENT card prediction
+    const activeType = localStorage.getItem('lotto_active_lottery_type') || 'NIKKEI';
     const currentCardStat = (activeLottery === 'CURRENT' && window.__CURRENT_STAT_H__) ? window.__CURRENT_STAT_H__ : null;
     const currentActiveDay = window.__CURRENT_ACTIVE_DAY__ || localStorage.getItem('lotto_selected_day') || 'ALL';
+
+    // Pre-fetch sub-datasets for Hanoi 4-digit card formula if active
+    const hanoiVipAll = getStoredDraws('lotto_data_hanoi_vip');
+    const hanoiSpecialAll = getStoredDraws('lotto_data_hanoi_special');
 
     for (const dt of dates) {
       const dayDraws = dateMap.get(dt);
@@ -251,7 +298,7 @@
       let d1Percent = 0;
       let top6Pairs = [];
 
-      // If viewing current card and dates match the active date/day, use card stats directly
+      // เด่นหลัก และ เด่นรอง
       if (currentCardStat && currentCardStat.topSingleDigits && currentCardStat.topSingleDigits.length >= 2 && (currentActiveDay === 'ALL' || currentActiveDay === dayOfWeek)) {
         d0 = currentCardStat.topSingleDigits[0].digit;
         d0Count = currentCardStat.topSingleDigits[0].count || 0;
@@ -263,7 +310,6 @@
 
         top6Pairs = (currentCardStat.top2DPairs || []).slice(0, 6).map(p => p.pair);
       } else {
-        // Dynamic historical calculation matching the card algorithm Ey(pastDraws, dayOfWeek)
         const past = allDraws.filter(d => (d.date || '') < dt);
         const subset = past.length > 5 ? past : allDraws;
         const analysis = analyzeDigitsForSubset(subset, dayOfWeek);
@@ -279,8 +325,86 @@
         }
         top6Pairs = (analysis.topPairs || []).map(p => p.pair);
       }
-
       const top6Str = top6Pairs.join(', ');
+
+      // ชุดคัดเน้นพิเศษ 4 เลข (คำนวณตามประเภทหวย)
+      let win4Digits = null;
+      const lottoCat = (activeLottery === 'CURRENT' ? activeType : activeLottery);
+
+      if (lottoCat.startsWith('HANOI')) {
+        // Hanoi 4-digit card formula: [denVip, denPhi, denRuam, rongRuam]
+        const pastVip = hanoiVipAll.filter(d => (d.date || '') < dt);
+        const pastSpc = hanoiSpecialAll.filter(d => (d.date || '') < dt);
+        const pastAll3 = allDraws.filter(d => (d.date || '') < dt);
+
+        const vSt = analyzeDigitsForSubset(pastVip.length > 5 ? pastVip : hanoiVipAll, dayOfWeek);
+        const sSt = analyzeDigitsForSubset(pastSpc.length > 5 ? pastSpc : hanoiSpecialAll, dayOfWeek);
+        const aSt = analyzeDigitsForSubset(pastAll3.length > 5 ? pastAll3 : allDraws, dayOfWeek);
+
+        const denVip = vSt.topDigits && vSt.topDigits[0] ? vSt.topDigits[0].digit : null;
+        const denPhi = sSt.topDigits && sSt.topDigits[0] ? sSt.topDigits[0].digit : null;
+        const denRuam = aSt.topDigits && aSt.topDigits[0] ? aSt.topDigits[0].digit : null;
+        const rongRuam = aSt.topDigits && aSt.topDigits[1] ? aSt.topDigits[1].digit : null;
+
+        const raw4 = [denVip, denPhi, denRuam, rongRuam];
+        const cands = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+        const currSet = new Set(raw4.filter(x => x !== null && x !== undefined));
+        const seen = new Set();
+        const resolved = [];
+
+        for (let i = 0; i < raw4.length; i++) {
+          const val = raw4[i];
+          if (val === null || val === undefined) continue;
+          if (!seen.has(val)) {
+            seen.add(val);
+            resolved.push(val);
+          } else {
+            for (const c of cands) {
+              if (!currSet.has(c)) {
+                resolved.push(c);
+                currSet.add(c);
+                break;
+              }
+            }
+          }
+        }
+        win4Digits = resolved.slice(0, 4).sort((x, y) => x - y);
+      } else if (lottoCat.startsWith('NIKKEI') || lottoCat.startsWith('CHINA') || lottoCat.startsWith('HANGSENG') || lottoCat === 'CURRENT') {
+        const dKey = (sample.session && sample.session.includes('AFTERNOON')) ? 'regAfternoon' : 'regMorning';
+        const dCode = (dayOfWeek === 'Sat' || dayOfWeek === 'Sun') ? 'Fri' : dayOfWeek;
+        win4Digits = (WIN4_MAP_SYSTEM[dCode] && WIN4_MAP_SYSTEM[dCode][dKey]) ? WIN4_MAP_SYSTEM[dCode][dKey] : (RUBY_WIN4_SYSTEM[dCode] || [0, 1, 2, 4]);
+      } else if (lottoCat.startsWith('STOCK_VIP') || lottoCat.includes('VIP')) {
+        const dKey = (sample.session && sample.session.includes('AFTERNOON')) ? 'vipAfternoon' : 'vipMorning';
+        win4Digits = (WIN4_MAP_SYSTEM[dayOfWeek] && WIN4_MAP_SYSTEM[dayOfWeek][dKey]) ? WIN4_MAP_SYSTEM[dayOfWeek][dKey] : (CYAN_WIN4_SYSTEM[dayOfWeek] || [0, 1, 2, 6]);
+      } else {
+        // Laos / other: fallback to top 4 digits from subset
+        const past = allDraws.filter(d => (d.date || '') < dt);
+        const subset = past.length > 5 ? past : allDraws;
+        const analysis = analyzeDigitsForSubset(subset, dayOfWeek);
+        if (analysis.topDigits && analysis.topDigits.length >= 4) {
+          win4Digits = analysis.topDigits.slice(0, 4).map(x => x.digit).sort((a,b) => a-b);
+        }
+      }
+
+      const win4Str = (win4Digits && win4Digits.length >= 4) ? win4Digits.join(' - ') : '-';
+
+      // Pre-calculate 12 pairs (2D) and 4 triples (3D) from 4 digits
+      const win4Pairs2D = [];
+      const win4Triples3D = [];
+      if (win4Digits && win4Digits.length >= 4) {
+        for (let i = 0; i < win4Digits.length; i++) {
+          for (let j = 0; j < win4Digits.length; j++) {
+            if (i !== j) win4Pairs2D.push(String(win4Digits[i]) + String(win4Digits[j]));
+          }
+        }
+        for (let i = 0; i < win4Digits.length; i++) {
+          for (let j = i + 1; j < win4Digits.length; j++) {
+            for (let k = j + 1; k < win4Digits.length; k++) {
+              win4Triples3D.push(String(win4Digits[i]) + String(win4Digits[j]) + String(win4Digits[k]));
+            }
+          }
+        }
+      }
 
       for (const dr of dayDraws) {
         const top3 = dr.top3 || '';
@@ -288,11 +412,37 @@
         const b2 = dr.bottom2 || '';
         const sess = dr.session || dr.lotteryType || '';
 
+        // Check hits for Main and Secondary
         const hitMain = top2.includes(String(d0)) || b2.includes(String(d0));
         const hitSub = top2.includes(String(d1)) || b2.includes(String(d1));
         const hitPair = top6Pairs.includes(top2) || top6Pairs.includes(b2);
 
-        let status = !top3 ? '⏳ รอผล' : (hitMain || hitSub || hitPair) ? '✓ เข้าเป้า' : '❌ ไม่เข้า';
+        // Check hits for Win4 (2D & 3D)
+        const hitWin4Top2 = win4Pairs2D.includes(top2);
+        const hitWin4Bot2 = win4Pairs2D.includes(b2);
+
+        let hitWin4_3D_text = '';
+        if (top3 && top3.length === 3 && win4Triples3D.length > 0) {
+          const sortedTop3 = top3.split('').sort().join('');
+          for (const tr of win4Triples3D) {
+            if (tr === top3) {
+              hitWin4_3D_text = 'ตรง ' + top3;
+              break;
+            } else if (tr.split('').sort().join('') === sortedTop3) {
+              hitWin4_3D_text = 'โต๊ด ' + tr;
+              break;
+            }
+          }
+        }
+
+        const win4Hits = [];
+        if (hitWin4Top2) win4Hits.push('บน ' + top2);
+        if (hitWin4Bot2) win4Hits.push('ล่าง ' + b2);
+        if (hitWin4_3D_text) win4Hits.push('3ตัว ' + hitWin4_3D_text);
+
+        const hitWin4Status = !top3 ? 'รอผล' : (win4Hits.length > 0 ? ('เข้า (' + win4Hits.join(', ') + ')') : 'ไม่เข้า');
+
+        let status = !top3 ? '⏳ รอผล' : (hitMain || hitSub || hitPair || win4Hits.length > 0) ? '✓ เข้าเป้า' : '❌ ไม่เข้า';
 
         rows.push({
           'ลำดับ': rowNum++,
@@ -305,12 +455,14 @@
           'เด่นรอง': d1,
           'สถิติเด่นรอง': d1Count > 0 ? (d1Count + ' ครั้ง (' + d1Percent + '%)') : '-',
           'ฟันเด่นวิ่ง-รูด 19 ประตู': d0 + ' และ ' + d1,
+          'ชุดคัดเน้นพิเศษ 4 เลข': win4Str,
           'TOP 6 เลข 2 ตัวเน้น': top6Str,
           'ผล 3 ตัวบน': top3 || '-',
           'ผล 2 ตัวบน': top2 || '-',
           'ผล 2 ตัวล่าง': b2 || '-',
           'วิ่ง-รูด เด่นหลัก': hitMain ? ('เข้า (' + (top2.includes(String(d0)) ? 'บน ' + top2 : '') + ' ' + (b2.includes(String(d0)) ? 'ล่าง ' + b2 : '') + ')').trim() : (top3 ? 'ไม่เข้า' : 'รอผล'),
           'วิ่ง-รูด เด่นรอง': hitSub ? ('เข้า (' + (top2.includes(String(d1)) ? 'บน ' + top2 : '') + ' ' + (b2.includes(String(d1)) ? 'ล่าง ' + b2 : '') + ')').trim() : (top3 ? 'ไม่เข้า' : 'รอผล'),
+          'เข้าเป้าชุดเน้น 4 เลข': hitWin4Status,
           'เข้า 2 ตัวเน้น': hitPair ? ('เข้า (' + (top6Pairs.includes(top2) ? 'บน ' + top2 : '') + ' ' + (top6Pairs.includes(b2) ? 'ล่าง ' + b2 : '') + ')').trim() : (top3 ? 'ไม่เข้า' : 'รอผล'),
           'สรุปผล': status
         });
@@ -352,8 +504,8 @@
       ws['!cols'] = [
         { wch: 6 }, { wch: 14 }, { wch: 12 }, { wch: 16 }, { wch: 20 },
         { wch: 18 }, { wch: 16 }, { wch: 12 }, { wch: 16 }, { wch: 22 },
-        { wch: 22 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 18 },
-        { wch: 18 }, { wch: 18 }, { wch: 12 }
+        { wch: 20 }, { wch: 22 }, { wch: 10 }, { wch: 10 }, { wch: 10 },
+        { wch: 18 }, { wch: 18 }, { wch: 22 }, { wch: 18 }, { wch: 12 }
       ];
       const wb = window.XLSX.utils.book_new();
       window.XLSX.utils.book_append_sheet(wb, ws, 'สรุปฟันธงเด่นรูด');
@@ -406,7 +558,6 @@
   }
 
   window.openExportPredictionModal = function() {
-    // Automatically synchronize activeLottery with currently viewed lottery in app
     const curDay = localStorage.getItem('lotto_selected_day');
     if (curDay && curDay !== 'ALL') {
       activeDay = curDay;
@@ -497,10 +648,10 @@
 
           <!-- Action Buttons -->
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button id="export-btn-excel" style="flex:1;min-width:160px;padding:12px;border-radius:12px;border:none;background:linear-gradient(to right,#10b981,#14b8a6);color:#000;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 15px rgba(16,185,129,0.3);开启">
+            <button id="export-btn-excel" style="flex:1;min-width:160px;padding:12px;border-radius:12px;border:none;background:linear-gradient(to right,#10b981,#14b8a6);color:#000;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 15px rgba(16,185,129,0.3);">
               📗 ดาวน์โหลด Excel (.xlsx)
             </button>
-            <button id="export-btn-csv" style="flex:1;min-width:160px;padding:12px;border-radius:12px;border:none;background:linear-gradient(to right,#f59e0b,#fbbf24);color:#000;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 15px rgba(245,158,11,0.3);开启">
+            <button id="export-btn-csv" style="flex:1;min-width:160px;padding:12px;border-radius:12px;border:none;background:linear-gradient(to right,#f59e0b,#fbbf24);color:#000;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 15px rgba(245,158,11,0.3);">
               📄 ดาวน์โหลด CSV (.csv)
             </button>
             <button id="export-btn-cancel" style="padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#9ca3af;font-weight:bold;font-size:12px;cursor:pointer;">
@@ -572,11 +723,9 @@
     const copyBtns = allButtons.filter(b => b.innerText && b.innerText.includes('คัดลอกแนวทาง') && !b.id.includes('export'));
     if (copyBtns.length === 0) return;
 
-    // Pick the copy button in the summary prediction card (usually the one with yellow/amber gradient or inside summary card)
     const targetBtn = copyBtns.find(b => b.className.includes('from-amber-400') || (b.parentElement && b.parentElement.innerHTML.includes('ฟันเด่น'))) || copyBtns[copyBtns.length - 1];
     if (!targetBtn || !targetBtn.parentElement) return;
 
-    // Check if already injected
     if (targetBtn.parentElement.querySelector('#btn-export-prediction-ui') || targetBtn.parentElement.querySelector('#btn-export-prediction-jsx')) {
       return;
     }
