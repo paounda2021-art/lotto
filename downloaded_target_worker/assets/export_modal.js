@@ -20,14 +20,21 @@
         if (res && res.success) {
           const kvD = res.datasets || res.data || {};
           window.__KV_DRAWS__ = kvD;
-          window.__KV_DRAWS__ = res.data;
+          if (modalContainer && modalContainer.style.display !== 'none') {
+            updateModalUI();
+          }
         }
       })
       .catch(() => {});
   } catch(e) {}
 
   const LOTTERY_CONFIG = [
-    { id: 'CURRENT', label: '⭐ หวยที่กำลังวิเคราะห์อยู่', keys: [] },
+    { id: 'CURRENT', label: '⭐ หวยที่กำลังวิเคราะห์อยู่ (ตามหน้าจอ)', keys: [] },
+    { id: 'HANOI_ALL', label: '🇻🇳 ฮานอย (รวม 3 รอบ: พิเศษ / ปกติ / VIP)', keys: ['lotto_data_hanoi_special', 'lotto_data_hanoi', 'lotto_data_hanoi_vip'] },
+    { id: 'HANOI_SPECIAL', label: '🟠 ฮานอยพิเศษ (17:30)', keys: ['lotto_data_hanoi_special'] },
+    { id: 'HANOI_EVENING', label: '🔴 ฮานอยปกติ (18:30)', keys: ['lotto_data_hanoi'] },
+    { id: 'HANOI_VIP', label: '🟣 ฮานอย VIP (19:30)', keys: ['lotto_data_hanoi_vip'] },
+    { id: 'LAOS', label: '🇱🇦 ลาวพัฒนา (20:30)', keys: ['lotto_data_laos'] },
     { id: 'NIKKEI_ALL', label: '🎌 หุ้นปกติ (นิเคอิ / จีน / ฮั่งเส็ง 6 รอบ)', keys: ['lotto_data_nikkei_morning', 'lotto_data_nikkei_afternoon', 'lotto_data_china_morning', 'lotto_data_china_afternoon', 'lotto_data_hangseng_morning', 'lotto_data_hangseng_afternoon'] },
     { id: 'NIKKEI', label: '☀️ นิเคอิ (เช้า-บ่าย)', keys: ['lotto_data_nikkei_morning', 'lotto_data_nikkei_afternoon'] },
     { id: 'CHINA', label: '🇨🇳 จีน (เช้า-บ่าย)', keys: ['lotto_data_china_morning', 'lotto_data_china_afternoon'] },
@@ -36,13 +43,6 @@
     { id: 'NIKKEI_VIP', label: '💎 นิเคอิ VIP (เช้า-บ่าย)', keys: ['lotto_data_nikkei_vip_morning', 'lotto_data_nikkei_vip_afternoon'] },
     { id: 'CHINA_VIP', label: '🏮 จีน VIP (เช้า-บ่าย)', keys: ['lotto_data_china_vip_morning', 'lotto_data_china_vip_afternoon'] },
     { id: 'HANGSENG_VIP', label: '🏛️ ฮั่งเส็ง VIP (เช้า-บ่าย)', keys: ['lotto_data_hangseng_vip_morning', 'lotto_data_hangseng_vip_afternoon'] },
-    { id: 'HANOI_ALL', label: '🇻🇳 ฮานอย (รวม 3 รอบ: พิเศษ / ปกติ / VIP)', keys: ['lotto_data_hanoi_special', 'lotto_data_hanoi', 'lotto_data_hanoi_vip'] },
-    { id: 'HANOI_SPECIAL', label: '🟠 ฮานอยพิเศษ (17:30)', keys: ['lotto_data_hanoi_special'] },
-    { id: 'HANOI_EVENING', label: '🔴 ฮานอยปกติ (18:30)', keys: ['lotto_data_hanoi'] },
-    { id: 'HANOI_VIP', label: '🟣 ฮานอย VIP (19:30)', keys: ['lotto_data_hanoi_vip'] },
-    { id: 'LAOS', label: '🇱🇦 ลาวพัฒนา (20:30)', keys: ['lotto_data_laos'] },
-    { id: 'MALAY', label: '🇲🇾 หวยมาเลย์ (Magnum 4D 18:30)', keys: ['lotto_data_malay'] },
-    { id: 'DOWJONES', label: '🇺🇸 หวยหุ้นดาวโจนส์ (04:00)', keys: ['lotto_data_dowjones'] },
     { id: 'GSB', label: '🏦 หวยออมสิน (13:00)', keys: ['lotto_data_gsb'] },
     { id: 'GOVERNMENT', label: '🇹🇭 หวยรัฐบาลไทย (15:30)', keys: ['lotto_data_gov'] },
   ];
@@ -59,17 +59,39 @@
   ];
 
   function getStoredDraws(storageKey) {
+    let localItems = [];
     try {
       const raw = localStorage.getItem(storageKey);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          localItems = parsed.filter(it => it && it.top3 !== 'กผล' && it.bottom2 !== 'งดออกผล');
+        }
       }
     } catch(e) {}
+
+    let kvItems = [];
     if (window.__KV_DRAWS__ && window.__KV_DRAWS__[storageKey] && Array.isArray(window.__KV_DRAWS__[storageKey])) {
-      return window.__KV_DRAWS__[storageKey];
+      kvItems = window.__KV_DRAWS__[storageKey].filter(it => it && it.top3 !== 'กผล' && it.bottom2 !== 'งดออกผล');
     }
-    return [];
+
+    if (localItems.length === 0) return kvItems;
+    if (kvItems.length === 0) return localItems;
+
+    // Merge both sources by unique date + session/type so we have the absolute latest records
+    const map = new Map();
+    kvItems.forEach(it => {
+      const id = it.id || (it.date + '_' + (it.session || it.lotteryType || ''));
+      map.set(id, it);
+    });
+    localItems.forEach(it => {
+      const id = it.id || (it.date + '_' + (it.session || it.lotteryType || ''));
+      map.set(id, it);
+    });
+
+    const merged = Array.from(map.values());
+    merged.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    return merged;
   }
 
   function getDrawsForLottery(lotteryId) {
@@ -81,43 +103,45 @@
         if (activeSess === 'HANOI_SPECIAL') return getStoredDraws('lotto_data_hanoi_special');
         if (activeSess === 'HANOI_EVENING') return getStoredDraws('lotto_data_hanoi');
         if (activeSess === 'HANOI_VIP') return getStoredDraws('lotto_data_hanoi_vip');
-        return [...getStoredDraws('lotto_data_hanoi_special'), ...getStoredDraws('lotto_data_hanoi'), ...getStoredDraws('lotto_data_hanoi_vip')];
+        return [
+          ...getStoredDraws('lotto_data_hanoi_special'),
+          ...getStoredDraws('lotto_data_hanoi'),
+          ...getStoredDraws('lotto_data_hanoi_vip')
+        ].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       }
       if (activeType === 'STOCKS_VIP') {
-        if (activeSess === 'NIKKEI_VIP_BOTH') return [...getStoredDraws('lotto_data_nikkei_vip_morning'), ...getStoredDraws('lotto_data_nikkei_vip_afternoon')];
+        if (activeSess === 'NIKKEI_VIP_BOTH') return [...getStoredDraws('lotto_data_nikkei_vip_morning'), ...getStoredDraws('lotto_data_nikkei_vip_afternoon')].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
         if (activeSess === 'NIKKEI_VIP_MORNING') return getStoredDraws('lotto_data_nikkei_vip_morning');
         if (activeSess === 'NIKKEI_VIP_AFTERNOON') return getStoredDraws('lotto_data_nikkei_vip_afternoon');
-        if (activeSess === 'CHINA_VIP_BOTH') return [...getStoredDraws('lotto_data_china_vip_morning'), ...getStoredDraws('lotto_data_china_vip_afternoon')];
+        if (activeSess === 'CHINA_VIP_BOTH') return [...getStoredDraws('lotto_data_china_vip_morning'), ...getStoredDraws('lotto_data_china_vip_afternoon')].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
         if (activeSess === 'CHINA_VIP_MORNING') return getStoredDraws('lotto_data_china_vip_morning');
         if (activeSess === 'CHINA_VIP_AFTERNOON') return getStoredDraws('lotto_data_china_vip_afternoon');
-        if (activeSess === 'HANGSENG_VIP_BOTH') return [...getStoredDraws('lotto_data_hangseng_vip_morning'), ...getStoredDraws('lotto_data_hangseng_vip_afternoon')];
+        if (activeSess === 'HANGSENG_VIP_BOTH') return [...getStoredDraws('lotto_data_hangseng_vip_morning'), ...getStoredDraws('lotto_data_hangseng_vip_afternoon')].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
         if (activeSess === 'HANGSENG_VIP_MORNING') return getStoredDraws('lotto_data_hangseng_vip_morning');
         if (activeSess === 'HANGSENG_VIP_AFTERNOON') return getStoredDraws('lotto_data_hangseng_vip_afternoon');
         return [
           ...getStoredDraws('lotto_data_nikkei_vip_morning'), ...getStoredDraws('lotto_data_nikkei_vip_afternoon'),
           ...getStoredDraws('lotto_data_china_vip_morning'), ...getStoredDraws('lotto_data_china_vip_afternoon'),
           ...getStoredDraws('lotto_data_hangseng_vip_morning'), ...getStoredDraws('lotto_data_hangseng_vip_afternoon')
-        ];
+        ].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
       }
       if (activeType === 'NIKKEI') {
-        if (activeSess === 'NIKKEI_BOTH' || activeSess === 'BOTH') return [...getStoredDraws('lotto_data_nikkei_morning'), ...getStoredDraws('lotto_data_nikkei_afternoon')];
+        if (activeSess === 'NIKKEI_BOTH' || activeSess === 'BOTH') return [...getStoredDraws('lotto_data_nikkei_morning'), ...getStoredDraws('lotto_data_nikkei_afternoon')].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
         if (activeSess === 'NIKKEI_MORNING' || activeSess === 'MORNING') return getStoredDraws('lotto_data_nikkei_morning');
         if (activeSess === 'NIKKEI_AFTERNOON' || activeSess === 'AFTERNOON') return getStoredDraws('lotto_data_nikkei_afternoon');
-        if (activeSess === 'CHINA_BOTH') return [...getStoredDraws('lotto_data_china_morning'), ...getStoredDraws('lotto_data_china_afternoon')];
+        if (activeSess === 'CHINA_BOTH') return [...getStoredDraws('lotto_data_china_morning'), ...getStoredDraws('lotto_data_china_afternoon')].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
         if (activeSess === 'CHINA_MORNING') return getStoredDraws('lotto_data_china_morning');
         if (activeSess === 'CHINA_AFTERNOON') return getStoredDraws('lotto_data_china_afternoon');
-        if (activeSess === 'HANGSENG_BOTH') return [...getStoredDraws('lotto_data_hangseng_morning'), ...getStoredDraws('lotto_data_hangseng_afternoon')];
+        if (activeSess === 'HANGSENG_BOTH') return [...getStoredDraws('lotto_data_hangseng_morning'), ...getStoredDraws('lotto_data_hangseng_afternoon')].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
         if (activeSess === 'HANGSENG_MORNING') return getStoredDraws('lotto_data_hangseng_morning');
         if (activeSess === 'HANGSENG_AFTERNOON') return getStoredDraws('lotto_data_hangseng_afternoon');
         return [
           ...getStoredDraws('lotto_data_nikkei_morning'), ...getStoredDraws('lotto_data_nikkei_afternoon'),
           ...getStoredDraws('lotto_data_china_morning'), ...getStoredDraws('lotto_data_china_afternoon'),
           ...getStoredDraws('lotto_data_hangseng_morning'), ...getStoredDraws('lotto_data_hangseng_afternoon')
-        ];
+        ].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
       }
       if (activeType === 'LAOS') return getStoredDraws('lotto_data_laos');
-      if (activeType === 'MALAY') return getStoredDraws('lotto_data_malay');
-      if (activeType === 'DOWJONES') return getStoredDraws('lotto_data_dowjones');
       if (activeType === 'GSB') return getStoredDraws('lotto_data_gsb');
       if (activeType === 'GOVERNMENT') return getStoredDraws('lotto_data_gov');
       return getStoredDraws('lotto_data_nikkei_morning');
@@ -153,25 +177,32 @@
     return allDraws;
   }
 
-  function analyzeDigitsForSubset(draws) {
+  function analyzeDigitsForSubset(draws, targetDayOfWeek) {
+    const o = (targetDayOfWeek && targetDayOfWeek !== 'ALL')
+      ? draws.filter(d => d.dayOfWeek === targetDayOfWeek)
+      : draws;
+    const a = o.length;
     const digitCounts = {0:0,1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0};
     const pairCounts = {};
 
-    draws.forEach(d => {
+    o.forEach(d => {
       const top3 = d.top3 || '';
       const b2 = d.bottom2 || '';
-      const allD = top3 + b2;
-      for (const ch of allD) {
+      (top3 + b2).split('').forEach(ch => {
         const n = parseInt(ch, 10);
         if (!isNaN(n)) digitCounts[n] = (digitCounts[n] || 0) + 1;
-      }
+      });
       const t2 = d.top2 || (top3.length >= 2 ? top3.slice(-2) : '');
       if (t2) pairCounts[t2] = (pairCounts[t2] || 0) + 1;
       if (b2) pairCounts[b2] = (pairCounts[b2] || 0) + 1;
     });
 
     const sortedDigits = Object.entries(digitCounts)
-      .map(([k, count]) => ({ digit: parseInt(k, 10), count }))
+      .map(([k, count]) => {
+        const digit = parseInt(k, 10);
+        const percent = a > 0 ? Math.round(count / (a * 5) * 1000) / 10 : 0;
+        return { digit, count, percent };
+      })
       .sort((a, b) => b.count - a.count);
 
     const sortedPairs = Object.entries(pairCounts)
@@ -180,6 +211,7 @@
       .slice(0, 6);
 
     return {
+      totalDrawsOnDay: a,
       topDigits: sortedDigits,
       topPairs: sortedPairs
     };
@@ -200,6 +232,10 @@
     const rows = [];
     let rowNum = 1;
 
+    // Check if user is looking at CURRENT card prediction
+    const currentCardStat = (activeLottery === 'CURRENT' && window.__CURRENT_STAT_H__) ? window.__CURRENT_STAT_H__ : null;
+    const currentActiveDay = window.__CURRENT_ACTIVE_DAY__ || localStorage.getItem('lotto_selected_day') || 'ALL';
+
     for (const dt of dates) {
       const dayDraws = dateMap.get(dt);
       const sample = dayDraws[0] || {};
@@ -207,13 +243,43 @@
       const dayName = sample.dayNameThai ? ('วัน' + sample.dayNameThai) : (dayOfWeek ? ('วัน' + dayOfWeek) : '-');
       const dateFormatted = sample.dateFormatted || dt;
 
-      const past = allDraws.filter(d => (d.date || '') < dt);
-      const subset = past.length > 5 ? past : allDraws;
-      const analysis = analyzeDigitsForSubset(subset);
+      let d0 = '-';
+      let d1 = '-';
+      let d0Count = 0;
+      let d0Percent = 0;
+      let d1Count = 0;
+      let d1Percent = 0;
+      let top6Pairs = [];
 
-      const d0 = analysis.topDigits[0]?.digit ?? '-';
-      const d1 = analysis.topDigits[1]?.digit ?? '-';
-      const top6Pairs = analysis.topPairs.map(p => p.pair);
+      // If viewing current card and dates match the active date/day, use card stats directly
+      if (currentCardStat && currentCardStat.topSingleDigits && currentCardStat.topSingleDigits.length >= 2 && (currentActiveDay === 'ALL' || currentActiveDay === dayOfWeek)) {
+        d0 = currentCardStat.topSingleDigits[0].digit;
+        d0Count = currentCardStat.topSingleDigits[0].count || 0;
+        d0Percent = currentCardStat.topSingleDigits[0].percent ?? currentCardStat.topSingleDigits[0].percentage ?? 0;
+
+        d1 = currentCardStat.topSingleDigits[1].digit;
+        d1Count = currentCardStat.topSingleDigits[1].count || 0;
+        d1Percent = currentCardStat.topSingleDigits[1].percent ?? currentCardStat.topSingleDigits[1].percentage ?? 0;
+
+        top6Pairs = (currentCardStat.top2DPairs || []).slice(0, 6).map(p => p.pair);
+      } else {
+        // Dynamic historical calculation matching the card algorithm Ey(pastDraws, dayOfWeek)
+        const past = allDraws.filter(d => (d.date || '') < dt);
+        const subset = past.length > 5 ? past : allDraws;
+        const analysis = analyzeDigitsForSubset(subset, dayOfWeek);
+
+        if (analysis.topDigits && analysis.topDigits.length >= 2) {
+          d0 = analysis.topDigits[0].digit;
+          d0Count = analysis.topDigits[0].count || 0;
+          d0Percent = analysis.topDigits[0].percent || 0;
+
+          d1 = analysis.topDigits[1].digit;
+          d1Count = analysis.topDigits[1].count || 0;
+          d1Percent = analysis.topDigits[1].percent || 0;
+        }
+        top6Pairs = (analysis.topPairs || []).map(p => p.pair);
+      }
+
       const top6Str = top6Pairs.join(', ');
 
       for (const dr of dayDraws) {
@@ -235,7 +301,10 @@
           'ประเภทหวย': dr.lotteryType || activeLottery,
           'รอบออกรางวัล': sess,
           'เด่นหลัก (ฟันตัวเดียว)': d0,
+          'สถิติเด่นหลัก': d0Count > 0 ? (d0Count + ' ครั้ง (' + d0Percent + '%)') : '-',
           'เด่นรอง': d1,
+          'สถิติเด่นรอง': d1Count > 0 ? (d1Count + ' ครั้ง (' + d1Percent + '%)') : '-',
+          'ฟันเด่นวิ่ง-รูด 19 ประตู': d0 + ' และ ' + d1,
           'TOP 6 เลข 2 ตัวเน้น': top6Str,
           'ผล 3 ตัวบน': top3 || '-',
           'ผล 2 ตัวบน': top2 || '-',
@@ -282,8 +351,9 @@
       const ws = window.XLSX.utils.json_to_sheet(rows);
       ws['!cols'] = [
         { wch: 6 }, { wch: 14 }, { wch: 12 }, { wch: 16 }, { wch: 20 },
-        { wch: 18 }, { wch: 12 }, { wch: 22 }, { wch: 10 }, { wch: 10 },
-        { wch: 10 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 12 }
+        { wch: 18 }, { wch: 16 }, { wch: 12 }, { wch: 16 }, { wch: 22 },
+        { wch: 22 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 18 },
+        { wch: 18 }, { wch: 18 }, { wch: 12 }
       ];
       const wb = window.XLSX.utils.book_new();
       window.XLSX.utils.book_append_sheet(wb, ws, 'สรุปฟันธงเด่นรูด');
@@ -299,9 +369,9 @@
     const weeklySub = modalContainer.querySelector('#export-weekly-sub');
     const monthlySub = modalContainer.querySelector('#export-monthly-sub');
 
-    dailySub.style.display = activeRangeType === 'DAILY' ? 'block' : 'none';
-    weeklySub.style.display = activeRangeType === 'WEEKLY' ? 'block' : 'none';
-    monthlySub.style.display = activeRangeType === 'MONTHLY' ? 'block' : 'none';
+    if (dailySub) dailySub.style.display = activeRangeType === 'DAILY' ? 'block' : 'none';
+    if (weeklySub) weeklySub.style.display = activeRangeType === 'WEEKLY' ? 'block' : 'none';
+    if (monthlySub) monthlySub.style.display = activeRangeType === 'MONTHLY' ? 'block' : 'none';
 
     modalContainer.querySelectorAll('.export-range-btn').forEach(btn => {
       const r = btn.getAttribute('data-range');
@@ -336,6 +406,12 @@
   }
 
   window.openExportPredictionModal = function() {
+    // Automatically synchronize activeLottery with currently viewed lottery in app
+    const curDay = localStorage.getItem('lotto_selected_day');
+    if (curDay && curDay !== 'ALL') {
+      activeDay = curDay;
+    }
+
     if (!modalContainer) {
       modalContainer = document.createElement('div');
       modalContainer.id = 'export-prediction-modal';
@@ -355,7 +431,7 @@
               </div>
               <div>
                 <h3 style="font-size:16px;font-weight:900;margin:0;color:#fcd34d;">ดาวน์โหลดข้อมูลสรุปฟันธงเด่นรูด</h3>
-                <p style="font-size:11px;color:#9ca3af;margin:2px 0 0 0;">ส่งออกเป็นไฟล์ Excel หรือ CSV พร้อมตัวกรองหวยและช่วงเวลา</p>
+                <p style="font-size:11px;color:#9ca3af;margin:2px 0 0 0;">ส่งออกเป็นไฟล์ Excel หรือ CSV ข้อมูลตรงกับการ์ดฟันธงหน้าจอ</p>
               </div>
             </div>
             <button id="export-modal-close" style="background:none;border:none;color:#9ca3af;font-size:20px;cursor:pointer;padding:4px 8px;">✕</button>
@@ -372,79 +448,59 @@
           <!-- Select Range Type -->
           <div style="margin-bottom:14px;">
             <label style="display:block;font-size:12px;font-weight:bold;color:#fcd34d;margin-bottom:6px;">⏱️ เลือกรูปแบบช่วงเวลา:</label>
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;">
-              <button class="export-range-btn" data-range="DAILY" style="padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#d1d5db;font-size:12px;font-weight:bold;cursor:pointer;">🗓️ รายวัน</button>
-              <button class="export-range-btn" data-range="WEEKLY" style="padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#d1d5db;font-size:12px;font-weight:bold;cursor:pointer;">📅 รายสัปดาห์</button>
-              <button class="export-range-btn" data-range="MONTHLY" style="padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#d1d5db;font-size:12px;font-weight:bold;cursor:pointer;">📊 รายเดือน</button>
-            </div>
-
-            <!-- Daily Sub -->
-            <div id="export-daily-sub" style="display:block;background:rgba(30,16,6,0.7);padding:10px;border-radius:12px;border:1px solid rgba(245,158,11,0.2);">
-              <span style="font-size:11px;color:#d1d5db;font-weight:bold;display:block;margin-bottom:6px;">เลือกวันประจำสัปดาห์:</span>
-              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
-                ${dayOptions}
-              </div>
-            </div>
-
-            <!-- Weekly Sub -->
-            <div id="export-weekly-sub" style="display:none;background:rgba(30,16,6,0.7);padding:10px;border-radius:12px;border:1px solid rgba(6,182,212,0.3);">
-              <span style="font-size:11px;color:#d1d5db;font-weight:bold;display:block;margin-bottom:6px;">เลือกจำนวนสัปดาห์ล่าสุด:</span>
-              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
-                <button class="export-week-btn" data-weeks="1" style="padding:6px;border-radius:8px;border:1px solid rgba(6,182,212,0.3);background:rgba(0,0,0,0.3);color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">1 สัปดาห์</button>
-                <button class="export-week-btn" data-weeks="2" style="padding:6px;border-radius:8px;border:1px solid rgba(6,182,212,0.3);background:rgba(0,0,0,0.3);color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">2 สัปดาห์</button>
-                <button class="export-week-btn" data-weeks="4" style="padding:6px;border-radius:8px;border:1px solid rgba(6,182,212,0.3);background:#0891b2;color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">4 สัปดาห์ (1 เดือน)</button>
-              </div>
-            </div>
-
-            <!-- Monthly Sub -->
-            <div id="export-monthly-sub" style="display:none;background:rgba(30,16,6,0.7);padding:10px;border-radius:12px;border:1px solid rgba(16,185,129,0.3);">
-              <span style="font-size:11px;color:#d1d5db;font-weight:bold;display:block;margin-bottom:6px;">เลือกจำนวนเดือนล่าสุด:</span>
-              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
-                <button class="export-month-btn" data-months="1" style="padding:6px;border-radius:8px;border:1px solid rgba(16,185,129,0.3);background:rgba(0,0,0,0.3);color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">1 เดือน</button>
-                <button class="export-month-btn" data-months="2" style="padding:6px;border-radius:8px;border:1px solid rgba(16,185,129,0.3);background:rgba(0,0,0,0.3);color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">2 เดือน</button>
-                <button class="export-month-btn" data-months="3" style="padding:6px;border-radius:8px;border:1px solid rgba(16,185,129,0.3);background:#059669;color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">3 เดือน</button>
-                <button class="export-month-btn" data-months="6" style="padding:6px;border-radius:8px;border:1px solid rgba(16,185,129,0.3);background:rgba(0,0,0,0.3);color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">6 เดือน</button>
-              </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+              <button class="export-range-btn" data-range="DAILY" style="padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#d1d5db;font-size:12px;font-weight:bold;cursor:pointer;">
+                📅 รายวันเฉพาะวัน
+              </button>
+              <button class="export-range-btn" data-range="WEEKLY" style="padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#d1d5db;font-size:12px;font-weight:bold;cursor:pointer;">
+                📊 รายสัปดาห์
+              </button>
+              <button class="export-range-btn" data-range="MONTHLY" style="padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#d1d5db;font-size:12px;font-weight:bold;cursor:pointer;">
+                📈 รายเดือน
+              </button>
             </div>
           </div>
 
-          <!-- Preview Count -->
-          <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#fcd34d;font-weight:bold;margin-bottom:16px;">
-            <span>📊 จำนวนงวดผลรางวัลที่จะถูกประมวลผล:</span>
-            <span id="export-count-display" style="background:rgba(245,158,11,0.2);padding:2px 8px;border-radius:6px;color:#fff;font-weight:900;">0 งวด</span>
+          <!-- Sub Filter: Daily -->
+          <div id="export-daily-sub" style="margin-bottom:14px;background:rgba(0,0,0,0.3);padding:12px;border-radius:12px;border:1px dashed rgba(245,158,11,0.3);">
+            <label style="display:block;font-size:11px;font-weight:bold;color:#fcd34d;margin-bottom:6px;">🗓️ เลือกวันประจำสัปดาห์:</label>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+              ${dayOptions}
+            </div>
           </div>
 
-          <!-- Special Comprehensive Analysis Report Download Card -->
-          <div style="background:linear-gradient(135deg, rgba(245,158,11,0.15), rgba(16,185,129,0.15));border:1px solid rgba(245,158,11,0.5);border-radius:14px;padding:14px;margin-bottom:16px;">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-              <span style="font-size:20px;">🏆</span>
-              <div>
-                <h4 style="margin:0;font-size:13px;font-weight:900;color:#fef08a;">รายงานสถิติการมาของเลข & วิเคราะห์ความแม่นยำ (เจาะลึก 15 รอบ)</h4>
-                <p style="margin:2px 0 0;font-size:11px;color:#d1d5db;">วิเคราะห์ เด่น รอง และชุดเจาะ Top 6 คู่ หวยหุ้นปกติ / VIP / ฮานอย แยกเช้า-บ่าย</p>
-              </div>
+          <!-- Sub Filter: Weekly -->
+          <div id="export-weekly-sub" style="display:none;margin-bottom:14px;background:rgba(0,0,0,0.3);padding:12px;border-radius:12px;border:1px dashed rgba(6,182,212,0.3);">
+            <label style="display:block;font-size:11px;font-weight:bold;color:#67e8f9;margin-bottom:6px;">📆 เลือกจำนวนสัปดาห์ย้อนหลัง:</label>
+            <div style="display:flex;gap:8px;">
+              <button class="export-week-btn" data-weeks="2" style="flex:1;padding:6px;border-radius:8px;border:1px solid rgba(6,182,212,0.4);background:rgba(0,0,0,0.3);color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">2 สัปดาห์</button>
+              <button class="export-week-btn" data-weeks="4" style="flex:1;padding:6px;border-radius:8px;border:1px solid rgba(6,182,212,0.4);background:#0891b2;color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">4 สัปดาห์ (1 เดือน)</button>
+              <button class="export-week-btn" data-weeks="8" style="flex:1;padding:6px;border-radius:8px;border:1px solid rgba(6,182,212,0.4);background:rgba(0,0,0,0.3);color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">8 สัปดาห์ (2 เดือน)</button>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-              <a href="/assets/lotto_position_chase_daily.csv" download="lotto_position_chase_daily.csv" style="grid-column: span 2; text-decoration:none;background:linear-gradient(135deg, rgba(59,130,246,0.3), rgba(37,99,235,0.3));border:1px solid #60a5fa;color:#bfdbfe;padding:11px 14px;border-radius:10px;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s;text-align:center;box-shadow: 0 4px 12px rgba(59,130,246,0.2);">
-                🔢 ดาวน์โหลดชีทแยกหลักสิบ-หน่วย (บน/ล่าง เช้า-บ่าย) CSV
-              </a>
-              <a href="/assets/lotto_chase_strategy_daily.csv" download="lotto_chase_strategy_daily.csv" style="grid-column: span 2; text-decoration:none;background:linear-gradient(135deg, rgba(234,179,8,0.3), rgba(245,158,11,0.3));border:1px solid #facc15;color:#fef08a;padding:11px 14px;border-radius:10px;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s;text-align:center;box-shadow: 0 4px 12px rgba(234,179,8,0.2);">
-                🎯 ดาวน์โหลดตารางสูตรล่า 2 หวย (รายวัน จันทร์-ศุกร์) CSV
-              </a>
-              <a href="/assets/lotto_hit_rate_summary.csv" download="lotto_hit_rate_summary.csv" style="text-decoration:none;background:rgba(245,158,11,0.2);border:1px solid #f59e0b;color:#fcd34d;padding:9px 12px;border-radius:10px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s;text-align:center;">
-                📊 สรุปอันดับความแม่นยำ (Summary CSV)
-              </a>
-              <a href="/assets/lotto_hit_rate_details.csv" download="lotto_hit_rate_details.csv" style="text-decoration:none;background:rgba(16,185,129,0.2);border:1px solid #10b981;color:#6ee7b7;padding:9px 12px;border-radius:10px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s;text-align:center;">
-                📑 ประวัติย้อนหลัง 1,500 งวด (Details CSV)
-              </a>
+          </div>
+
+          <!-- Sub Filter: Monthly -->
+          <div id="export-monthly-sub" style="display:none;margin-bottom:14px;background:rgba(0,0,0,0.3);padding:12px;border-radius:12px;border:1px dashed rgba(16,185,129,0.3);">
+            <label style="display:block;font-size:11px;font-weight:bold;color:#6ee7b7;margin-bottom:6px;">🗓️ เลือกจำนวนเดือนย้อนหลัง:</label>
+            <div style="display:flex;gap:8px;">
+              <button class="export-month-btn" data-months="1" style="flex:1;padding:6px;border-radius:8px;border:1px solid rgba(16,185,129,0.4);background:rgba(0,0,0,0.3);color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">1 เดือน</button>
+              <button class="export-month-btn" data-months="2" style="flex:1;padding:6px;border-radius:8px;border:1px solid rgba(16,185,129,0.4);background:rgba(0,0,0,0.3);color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">2 เดือน</button>
+              <button class="export-month-btn" data-months="3" style="flex:1;padding:6px;border-radius:8px;border:1px solid rgba(16,185,129,0.4);background:#059669;color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">3 เดือนเต็ม</button>
             </div>
+          </div>
+
+          <!-- Count Display -->
+          <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(0,0,0,0.4);padding:10px 14px;border-radius:10px;margin-bottom:16px;border:1px solid rgba(255,255,255,0.1);">
+            <span style="font-size:12px;color:#9ca3af;">📊 จำนวนงวดที่พร้อมส่งออก:</span>
+            <span id="export-count-display" style="font-size:13px;font-weight:900;color:#fcd34d;">0 งวด (0 วัน)</span>
           </div>
 
           <!-- Action Buttons -->
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button id="export-btn-excel" style="flex:1;min-width:160px;padding:12px;border-radius:12px;border:none;background:linear-gradient(to right,#10b981,#14b8a6);color:#000;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 15px rgba(16,185,129,0.3);">
+            <button id="export-btn-excel" style="flex:1;min-width:160px;padding:12px;border-radius:12px;border:none;background:linear-gradient(to right,#10b981,#14b8a6);color:#000;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 15px rgba(16,185,129,0.3);开启">
               📗 ดาวน์โหลด Excel (.xlsx)
             </button>
-            <button id="export-btn-csv" style="flex:1;min-width:160px;padding:12px;border-radius:12px;border:none;background:linear-gradient(to right,#f59e0b,#fbbf24);color:#000;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 15px rgba(245,158,11,0.3);">
+            <button id="export-btn-csv" style="flex:1;min-width:160px;padding:12px;border-radius:12px;border:none;background:linear-gradient(to right,#f59e0b,#fbbf24);color:#000;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 15px rgba(245,158,11,0.3);开启">
               📄 ดาวน์โหลด CSV (.csv)
             </button>
             <button id="export-btn-cancel" style="padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.05);color:#9ca3af;font-weight:bold;font-size:12px;cursor:pointer;">
@@ -461,7 +517,8 @@
       modalContainer.querySelector('#export-modal-close').onclick = () => { modalContainer.style.display = 'none'; };
       modalContainer.querySelector('#export-btn-cancel').onclick = () => { modalContainer.style.display = 'none'; };
       
-      modalContainer.querySelector('#export-lottery-select').onchange = (e) => {
+      const sel = modalContainer.querySelector('#export-lottery-select');
+      sel.onchange = (e) => {
         activeLottery = e.target.value;
         updateModalUI();
       };
@@ -510,6 +567,7 @@
 
   // Safe Auto-Injector for the Download Button in DOM
   function injectDownloadButton() {
+    if (typeof document === 'undefined') return;
     const allButtons = Array.from(document.querySelectorAll('button'));
     const copyBtns = allButtons.filter(b => b.innerText && b.innerText.includes('คัดลอกแนวทาง') && !b.id.includes('export'));
     if (copyBtns.length === 0) return;
@@ -540,36 +598,6 @@
       window.openExportPredictionModal();
     };
 
-    const chaseBtn = document.createElement('a');
-    chaseBtn.id = 'btn-download-chase-strategy-ui';
-    chaseBtn.href = '/assets/lotto_chase_strategy_daily.csv';
-    chaseBtn.download = 'lotto_chase_strategy_daily.csv';
-    chaseBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all duration-300 flex items-center gap-2 shrink-0 cursor-pointer shadow-lg bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-400 text-black border border-amber-300 hover:brightness-110 hover:scale-105 active:scale-95 shadow-glow-amber mr-2 no-underline';
-    chaseBtn.title = 'ดาวน์โหลดตารางสรุปสูตรล่า 2 หวย (เข้าแล้วหยุด/หลุดตามทบ) รายวัน จันทร์-ศุกร์';
-    chaseBtn.innerHTML = `
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-black">
-        <circle cx="12" cy="12" r="10"></circle>
-        <circle cx="12" cy="12" r="6"></circle>
-        <circle cx="12" cy="12" r="2"></circle>
-      </svg>
-      <span>🎯 ดาวน์โหลดสูตรล่า 2 หวย (CSV)</span>
-    `;
-
-    const posBtn = document.createElement('a');
-    posBtn.id = 'btn-download-position-chase-ui';
-    posBtn.href = '/assets/lotto_position_chase_daily.csv';
-    posBtn.download = 'lotto_position_chase_daily.csv';
-    posBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all duration-300 flex items-center gap-2 shrink-0 cursor-pointer shadow-lg bg-gradient-to-r from-blue-500 to-indigo-600 text-white border border-blue-400 hover:brightness-110 hover:scale-105 active:scale-95 mr-2 no-underline';
-    posBtn.title = 'ดาวน์โหลดชีทแยกหลักสิบ-หน่วย (บน/ล่าง เช้า-บ่าย) พร้อมเช็คเป้า';
-    posBtn.innerHTML = `
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-white">
-        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-        <line x1="3" y1="9" x2="21" y2="9"></line>
-        <line x1="9" y1="21" x2="9" y2="9"></line>
-      </svg>
-      <span>🔢 ชีทแยกหลักสิบ-หน่วย (CSV)</span>
-    `;
-
     const lineSlipBtn = document.createElement('button');
     lineSlipBtn.id = 'btn-copy-chase-line-ui';
     lineSlipBtn.type = 'button';
@@ -591,60 +619,10 @@
     };
 
     targetBtn.parentElement.insertBefore(lineSlipBtn, targetBtn);
-    targetBtn.parentElement.insertBefore(posBtn, lineSlipBtn);
-    targetBtn.parentElement.insertBefore(chaseBtn, posBtn);
-    targetBtn.parentElement.insertBefore(btn, chaseBtn);
+    targetBtn.parentElement.insertBefore(btn, lineSlipBtn);
   }
 
-
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  /* ==========================================================================
+/* ==========================================================================
      LINE NOTIFICATION & CHASE SLIP SYSTEM (SystemLucky289)
      ========================================================================== */
 
