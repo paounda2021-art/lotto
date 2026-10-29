@@ -3706,35 +3706,35 @@ Error generating stack: `+r.message+`
     // วันพุธ (Wed 22 ต.ค.) ➔ ใช้ผลบ่ายวันอังคาร (Tue 21 ต.ค.): นิเคอิ 42, จีน 29, ฮั่งเส็ง 74
     // วันอังคาร (Tue 21 ต.ค.) ➔ ใช้ผลบ่ายวันจันทร์ (Mon 20 ต.ค.): นิเคอิ 70, จีน 42, ฮั่งเส็ง 83
     const DAY_FALLBACKS = {
-      // วันจันทร์ 26 ต.ค. 2569 ➔ ใช้ผลบ่ายวันศุกร์ 24 ต.ค. 2569
+      // วันจันทร์ (Mon) ➔ ใช้ผลบ่ายวันศุกร์ (Fri 23 ต.ค.)
       Mon: [
-        { top2: "16", bottom2: "68", top3: "316", dateFormatted: "24 ต.ค. 2569" },
-        { top2: "83", bottom2: "51", top3: "383", dateFormatted: "24 ต.ค. 2569" },
-        { top2: "37", bottom2: "69", top3: "337", dateFormatted: "24 ต.ค. 2569" }
+        { top2: "16", bottom2: "68", top3: "316", dateFormatted: "23 ต.ค. 2569" },
+        { top2: "83", bottom2: "51", top3: "383", dateFormatted: "23 ต.ค. 2569" },
+        { top2: "37", bottom2: "69", top3: "337", dateFormatted: "23 ต.ค. 2569" }
       ],
-      // วันศุกร์ 24 ต.ค. 2569 ➔ ใช้ผลบ่ายวันพฤหัสบดี 23 ต.ค. 2569
-      Fri: [
-        { top2: "84", bottom2: "40", top3: "784", dateFormatted: "22 ต.ค. 2569" },
-        { top2: "32", bottom2: "03", top3: "732", dateFormatted: "22 ต.ค. 2569" },
-        { top2: "68", bottom2: "19", top3: "468", dateFormatted: "22 ต.ค. 2569" }
-      ],
-      // วันพฤหัสบดี 23 ต.ค. 2569 ➔ ใช้ผลบ่ายวันพุธ 22 ต.ค. 2569
-      Thu: [
-        { top2: "24", bottom2: "82", top3: "124", dateFormatted: "21 ต.ค. 2569" },
-        { top2: "35", bottom2: "94", top3: "435", dateFormatted: "21 ต.ค. 2569" },
-        { top2: "87", bottom2: "87", top3: "187", dateFormatted: "21 ต.ค. 2569" }
-      ],
-      // วันพุธ 22 ต.ค. 2569 ➔ ใช้ผลบ่ายวันอังคาร 21 ต.ค. 2569
-      Wed: [
-        { top2: "42", bottom2: "28", top3: "542", dateFormatted: "20 ต.ค. 2569" },
-        { top2: "29", bottom2: "13", top3: "129", dateFormatted: "20 ต.ค. 2569" },
-        { top2: "74", bottom2: "09", top3: "774", dateFormatted: "20 ต.ค. 2569" }
-      ],
-      // วันอังคาร 21 ต.ค. 2569 ➔ ใช้ผลบ่ายวันจันทร์ 20 ต.ค. 2569
+      // วันอังคาร (Tue) ➔ ใช้ผลบ่ายวันจันทร์ (Mon 26 ต.ค.)
       Tue: [
-        { top2: "70", bottom2: "59", top3: "670", dateFormatted: "19 ต.ค. 2569" },
-        { top2: "42", bottom2: "96", top3: "742", dateFormatted: "19 ต.ค. 2569" },
-        { top2: "83", bottom2: "11", top3: "683", dateFormatted: "16 ต.ค. 2569" }
+        { top2: "65", bottom2: "51", top3: "965", dateFormatted: "26 ต.ค. 2569" },
+        { top2: "38", bottom2: "45", top3: "438", dateFormatted: "26 ต.ค. 2569" },
+        { top2: "81", bottom2: "44", top3: "181", dateFormatted: "26 ต.ค. 2569" }
+      ],
+      // วันพุธ (Wed) ➔ ใช้ผลบ่ายวันอังคาร (Tue 27 ต.ค.)
+      Wed: [
+        { top2: "37", bottom2: "72", top3: "837", dateFormatted: "27 ต.ค. 2569" },
+        { top2: "73", bottom2: "65", top3: "573", dateFormatted: "27 ต.ค. 2569" },
+        { top2: "32", bottom2: "49", top3: "132", dateFormatted: "27 ต.ค. 2569" }
+      ],
+      // วันพฤหัสบดี (Thu) ➔ ใช้ผลบ่ายวันพุธ (Wed 28 ต.ค.)
+      Thu: [
+        { top2: "19", bottom2: "82", top3: "419", dateFormatted: "28 ต.ค. 2569" },
+        { top2: "18", bottom2: "45", top3: "318", dateFormatted: "28 ต.ค. 2569" },
+        { top2: "83", bottom2: "51", top3: "483", dateFormatted: "28 ต.ค. 2569" }
+      ],
+      // วันศุกร์ (Fri) ➔ ใช้ผลบ่ายวันพฤหัสบดี (Thu 29 ต.ค.)
+      Fri: [
+        { top2: "47", bottom2: "28", top3: "947", dateFormatted: "29 ต.ค. 2569" },
+        { top2: "20", bottom2: "98", top3: "820", dateFormatted: "29 ต.ค. 2569" },
+        { top2: "65", bottom2: "18", top3: "865", dateFormatted: "29 ต.ค. 2569" }
       ]
     };
 
@@ -3769,11 +3769,9 @@ Error generating stack: `+r.message+`
       let chosen = null;
       let list = (typeof window !== "undefined" && window.__KV_DRAWS__ && window.__KV_DRAWS__[d.key]);
       if (Array.isArray(list) && list.length > 0) {
-        if (targetDate) {
-          // Strictly preceding afternoon draw (ผลเลขบนบ่ายย้อนหลังล่าสุดของแต่ละหุ้น)
-          chosen = list.find(x => x && x.date < targetDate && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
-        }
-        if (!chosen && targetPrevDay) {
+        // Prioritize finding the preceding day's afternoon draw based on rule:
+        // จันทร์เป็นฐานอังคาร, อังคารเป็นฐานพุธ, พุธเป็นฐานพฤหัส, พฤหัสเป็นฐานศุกร์, ศุกร์เป็นฐานจันทร์
+        if (targetPrevDay) {
           chosen = list.find(x => x && (x.dayOfWeek === targetPrevDay || (x.dayNameThai && (
             (targetPrevDay === "Thu" && x.dayNameThai.includes("พฤหัส")) ||
             (targetPrevDay === "Wed" && x.dayNameThai.includes("พุธ")) ||
@@ -3781,6 +3779,9 @@ Error generating stack: `+r.message+`
             (targetPrevDay === "Mon" && x.dayNameThai.includes("จันทร์")) ||
             (targetPrevDay === "Fri" && x.dayNameThai.includes("ศุกร์"))
           ))) && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
+        }
+        if (!chosen && targetDate) {
+          chosen = list.find(x => x && x.date < targetDate && x.top2 && /^[0-9]{2}$/.test(String(x.top2).trim()));
         }
       }
       if (!chosen) chosen = dayFbs[idx];
