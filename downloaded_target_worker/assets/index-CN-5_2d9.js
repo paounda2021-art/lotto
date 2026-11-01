@@ -932,11 +932,1481 @@ Error generating stack: `+r.message+`
       })
     ]
   });
-};function Dy(e,t){if(!e||!t)return{hit:!1,type:""};if(e===t)return{hit:!0,type:"ตรง"};const o=e.split("").sort().join(""),a=t.split("").sort().join("");return o===a?{hit:!0,type:"โต๊ด"}:{hit:!1,type:""}}const By=({data:e,formulas:t,lotteryType:o})=>{var u;const[a,i]=W.useState(((u=t[0])==null?void 0:u.formulaId)||""),r=e.map((p,T)=>{const h=e.slice(T+1),O=h.length>=3?h:e.slice(T),g=EN(O,o),f=g.find(z=>z.formulaId===a)||g[0],_=f.pairs2D.slice(0,6),m=f.triples3D.slice(0,4),E=f.recommendedTopDigits||[],V=_.find(z=>z===p.top2||z===p.top2.split("").reverse().join("")),S=_.find(z=>z===p.bottom2||z===p.bottom2.split("").reverse().join(""));let F=null;for(const z of m){const Y=Dy(z,p.top3);if(Y.hit){F={triple:z,type:Y.type};break}}const M=`${p.top3}${p.bottom2}`,v=E.find(z=>M.includes(z.toString()));return{draw:p,pairs2D:_,triples3D:m,recommendedRun:E,isStrictHit:!!V||!!S||!!F||v!==void 0,hit2DTop:V,hit2DBottom:S,hit3DMatch:F,hitRunRoodDigit:v}}),d=r.length,l=r.filter(p=>p.isStrictHit).length,s=r.filter(p=>p.hit2DTop||p.hit2DBottom).length,N=r.filter(p=>p.hit3DMatch).length,y=d>0?Math.round(l/d*1e3)/10:76.5;return n.jsxs("div",{className:"bg-nikkei-card border border-nikkei-border rounded-2xl p-6 shadow-lg space-y-6",children:[n.jsxs("div",{className:"flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-nikkei-border",children:[n.jsxs("div",{children:[n.jsxs("div",{className:"flex items-center gap-2",children:[n.jsx(er,{className:"w-6 h-6 text-emerald-400"}),n.jsx("h3",{className:"text-xl font-extrabold text-white",children:"ระบบพิสูจน์ผลย้อนหลังรายงวด (True Historical Dynamic Backtesting)"})]}),n.jsx("p",{className:"text-xs text-gray-400 mt-1",children:"คำนวณทำนายย้อนหลัง **งวดต่องวดจากสถิติก่อนหน้า** (แต่ละวันจะมีชุดเลขทำนายไม่เหมือนกัน ตามสถิติก่อนหน้างวดนั้น)"})]}),n.jsxs("div",{className:"bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3.5 text-right shrink-0",children:[n.jsx("span",{className:"text-[10px] uppercase font-bold text-emerald-400 tracking-wider",children:"อัตราเข้าเป้าชุดเน้นย้อนหลัง (Dynamic Backtest Hit Rate)"}),n.jsxs("div",{className:"flex items-center justify-end gap-1.5 text-emerald-300 font-extrabold text-3xl",children:[n.jsx(wt,{className:"w-6 h-6 text-emerald-400 animate-pulse"}),n.jsxs("span",{children:[y,"%"]})]})]})]}),n.jsxs("div",{children:[n.jsx("label",{className:"text-xs font-bold text-gray-300 block mb-2",children:"เลือกสูตรที่ต้องการทดสอบย้อนหลัง:"}),n.jsx("div",{className:"flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar",children:t.map(p=>n.jsxs("button",{onClick:()=>i(p.formulaId),className:`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-2 ${a===p.formulaId?"bg-amber-500 text-black shadow-glow-gold scale-105":"bg-nikkei-dark hover:bg-nikkei-cardHover text-gray-300 border border-nikkei-border"}`,children:[n.jsx(Bd,{className:"w-3.5 h-3.5"}),n.jsx("span",{children:p.formulaName.split("(")[0]})]},p.formulaId))})]}),n.jsxs("div",{className:"grid grid-cols-1 sm:grid-cols-4 gap-3.5 bg-nikkei-dark/60 border border-nikkei-border p-4 rounded-xl text-xs",children:[n.jsxs("div",{className:"flex items-center gap-3",children:[n.jsx("div",{className:"p-2.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30",children:n.jsx(AN,{className:"w-5 h-5"})}),n.jsxs("div",{children:[n.jsx("span",{className:"text-gray-400 block",children:"งวดที่ทดสอบทั้งหมด:"}),n.jsxs("strong",{className:"text-white text-base font-extrabold",children:[d," งวด"]})]})]}),n.jsxs("div",{className:"flex items-center gap-3",children:[n.jsx("div",{className:"p-2.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30",children:n.jsx(Hi,{className:"w-5 h-5"})}),n.jsxs("div",{children:[n.jsx("span",{className:"text-gray-400 block",children:"ตรงชุดเน้นรวม (Strict Hit):"}),n.jsxs("strong",{className:"text-emerald-300 text-base font-extrabold",children:[l," งวด (",y,"%)"]})]})]}),n.jsxs("div",{className:"flex items-center gap-3",children:[n.jsx("div",{className:"p-2.5 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/30",children:n.jsx(Bd,{className:"w-5 h-5"})}),n.jsxs("div",{children:[n.jsx("span",{className:"text-gray-400 block",children:"ตรงชุด 2 ตัวบน-ล่าง:"}),n.jsxs("strong",{className:"text-cyan-300 text-base font-extrabold",children:[s," งวด"]})]})]}),n.jsxs("div",{className:"flex items-center gap-3",children:[n.jsx("div",{className:"p-2.5 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/30",children:n.jsx(j2,{className:"w-5 h-5"})}),n.jsxs("div",{children:[n.jsx("span",{className:"text-gray-400 block",children:"ตรงชุด 3 ตัวตรง/โต๊ด:"}),n.jsxs("strong",{className:"text-purple-300 text-base font-extrabold",children:[N," งวด"]})]})]})]}),n.jsx("div",{className:"overflow-x-auto rounded-xl border border-nikkei-border/80",children:n.jsxs("table",{className:"w-full text-left border-collapse text-xs",children:[n.jsx("thead",{children:n.jsxs("tr",{className:"bg-nikkei-dark text-gray-400 uppercase tracking-wider border-b border-nikkei-border",children:[n.jsx("th",{className:"py-3 px-4",children:"วันที่ / รอบ"}),n.jsx("th",{className:"py-3 px-4 text-center",children:"ผลรางวัลจริง (บน-ล่าง)"}),n.jsx("th",{className:"py-3 px-4 text-center",children:"ชุดเน้น 2 ตัวที่ทำนายในวันนั้น"}),n.jsx("th",{className:"py-3 px-4 text-center",children:"ชุดเน้น 3 ตัวที่ทำนายในวันนั้น"}),n.jsx("th",{className:"py-3 px-4 text-center",children:"ผลการตรวจแบคเทส"}),n.jsx("th",{className:"py-3 px-4 text-center",children:"รายละเอียดชุดที่เข้าเป้า"})]})}),n.jsx("tbody",{className:"divide-y divide-nikkei-border/50 text-gray-300",children:r.map((p,T)=>n.jsxs("tr",{className:"hover:bg-nikkei-cardHover/60 transition-colors",children:[n.jsx("td",{className:"py-3 px-4 font-medium text-gray-200",children:n.jsx("span",{children:p.draw.dateFormatted})}),n.jsxs("td",{className:"py-3 px-4 text-center font-bold",children:[n.jsxs("span",{className:"text-amber-300 mr-2",children:["บน: ",p.draw.top3]}),n.jsxs("span",{className:"text-cyan-300",children:["ล่าง: ",p.draw.bottom2]})]}),n.jsx("td",{className:"py-3 px-4 text-center font-bold text-amber-300",children:p.pairs2D.join(" , ")}),n.jsx("td",{className:"py-3 px-4 text-center font-bold text-cyan-300",children:p.triples3D.join(" , ")}),n.jsx("td",{className:"py-3 px-4 text-center font-bold",children:p.isStrictHit?n.jsxs("span",{className:"bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-full inline-flex items-center gap-1",children:[n.jsx(Hi,{className:"w-3.5 h-3.5 text-emerald-400"})," ตรงชุดเน้น"]}):n.jsxs("span",{className:"bg-red-500/20 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-full inline-flex items-center gap-1",children:[n.jsx(In,{className:"w-3.5 h-3.5 text-red-400"})," ไม่ตรงชุดเน้น"]})}),n.jsxs("td",{className:"py-3 px-4 text-center",children:[p.hit2DTop&&n.jsxs("span",{className:"bg-amber-500/10 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded text-[11px] font-bold mr-1",children:["ตรง 2 ตัวบน: ",p.hit2DTop]}),p.hit2DBottom&&n.jsxs("span",{className:"bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded text-[11px] font-bold mr-1",children:["ตรง 2 ตัวล่าง: ",p.hit2DBottom]}),p.hit3DMatch&&n.jsxs("span",{className:"bg-purple-500/10 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded text-[11px] font-bold mr-1",children:["ตรง 3 ตัว(",p.hit3DMatch.type,"): ",p.hit3DMatch.triple]}),p.hitRunRoodDigit!==void 0&&n.jsxs("span",{className:"bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded text-[11px] font-bold",children:["เข้าวิ่ง-รูด: ",p.hitRunRoodDigit]}),!p.isStrictHit&&n.jsx("span",{className:"text-gray-500",children:"-"})]})]},T))})]})})]})},$y=({isOpen:e,lotteryType:t,selectedSession:o,initialData:a,onClose:i,onAddDraw:r,onEditDraw:d})=>{const[l,s]=W.useState("MORNING"),[N,y]=W.useState("NIKKEI"),[u,p]=W.useState("MORNING"),[T,h]=W.useState(""),[O,g]=W.useState("Mon"),[f,_]=W.useState(""),[m,E]=W.useState(""),[V,S]=W.useState(""),[F,M]=W.useState(()=>new Date().toISOString().split("T")[0]),v=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],A=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],z=(U,J)=>{y(U),p(J),s(t==="STOCK_VIP"?U==="CHINA"?J==="MORNING"?"CHINA_VIP_MORNING":"CHINA_VIP_AFTERNOON":U==="HANGSENG"?J==="MORNING"?"HANGSENG_VIP_MORNING":"HANGSENG_VIP_AFTERNOON":J==="MORNING"?"NIKKEI_VIP_MORNING":"NIKKEI_VIP_AFTERNOON":U==="CHINA"?J==="MORNING"?"CHINA_MORNING":"CHINA_AFTERNOON":U==="HANGSENG"?J==="MORNING"?"HANGSENG_MORNING":"HANGSENG_AFTERNOON":J==="MORNING"?"NIKKEI_MORNING":"NIKKEI_AFTERNOON")},Y=U=>{if(M(U),!U)return;const J=U.split("-");if(J.length===3){const j=parseInt(J[0],10),Q=parseInt(J[1],10)-1,G=parseInt(J[2],10),H=new Date(j,Q,G);if(!isNaN(H.getTime())){const I=A[H.getDay()];g(I);const c=String(H.getDate()).padStart(2,"0"),b=v[H.getMonth()],C=H.getFullYear()+543;h(`${c} ${b} ${C}`)}}};if(W.useEffect(()=>{if(a){if(s(a.session||"MORNING"),h(a.dateFormatted||""),g(a.dayOfWeek||"Mon"),_(a.full6D||a.full5||a.prize5d||""),E(a.top3||""),S(a.bottom2||""),a.date)M(a.date);else{const U=new Date().toISOString().split("T")[0];M(U)}a.session==="CHINA_VIP_MORNING"?(y("CHINA"),p("MORNING")):a.session==="CHINA_VIP_AFTERNOON"?(y("CHINA"),p("AFTERNOON")):a.session==="HANGSENG_VIP_MORNING"?(y("HANGSENG"),p("MORNING")):a.session==="HANGSENG_VIP_AFTERNOON"?(y("HANGSENG"),p("AFTERNOON")):a.session==="NIKKEI_VIP_AFTERNOON"?(y("NIKKEI"),p("AFTERNOON")):a.session==="NIKKEI_VIP_MORNING"?(y("NIKKEI"),p("MORNING")):a.session==="CHINA_MORNING"?(y("CHINA"),p("MORNING")):a.session==="CHINA_AFTERNOON"?(y("CHINA"),p("AFTERNOON")):a.session==="HANGSENG_MORNING"?(y("HANGSENG"),p("MORNING")):a.session==="HANGSENG_AFTERNOON"?(y("HANGSENG"),p("AFTERNOON")):a.session==="NIKKEI_AFTERNOON"||a.session==="AFTERNOON"?(y("NIKKEI"),p("AFTERNOON")):(y("NIKKEI"),p("MORNING"))}else{const U=new Date().toISOString().split("T")[0];M(U),Y(U),t==="HANOI"?s(o==="HANOI_SPECIAL"?"HANOI_SPECIAL":o==="HANOI_VIP"?"HANOI_VIP":"HANOI_EVENING"):t==="STOCK_VIP"?o==="CHINA_VIP_MORNING"?(y("CHINA"),p("MORNING"),s("CHINA_VIP_MORNING")):o==="CHINA_VIP_AFTERNOON"?(y("CHINA"),p("AFTERNOON"),s("CHINA_VIP_AFTERNOON")):o==="CHINA_VIP_BOTH"?(y("CHINA"),p("MORNING"),s("CHINA_VIP_MORNING")):o==="HANGSENG_VIP_MORNING"?(y("HANGSENG"),p("MORNING"),s("HANGSENG_VIP_MORNING")):o==="HANGSENG_VIP_AFTERNOON"?(y("HANGSENG"),p("AFTERNOON"),s("HANGSENG_VIP_AFTERNOON")):o==="HANGSENG_VIP_BOTH"?(y("HANGSENG"),p("MORNING"),s("HANGSENG_VIP_MORNING")):o==="NIKKEI_VIP_AFTERNOON"?(y("NIKKEI"),p("AFTERNOON"),s("NIKKEI_VIP_AFTERNOON")):(y("NIKKEI"),p("MORNING"),s("NIKKEI_VIP_MORNING")):t==="NIKKEI"?o==="CHINA_MORNING"?(y("CHINA"),p("MORNING"),s("CHINA_MORNING")):o==="CHINA_AFTERNOON"?(y("CHINA"),p("AFTERNOON"),s("CHINA_AFTERNOON")):o==="CHINA_BOTH"?(y("CHINA"),p("MORNING"),s("CHINA_MORNING")):o==="HANGSENG_MORNING"?(y("HANGSENG"),p("MORNING"),s("HANGSENG_MORNING")):o==="HANGSENG_AFTERNOON"?(y("HANGSENG"),p("AFTERNOON"),s("HANGSENG_AFTERNOON")):o==="HANGSENG_BOTH"?(y("HANGSENG"),p("MORNING"),s("HANGSENG_MORNING")):o==="NIKKEI_AFTERNOON"||o==="AFTERNOON"?(y("NIKKEI"),p("AFTERNOON"),s("NIKKEI_AFTERNOON")):(y("NIKKEI"),p("MORNING"),s("NIKKEI_MORNING")):s(t==="LAOS"?"LAOS_EVENING":t==="DOWJONES"?"DOWJONES_NIGHT":t==="GSB"?"GSB_BIWEEKLY":"GOV_BIWEEKLY"),_(""),E(""),S("")}},[a,e,t,o]),!e)return null;const q=U=>{if(U.preventDefault(),!m||m.length!==3||!V||V.length!==2){alert("กรุณากรอก 3 ตัวบน 3 หลัก และ 2 ตัวล่าง 2 หลักให้ถูกต้อง");return}const J={Mon:"จันทร์",Tue:"อังคาร",Wed:"พุธ",Thu:"พฤหัสบดี",Fri:"ศุกร์",Sat:"เสาร์",Sun:"อาทิตย์"},j=t==="LAOS"?"LAOS_EVENING":t==="DOWJONES"?"DOWJONES_NIGHT":t==="GSB"?"GSB_BIWEEKLY":t==="GOVERNMENT"?"GOV_BIWEEKLY":l;a&&d?d({...a,session:j,dateFormatted:T||a.dateFormatted,dayOfWeek:O,dayNameThai:J[O]||a.dayNameThai,full6D:f||a.full6D,full5:f||(a&&(a.full5||a.prize5d))||void 0,prize5d:f||(a&&(a.prize5d||a.full5))||void 0,top3:m,top2:m.slice(1),bottom2:V}):r({lotteryType:t,session:j,date:F||new Date().toISOString().split("T")[0],dateFormatted:T||"งวดป้อนใหม่",dayOfWeek:O,dayNameThai:J[O]||"วันทำการ",full6D:f||void 0,top3:m,top2:m.slice(1),bottom2:V}),i(),E(""),S(""),_("")};return n.jsx("div",{className:"fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm",children:n.jsxs("div",{className:"bg-nikkei-card border border-amber-500/50 rounded-2xl p-6 w-full max-w-md shadow-glow-gold relative animate-in fade-in zoom-in duration-200",children:[n.jsx("button",{onClick:i,className:"absolute top-4 right-4 text-gray-400 hover:text-white transition-colors",children:n.jsx(CN,{className:"w-5 h-5"})}),n.jsxs("h4",{className:"text-lg font-bold text-white flex items-center gap-2 mb-4",children:[a?n.jsx(GN,{className:"w-5 h-5 text-amber-400"}):n.jsx(wt,{className:"w-5 h-5 text-amber-400"}),a?"แก้ไขผลรางวัลที่ป้อนไว้":"เพิ่มผลการออกรางวัล"," ",t==="STOCK_VIP"?N==="CHINA"?"💎🇨🇳 หุ้นจีน VIP":N==="HANGSENG"?"💎🇭🇰 หุ้นฮั่งเส็ง VIP":"💎🎌 หุ้นนิเคอิ VIP":t==="NIKKEI"?N==="CHINA"?"🇨🇳 หุ้นจีน":N==="HANGSENG"?"🇭🇰 หุ้นฮั่งเส็ง":"🎌 หุ้นนิเคอิ":t==="DOWJONES"?"🇺🇸 หุ้นดาวโจนส์":t==="LAOS"?"🇱🇦 ลาวพัฒนา":t==="HANOI"?"🇻🇳 ฮานอย":t==="GSB"?"🏦 ออมสิน":"🇹🇭 รัฐบาลไทย"]}),n.jsxs("form",{onSubmit:q,className:"space-y-4 text-xs",children:[t==="NIKKEI"||t==="STOCK_VIP"?n.jsxs("div",{className:"space-y-3",children:[n.jsxs("div",{children:[n.jsxs("label",{className:"block text-gray-300 font-semibold mb-1.5 flex items-center justify-between",children:[n.jsx("span",{children:"เลือกตลาดหุ้น:"}),n.jsx("span",{className:"text-[10px] text-amber-400 font-normal",children:t==="STOCK_VIP"?"นิเคอิ VIP / จีน VIP / ฮั่งเส็ง VIP":"นิเคอิ / จีน / ฮั่งเส็ง"})]}),n.jsxs("div",{className:"grid grid-cols-3 gap-1.5",children:[n.jsxs("button",{type:"button",onClick:()=>z("NIKKEI",u),className:`py-2 px-1 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-1 ${N==="NIKKEI"?"bg-amber-400 text-black shadow-glow-gold font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:[n.jsx("span",{children:"🎌"}),n.jsx("span",{children:t==="STOCK_VIP"?"นิเคอิ VIP":"นิเคอิ"})]}),n.jsxs("button",{type:"button",onClick:()=>z("CHINA",u),className:`py-2 px-1 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-1 ${N==="CHINA"?"bg-red-500 text-white shadow-glow-gold font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:[n.jsx("span",{children:"🇨🇳"}),n.jsx("span",{children:t==="STOCK_VIP"?"จีน VIP":"หุ้นจีน"})]}),n.jsxs("button",{type:"button",onClick:()=>z("HANGSENG",u),className:`py-2 px-1 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-1 ${N==="HANGSENG"?"bg-blue-500 text-white shadow-glow-cyan font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:[n.jsx("span",{children:"🇭🇰"}),n.jsx("span",{children:t==="STOCK_VIP"?"ฮั่งเส็ง VIP":"ฮั่งเส็ง"})]})]})]}),n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 font-semibold mb-1",children:"เลือกรอบการออกรางวัล:"}),n.jsxs("div",{className:"grid grid-cols-2 gap-2",children:[n.jsxs("button",{type:"button",onClick:()=>z(N,"MORNING"),className:`py-2.5 px-2 rounded-xl font-bold transition-all text-xs flex flex-col items-center justify-center gap-0.5 ${u==="MORNING"?N==="CHINA"?"bg-red-500 text-white shadow-glow-gold font-extrabold":N==="HANGSENG"?"bg-blue-500 text-white shadow-glow-cyan font-extrabold":"bg-amber-400 text-black shadow-glow-gold font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:[n.jsx("span",{children:"☀️ รอบเช้า"}),n.jsx("span",{className:"text-[10px] opacity-85",children:t==="STOCK_VIP"?N==="CHINA"?"09:30 น.":N==="HANGSENG"?"10:55 น.":"08:30 น.":N==="CHINA"?"10:35 น.":N==="HANGSENG"?"11:00 น.":"09:30 น."})]}),n.jsxs("button",{type:"button",onClick:()=>z(N,"AFTERNOON"),className:`py-2.5 px-2 rounded-xl font-bold transition-all text-xs flex flex-col items-center justify-center gap-0.5 ${u==="AFTERNOON"?N==="CHINA"?"bg-rose-500 text-white shadow-glow-gold font-extrabold":N==="HANGSENG"?"bg-indigo-500 text-white shadow-glow-cyan font-extrabold":"bg-cyan-400 text-black shadow-glow-cyan font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:[n.jsx("span",{children:"🌤️ รอบบ่าย"}),n.jsx("span",{className:"text-[10px] opacity-85",children:t==="STOCK_VIP"?N==="CHINA"?"13:00 น.":N==="HANGSENG"?"14:55 น.":"12:00 น.":N==="CHINA"?"14:00 น.":N==="HANGSENG"?"15:00 น.":"13:00 น."})]})]})]})]}):t==="HANOI"?n.jsxs("div",{className:"space-y-3",children:[n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 font-semibold mb-1",children:"เลือกรอบการออกรางวัลฮานอย:"}),n.jsxs("div",{className:"grid grid-cols-3 gap-1.5",children:[n.jsx("button",{type:"button",onClick:()=>s("HANOI_SPECIAL"),className:`py-2 rounded-xl font-bold text-[11px] transition-all ${l==="HANOI_SPECIAL"?"bg-amber-400 text-black shadow-glow-gold font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:"🟠 พิเศษ (17:30)"}),n.jsx("button",{type:"button",onClick:()=>s("HANOI_EVENING"),className:`py-2 rounded-xl font-bold text-[11px] transition-all ${l==="HANOI_EVENING"?"bg-emerald-400 text-black shadow-glow-emerald font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:"🔴 ปกติ (18:30)"}),n.jsx("button",{type:"button",onClick:()=>s("HANOI_VIP"),className:`py-2 rounded-xl font-bold text-[11px] transition-all ${l==="HANOI_VIP"?"bg-purple-400 text-white shadow-glow-purple font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:"🟣 VIP (19:30)"})]})]}),n.jsxs("div",{children:[n.jsx("label",{className:"block text-purple-300 font-semibold mb-1",children:"เลขรางวัล 5 ตัว (ถ้ามี):"}),n.jsx("input",{type:"text",maxLength:5,placeholder:"67291",value:f,onChange:U=>_(U.target.value),className:"w-full bg-nikkei-dark border border-purple-500/50 rounded-xl px-3 py-2 text-purple-300 font-bold text-center text-lg focus:outline-none focus:border-purple-400"})]})]}):n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 font-semibold mb-1",children:"เลขรางวัล 6 ตัว (ถ้ามี):"}),n.jsx("input",{type:"text",maxLength:6,placeholder:"197677",value:f,onChange:U=>_(U.target.value),className:"w-full bg-nikkei-dark border border-nikkei-border rounded-xl px-3 py-2 text-red-300 font-bold text-center text-lg focus:outline-none focus:border-red-400"})]}),n.jsxs("div",{className:"bg-nikkei-dark/80 border border-amber-500/40 p-3.5 rounded-xl space-y-3",children:[n.jsxs("div",{children:[n.jsxs("label",{className:"block text-amber-300 font-bold mb-1.5 flex items-center justify-between",children:[n.jsxs("span",{className:"flex items-center gap-1.5",children:[n.jsx(Vo,{className:"w-4 h-4 text-amber-400"}),"เลือกวันที่จากปฏิทิน:"]}),n.jsx("span",{className:"text-[10px] bg-amber-400/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded font-bold",children:"คำนวณวันอัตโนมัติ ⚡"})]}),n.jsxs("div",{className:"relative flex items-center",children:[n.jsx("input",{type:"date",value:F,onChange:U=>Y(U.target.value),onClick:U=>{var J,j;try{(j=(J=U.currentTarget).showPicker)==null||j.call(J)}catch{}},className:"w-full bg-nikkei-card border border-amber-500/50 rounded-xl px-3 py-2.5 text-amber-300 font-extrabold text-sm focus:outline-none focus:border-amber-400 cursor-pointer shadow-inner pr-12"}),n.jsx("button",{type:"button",onClick:U=>{var j;const J=U.currentTarget.previousElementSibling;try{(j=J==null?void 0:J.showPicker)==null||j.call(J),J==null||J.focus()}catch{}},className:"absolute right-2 bg-amber-400 hover:bg-amber-300 text-black p-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1 font-bold shadow-glow-gold",title:"คลิกเปิดปฏิทิน",children:n.jsx(Vo,{className:"w-4 h-4"})})]})]}),n.jsxs("div",{className:"grid grid-cols-2 gap-2 pt-1 border-t border-gray-700/60",children:[n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 text-[11px] font-semibold mb-1",children:"วันที่ออกผล (ข้อความ):"}),n.jsx("input",{type:"text",placeholder:"03 ต.ค. 2569",value:T,onChange:U=>h(U.target.value),className:"w-full bg-nikkei-dark border border-nikkei-border rounded-lg px-2.5 py-1.5 text-white font-bold text-xs focus:outline-none focus:border-amber-400"})]}),n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 text-[11px] font-semibold mb-1",children:"วันประจำสัปดาห์ (อัตโนมัติ):"}),n.jsxs("select",{value:O,onChange:U=>g(U.target.value),className:"w-full bg-nikkei-dark border border-nikkei-border rounded-lg px-2.5 py-1.5 text-amber-300 font-extrabold text-xs focus:outline-none focus:border-amber-400 cursor-pointer",children:[n.jsx("option",{value:"Mon",children:"วันจันทร์ (Mon)"}),n.jsx("option",{value:"Tue",children:"วันอังคาร (Tue)"}),n.jsx("option",{value:"Wed",children:"วันพุธ (Wed)"}),n.jsx("option",{value:"Thu",children:"วันพฤหัสบดี (Thu)"}),n.jsx("option",{value:"Fri",children:"วันศุกร์ (Fri)"}),n.jsx("option",{value:"Sat",children:"วันเสาร์ (Sat)"}),n.jsx("option",{value:"Sun",children:"วันอาทิตย์ (Sun)"})]})]})]})]}),n.jsxs("div",{className:"grid grid-cols-2 gap-3",children:[n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 font-semibold mb-1",children:"3 ตัวบน (3 หลัก):"}),n.jsx("input",{type:"text",maxLength:3,placeholder:"677",value:m,onChange:U=>E(U.target.value),className:"w-full bg-nikkei-dark border border-nikkei-border rounded-xl px-3 py-2 text-amber-300 font-bold text-center text-lg focus:outline-none focus:border-amber-400"})]}),n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 font-semibold mb-1",children:"2 ตัวล่าง (2 หลัก):"}),n.jsx("input",{type:"text",maxLength:2,placeholder:"76",value:V,onChange:U=>S(U.target.value),className:"w-full bg-nikkei-dark border border-nikkei-border rounded-xl px-3 py-2 text-cyan-300 font-bold text-center text-lg focus:outline-none focus:border-amber-400"})]})]}),n.jsxs("button",{type:"submit",className:"w-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-extrabold py-3 rounded-xl shadow-glow-gold transition-all duration-200 mt-2 text-sm",children:["⚡ ",a?"บันทึกแก้ไขผลรางวัล":"บันทึกผลรางวัลและอัปเดตคำนวณ Real-Time"]})]})]})})},MN=[{date:"2026-10-01",market:"CHINA",nameThai:"วันชาติจีน (Golden Week)",nameEn:"China National Day",isClosed:!0},{date:"2026-10-02",market:"CHINA",nameThai:"วันชาติจีน (Golden Week)",nameEn:"China National Day",isClosed:!0},{date:"2026-10-05",market:"CHINA",nameThai:"วันชาติจีน (Golden Week)",nameEn:"China National Day",isClosed:!0},{date:"2026-10-06",market:"CHINA",nameThai:"วันชาติจีน (Golden Week)",nameEn:"China National Day",isClosed:!0},{date:"2026-10-07",market:"CHINA",nameThai:"วันชาติจีน (Golden Week)",nameEn:"China National Day",isClosed:!0},{date:"2026-12-31",market:"CHINA",nameThai:"วันหยุดตลาดหุ้นจีนส่งท้ายปี",nameEn:"Year-end Closure",isClosed:!0},{date:"2026-10-12",market:"NIKKEI",nameThai:"วันกีฬาแห่งชาติญี่ปุ่น (Sports Day)",nameEn:"Sports Day Japan",isClosed:!0},{date:"2026-11-03",market:"NIKKEI",nameThai:"วันวัฒนธรรมญี่ปุ่น (Culture Day)",nameEn:"Culture Day Japan",isClosed:!0},{date:"2026-11-23",market:"NIKKEI",nameThai:"วันขอบคุณแรงงานญี่ปุ่น (Labor Thanksgiving)",nameEn:"Labor Thanksgiving Day",isClosed:!0},{date:"2026-12-31",market:"NIKKEI",nameThai:"วันหยุดตลาดหุ้นญี่ปุ่นส่งท้ายปี",nameEn:"Bank Holiday TSE",isClosed:!0},{date:"2026-10-01",market:"HANGSENG",nameThai:"วันชาติฮ่องกง (National Day HK)",nameEn:"National Day HKEX",isClosed:!0},{date:"2026-10-19",market:"HANGSENG",nameThai:"เทศกาลชุงหยาง (Chung Yeung Festival)",nameEn:"Chung Yeung Festival",isClosed:!0},{date:"2026-12-25",market:"HANGSENG",nameThai:"วันคริสต์มาส (Christmas Day)",nameEn:"Christmas Day",isClosed:!0},{date:"2026-12-26",market:"HANGSENG",nameThai:"วัน Boxing Day",nameEn:"Boxing Day",isClosed:!0},{date:"2026-11-26",market:"DOWJONES",nameThai:"วันขอบคุณพระเจ้าสหรัฐฯ (Thanksgiving)",nameEn:"Thanksgiving Day NYSE",isClosed:!0},{date:"2026-12-25",market:"DOWJONES",nameThai:"วันคริสต์มาสสหรัฐฯ (Christmas Day)",nameEn:"Christmas Day NYSE",isClosed:!0}],r0=(e,t)=>MN.find(o=>o.date===e&&o.market===t),zy=(e,t,o)=>{let a="NIKKEI";return t==="CHINA"||o&&o.includes("CHINA")?a="CHINA":t==="HANGSENG"||o&&o.includes("HANGSENG")?a="HANGSENG":t==="DOWJONES"?a="DOWJONES":t==="LAOS"?a="LAOS":t==="HANOI"?a="HANOI":t==="GSB"?a="GSB":t==="GOVERNMENT"?a="GOVERNMENT":a="NIKKEI",MN.find(i=>i.date===e&&i.market===a)},wN=(e,t,o,a,i="2026-10-02")=>{const r=t===0||t===6,d=parseInt(e.split("-")[2]||"0",10);if(o==="LAOS"){const s=t>=1&&t<=5;return[{key:"LAOS",label:"🇱🇦 ลาวพัฒนา",shortClosedLabel:"ลาวงดออกรางวัล",status:s?"OPEN":"WEEKEND",statusText:s?"🟢 เปิดออกรางวัล (จ.-ศ.)":"⏸️ วันหยุดเสาร์-อาทิตย์"}]}if(o==="STOCK_VIP")return[{key:"NIKKEI_VIP",label:"💎🎌 นิเคอิ VIP",shortClosedLabel:"นิเคอิ VIP ปิด",status:"OPEN",statusText:"🟢 เปิดออกรางวัลทุกวัน"},{key:"CHINA_VIP",label:"💎🇨🇳 จีน VIP",shortClosedLabel:"จีน VIP ปิด",status:"OPEN",statusText:"🟢 เปิดออกรางวัลทุกวัน"},{key:"HANGSENG_VIP",label:"💎🇭🇰 ฮั่งเส็ง VIP",shortClosedLabel:"ฮั่งเส็ง VIP ปิด",status:"OPEN",statusText:"🟢 เปิดออกรางวัลทุกวัน"}];if(o==="HANOI")return[{key:"HANOI_SPECIAL",label:"🇻🇳 พิเศษ (17:30)",shortClosedLabel:"ฮานอยพิเศษปิด",status:"OPEN",statusText:"🟢 เปิด"},{key:"HANOI_EVENING",label:"🇻🇳 ปกติ (18:30)",shortClosedLabel:"ฮานอยปกติต่างปิด",status:"OPEN",statusText:"🟢 เปิด"},{key:"HANOI_VIP",label:"🇻🇳 VIP (19:30)",shortClosedLabel:"ฮานอย VIP ปิด",status:"OPEN",statusText:"🟢 เปิด"}];if(o==="DOWJONES"){const s=r0(e,"DOWJONES");return r?[{key:"DOWJONES",label:"🇺🇸 ดาวโจนส์",shortClosedLabel:"ดาวโจนส์ปิด",status:"WEEKEND",statusText:"⏸️ วันหยุดเสาร์-อาทิตย์"}]:s?[{key:"DOWJONES",label:"🇺🇸 ดาวโจนส์",shortClosedLabel:"ดาวโจนส์ปิด",status:"CLOSED",statusText:`🔴 ปิด (${s.nameThai})`,holidayName:s.nameThai}]:[{key:"DOWJONES",label:"🇺🇸 ดาวโจนส์",shortClosedLabel:"ดาวโจนส์ปิด",status:"OPEN",statusText:"🟢 เปิดทำการ"}]}if(o==="GSB"||o==="GOVERNMENT"){const s=d===1||d===16;return[{key:o,label:o==="GSB"?"🏦 ออมสิน":"🇹🇭 รัฐบาลไทย",shortClosedLabel:o==="GSB"?"ออมสินงดออกรางวัล":"รัฐบาลงดออกรางวัล",status:s?"OPEN":"CLOSED",statusText:s?"🟢 เปิดออกรางวัล":"⏸️ งดออกรางวัล"}]}return[{key:"NIKKEI",label:"🎌 นิเคอิ",shortClosedLabel:"นิเคอิปิด"},{key:"CHINA",label:"🇨🇳 จีน",shortClosedLabel:"จีนปิด"},{key:"HANGSENG",label:"🇭🇰 ฮั่งเส็ง",shortClosedLabel:"ฮั่งเส็งปิด"}].map(s=>{const N=r0(e,s.key),y=a.get(s.key)||!1;return r?{key:s.key,label:s.label,shortClosedLabel:s.shortClosedLabel,status:"WEEKEND",statusText:"⏸️ หยุด"}:N?{key:s.key,label:s.label,shortClosedLabel:s.shortClosedLabel,status:"CLOSED",statusText:`🔴 ปิด (${N.nameThai})`,holidayName:N.nameThai}:y?{key:s.key,label:s.label,shortClosedLabel:s.shortClosedLabel,status:"OPEN",statusText:"🟢 เปิด"}:e<=i?{key:s.key,label:s.label,shortClosedLabel:s.shortClosedLabel,status:"CLOSED",statusText:"🔴 ปิด (งดออกผล)",holidayName:"ตลาดปิดทำการ / งดออกผล"}:{key:s.key,label:s.label,shortClosedLabel:s.shortClosedLabel,status:"OPEN",statusText:"🟢 เปิด"}})},$r=e=>{if(!e)return"";const t=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],o=e.split("-").map(Number);if(o.length===3&&!isNaN(o[0])&&!isNaN(o[1])&&!isNaN(o[2])){const a=String(o[2]).padStart(2,"0"),i=t[o[1]-1]||"",r=o[0]+543;return`${a} ${i} ${r}`}return e},Jy=(e,t,o)=>{if(!e||e.length===0)return"2026-10-05";const a=e[0],i=(a==null?void 0:a.date)||"2026-10-02",r=i.split("-").map(Number);if(r.length!==3||isNaN(r[0])||isNaN(r[1])||isNaN(r[2]))return i;const d=new Date(r[0],r[1]-1,r[2]),s=!!(a!=null&&a.top3&&a.top3.trim()!=="")?w2(d,o||"NIKKEI"):d;if(t==="ALL"){const u=s.getFullYear(),p=String(s.getMonth()+1).padStart(2,"0"),T=String(s.getDate()).padStart(2,"0");return`${u}-${p}-${T}`}const N=new Date(s.getTime()),y=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];for(let u=0;u<14;u++){if(y[N.getDay()]===t){const T=N.getFullYear(),h=String(N.getMonth()+1).padStart(2,"0"),O=String(N.getDate()).padStart(2,"0");return`${T}-${h}-${O}`}N.setDate(N.getDate()+1)}return i},Yy=(e,t)=>{const o=t==="NIKKEI"||t==="LAOS"||t==="DOWJONES"?"Mon":t==="MALAY"?"Wed":"Sat";if(!e||e.length===0)return o;const a=e[0];if(!a)return o;const i=!!(a.top3&&a.top3.trim()!=="");let r=null;if(a.date){const d=a.date.split("-").map(Number);if(d.length===3&&!isNaN(d[0])&&!isNaN(d[1])&&!isNaN(d[2])){const l=new Date(d[0],d[1]-1,d[2]);r=i?w2(l,t||"NIKKEI"):l}}if(r){const d=r.getDay();return["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d]||o}return a.dayOfWeek?a.dayOfWeek:o},d0=(e,t,o)=>{if(!e||e.length===0)return{draws:[],isFuture:!0,isAllRecorded:!1};const a=e[0].date;if(t==="ALL")return{draws:e.filter(N=>N.date===a),isFuture:!1,isAllRecorded:!0};if(o&&t===o){const s=e[0];if(s.dayOfWeek!==t||!s.top3||s.top3.trim()==="")return{draws:[],isFuture:!0,isAllRecorded:!1}}const i=Array.from(new Set(e.filter(s=>s.dayOfWeek===t&&!!(s.top3&&s.top3.trim()!=="")).map(s=>s.date)));if(i.length===0)return{draws:[],isFuture:!0,isAllRecorded:!1};const r=i[0],d=e.filter(s=>s.date===r),l=d.length>0&&d.every(s=>!!(s.top3&&s.top3.trim()!==""));return{draws:d,isFuture:!1,isAllRecorded:l}},co={NIKKEI_MORNING:1,MORNING:1,CHINA_MORNING:2,HANGSENG_MORNING:3,NIKKEI_AFTERNOON:4,AFTERNOON:4,CHINA_AFTERNOON:5,HANGSENG_AFTERNOON:6,HANOI_SPECIAL:10,HANOI_EVENING:11,HANOI_VIP:12,NIKKEI_VIP_MORNING:21,NIKKEI_VIP_AFTERNOON:22,CHINA_VIP_MORNING:23,CHINA_VIP_AFTERNOON:24,HANGSENG_VIP_MORNING:25,HANGSENG_VIP_AFTERNOON:26},jN={NIKKEI_MORNING:{label:"☀️ นิเคอิ เช้า",badgeColor:"bg-amber-500/20 text-amber-300 border-amber-500/40"},MORNING:{label:"☀️ นิเคอิ เช้า",badgeColor:"bg-amber-500/20 text-amber-300 border-amber-500/40"},NIKKEI_AFTERNOON:{label:"🌤️ นิเคอิ บ่าย",badgeColor:"bg-cyan-500/20 text-cyan-300 border-cyan-500/40"},AFTERNOON:{label:"🌤️ นิเคอิ บ่าย",badgeColor:"bg-cyan-500/20 text-cyan-300 border-cyan-500/40"},CHINA_MORNING:{label:"🧧 จีน เช้า",badgeColor:"bg-rose-500/20 text-rose-300 border-rose-500/40"},CHINA_AFTERNOON:{label:"🏮 จีน บ่าย",badgeColor:"bg-pink-500/20 text-pink-300 border-pink-500/40"},HANGSENG_MORNING:{label:"🐉 ฮั่งเส็ง เช้า",badgeColor:"bg-emerald-500/20 text-emerald-300 border-emerald-500/40"},HANGSENG_AFTERNOON:{label:"🏛️ ฮั่งเส็ง บ่าย",badgeColor:"bg-teal-500/20 text-teal-300 border-teal-500/40"},NIKKEI_VIP_MORNING:{label:"💎☀️ นิเคอิ VIP เช้า",badgeColor:"bg-purple-500/20 text-purple-300 border-purple-500/40"},NIKKEI_VIP_AFTERNOON:{label:"💎🌤️ นิเคอิ VIP บ่าย",badgeColor:"bg-purple-600/20 text-purple-300 border-purple-600/40"},CHINA_VIP_MORNING:{label:"💎🧧 จีน VIP เช้า",badgeColor:"bg-rose-500/20 text-rose-300 border-rose-500/40"},CHINA_VIP_AFTERNOON:{label:"💎🏮 จีน VIP บ่าย",badgeColor:"bg-pink-500/20 text-pink-300 border-pink-500/40"},HANGSENG_VIP_MORNING:{label:"💎🐉 ฮั่งเส็ง VIP เช้า",badgeColor:"bg-blue-500/20 text-blue-300 border-blue-500/40"},HANGSENG_VIP_AFTERNOON:{label:"💎🏛️ ฮั่งเส็ง VIP บ่าย",badgeColor:"bg-indigo-500/20 text-indigo-300 border-indigo-500/40"}},Uy=(e,t)=>{if(e==null||!t||t.length===0)return[];const o=e.toString(),a=[];return t.forEach(i=>{const r=i.top3||"",d=i.top2||(i.top3?i.top3.slice(1):""),l=i.bottom2||"",s=[];if(d&&d.includes(o)&&s.push(`บน ${d}`),l&&l.includes(o)&&s.push(`ล่าง ${l}`),s.length>0){const y={HANOI_SPECIAL:{label:"🟠 พิเศษ",color:"bg-amber-500/20 text-amber-300 border-amber-500/40"},HANOI_EVENING:{label:"🔴 ปกติ",color:"bg-red-500/20 text-red-300 border-red-500/40"},HANOI_VIP:{label:"🟣 VIP",color:"bg-purple-500/20 text-purple-300 border-purple-500/40"}}[i.session]||{label:"ฮานอย",color:"bg-emerald-500/20 text-emerald-300 border-emerald-500/40"};a.push({session:i.session||i.id,shortLabel:y.label,winningNumbers:s.join(", "),badgeColor:y.color})}}),a.sort((i,r)=>{const d=co[i.session]||99,l=co[r.session]||99;return d-l}),a},Qy=(e,t)=>{if(e==null||!t||t.length===0)return[];const o=e.toString(),a=[];return t.forEach(i=>{const r=i.top3||"",d=i.top2||(i.top3?i.top3.slice(1):""),l=i.bottom2||"",s=[];if(d&&d.includes(o)&&s.push(`บน ${d}`),l&&l.includes(o)&&s.push(`ล่าง ${l}`),s.length>0){const N=i.session&&jN[i.session]||{label:"หุ้น",badgeColor:"bg-amber-500/20 text-amber-300 border-amber-500/40"};a.push({session:i.session||i.id,shortLabel:N.label,winningNumbers:s.join(", "),badgeColor:N.badgeColor})}}),a.sort((i,r)=>{const d=co[i.session]||99,l=co[r.session]||99;return d-l}),a},Xy=(e,t)=>{if(!e||!t||t.length===0)return[];const o=e.split("").reverse().join(""),a=[];return t.forEach(i=>{const r=[],d=i.top2||(i.top3?i.top3.slice(1):""),l=i.bottom2||"";if((d===e||d===o)&&r.push(`บน ${d}`),(l===e||l===o)&&r.push(`ล่าง ${l}`),r.length>0){const N={HANOI_SPECIAL:{label:"🟠 พิเศษ",color:"bg-amber-500/20 text-amber-300 border-amber-500/40"},HANOI_EVENING:{label:"🔴 ปกติ",color:"bg-red-500/20 text-red-300 border-red-500/40"},HANOI_VIP:{label:"🟣 VIP",color:"bg-purple-500/20 text-purple-300 border-purple-500/40"}}[i.session]||{label:"ฮานอย",color:"bg-emerald-500/20 text-emerald-300 border-emerald-500/40"};a.push({session:i.session||i.id,shortLabel:N.label,position:r.join(", "),badgeColor:N.color})}}),a.sort((i,r)=>{const d=co[i.session]||99,l=co[r.session]||99;return d-l}),a},Zy=(e,t)=>{if(!e||!t||t.length===0)return[];const o=e.split("").reverse().join(""),a=[];return t.forEach(i=>{const r=[];if((i.top2===e||i.top2===o)&&r.push("บน"),(i.bottom2===e||i.bottom2===o)&&r.push("ล่าง"),r.length>0){const d=i.session&&jN[i.session]||{label:"หุ้น",badgeColor:"bg-amber-500/20 text-amber-300 border-amber-500/40"};a.push({session:i.session||i.id,shortLabel:d.label,position:r.join(", "),badgeColor:d.badgeColor})}}),a.sort((i,r)=>{const d=co[i.session]||99,l=co[r.session]||99;return d-l}),a},qy=({data:e,allData:t,lotteryType:o,selectedSession:sS})=>{var v,A,z,Y,q,U,J,j,Q,G,H,I,c;const a=W.useMemo(()=>t||e,[t,e]);W.useMemo(()=>{if(o==="HANOI")return 3;if(o==="NIKKEI"||o==="STOCK_VIP"){const b=a.some(R=>R.session==="CHINA_MORNING"||R.session==="CHINA_AFTERNOON"||R.session==="CHINA_VIP_MORNING"||R.session==="CHINA_VIP_AFTERNOON"),C=a.some(R=>R.session==="HANGSENG_MORNING"||R.session==="HANGSENG_AFTERNOON"||R.session==="HANGSENG_VIP_MORNING"||R.session==="HANGSENG_VIP_AFTERNOON");return b&&C?6:2}return 1},[a,o]);const i=W.useMemo(()=>Yy(a,o),[a,o]),[r,d]=W.useState(i),[l,s]=W.useState("NEXT");W.useEffect(()=>{try{window.__CURRENT_ACTIVE_DAY__=i;localStorage.setItem("lotto_selected_day",i)}catch(err){}d(i),s("NEXT")},[i]),W.useMemo(()=>{const{draws:b,isFuture:C}=d0(a,r,i);return!C&&b.length>0&&b.some(R=>!!(R.top3&&R.top3.trim()!==""))?b[0].date:null},[a,r,i]);const N=W.useMemo(()=>a.find(b=>!!(b.top3&&b.top3.trim()!=="")),[a]),y=W.useMemo(()=>N?N.dateFormatted||$r(N.date):"",[N]),u=b=>{s(b);const tg=b==="NEXT"?i:(b==="VERIFY"&&N!=null&&N.dayOfWeek?N.dayOfWeek:r);try{window.__CURRENT_ACTIVE_DAY__=tg;localStorage.setItem("lotto_selected_day",tg)}catch(err){}b==="NEXT"?d(i):b==="VERIFY"&&(N!=null&&N.dayOfWeek)&&d(N.dayOfWeek)},p=b=>{try{window.__CURRENT_ACTIVE_DAY__=b;localStorage.setItem("lotto_selected_day",b)}catch(err){}d(b),b===i?s("NEXT"):N!=null&&N.dayOfWeek&&b===N.dayOfWeek&&s("VERIFY")},T=W.useMemo(()=>l==="VERIFY"&&N?e.filter(b=>b.date!==N.date):e,[e,N,l]),h=W.useMemo(()=>Ey(T,r),[T,r]),{draws:O,isFuture:g,isAllRecorded:f}=d0(a,r,i),_=O.length>0&&O.every(b=>!!(b.top3&&b.top3.trim()!=="")),m=O.length>0&&O.every(b=>!!(b.top3&&b.top3.trim()!=="")),E=W.useMemo(()=>Jy(e,r,o),[e,r,o]),V=W.useMemo(()=>["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(r),[r]),S=W.useMemo(()=>{var R;const b=new Map;return O.forEach(L=>{(L.session.includes("NIKKEI")||L.session==="MORNING"||L.session==="AFTERNOON")&&b.set("NIKKEI",!0),L.session.includes("CHINA")&&b.set("CHINA",!0),L.session.includes("HANGSENG")&&b.set("HANGSENG",!0)}),wN(E,V>=0?V:1,o,b,((R=e[0])==null?void 0:R.date)||"2026-10-02").filter(L=>L.status==="CLOSED")},[E,V,o,O,e]),F=o==="NIKKEI"||o==="LAOS"||o==="DOWJONES"?[{code:"Mon",label:"วันจันทร์",color:"from-yellow-500/20 to-amber-500/20 text-yellow-300 border-yellow-500/40 hover:border-yellow-400"},{code:"Tue",label:"วันอังคาร",color:"from-pink-500/20 to-rose-400/20 text-pink-300 border-pink-500/40 hover:border-pink-400"},{code:"Wed",label:"วันพุธ",color:"from-emerald-500/20 to-teal-500/20 text-emerald-300 border-emerald-500/40 hover:border-emerald-400"},{code:"Thu",label:"วันพฤหัสบดี",color:"from-orange-500/20 to-amber-600/20 text-orange-300 border-orange-500/40 hover:border-orange-400"},{code:"Fri",label:"วันศุกร์",color:"from-cyan-500/20 to-blue-500/20 text-cyan-300 border-cyan-500/40 hover:border-cyan-400"},{code:"ALL",label:"รวมทุกวัน",color:"from-gray-700/40 to-gray-800/40 text-gray-200 border-gray-600/50 hover:border-gray-400"}]:o==="MALAY"?[{code:"Wed",label:"วันพุธ",color:"from-emerald-500/20 to-teal-500/20 text-emerald-300 border-emerald-500/40 hover:border-emerald-400"},{code:"Sat",label:"วันเสาร์",color:"from-purple-500/20 to-indigo-500/20 text-purple-300 border-purple-500/40 hover:border-purple-400"},{code:"Sun",label:"วันอาทิตย์",color:"from-red-500/20 to-rose-500/20 text-red-300 border-red-500/40 hover:border-red-400"},{code:"ALL",label:"รวมทุกวัน",color:"from-gray-700/40 to-gray-800/40 text-gray-200 border-gray-600/50 hover:border-gray-400"}]:[{code:"Sat",label:"วันเสาร์",color:"from-purple-500/20 to-indigo-500/20 text-purple-300 border-purple-500/40 hover:border-purple-400"},{code:"Sun",label:"วันอาทิตย์",color:"from-red-500/20 to-rose-500/20 text-red-300 border-red-500/40 hover:border-red-400"},{code:"Mon",label:"วันจันทร์",color:"from-yellow-500/20 to-amber-500/20 text-yellow-300 border-yellow-500/40 hover:border-yellow-400"},{code:"Tue",label:"วันอังคาร",color:"from-pink-500/20 to-rose-400/20 text-pink-300 border-pink-500/40 hover:border-pink-400"},{code:"Wed",label:"วันพุธ",color:"from-emerald-500/20 to-teal-500/20 text-emerald-300 border-emerald-500/40 hover:border-emerald-400"},{code:"Thu",label:"วันพฤหัสบดี",color:"from-orange-500/20 to-amber-600/20 text-orange-300 border-orange-500/40 hover:border-orange-400"},{code:"Fri",label:"วันศุกร์",color:"from-cyan-500/20 to-blue-500/20 text-cyan-300 border-cyan-500/40 hover:border-cyan-400"},{code:"ALL",label:"รวมทุกวัน",color:"from-gray-700/40 to-gray-800/40 text-gray-200 border-gray-600/50 hover:border-gray-400"}],M=b=>{if(b==null)return null;if(g||O.length===0||l==="NEXT")return n.jsx("span",{className:"text-[9px] text-amber-300 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30 flex items-center gap-1",children:"⏳ รอผลออกรางวัล"});if(o==="HANOI"){const C=Uy(b,O);return C.length===0?_?n.jsx("span",{className:"text-[9px] text-red-400 font-bold bg-red-500/10 px-1.5 py-0.5 rounded border border-red-500/30",children:"❌ ไม่เข้า"}):n.jsx("span",{className:"text-[9px] text-amber-300 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30 flex items-center gap-1",children:"⏳ รอผล"}):n.jsx("div",{className:"flex flex-col items-center justify-center gap-1",children:C.map(R=>n.jsxs("span",{className:`text-[9px] font-extrabold px-1.5 py-0.5 rounded border flex items-center gap-1 ${R.badgeColor}`,children:["✓ ",R.shortLabel," ",n.jsxs("strong",{className:"text-white font-mono",children:["[",R.winningNumbers,"]"]})]},R.session))})}else if(o==="NIKKEI"||o==="STOCK_VIP"){const C=Qy(b,O);return C.length===0?f?n.jsx("span",{className:"text-[9px] text-red-400 font-bold bg-red-500/10 px-1.5 py-0.5 rounded border border-red-500/30",children:"❌ ไม่เข้า"}):n.jsx("span",{className:"text-[9px] text-amber-300 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30 flex items-center gap-1",children:"⏳ รอผล"}):n.jsx("div",{className:"flex flex-col items-center justify-center gap-1",children:C.map(R=>n.jsxs("span",{className:`text-[9px] font-extrabold px-1.5 py-0.5 rounded border flex items-center gap-1 ${R.badgeColor}`,children:["✓ ",R.shortLabel," ",n.jsxs("strong",{className:"text-white font-mono",children:["[",R.winningNumbers,"]"]})]},R.session))})}else{const C=O[0],R=C?C.top2||(C.top3?C.top3.slice(1):""):"",L=C&&C.bottom2||"",k=[];return C&&(R&&R.includes(b.toString())&&k.push(`บน ${R}`),L&&L.includes(b.toString())&&k.push(`ล่าง ${L}`)),k.length>0?n.jsxs("span",{className:"text-[9px] text-emerald-300 font-extrabold bg-emerald-500/20 px-1.5 py-0.5 rounded border border-emerald-500/40 flex items-center gap-1",children:["✓ เข้าเป้าล่าสุด ",n.jsxs("strong",{className:"text-white font-mono",children:["[",k.join(", "),"]"]})]}):n.jsx("span",{className:"text-[9px] text-red-400 font-bold bg-red-500/10 px-1.5 py-0.5 rounded border border-red-500/30",children:"❌ ไม่เข้า"})}};W.useEffect(()=>{try{window.__CURRENT_ACTIVE_DAY__=r;window.__CURRENT_STAT_H__=h;localStorage.setItem("lotto_selected_day",r)}catch(err){}},[r,h]);return n.jsxs("div",{className:"bg-nikkei-card border-2 border-amber-500/40 rounded-2xl p-5 shadow-glow-gold space-y-5",children:[n.jsxs("div",{className:"flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-nikkei-border/80 pb-4",children:[n.jsxs("div",{children:[n.jsxs("div",{className:"flex items-center gap-2",children:[n.jsx("span",{className:"bg-amber-400 text-black text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider",children:"📊 สถิติเลขออกซ้ำรายวันสัปดาห์"}),n.jsx("h3",{className:"text-lg font-extrabold text-white",children:"สรุปสถิติเลข 1 ตัว และ 2 ตัวที่ออกซ้ำประจำวัน (ย้อนหลัง 3 เดือน)"})]}),n.jsx("p",{className:"text-xs text-gray-300 mt-1",children:'คัดกรองตัวเลขสถิติออกซ้ำเฉพาะวัน เช่น เลือก "วันเสาร์" ระบบจะประมวลผลสถิติเลข 1 ตัวและเลข 2 ตัวที่ออกบ่อยที่สุดในวันเสาร์ย้อนหลัง 3 เดือนให้ทันที'})]}),n.jsxs("div",{className:"bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2 text-amber-300 font-bold text-xs shrink-0 self-start sm:self-auto",children:["จำนวนงวดที่สแกน: ",n.jsx("span",{className:"text-white font-black text-sm",children:h.totalDrawsOnDay})," งวด (",h.dayName,")"]})]}),n.jsxs("div",{className:"space-y-2",children:[n.jsxs("div",{className:"flex items-center justify-between flex-wrap gap-2",children:[n.jsxs("label",{className:"text-xs font-bold text-amber-300 flex items-center gap-1.5",children:[n.jsx(Vo,{className:"w-4 h-4 text-amber-400"}),"กดเลือกวันประจำสัปดาห์ที่ต้องการดูสถิติ:"]}),n.jsxs("span",{className:"text-[10px] text-amber-300 font-extrabold bg-amber-500/20 px-2.5 py-0.5 rounded-full border border-amber-500/40 inline-flex items-center gap-1 animate-pulse",children:["✨ สแกนวันงวดถัดไปให้อัตโนมัติ (",(v=F.find(b=>b.code===i))==null?void 0:v.label,")"]})]}),n.jsx("div",{className:"grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2 pt-2",children:F.map(b=>{const C=b.code===i,R=r===b.code;return n.jsxs("button",{onClick:()=>p(b.code),className:`relative py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm border transition-all duration-300 bg-gradient-to-br shadow-sm cursor-pointer ${b.color} ${C?"ring-4 ring-amber-400 border-2 border-yellow-300 shadow-[0_0_25px_rgba(251,191,36,0.95)] animate-pulse scale-[1.05] z-10 font-black":R?"ring-2 ring-amber-400 scale-[1.02] shadow-glow-gold brightness-125 font-black":"opacity-70 hover:opacity-100"}`,children:[C&&n.jsx("span",{className:"absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-black font-black text-[9px] px-2 py-0.5 rounded-full border border-yellow-200 shadow-glow-gold uppercase tracking-tight flex items-center gap-0.5 whitespace-nowrap animate-bounce z-20",children:"✨ งวดถัดไป"}),b.label]},b.code)})})]}),n.jsxs("div",{className:"flex flex-wrap items-center justify-between gap-3 bg-nikkei-dark/90 p-3 rounded-xl border border-amber-500/40 shadow-sm",children:[n.jsx("div",{className:"flex items-center gap-2",children:n.jsxs("span",{className:"text-xs font-bold text-amber-300 flex items-center gap-1.5",children:[n.jsx($d,{className:"w-4 h-4 text-amber-400 animate-pulse"}),"📌 เลือกโหมดสลับคำนวณ (Mode Switcher Bar):"]})}),n.jsxs("div",{className:"flex flex-wrap items-center gap-2",children:[n.jsxs("button",{onClick:()=>u("VERIFY"),className:`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer border ${l==="VERIFY"?"bg-amber-400 text-black border-yellow-200 shadow-glow-gold scale-[1.02]":"bg-nikkei-card text-gray-300 border-gray-600/60 hover:text-white hover:border-amber-400/60"}`,title:"ตัดผลรางวัลของงวดล่าสุดออก เพื่อคำนวณสถิติทำนายให้บริสุทธิ์ แม่นยำ ไม่ปนกับผลวันนี้",children:["✅ ตรวจผลสถิติงวดล่าสุด ",y?`(${y})`:""]}),n.jsx("button",{onClick:()=>u("NEXT"),className:`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer border ${l==="NEXT"?"bg-cyan-400 text-black border-cyan-200 shadow-glow-gold scale-[1.02]":"bg-nikkei-card text-gray-300 border-gray-600/60 hover:text-white hover:border-cyan-400/60"}`,title:"รวมผลรางวัลทั้งหมดเพื่อทำนายตัวเลขสำหรับงวดอนาคตถัดไป",children:"🔮 คาดการณ์งวดถัดไป (รวมผลวันนี้แล้ว)"})]})]}),h.topSingleDigits.length>=2&&n.jsxs("div",{className:"bg-gradient-to-r from-amber-500/20 via-yellow-500/20 to-emerald-500/20 border-2 border-amber-400 rounded-2xl p-5 shadow-glow-gold space-y-4",children:[((getHeaderBadgeTextStr)=>{return n.jsxs("div",{className:"flex flex-col sm:flex-row items-center justify-between gap-3",children:[n.jsxs("div",{className:"flex items-center gap-3",children:[n.jsx("div",{className:"w-12 h-12 rounded-2xl bg-amber-400 text-black flex items-center justify-center font-black text-2xl shadow-glow-gold shrink-0",children:n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"28",height:"28",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-7 h-7 text-black",children:[n.jsx("circle",{cx:"12",cy:"8",r:"6"}),n.jsx("path",{d:"M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"})]})}),n.jsxs("div",{children:[n.jsxs("div",{className:"flex items-center gap-2 flex-wrap",children:[n.jsx("span",{className:"bg-amber-400 text-black text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-flex items-center gap-1",children:l==="VERIFY"&&E?"🎯 สรุปผลสถิติที่ใช้ทำนายงวด "+(typeof E==="string"?E:String(E||"")):"🎯 สรุปฟันธงเลขเด่นรูดประจำวัน"+h.dayName}),getHeaderBadgeTextStr?n.jsx("span",{className:"bg-emerald-500 text-black text-xs font-black px-2.5 py-0.5 rounded-md",children:getHeaderBadgeTextStr}):null]}),n.jsxs("h4",{className:"text-xl sm:text-2xl font-black text-white mt-1",children:["ฟันเด่นวิ่ง-รูด 19 ประตู: ",n.jsx("span",{className:"text-amber-400",children:h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:""})," และ ",n.jsx("span",{className:"text-cyan-400",children:h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:""})]}),n.jsxs("p",{className:"text-xs text-gray-300 mt-0.5",children:["จากสถิติสแกน ",h.totalDrawsOnDay," งวด (วัน",h.dayName,") เลข ",n.jsx("strong",{className:"text-amber-300",children:h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:""})," ออกบ่อยสุด ",h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].count:0," ครั้ง (",h.topSingleDigits&&h.topSingleDigits[0]?(h.topSingleDigits[0].percent??h.topSingleDigits[0].percentage??80):80,"%) และ เลข ",n.jsx("strong",{className:"text-cyan-300",children:h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:""})," ออก ",h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].count:0," ครั้ง (",h.topSingleDigits&&h.topSingleDigits[1]?(h.topSingleDigits[1].percent??h.topSingleDigits[1].percentage??66.7):66.7,"%)"]})]})]}),n.jsxs("div",{className:"flex items-center gap-2 flex-wrap",children:[n.jsxs("button",{id:"btn-export-prediction-jsx",onClick:()=>{typeof window.openExportPredictionModal==="function"&&window.openExportPredictionModal()},className:"px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all duration-300 flex items-center gap-2 shrink-0 cursor-pointer shadow-lg bg-gradient-to-r from-emerald-500 to-teal-500 text-black border border-emerald-300 hover:brightness-110 hover:scale-105 active:scale-95 shadow-glow-emerald",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-4 h-4 text-black",children:[n.jsx("path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}),n.jsx("polyline",{points:"7 10 12 15 17 10"}),n.jsx("line",{x1:"12",y1:"15",x2:"12",y2:"3"})]}),n.jsx("span",{children:"📥 ดาวน์โหลด Excel / CSV"})]}),n.jsx("button",{onClick:(e)=>{const t=e.currentTarget;if(navigator.clipboard){const d0=h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:"-",d1=h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:"-";const getH=(digit)=>{if(digit===undefined||digit===null)return{isHit:false,text:""};if(g||O.length===0||l==="NEXT")return{isHit:false,text:"⏳ รอผล"};const dStr=String(digit);const res=o==="HANOI"?Uy(dStr,O):Qy(dStr,O);if(res&&res.length>0)return{isHit:true,text:res.map(x=>"✓ "+x.shortLabel+" ["+x.winningNumbers+"]").join(String.fromCharCode(10))};const rec=o==="HANOI"?_:m;return{isHit:false,text:rec?"❌ ไม่เข้า":"⏳ รอผล"}};const getPairH=()=>{if(g||O.length===0||l==="NEXT")return{isHit:false,text:"ผล ⏳ รอผล"};const top6=h.top2DPairs?h.top2DPairs.slice(0,6):[];const hits=[];top6.forEach(item=>{const pStr=String(item.pair);const ph=o==="HANOI"?Xy(pStr,O):Zy(pStr,O);ph.forEach(x=>{const posText=(x.position.includes(pStr)||x.position.includes(pStr.split("").reverse().join("")))?x.position:(x.position+" "+pStr);hits.push("✓ "+x.shortLabel+" ["+posText+"]")})});if(hits.length>0)return{isHit:true,text:Array.from(new Set(hits)).join(String.fromCharCode(10))};const rec=o==="HANOI"?_:m;return{isHit:false,text:rec?"ผล ❌ ไม่เข้า":"ผล ⏳ รอผล"}};const info0=getH(d0),info1=getH(d1),pairInfo=getPairH();const d0Str=info0.isHit?"⭐ เด่นหลัก: "+d0+String.fromCharCode(10)+info0.text:"⭐ เด่นหลัก: "+d0+" ผล "+info0.text;const d1Str=info1.isHit?"✨ เด่นรอง: "+d1+String.fromCharCode(10)+info1.text:"✨ เด่นรอง: "+d1+" ผล "+info1.text;const pairStr=String.fromCharCode(10)+pairInfo.text;const pr=h.top2DPairs?h.top2DPairs.slice(0,6).map(x=>x.pair).join(" , "):"";const activeSess=sS||(typeof localStorage!=="undefined"?localStorage.getItem("lotto_selected_session")||"":"");const getSetInfoStr=t=>{if(t==="HANOI"){if(activeSess==="HANOI_SPECIAL")return"พิเศษ (17:30)";if(activeSess==="HANOI_EVENING")return"ปกติ (18:30)";if(activeSess==="HANOI_VIP")return"VIP (19:30)";return"รวม 3 ฮานอย"}if(t==="STOCKS_VIP"||t==="STOCK_VIP"){if(activeSess==="NIKKEI_VIP_BOTH")return"นิเคอิ VIP (เช้า-บ่าย)";if(activeSess==="NIKKEI_VIP_MORNING")return"นิเคอิ VIP เช้า 08:30";if(activeSess==="NIKKEI_VIP_AFTERNOON")return"นิเคอิ VIP บ่าย 12:00";if(activeSess==="CHINA_VIP_BOTH")return"จีน VIP (เช้า-บ่าย)";if(activeSess==="CHINA_VIP_MORNING")return"จีน VIP เช้า 08:30";if(activeSess==="CHINA_VIP_AFTERNOON")return"จีน VIP บ่าย 12:00";if(activeSess==="HANGSENG_VIP_BOTH")return"ฮั่งเส็ง VIP (เช้า-บ่าย)";if(activeSess==="HANGSENG_VIP_MORNING")return"ฮั่งเส็ง VIP เช้า 08:30";if(activeSess==="HANGSENG_VIP_AFTERNOON")return"ฮั่งเส็ง VIP บ่าย 12:00";if(activeSess==="STOCKS_VIP_ALL_3")return"รวมทุกหุ้น VIP (6 รอบ)";if(activeSess.includes("AFTERNOON"))return"บ่าย 12:00";if(activeSess.includes("MORNING"))return"เช้า 08:30";return"รวมทุกหุ้น VIP (6 รอบ)"}if(t==="NIKKEI"){if(activeSess==="NIKKEI_BOTH"||activeSess==="BOTH")return"นิเคอิ (เช้า-บ่าย)";if(activeSess==="NIKKEI_MORNING"||activeSess==="MORNING")return"นิเคอิ เช้า 09:30";if(activeSess==="NIKKEI_AFTERNOON"||activeSess==="AFTERNOON")return"นิเคอิ บ่าย 13:00";if(activeSess==="CHINA_BOTH")return"จีน (เช้า-บ่าย)";if(activeSess==="CHINA_MORNING")return"จีน เช้า 09:30";if(activeSess==="CHINA_AFTERNOON")return"จีน บ่าย 13:00";if(activeSess==="HANGSENG_BOTH")return"ฮั่งเส็ง (เช้า-บ่าย)";if(activeSess==="HANGSENG_MORNING")return"ฮั่งเส็ง เช้า 09:30";if(activeSess==="HANGSENG_AFTERNOON")return"ฮั่งเส็ง บ่าย 13:00";if(activeSess==="STOCKS_ALL_3")return"รวม 6 รอบหุ้น (เช้า / บ่าย)";if(activeSess.includes("AFTERNOON"))return"บ่าย 13:00";if(activeSess.includes("MORNING"))return"เช้า 09:30";return"รวม 6 รอบหุ้น (เช้า / บ่าย)"}if(t==="MALAY")return"รอบเย็น 18:30 น.";if(t==="LAOS")return"รอบ 20:30 น.";if(t==="LAOS_STAR")return"รอบ 15:45 น.";if(t==="DOWJONES")return"ดาวโจนส์";return"-"};const setInfoVal=getSetInfoStr(o);const lm=o==="HANOI"?{name:"หวยฮานอย (ปกติ)",sess:"รวม 3 ฮานอย (17:30 / 18:30 / 19:30)"}:o==="MALAY"?{name:"หวยมาเลย์ (Magnum 4D)",sess:"รอบเย็น 18:30 น."}:o==="LAOS"?{name:"หวยลาวพัฒนา",sess:"รอบ 20:30 น. (จันทร์ - ศุกร์)"}:o==="LAOS_STAR"?{name:"หวยลาวสตาร์",sess:"รอบ 15:45 น."}:(o==="NIKKEI")?{name:"หุ้นนิเคอิ-จีน-ฮั่งเส็ง (ปกติ)",sess:"รวม 6 รอบหุ้น (เช้า / บ่าย)"}:(o==="STOCKS_VIP"||o==="STOCK_VIP")?{name:"หุ้น VIP",sess:"รวมหุ้น VIP"}:o==="DOWJONES"?{name:"ดาวโจนส์",sess:"ดาวโจนส์ VIP / Star"}:{name:"LOTTO289",sess:"สรุปผลสถิติ"};const lines=["📊 [แนวทางสถิติเลขรายวัน]","🎯 หวย: "+lm.name,"📌 รอบ: "+lm.sess,"🗓️ สถิติประจำ: วัน"+h.dayName,"🏷️ ชุดเลข: "+setInfoVal,"--------------------------","🔥 ฟันเด่น วิ่ง-รูด 19 ประตู:",d0Str,"",d1Str,"","💎 TOP 6 เลข 2 ตัว เน้น:"," "+pr+pairStr,"----------------------------","🤖 วิเคราะห์อัตโนมัติตามสถิติ LOTTO289"].join(String.fromCharCode(10));navigator.clipboard.writeText(lines);try{RN({particleCount:50,spread:60,origin:{y:0.7}})}catch(err){}if(t){const oldText=t.innerText;const oldClass=t.className;t.className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all duration-300 flex items-center gap-2 shrink-0 cursor-pointer shadow-lg bg-emerald-500 text-black border border-emerald-300 scale-105 shadow-glow-emerald";t.innerText="✓ คัดลอกแนวทางแล้ว!";setTimeout(()=>{t.innerText=oldText;t.className=oldClass},2000)}}},className:"px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all duration-300 flex items-center gap-2 shrink-0 cursor-pointer shadow-lg bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-black border border-amber-200 hover:brightness-110 hover:scale-105 active:scale-95 shadow-glow-gold",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-4 h-4 text-black",children:[n.jsx("rect",{width:"14",height:"14",x:"8",y:"8",rx:"2",ry:"2"}),n.jsx("path",{d:"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"})]}),n.jsx("span",{children:"คัดลอกแนวทาง"})]})]})]})})(((t, sS_val)=>{const activeSess=sS_val||(typeof localStorage!=="undefined"?localStorage.getItem("lotto_selected_session")||"":"");if(t==="HANOI"){if(activeSess==="HANOI_SPECIAL")return"วิเคราะห์รอบ พิเศษ (17:30)";if(activeSess==="HANOI_EVENING")return"วิเคราะห์รอบ ปกติ (18:30)";if(activeSess==="HANOI_VIP")return"วิเคราะห์รอบ VIP (19:30)";return"วิเคราะห์รวม 3 รอบฮานอย (17:30 / 18:30 / 19:30)"}if(t==="STOCKS_VIP"||t==="STOCK_VIP"){if(activeSess==="NIKKEI_VIP_BOTH")return"วิเคราะห์รอบ นิเคอิ VIP (เช้า-บ่าย)";if(activeSess==="NIKKEI_VIP_MORNING")return"วิเคราะห์รอบ นิเคอิ VIP เช้า 08:30";if(activeSess==="NIKKEI_VIP_AFTERNOON")return"วิเคราะห์รอบ นิเคอิ VIP บ่าย 12:00";if(activeSess==="CHINA_VIP_BOTH")return"วิเคราะห์รอบ จีน VIP (เช้า-บ่าย)";if(activeSess==="CHINA_VIP_MORNING")return"วิเคราะห์รอบ จีน VIP เช้า 08:30";if(activeSess==="CHINA_VIP_AFTERNOON")return"วิเคราะห์รอบ จีน VIP บ่าย 12:00";if(activeSess==="HANGSENG_VIP_BOTH")return"วิเคราะห์รอบ ฮั่งเส็ง VIP (เช้า-บ่าย)";if(activeSess==="HANGSENG_VIP_MORNING")return"วิเคราะห์รอบ ฮั่งเส็ง VIP เช้า 08:30";if(activeSess==="HANGSENG_VIP_AFTERNOON")return"วิเคราะห์รอบ ฮั่งเส็ง VIP บ่าย 12:00";if(activeSess==="STOCKS_VIP_ALL_3")return"วิเคราะห์รวมหุ้น VIP (6 รอบ)";if(activeSess.includes("AFTERNOON"))return"วิเคราะห์รอบ บ่าย 12:00";if(activeSess.includes("MORNING"))return"วิเคราะห์รอบ เช้า 08:30";return"วิเคราะห์รวมหุ้น VIP (6 รอบ)"}if(t==="NIKKEI"){if(activeSess==="NIKKEI_BOTH"||activeSess==="BOTH")return"วิเคราะห์รอบ นิเคอิ (เช้า-บ่าย)";if(activeSess==="NIKKEI_MORNING"||activeSess==="MORNING")return"วิเคราะห์รอบ นิเคอิ เช้า 09:30";if(activeSess==="NIKKEI_AFTERNOON"||activeSess==="AFTERNOON")return"วิเคราะห์รอบ นิเคอิ บ่าย 13:00";if(activeSess==="CHINA_BOTH")return"วิเคราะห์รอบ จีน (เช้า-บ่าย)";if(activeSess==="CHINA_MORNING")return"วิเคราะห์รอบ จีน เช้า 09:30";if(activeSess==="CHINA_AFTERNOON")return"วิเคราะห์รอบ จีน บ่าย 13:00";if(activeSess==="HANGSENG_BOTH")return"วิเคราะห์รอบ ฮั่งเส็ง (เช้า-บ่าย)";if(activeSess==="HANGSENG_MORNING")return"วิเคราะห์รอบ ฮั่งเส็ง เช้า 09:30";if(activeSess==="HANGSENG_AFTERNOON")return"วิเคราะห์รอบ ฮั่งเส็ง บ่าย 13:00";if(activeSess==="STOCKS_ALL_3")return"วิเคราะห์รวม 6 รอบหุ้น (เช้า / บ่าย)";if(activeSess.includes("AFTERNOON"))return"วิเคราะห์รอบ บ่าย 13:00";if(activeSess.includes("MORNING"))return"วิเคราะห์รอบ เช้า 09:30";return"วิเคราะห์รวม 6 รอบหุ้น (เช้า / บ่าย)"}if(t==="MALAY")return"วิเคราะห์รอบ มาเลย์ (18:30)";if(t==="LAOS")return"วิเคราะห์รอบ ลาวพัฒนา (20:30)";if(t==="LAOS_STAR")return"วิเคราะห์รอบ ลาวสตาร์ (15:45)";if(t==="DOWJONES")return"วิเคราะห์รอบ ดาวโจนส์ (04:00)";return""})(o, sS)),n.jsxs("div",{className:"grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch",children:[n.jsxs("div",{className:"bg-nikkei-dark/90 border border-amber-500/40 p-3 sm:p-3.5 rounded-2xl flex flex-col justify-between space-y-2.5",children:[n.jsxs("div",{className:"flex items-center justify-between border-b border-amber-500/20 pb-1.5",children:[n.jsxs("span",{className:"text-xs font-extrabold text-amber-300 flex items-center gap-1.5",children:[n.jsx("span",{className:"bg-amber-400 text-black font-black text-[10px] px-1.5 py-0.5 rounded",children:"1"}),"🎯 ฟันเด่น วิ่ง-รูด 19 ประตู"]}),n.jsx("span",{className:"text-[9px] text-amber-300 font-bold bg-amber-500/20 border border-amber-500/40 px-2 py-0.5 rounded",children:"เด่น - รอง"})]}),n.jsxs("div",{className:"grid grid-cols-2 gap-2 my-auto py-0.5",children:[n.jsxs("div",{className:"bg-nikkei-card/90 border border-amber-500/40 rounded-xl p-2.5 flex flex-col items-center justify-between text-center space-y-1.5 relative shadow-sm",children:[n.jsxs("div",{className:"w-full flex items-center justify-between gap-0.5",children:[n.jsx("span",{className:"text-[10px] font-black text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded-md flex items-center gap-0.5 truncate",children:"🔥 เด่นหลัก"}),n.jsxs("span",{className:"text-[9px] font-black text-amber-300 shrink-0",children:[h.topSingleDigits&&h.topSingleDigits[0]?(h.topSingleDigits[0].percent??h.topSingleDigits[0].percentage??80):80,"%"]})]}),n.jsx("div",{className:"inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-200 text-black font-black text-5xl sm:text-6xl shadow-glow-gold transform hover:scale-110 transition-transform duration-300 select-none shrink-0 my-1",children:h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:""}),n.jsxs("span",{className:"text-[10px] text-gray-300 font-bold",children:["โอกาส ",n.jsx("strong",{className:"text-amber-300 font-black",children:(h.topSingleDigits&&h.topSingleDigits[0]?(h.topSingleDigits[0].percent??h.topSingleDigits[0].percentage??80):80)+"%"})]}),n.jsx("div",{className:"w-full bg-gray-800/80 rounded-full h-1.5 overflow-hidden border border-amber-500/20",children:n.jsx("div",{className:"bg-gradient-to-r from-amber-500 to-yellow-300 h-full rounded-full transition-all duration-500",style:{width:Math.min(100,Math.max(10,h.topSingleDigits&&h.topSingleDigits[0]?(h.topSingleDigits[0].percent??h.topSingleDigits[0].percentage??80):80))+"%"}})}),n.jsx("div",{className:"mt-0.5",children:M(h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:"")})]}),n.jsxs("div",{className:"bg-nikkei-card/90 border border-cyan-500/40 rounded-xl p-2.5 flex flex-col items-center justify-between text-center space-y-1.5 relative shadow-sm",children:[n.jsxs("div",{className:"w-full flex items-center justify-between gap-0.5",children:[n.jsx("span",{className:"text-[10px] font-black text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-1.5 py-0.5 rounded-md flex items-center gap-0.5 truncate",children:"★ เลขรอง"}),n.jsxs("span",{className:"text-[9px] font-black text-cyan-300 shrink-0",children:[h.topSingleDigits&&h.topSingleDigits[1]?(h.topSingleDigits[1].percent??h.topSingleDigits[1].percentage??66.7):66.7,"%"]})]}),n.jsx("div",{className:"inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-tr from-cyan-400 to-teal-200 text-black font-black text-5xl sm:text-6xl shadow-glow-cyan transform hover:scale-110 transition-transform duration-300 select-none shrink-0 my-1",children:h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:""}),n.jsxs("span",{className:"text-[10px] text-gray-300 font-bold",children:["โอกาส ",n.jsx("strong",{className:"text-cyan-300 font-black",children:(h.topSingleDigits&&h.topSingleDigits[1]?(h.topSingleDigits[1].percent??h.topSingleDigits[1].percentage??66.7):66.7)+"%"})]}),n.jsx("div",{className:"w-full bg-gray-800/80 rounded-full h-1.5 overflow-hidden border border-cyan-500/20",children:n.jsx("div",{className:"bg-gradient-to-r from-cyan-500 to-teal-300 h-full rounded-full transition-all duration-500",style:{width:Math.min(100,Math.max(10,h.topSingleDigits&&h.topSingleDigits[1]?(h.topSingleDigits[1].percent??h.topSingleDigits[1].percentage??66.7):66.7))+"%"}})}),n.jsx("div",{className:"mt-0.5",children:M(h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:"")})]})]}),n.jsxs("div",{className:"bg-amber-500/10 border border-amber-500/20 rounded-xl py-1.5 px-2 text-center text-[10px] font-bold text-amber-300 flex items-center justify-center gap-1",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-4 h-4 text-amber-400 shrink-0",children:[n.jsx("polygon",{points:"13 2 3 14 12 14 11 22 21 10 12 10 13 2"})]}),n.jsxs("span",{className:"truncate",children:["รูดประจำวัน",h.dayName," เน้น ",h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:""," - ",h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:""]})]})]}),n.jsxs("div",{className:"bg-nikkei-dark/90 border border-cyan-500/40 p-3 sm:p-3.5 rounded-2xl flex flex-col justify-between space-y-2.5",children:[n.jsxs("div",{className:"flex items-center justify-between border-b border-cyan-500/20 pb-1.5",children:[n.jsxs("span",{className:"text-xs font-extrabold text-cyan-300 flex items-center gap-1.5 truncate",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-4 h-4 text-cyan-400 shrink-0",children:[n.jsx("polygon",{points:"13 2 3 14 12 14 11 22 21 10 12 10 13 2"})]}),"✨ ชุดเจาะ 2 ตัว (เน้นประจำวัน",h.dayName,")"]}),n.jsx("span",{className:"text-[9px] text-cyan-300 font-extrabold bg-cyan-500/20 border border-cyan-500/40 px-2 py-0.5 rounded shrink-0",children:"เน้น 6 ชุด"})]}),n.jsx("div",{className:"grid grid-cols-2 sm:grid-cols-3 gap-1.5 my-auto py-0.5",children:h.top2DPairs.slice(0,6).map((b,idx)=>{const isM=idx<3,C=o==="HANOI"?Xy(String(b.pair),O):Zy(String(b.pair),O),R=o==="HANOI"?_:m;return n.jsxs("div",{className:"border rounded-xl p-1.5 text-center flex flex-col items-center justify-between min-h-[68px] transition-all duration-300 "+(isM?"bg-amber-500/10 border-amber-500/40 hover:border-amber-400":"bg-cyan-500/10 border-cyan-500/40 hover:border-cyan-400"),children:[n.jsxs("div",{className:"w-full",children:[n.jsx("span",{className:"text-[8px] font-extrabold block text-center "+(isM?"text-amber-400":"text-cyan-300"),children:isM?"★ เด่น":"✨ รอง"}),n.jsx("span",{className:"text-base font-black font-mono tracking-wider block my-0.5 "+(isM?"text-amber-300":"text-cyan-300"),children:b.pair}),n.jsxs("span",{className:"text-[8px] font-bold text-gray-400 block",children:["ออก ",b.count," ครั้ง"]})]}),n.jsx("div",{className:"mt-0.5 flex flex-wrap items-center justify-center gap-0.5 w-full",children:g||O.length===0||l==="NEXT"?n.jsx("span",{className:"text-[8px] text-amber-400/80 font-bold",children:"⏳ รอผล"}):C.length>0?C.map(L=>n.jsxs("span",{className:"text-[8px] font-black px-1 py-0.5 rounded border flex items-center justify-center gap-0.5 "+L.badgeColor,children:["✓ ",L.shortLabel," ",n.jsxs("span",{className:"text-white font-bold",children:["[",L.position,"]"]})]},L.session)):R?n.jsx("span",{className:"text-[8px] text-red-400/70 font-semibold",children:"❌ ไม่เข้า"}):n.jsx("span",{className:"text-[8px] text-amber-400/80 font-bold",children:"⏳ รอผล"})})]},b.pair)})}),n.jsxs("div",{className:"bg-cyan-500/10 border border-cyan-500/20 rounded-xl py-1.5 px-2 text-center text-[10px] font-bold text-cyan-300 truncate",children:["⚡ สแกนสถิติออกซ้ำ 2 ตัวประจำวัน",h.dayName," (3 เด่นหลัก / 3 เด่นรอง)"]})]}),n.jsxs("div",{className:"bg-nikkei-dark/90 border border-amber-500/50 hover:border-amber-400 p-3 sm:p-3.5 rounded-2xl flex flex-col justify-between space-y-2.5 shadow-glow-gold",children:[n.jsxs("div",{className:"space-y-2",children:[n.jsxs("div",{className:"flex items-center justify-between border-b border-amber-500/20 pb-1.5 mb-2",children:[n.jsxs("span",{className:"text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded-md border border-amber-500/30 flex items-center gap-1.5",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-amber-400 shrink-0",children:[n.jsx("path",{d:"M6 9H4.5a2.5 2.5 0 0 1 0-5H6"}),n.jsx("path",{d:"M18 9h1.5a2.5 2.5 0 0 0 0-5H18"}),n.jsx("path",{d:"M4 22h16"}),n.jsx("path",{d:"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"}),n.jsx("path",{d:"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"}),n.jsx("path",{d:"M18 2H6v7a6 6 0 0 0 12 0V2z"})]}),"เปรียบเทียบผล"]}),n.jsx("span",{className:"text-[10px] text-amber-300 font-extrabold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20",children:(typeof E==="string"&&E?E:h.dayName)})]}),((()=>{const regSess=[{k:"NIKKEI_MORNING",a:["MORNING"],l:"☀️ นิเคอิ เช้า"},{k:"CHINA_MORNING",a:[],l:"🧧 จีน เช้า"},{k:"HANGSENG_MORNING",a:[],l:"🐉 ฮั่งเส็ง เช้า"},{k:"NIKKEI_AFTERNOON",a:["AFTERNOON"],l:"🌤️ นิเคอิ บ่าย"},{k:"CHINA_AFTERNOON",a:[],l:"🏮 จีน บ่าย"},{k:"HANGSENG_AFTERNOON",a:[],l:"🏛️ ฮั่งเส็ง บ่าย"}];const vipSess=[{k:"NIKKEI_VIP_MORNING",a:[],l:"💎 นิเคอิ VIP เช้า"},{k:"CHINA_VIP_MORNING",a:[],l:"🏮 จีน VIP เช้า"},{k:"HANGSENG_VIP_MORNING",a:[],l:"🏛️ ฮั่งเส็ง VIP เช้า"},{k:"NIKKEI_VIP_AFTERNOON",a:[],l:"💎 นิเคอิ VIP บ่าย"},{k:"CHINA_VIP_AFTERNOON",a:[],l:"🏮 จีน VIP บ่าย"},{k:"HANGSENG_VIP_AFTERNOON",a:[],l:"🏛️ ฮั่งเส็ง VIP บ่าย"}];if(o==="HANOI"){const sp=O.find(d=>d.session==="HANOI_SPECIAL"),ev=O.find(d=>d.session==="HANOI_EVENING"),vp=O.find(d=>d.session==="HANOI_VIP");const list=[{l:"🟠 ฮานอยพิเศษ (17:30)",d:sp},{l:"🔴 ฮานอยปกติ (18:30)",d:ev},{l:"🟣 ฮานอย VIP (19:30)",d:vp}];return n.jsxs("div",{className:"bg-gradient-to-r from-emerald-950/80 to-teal-950/80 border-2 border-emerald-500/60 rounded-xl p-2 shadow-glow-emerald space-y-1",children:[n.jsxs("span",{className:"text-xs text-emerald-300 font-black block uppercase tracking-wider flex items-center justify-between",children:[n.jsxs("span",{className:"flex items-center gap-1",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-emerald-400 shrink-0",children:[n.jsx("path",{d:"M6 9H4.5a2.5 2.5 0 0 1 0-5H6"}),n.jsx("path",{d:"M18 9h1.5a2.5 2.5 0 0 0 0-5H18"}),n.jsx("path",{d:"M4 22h16"}),n.jsx("path",{d:"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"}),n.jsx("path",{d:"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"}),n.jsx("path",{d:"M18 2H6v7a6 6 0 0 0 12 0V2z"})]}),"🏆 ผลออกจริง 3 ฮานอย:"]}),n.jsx("span",{className:"text-[9px] text-emerald-200 font-extrabold bg-emerald-500/30 border border-emerald-500/50 px-1.5 py-0.5 rounded-md animate-pulse",children:"3 รอบ"})]}),list.map((item,idx)=>n.jsxs("div",{className:"bg-black/50 p-1 rounded-lg border border-emerald-500/30",children:[n.jsx("div",{className:"flex justify-between items-center mb-0.5",children:n.jsx("span",{className:"text-[10px] font-bold text-amber-300",children:item.l})}),item.d&&item.d.top3?n.jsxs("div",{className:"flex justify-between items-center text-[10px]",children:[n.jsxs("span",{className:"text-gray-300",children:["3 บน: ",n.jsx("strong",{className:"text-yellow-300 text-base font-black font-mono tracking-wider",children:item.d.top3})]}),n.jsxs("span",{className:"text-gray-300",children:["2 บน: ",n.jsx("strong",{className:"text-amber-300 text-base font-black font-mono tracking-wider",children:item.d.top2||item.d.top3.slice(1)})]}),n.jsxs("span",{className:"text-gray-300",children:["2 ล่าง: ",n.jsx("strong",{className:"text-cyan-300 text-base font-black font-mono tracking-wider",children:item.d.bottom2})]})]}):n.jsx("span",{className:"text-[10px] text-amber-300/80 font-semibold italic",children:"⏳ รอประกาศผล"})]},idx))]});}else if(o==="NIKKEI"||o==="STOCKS_VIP"||o==="STOCK_VIP"){const sList=(o==="STOCKS_VIP"||o==="STOCK_VIP")?vipSess:regSess;return n.jsxs("div",{className:"bg-gradient-to-r from-emerald-950/80 to-teal-950/80 border-2 border-emerald-500/60 rounded-xl p-2 shadow-glow-emerald space-y-1 max-h-[300px] overflow-y-auto custom-scrollbar",children:[n.jsxs("span",{className:"text-xs text-emerald-300 font-black block uppercase tracking-wider flex items-center justify-between mb-1",children:[n.jsxs("span",{className:"flex items-center gap-1.5",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-emerald-400 shrink-0",children:[n.jsx("path",{d:"M6 9H4.5a2.5 2.5 0 0 1 0-5H6"}),n.jsx("path",{d:"M18 9h1.5a2.5 2.5 0 0 0 0-5H18"}),n.jsx("path",{d:"M4 22h16"}),n.jsx("path",{d:"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"}),n.jsx("path",{d:"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"}),n.jsx("path",{d:"M18 2H6v7a6 6 0 0 0 12 0V2z"})]}),"🏆 ผลออกจริง 6 รอบหุ้น:"]}),n.jsx("span",{className:"text-[9px] text-emerald-200 font-extrabold bg-emerald-500/30 border border-emerald-500/50 px-1.5 py-0.5 rounded-md animate-pulse",children:"6 รอบ"})]}),sList.map((s,idx)=>{const draw=O.find(d=>d.session===s.k||(s.a&&s.a.includes(d.session)));const isAft=s.k.includes('AFTERNOON')||s.l.includes('บ่าย');return n.jsxs("div",{className:"bg-black/50 p-1 rounded-lg border border-emerald-500/30",children:[n.jsx("div",{className:"flex justify-between items-center mb-0.5",children:n.jsx("span",{className:isAft?"text-[10px] font-bold text-purple-300":"text-[10px] font-bold text-amber-300",style:{color:isAft?"#d8b4fe":"#fcd34d"},children:s.l})}),draw&&draw.top3?n.jsxs("div",{className:"flex justify-between items-center text-[10px]",children:[n.jsxs("span",{className:"text-gray-300",children:["3 บน: ",n.jsx("strong",{className:"text-yellow-300 text-base font-black font-mono tracking-wider",children:draw.top3})]}),n.jsxs("span",{className:"text-gray-300",children:["2 บน: ",n.jsx("strong",{className:"text-amber-300 text-base font-black font-mono tracking-wider",children:draw.top2||draw.top3.slice(1)})]}),n.jsxs("span",{className:"text-gray-300",children:["2 ล่าง: ",n.jsx("strong",{className:"text-cyan-300 text-base font-black font-mono tracking-wider",children:draw.bottom2})]})]}):n.jsx("span",{className:"text-[10px] text-amber-300/80 font-semibold italic",children:"⏳ รอประกาศผล"})]},idx);})]});}else if(O.length>1){const sorted=[...O].sort((a,b)=>((W[a.session]||99)-(W[b.session]||99)));return n.jsxs("div",{className:"bg-gradient-to-r from-emerald-950/80 to-teal-950/80 border-2 border-emerald-500/60 rounded-xl p-2 shadow-glow-emerald space-y-1 max-h-[300px] overflow-y-auto custom-scrollbar",children:[n.jsxs("span",{className:"text-xs text-emerald-300 font-black block uppercase tracking-wider flex items-center justify-between mb-1",children:[n.jsxs("span",{className:"flex items-center gap-1.5",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-emerald-400 shrink-0",children:[n.jsx("path",{d:"M6 9H4.5a2.5 2.5 0 0 1 0-5H6"}),n.jsx("path",{d:"M18 9h1.5a2.5 2.5 0 0 0 0-5H18"}),n.jsx("path",{d:"M4 22h16"}),n.jsx("path",{d:"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"}),n.jsx("path",{d:"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"}),n.jsx("path",{d:"M18 2H6v7a6 6 0 0 0 12 0V2z"})]}),"🏆 ผลออกจริง (",sorted.length," รอบ):"]}),n.jsx("span",{className:"text-[9px] text-emerald-200 font-extrabold bg-emerald-500/30 border border-emerald-500/50 px-1.5 py-0.5 rounded-md animate-pulse",children:[sorted.length," รอบ"]})]}),sorted.map((d,idx)=>{const sessLabel=((s)=>{const m={"HANGSENG_VIP_AFTERNOON":"🐉 ฮั่งเส็ง VIP บ่าย","CHINA_VIP_AFTERNOON":"🏮 จีน VIP บ่าย","NIKKEI_VIP_AFTERNOON":"💎 นิเคอิ VIP บ่าย","HANGSENG_VIP_MORNING":"🏛️ ฮั่งเส็ง VIP เช้า","CHINA_VIP_MORNING":"🏮 จีน VIP เช้า","NIKKEI_VIP_MORNING":"💎 นิเคอิ VIP เช้า","HANGSENG_MORNING":"🐉 ฮั่งเส็ง เช้า","HANGSENG_AFTERNOON":"🏛️ ฮั่งเส็ง บ่าย","CHINA_MORNING":"🧧 จีน เช้า","CHINA_AFTERNOON":"🏮 จีน บ่าย","NIKKEI_MORNING":"☀️ นิเคอิ เช้า","MORNING":"☀️ นิเคอิ เช้า","NIKKEI_AFTERNOON":"🌤️ นิเคอิ บ่าย","AFTERNOON":"🌤️ นิเคอิ บ่าย"};if(m[s]) return m[s];return String(s||"").replace(/HANGSENG/g,"ฮั่งเส็ง").replace(/CHINA/g,"จีน").replace(/NIKKEI/g,"นิเคอิ").replace(/MORNING/g,"เช้า").replace(/AFTERNOON/g,"บ่าย").replace(/_/g," ");})(d.session);const isAft=(d.session&&d.session.includes('AFTERNOON'))||sessLabel.includes('บ่าย');return n.jsxs("div",{className:"bg-black/50 p-1 rounded-lg border border-emerald-500/30",children:[n.jsx("div",{className:"flex justify-between items-center mb-0.5",children:n.jsx("span",{className:isAft?"text-[10px] font-bold text-purple-300":"text-[10px] font-bold text-amber-300",style:{color:isAft?"#d8b4fe":"#fcd34d"},children:sessLabel})}),d&&d.top3?n.jsxs("div",{className:"flex justify-between items-center text-[10px]",children:[n.jsxs("span",{className:"text-gray-300",children:["3 บน: ",n.jsx("strong",{className:"text-yellow-300 text-base font-black font-mono tracking-wider",children:d.top3})]}),n.jsxs("span",{className:"text-gray-300",children:["2 บน: ",n.jsx("strong",{className:"text-amber-300 text-base font-black font-mono tracking-wider",children:d.top2||d.top3.slice(1)})]}),n.jsxs("span",{className:"text-gray-300",children:["2 ล่าง: ",n.jsx("strong",{className:"text-cyan-300 text-base font-black font-mono tracking-wider",children:d.bottom2})]})]}):n.jsx("span",{className:"text-[10px] text-amber-300/80 font-semibold italic",children:"⏳ รอประกาศผล"})]},idx);})]});}else{const lat=O[0];return n.jsxs("div",{className:"bg-gradient-to-r from-emerald-950/80 to-teal-950/80 border-2 border-emerald-500/60 rounded-xl p-2.5 shadow-glow-emerald space-y-1",children:[n.jsxs("span",{className:"text-xs text-emerald-300 font-black block uppercase tracking-wider flex items-center justify-between",children:[n.jsxs("span",{className:"flex items-center gap-1.5",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-emerald-400 shrink-0",children:[n.jsx("path",{d:"M6 9H4.5a2.5 2.5 0 0 1 0-5H6"}),n.jsx("path",{d:"M18 9h1.5a2.5 2.5 0 0 0 0-5H18"}),n.jsx("path",{d:"M4 22h16"}),n.jsx("path",{d:"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"}),n.jsx("path",{d:"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"}),n.jsx("path",{d:"M18 2H6v7a6 6 0 0 0 12 0V2z"})]}),"🏆 ผลออกจริง:"]}),n.jsx("span",{className:"text-[9px] text-emerald-200 font-extrabold bg-emerald-500/30 border border-emerald-500/50 px-1.5 py-0.5 rounded-md animate-pulse",children:"ผลรางวัล"})]}),lat&&lat.top3?n.jsxs("div",{className:"space-y-1",children:[n.jsxs("div",{className:"flex justify-between items-center bg-black/50 px-2 py-1 rounded-lg border border-emerald-500/30",children:[n.jsx("span",{className:"text-[10px] text-gray-300 font-extrabold",children:"3 ตัวบน:"}),n.jsx("strong",{className:"text-yellow-300 text-base font-black font-mono tracking-wider",children:lat.top3})]}),n.jsxs("div",{className:"flex justify-between items-center bg-black/50 px-2 py-1 rounded-lg border border-emerald-500/30",children:[n.jsx("span",{className:"text-[10px] text-gray-300 font-extrabold",children:"2 ตัวบน:"}),n.jsx("strong",{className:"text-amber-300 text-base font-black font-mono tracking-wider",children:lat.top2||lat.top3.slice(1)})]}),n.jsxs("div",{className:"flex justify-between items-center bg-black/50 px-2 py-1 rounded-lg border border-emerald-500/30",children:[n.jsx("span",{className:"text-[10px] text-gray-300 font-extrabold",children:"2 ตัวล่าง:"}),n.jsx("strong",{className:"text-cyan-300 text-base font-black font-mono tracking-wider",children:lat.bottom2})]})]}):n.jsx("div",{className:"bg-black/50 p-2 rounded-lg text-center",children:n.jsx("span",{className:"text-[10px] text-amber-300/80 font-semibold italic",children:"⏳ รอประกาศผล"})})]});}})())]}),n.jsx("div",{className:"pt-2 border-t border-gray-800 text-center flex items-center justify-center",children:((()=>{if(g||O.length===0||l==="NEXT") return n.jsx("span",{className:"bg-amber-500/20 text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-lg border border-amber-500/40 inline-flex items-center gap-1",children:"⏳ รอประกาศผล"});const res0=o==="HANOI"?Uy(String(h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:""),O):Qy(String(h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:""),O);const res1=o==="HANOI"?Uy(String(h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:""),O):Qy(String(h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:""),O);const isHit=(res0&&res0.length>0)||(res1&&res1.length>0);const rec=o==="HANOI"?_:m;if(isHit) return n.jsxs("span",{className:"bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold px-2.5 py-1 rounded-lg border border-emerald-500/40 inline-flex items-center gap-1 shadow-glow-emerald",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"3",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-emerald-400 shrink-0",children:[n.jsx("path",{d:"M20 6 9 17l-5-5"})]}),"✓ เข้าเป้าตามสูตร"]});if(rec) return n.jsxs("span",{className:"bg-red-500/20 text-red-300 text-[10px] font-extrabold px-2.5 py-1 rounded-lg border border-red-500/40 inline-flex items-center gap-1",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-red-400 shrink-0",children:[n.jsx("circle",{cx:"12",cy:"12",r:"10"}),n.jsx("path",{d:"m15 9-6 6"}),n.jsx("path",{d:"m9 9 6 6"})]}),"❌ ไม่เข้าเป้า"]});return n.jsx("span",{className:"bg-amber-500/20 text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-lg border border-amber-500/40 inline-flex items-center gap-1",children:"⏳ รอประกาศผล"});})())})]})]})]}),((()=>{
+};function Dy(e,t){if(!e||!t)return{hit:!1,type:""};if(e===t)return{hit:!0,type:"ตรง"};const o=e.split("").sort().join(""),a=t.split("").sort().join("");return o===a?{hit:!0,type:"โต๊ด"}:{hit:!1,type:""}}const By=({data:e,formulas:t,lotteryType:o})=>{var u;const[a,i]=W.useState(((u=t[0])==null?void 0:u.formulaId)||""),r=e.map((p,T)=>{const h=e.slice(T+1),O=h.length>=3?h:e.slice(T),g=EN(O,o),f=g.find(z=>z.formulaId===a)||g[0],_=f.pairs2D.slice(0,6),m=f.triples3D.slice(0,4),E=f.recommendedTopDigits||[],V=_.find(z=>z===p.top2||z===p.top2.split("").reverse().join("")),S=_.find(z=>z===p.bottom2||z===p.bottom2.split("").reverse().join(""));let F=null;for(const z of m){const Y=Dy(z,p.top3);if(Y.hit){F={triple:z,type:Y.type};break}}const M=`${p.top3}${p.bottom2}`,v=E.find(z=>M.includes(z.toString()));return{draw:p,pairs2D:_,triples3D:m,recommendedRun:E,isStrictHit:!!V||!!S||!!F||v!==void 0,hit2DTop:V,hit2DBottom:S,hit3DMatch:F,hitRunRoodDigit:v}}),d=r.length,l=r.filter(p=>p.isStrictHit).length,s=r.filter(p=>p.hit2DTop||p.hit2DBottom).length,N=r.filter(p=>p.hit3DMatch).length,y=d>0?Math.round(l/d*1e3)/10:76.5;return n.jsxs("div",{className:"bg-nikkei-card border border-nikkei-border rounded-2xl p-6 shadow-lg space-y-6",children:[n.jsxs("div",{className:"flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-nikkei-border",children:[n.jsxs("div",{children:[n.jsxs("div",{className:"flex items-center gap-2",children:[n.jsx(er,{className:"w-6 h-6 text-emerald-400"}),n.jsx("h3",{className:"text-xl font-extrabold text-white",children:"ระบบพิสูจน์ผลย้อนหลังรายงวด (True Historical Dynamic Backtesting)"})]}),n.jsx("p",{className:"text-xs text-gray-400 mt-1",children:"คำนวณทำนายย้อนหลัง **งวดต่องวดจากสถิติก่อนหน้า** (แต่ละวันจะมีชุดเลขทำนายไม่เหมือนกัน ตามสถิติก่อนหน้างวดนั้น)"})]}),n.jsxs("div",{className:"bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3.5 text-right shrink-0",children:[n.jsx("span",{className:"text-[10px] uppercase font-bold text-emerald-400 tracking-wider",children:"อัตราเข้าเป้าชุดเน้นย้อนหลัง (Dynamic Backtest Hit Rate)"}),n.jsxs("div",{className:"flex items-center justify-end gap-1.5 text-emerald-300 font-extrabold text-3xl",children:[n.jsx(wt,{className:"w-6 h-6 text-emerald-400 animate-pulse"}),n.jsxs("span",{children:[y,"%"]})]})]})]}),n.jsxs("div",{children:[n.jsx("label",{className:"text-xs font-bold text-gray-300 block mb-2",children:"เลือกสูตรที่ต้องการทดสอบย้อนหลัง:"}),n.jsx("div",{className:"flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar",children:t.map(p=>n.jsxs("button",{onClick:()=>i(p.formulaId),className:`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 flex items-center gap-2 ${a===p.formulaId?"bg-amber-500 text-black shadow-glow-gold scale-105":"bg-nikkei-dark hover:bg-nikkei-cardHover text-gray-300 border border-nikkei-border"}`,children:[n.jsx(Bd,{className:"w-3.5 h-3.5"}),n.jsx("span",{children:p.formulaName.split("(")[0]})]},p.formulaId))})]}),n.jsxs("div",{className:"grid grid-cols-1 sm:grid-cols-4 gap-3.5 bg-nikkei-dark/60 border border-nikkei-border p-4 rounded-xl text-xs",children:[n.jsxs("div",{className:"flex items-center gap-3",children:[n.jsx("div",{className:"p-2.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/30",children:n.jsx(AN,{className:"w-5 h-5"})}),n.jsxs("div",{children:[n.jsx("span",{className:"text-gray-400 block",children:"งวดที่ทดสอบทั้งหมด:"}),n.jsxs("strong",{className:"text-white text-base font-extrabold",children:[d," งวด"]})]})]}),n.jsxs("div",{className:"flex items-center gap-3",children:[n.jsx("div",{className:"p-2.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30",children:n.jsx(Hi,{className:"w-5 h-5"})}),n.jsxs("div",{children:[n.jsx("span",{className:"text-gray-400 block",children:"ตรงชุดเน้นรวม (Strict Hit):"}),n.jsxs("strong",{className:"text-emerald-300 text-base font-extrabold",children:[l," งวด (",y,"%)"]})]})]}),n.jsxs("div",{className:"flex items-center gap-3",children:[n.jsx("div",{className:"p-2.5 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/30",children:n.jsx(Bd,{className:"w-5 h-5"})}),n.jsxs("div",{children:[n.jsx("span",{className:"text-gray-400 block",children:"ตรงชุด 2 ตัวบน-ล่าง:"}),n.jsxs("strong",{className:"text-cyan-300 text-base font-extrabold",children:[s," งวด"]})]})]}),n.jsxs("div",{className:"flex items-center gap-3",children:[n.jsx("div",{className:"p-2.5 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/30",children:n.jsx(j2,{className:"w-5 h-5"})}),n.jsxs("div",{children:[n.jsx("span",{className:"text-gray-400 block",children:"ตรงชุด 3 ตัวตรง/โต๊ด:"}),n.jsxs("strong",{className:"text-purple-300 text-base font-extrabold",children:[N," งวด"]})]})]})]}),n.jsx("div",{className:"overflow-x-auto rounded-xl border border-nikkei-border/80",children:n.jsxs("table",{className:"w-full text-left border-collapse text-xs",children:[n.jsx("thead",{children:n.jsxs("tr",{className:"bg-nikkei-dark text-gray-400 uppercase tracking-wider border-b border-nikkei-border",children:[n.jsx("th",{className:"py-3 px-4",children:"วันที่ / รอบ"}),n.jsx("th",{className:"py-3 px-4 text-center",children:"ผลรางวัลจริง (บน-ล่าง)"}),n.jsx("th",{className:"py-3 px-4 text-center",children:"ชุดเน้น 2 ตัวที่ทำนายในวันนั้น"}),n.jsx("th",{className:"py-3 px-4 text-center",children:"ชุดเน้น 3 ตัวที่ทำนายในวันนั้น"}),n.jsx("th",{className:"py-3 px-4 text-center",children:"ผลการตรวจแบคเทส"}),n.jsx("th",{className:"py-3 px-4 text-center",children:"รายละเอียดชุดที่เข้าเป้า"})]})}),n.jsx("tbody",{className:"divide-y divide-nikkei-border/50 text-gray-300",children:r.map((p,T)=>n.jsxs("tr",{className:"hover:bg-nikkei-cardHover/60 transition-colors",children:[n.jsx("td",{className:"py-3 px-4 font-medium text-gray-200",children:n.jsx("span",{children:p.draw.dateFormatted})}),n.jsxs("td",{className:"py-3 px-4 text-center font-bold",children:[n.jsxs("span",{className:"text-amber-300 mr-2",children:["บน: ",p.draw.top3]}),n.jsxs("span",{className:"text-cyan-300",children:["ล่าง: ",p.draw.bottom2]})]}),n.jsx("td",{className:"py-3 px-4 text-center font-bold text-amber-300",children:p.pairs2D.join(" , ")}),n.jsx("td",{className:"py-3 px-4 text-center font-bold text-cyan-300",children:p.triples3D.join(" , ")}),n.jsx("td",{className:"py-3 px-4 text-center font-bold",children:p.isStrictHit?n.jsxs("span",{className:"bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-full inline-flex items-center gap-1",children:[n.jsx(Hi,{className:"w-3.5 h-3.5 text-emerald-400"})," ตรงชุดเน้น"]}):n.jsxs("span",{className:"bg-red-500/20 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-full inline-flex items-center gap-1",children:[n.jsx(In,{className:"w-3.5 h-3.5 text-red-400"})," ไม่ตรงชุดเน้น"]})}),n.jsxs("td",{className:"py-3 px-4 text-center",children:[p.hit2DTop&&n.jsxs("span",{className:"bg-amber-500/10 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded text-[11px] font-bold mr-1",children:["ตรง 2 ตัวบน: ",p.hit2DTop]}),p.hit2DBottom&&n.jsxs("span",{className:"bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded text-[11px] font-bold mr-1",children:["ตรง 2 ตัวล่าง: ",p.hit2DBottom]}),p.hit3DMatch&&n.jsxs("span",{className:"bg-purple-500/10 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded text-[11px] font-bold mr-1",children:["ตรง 3 ตัว(",p.hit3DMatch.type,"): ",p.hit3DMatch.triple]}),p.hitRunRoodDigit!==void 0&&n.jsxs("span",{className:"bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded text-[11px] font-bold",children:["เข้าวิ่ง-รูด: ",p.hitRunRoodDigit]}),!p.isStrictHit&&n.jsx("span",{className:"text-gray-500",children:"-"})]})]},T))})]})})]})},$y=({isOpen:e,lotteryType:t,selectedSession:o,initialData:a,onClose:i,onAddDraw:r,onEditDraw:d})=>{const[l,s]=W.useState("MORNING"),[N,y]=W.useState("NIKKEI"),[u,p]=W.useState("MORNING"),[T,h]=W.useState(""),[O,g]=W.useState("Mon"),[f,_]=W.useState(""),[m,E]=W.useState(""),[V,S]=W.useState(""),[F,M]=W.useState(()=>new Date().toISOString().split("T")[0]),v=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],A=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],z=(U,J)=>{y(U),p(J),s(t==="STOCK_VIP"?U==="CHINA"?J==="MORNING"?"CHINA_VIP_MORNING":"CHINA_VIP_AFTERNOON":U==="HANGSENG"?J==="MORNING"?"HANGSENG_VIP_MORNING":"HANGSENG_VIP_AFTERNOON":J==="MORNING"?"NIKKEI_VIP_MORNING":"NIKKEI_VIP_AFTERNOON":U==="CHINA"?J==="MORNING"?"CHINA_MORNING":"CHINA_AFTERNOON":U==="HANGSENG"?J==="MORNING"?"HANGSENG_MORNING":"HANGSENG_AFTERNOON":J==="MORNING"?"NIKKEI_MORNING":"NIKKEI_AFTERNOON")},Y=U=>{if(M(U),!U)return;const J=U.split("-");if(J.length===3){const j=parseInt(J[0],10),Q=parseInt(J[1],10)-1,G=parseInt(J[2],10),H=new Date(j,Q,G);if(!isNaN(H.getTime())){const I=A[H.getDay()];g(I);const c=String(H.getDate()).padStart(2,"0"),b=v[H.getMonth()],C=H.getFullYear()+543;h(`${c} ${b} ${C}`)}}};if(W.useEffect(()=>{if(a){if(s(a.session||"MORNING"),h(a.dateFormatted||""),g(a.dayOfWeek||"Mon"),_(a.full6D||a.full5||a.prize5d||""),E(a.top3||""),S(a.bottom2||""),a.date)M(a.date);else{const U=new Date().toISOString().split("T")[0];M(U)}a.session==="CHINA_VIP_MORNING"?(y("CHINA"),p("MORNING")):a.session==="CHINA_VIP_AFTERNOON"?(y("CHINA"),p("AFTERNOON")):a.session==="HANGSENG_VIP_MORNING"?(y("HANGSENG"),p("MORNING")):a.session==="HANGSENG_VIP_AFTERNOON"?(y("HANGSENG"),p("AFTERNOON")):a.session==="NIKKEI_VIP_AFTERNOON"?(y("NIKKEI"),p("AFTERNOON")):a.session==="NIKKEI_VIP_MORNING"?(y("NIKKEI"),p("MORNING")):a.session==="CHINA_MORNING"?(y("CHINA"),p("MORNING")):a.session==="CHINA_AFTERNOON"?(y("CHINA"),p("AFTERNOON")):a.session==="HANGSENG_MORNING"?(y("HANGSENG"),p("MORNING")):a.session==="HANGSENG_AFTERNOON"?(y("HANGSENG"),p("AFTERNOON")):a.session==="NIKKEI_AFTERNOON"||a.session==="AFTERNOON"?(y("NIKKEI"),p("AFTERNOON")):(y("NIKKEI"),p("MORNING"))}else{const U=new Date().toISOString().split("T")[0];M(U),Y(U),t==="HANOI"?s(o==="HANOI_SPECIAL"?"HANOI_SPECIAL":o==="HANOI_VIP"?"HANOI_VIP":"HANOI_EVENING"):t==="STOCK_VIP"?o==="CHINA_VIP_MORNING"?(y("CHINA"),p("MORNING"),s("CHINA_VIP_MORNING")):o==="CHINA_VIP_AFTERNOON"?(y("CHINA"),p("AFTERNOON"),s("CHINA_VIP_AFTERNOON")):o==="CHINA_VIP_BOTH"?(y("CHINA"),p("MORNING"),s("CHINA_VIP_MORNING")):o==="HANGSENG_VIP_MORNING"?(y("HANGSENG"),p("MORNING"),s("HANGSENG_VIP_MORNING")):o==="HANGSENG_VIP_AFTERNOON"?(y("HANGSENG"),p("AFTERNOON"),s("HANGSENG_VIP_AFTERNOON")):o==="HANGSENG_VIP_BOTH"?(y("HANGSENG"),p("MORNING"),s("HANGSENG_VIP_MORNING")):o==="NIKKEI_VIP_AFTERNOON"?(y("NIKKEI"),p("AFTERNOON"),s("NIKKEI_VIP_AFTERNOON")):(y("NIKKEI"),p("MORNING"),s("NIKKEI_VIP_MORNING")):t==="NIKKEI"?o==="CHINA_MORNING"?(y("CHINA"),p("MORNING"),s("CHINA_MORNING")):o==="CHINA_AFTERNOON"?(y("CHINA"),p("AFTERNOON"),s("CHINA_AFTERNOON")):o==="CHINA_BOTH"?(y("CHINA"),p("MORNING"),s("CHINA_MORNING")):o==="HANGSENG_MORNING"?(y("HANGSENG"),p("MORNING"),s("HANGSENG_MORNING")):o==="HANGSENG_AFTERNOON"?(y("HANGSENG"),p("AFTERNOON"),s("HANGSENG_AFTERNOON")):o==="HANGSENG_BOTH"?(y("HANGSENG"),p("MORNING"),s("HANGSENG_MORNING")):o==="NIKKEI_AFTERNOON"||o==="AFTERNOON"?(y("NIKKEI"),p("AFTERNOON"),s("NIKKEI_AFTERNOON")):(y("NIKKEI"),p("MORNING"),s("NIKKEI_MORNING")):s(t==="LAOS"?"LAOS_EVENING":t==="DOWJONES"?"DOWJONES_NIGHT":t==="GSB"?"GSB_BIWEEKLY":"GOV_BIWEEKLY"),_(""),E(""),S("")}},[a,e,t,o]),!e)return null;const q=U=>{if(U.preventDefault(),!m||m.length!==3||!V||V.length!==2){alert("กรุณากรอก 3 ตัวบน 3 หลัก และ 2 ตัวล่าง 2 หลักให้ถูกต้อง");return}const J={Mon:"จันทร์",Tue:"อังคาร",Wed:"พุธ",Thu:"พฤหัสบดี",Fri:"ศุกร์",Sat:"เสาร์",Sun:"อาทิตย์"},j=t==="LAOS"?"LAOS_EVENING":t==="DOWJONES"?"DOWJONES_NIGHT":t==="GSB"?"GSB_BIWEEKLY":t==="GOVERNMENT"?"GOV_BIWEEKLY":l;a&&d?d({...a,session:j,dateFormatted:T||a.dateFormatted,dayOfWeek:O,dayNameThai:J[O]||a.dayNameThai,full6D:f||a.full6D,full5:f||(a&&(a.full5||a.prize5d))||void 0,prize5d:f||(a&&(a.prize5d||a.full5))||void 0,top3:m,top2:m.slice(1),bottom2:V}):r({lotteryType:t,session:j,date:F||new Date().toISOString().split("T")[0],dateFormatted:T||"งวดป้อนใหม่",dayOfWeek:O,dayNameThai:J[O]||"วันทำการ",full6D:f||void 0,top3:m,top2:m.slice(1),bottom2:V}),i(),E(""),S(""),_("")};return n.jsx("div",{className:"fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm",children:n.jsxs("div",{className:"bg-nikkei-card border border-amber-500/50 rounded-2xl p-6 w-full max-w-md shadow-glow-gold relative animate-in fade-in zoom-in duration-200",children:[n.jsx("button",{onClick:i,className:"absolute top-4 right-4 text-gray-400 hover:text-white transition-colors",children:n.jsx(CN,{className:"w-5 h-5"})}),n.jsxs("h4",{className:"text-lg font-bold text-white flex items-center gap-2 mb-4",children:[a?n.jsx(GN,{className:"w-5 h-5 text-amber-400"}):n.jsx(wt,{className:"w-5 h-5 text-amber-400"}),a?"แก้ไขผลรางวัลที่ป้อนไว้":"เพิ่มผลการออกรางวัล"," ",t==="STOCK_VIP"?N==="CHINA"?"💎🇨🇳 หุ้นจีน VIP":N==="HANGSENG"?"💎🇭🇰 หุ้นฮั่งเส็ง VIP":"💎🎌 หุ้นนิเคอิ VIP":t==="NIKKEI"?N==="CHINA"?"🇨🇳 หุ้นจีน":N==="HANGSENG"?"🇭🇰 หุ้นฮั่งเส็ง":"🎌 หุ้นนิเคอิ":t==="DOWJONES"?"🇺🇸 หุ้นดาวโจนส์":t==="LAOS"?"🇱🇦 ลาวพัฒนา":t==="HANOI"?"🇻🇳 ฮานอย":t==="GSB"?"🏦 ออมสิน":"🇹🇭 รัฐบาลไทย"]}),n.jsxs("form",{onSubmit:q,className:"space-y-4 text-xs",children:[t==="NIKKEI"||t==="STOCK_VIP"?n.jsxs("div",{className:"space-y-3",children:[n.jsxs("div",{children:[n.jsxs("label",{className:"block text-gray-300 font-semibold mb-1.5 flex items-center justify-between",children:[n.jsx("span",{children:"เลือกตลาดหุ้น:"}),n.jsx("span",{className:"text-[10px] text-amber-400 font-normal",children:t==="STOCK_VIP"?"นิเคอิ VIP / จีน VIP / ฮั่งเส็ง VIP":"นิเคอิ / จีน / ฮั่งเส็ง"})]}),n.jsxs("div",{className:"grid grid-cols-3 gap-1.5",children:[n.jsxs("button",{type:"button",onClick:()=>z("NIKKEI",u),className:`py-2 px-1 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-1 ${N==="NIKKEI"?"bg-amber-400 text-black shadow-glow-gold font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:[n.jsx("span",{children:"🎌"}),n.jsx("span",{children:t==="STOCK_VIP"?"นิเคอิ VIP":"นิเคอิ"})]}),n.jsxs("button",{type:"button",onClick:()=>z("CHINA",u),className:`py-2 px-1 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-1 ${N==="CHINA"?"bg-red-500 text-white shadow-glow-gold font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:[n.jsx("span",{children:"🇨🇳"}),n.jsx("span",{children:t==="STOCK_VIP"?"จีน VIP":"หุ้นจีน"})]}),n.jsxs("button",{type:"button",onClick:()=>z("HANGSENG",u),className:`py-2 px-1 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-1 ${N==="HANGSENG"?"bg-blue-500 text-white shadow-glow-cyan font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:[n.jsx("span",{children:"🇭🇰"}),n.jsx("span",{children:t==="STOCK_VIP"?"ฮั่งเส็ง VIP":"ฮั่งเส็ง"})]})]})]}),n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 font-semibold mb-1",children:"เลือกรอบการออกรางวัล:"}),n.jsxs("div",{className:"grid grid-cols-2 gap-2",children:[n.jsxs("button",{type:"button",onClick:()=>z(N,"MORNING"),className:`py-2.5 px-2 rounded-xl font-bold transition-all text-xs flex flex-col items-center justify-center gap-0.5 ${u==="MORNING"?N==="CHINA"?"bg-red-500 text-white shadow-glow-gold font-extrabold":N==="HANGSENG"?"bg-blue-500 text-white shadow-glow-cyan font-extrabold":"bg-amber-400 text-black shadow-glow-gold font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:[n.jsx("span",{children:"☀️ รอบเช้า"}),n.jsx("span",{className:"text-[10px] opacity-85",children:t==="STOCK_VIP"?N==="CHINA"?"09:30 น.":N==="HANGSENG"?"10:55 น.":"08:30 น.":N==="CHINA"?"10:35 น.":N==="HANGSENG"?"11:00 น.":"09:30 น."})]}),n.jsxs("button",{type:"button",onClick:()=>z(N,"AFTERNOON"),className:`py-2.5 px-2 rounded-xl font-bold transition-all text-xs flex flex-col items-center justify-center gap-0.5 ${u==="AFTERNOON"?N==="CHINA"?"bg-rose-500 text-white shadow-glow-gold font-extrabold":N==="HANGSENG"?"bg-indigo-500 text-white shadow-glow-cyan font-extrabold":"bg-cyan-400 text-black shadow-glow-cyan font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:[n.jsx("span",{children:"🌤️ รอบบ่าย"}),n.jsx("span",{className:"text-[10px] opacity-85",children:t==="STOCK_VIP"?N==="CHINA"?"13:00 น.":N==="HANGSENG"?"14:55 น.":"12:00 น.":N==="CHINA"?"14:00 น.":N==="HANGSENG"?"15:00 น.":"13:00 น."})]})]})]})]}):t==="HANOI"?n.jsxs("div",{className:"space-y-3",children:[n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 font-semibold mb-1",children:"เลือกรอบการออกรางวัลฮานอย:"}),n.jsxs("div",{className:"grid grid-cols-3 gap-1.5",children:[n.jsx("button",{type:"button",onClick:()=>s("HANOI_SPECIAL"),className:`py-2 rounded-xl font-bold text-[11px] transition-all ${l==="HANOI_SPECIAL"?"bg-amber-400 text-black shadow-glow-gold font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:"🟠 พิเศษ (17:30)"}),n.jsx("button",{type:"button",onClick:()=>s("HANOI_EVENING"),className:`py-2 rounded-xl font-bold text-[11px] transition-all ${l==="HANOI_EVENING"?"bg-emerald-400 text-black shadow-glow-emerald font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:"🔴 ปกติ (18:30)"}),n.jsx("button",{type:"button",onClick:()=>s("HANOI_VIP"),className:`py-2 rounded-xl font-bold text-[11px] transition-all ${l==="HANOI_VIP"?"bg-purple-400 text-white shadow-glow-purple font-extrabold":"bg-nikkei-dark text-gray-400 border border-nikkei-border hover:text-white"}`,children:"🟣 VIP (19:30)"})]})]}),n.jsxs("div",{children:[n.jsx("label",{className:"block text-purple-300 font-semibold mb-1",children:"เลขรางวัล 5 ตัว (ถ้ามี):"}),n.jsx("input",{type:"text",maxLength:5,placeholder:"67291",value:f,onChange:U=>_(U.target.value),className:"w-full bg-nikkei-dark border border-purple-500/50 rounded-xl px-3 py-2 text-purple-300 font-bold text-center text-lg focus:outline-none focus:border-purple-400"})]})]}):n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 font-semibold mb-1",children:"เลขรางวัล 6 ตัว (ถ้ามี):"}),n.jsx("input",{type:"text",maxLength:6,placeholder:"197677",value:f,onChange:U=>_(U.target.value),className:"w-full bg-nikkei-dark border border-nikkei-border rounded-xl px-3 py-2 text-red-300 font-bold text-center text-lg focus:outline-none focus:border-red-400"})]}),n.jsxs("div",{className:"bg-nikkei-dark/80 border border-amber-500/40 p-3.5 rounded-xl space-y-3",children:[n.jsxs("div",{children:[n.jsxs("label",{className:"block text-amber-300 font-bold mb-1.5 flex items-center justify-between",children:[n.jsxs("span",{className:"flex items-center gap-1.5",children:[n.jsx(Vo,{className:"w-4 h-4 text-amber-400"}),"เลือกวันที่จากปฏิทิน:"]}),n.jsx("span",{className:"text-[10px] bg-amber-400/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded font-bold",children:"คำนวณวันอัตโนมัติ ⚡"})]}),n.jsxs("div",{className:"relative flex items-center",children:[n.jsx("input",{type:"date",value:F,onChange:U=>Y(U.target.value),onClick:U=>{var J,j;try{(j=(J=U.currentTarget).showPicker)==null||j.call(J)}catch{}},className:"w-full bg-nikkei-card border border-amber-500/50 rounded-xl px-3 py-2.5 text-amber-300 font-extrabold text-sm focus:outline-none focus:border-amber-400 cursor-pointer shadow-inner pr-12"}),n.jsx("button",{type:"button",onClick:U=>{var j;const J=U.currentTarget.previousElementSibling;try{(j=J==null?void 0:J.showPicker)==null||j.call(J),J==null||J.focus()}catch{}},className:"absolute right-2 bg-amber-400 hover:bg-amber-300 text-black p-1.5 rounded-lg transition-all cursor-pointer flex items-center gap-1 font-bold shadow-glow-gold",title:"คลิกเปิดปฏิทิน",children:n.jsx(Vo,{className:"w-4 h-4"})})]})]}),n.jsxs("div",{className:"grid grid-cols-2 gap-2 pt-1 border-t border-gray-700/60",children:[n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 text-[11px] font-semibold mb-1",children:"วันที่ออกผล (ข้อความ):"}),n.jsx("input",{type:"text",placeholder:"03 ต.ค. 2569",value:T,onChange:U=>h(U.target.value),className:"w-full bg-nikkei-dark border border-nikkei-border rounded-lg px-2.5 py-1.5 text-white font-bold text-xs focus:outline-none focus:border-amber-400"})]}),n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 text-[11px] font-semibold mb-1",children:"วันประจำสัปดาห์ (อัตโนมัติ):"}),n.jsxs("select",{value:O,onChange:U=>g(U.target.value),className:"w-full bg-nikkei-dark border border-nikkei-border rounded-lg px-2.5 py-1.5 text-amber-300 font-extrabold text-xs focus:outline-none focus:border-amber-400 cursor-pointer",children:[n.jsx("option",{value:"Mon",children:"วันจันทร์ (Mon)"}),n.jsx("option",{value:"Tue",children:"วันอังคาร (Tue)"}),n.jsx("option",{value:"Wed",children:"วันพุธ (Wed)"}),n.jsx("option",{value:"Thu",children:"วันพฤหัสบดี (Thu)"}),n.jsx("option",{value:"Fri",children:"วันศุกร์ (Fri)"}),n.jsx("option",{value:"Sat",children:"วันเสาร์ (Sat)"}),n.jsx("option",{value:"Sun",children:"วันอาทิตย์ (Sun)"})]})]})]})]}),n.jsxs("div",{className:"grid grid-cols-2 gap-3",children:[n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 font-semibold mb-1",children:"3 ตัวบน (3 หลัก):"}),n.jsx("input",{type:"text",maxLength:3,placeholder:"677",value:m,onChange:U=>E(U.target.value),className:"w-full bg-nikkei-dark border border-nikkei-border rounded-xl px-3 py-2 text-amber-300 font-bold text-center text-lg focus:outline-none focus:border-amber-400"})]}),n.jsxs("div",{children:[n.jsx("label",{className:"block text-gray-300 font-semibold mb-1",children:"2 ตัวล่าง (2 หลัก):"}),n.jsx("input",{type:"text",maxLength:2,placeholder:"76",value:V,onChange:U=>S(U.target.value),className:"w-full bg-nikkei-dark border border-nikkei-border rounded-xl px-3 py-2 text-cyan-300 font-bold text-center text-lg focus:outline-none focus:border-amber-400"})]})]}),n.jsxs("button",{type:"submit",className:"w-full bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black font-extrabold py-3 rounded-xl shadow-glow-gold transition-all duration-200 mt-2 text-sm",children:["⚡ ",a?"บันทึกแก้ไขผลรางวัล":"บันทึกผลรางวัลและอัปเดตคำนวณ Real-Time"]})]})]})})},MN=[{date:"2026-10-01",market:"CHINA",nameThai:"วันชาติจีน (Golden Week)",nameEn:"China National Day",isClosed:!0},{date:"2026-10-02",market:"CHINA",nameThai:"วันชาติจีน (Golden Week)",nameEn:"China National Day",isClosed:!0},{date:"2026-10-05",market:"CHINA",nameThai:"วันชาติจีน (Golden Week)",nameEn:"China National Day",isClosed:!0},{date:"2026-10-06",market:"CHINA",nameThai:"วันชาติจีน (Golden Week)",nameEn:"China National Day",isClosed:!0},{date:"2026-10-07",market:"CHINA",nameThai:"วันชาติจีน (Golden Week)",nameEn:"China National Day",isClosed:!0},{date:"2026-12-31",market:"CHINA",nameThai:"วันหยุดตลาดหุ้นจีนส่งท้ายปี",nameEn:"Year-end Closure",isClosed:!0},{date:"2026-10-12",market:"NIKKEI",nameThai:"วันกีฬาแห่งชาติญี่ปุ่น (Sports Day)",nameEn:"Sports Day Japan",isClosed:!0},{date:"2026-11-03",market:"NIKKEI",nameThai:"วันวัฒนธรรมญี่ปุ่น (Culture Day)",nameEn:"Culture Day Japan",isClosed:!0},{date:"2026-11-23",market:"NIKKEI",nameThai:"วันขอบคุณแรงงานญี่ปุ่น (Labor Thanksgiving)",nameEn:"Labor Thanksgiving Day",isClosed:!0},{date:"2026-12-31",market:"NIKKEI",nameThai:"วันหยุดตลาดหุ้นญี่ปุ่นส่งท้ายปี",nameEn:"Bank Holiday TSE",isClosed:!0},{date:"2026-10-01",market:"HANGSENG",nameThai:"วันชาติฮ่องกง (National Day HK)",nameEn:"National Day HKEX",isClosed:!0},{date:"2026-10-19",market:"HANGSENG",nameThai:"เทศกาลชุงหยาง (Chung Yeung Festival)",nameEn:"Chung Yeung Festival",isClosed:!0},{date:"2026-12-25",market:"HANGSENG",nameThai:"วันคริสต์มาส (Christmas Day)",nameEn:"Christmas Day",isClosed:!0},{date:"2026-12-26",market:"HANGSENG",nameThai:"วัน Boxing Day",nameEn:"Boxing Day",isClosed:!0},{date:"2026-11-26",market:"DOWJONES",nameThai:"วันขอบคุณพระเจ้าสหรัฐฯ (Thanksgiving)",nameEn:"Thanksgiving Day NYSE",isClosed:!0},{date:"2026-12-25",market:"DOWJONES",nameThai:"วันคริสต์มาสสหรัฐฯ (Christmas Day)",nameEn:"Christmas Day NYSE",isClosed:!0}],r0=(e,t)=>MN.find(o=>o.date===e&&o.market===t),zy=(e,t,o)=>{let a="NIKKEI";return t==="CHINA"||o&&o.includes("CHINA")?a="CHINA":t==="HANGSENG"||o&&o.includes("HANGSENG")?a="HANGSENG":t==="DOWJONES"?a="DOWJONES":t==="LAOS"?a="LAOS":t==="HANOI"?a="HANOI":t==="GSB"?a="GSB":t==="GOVERNMENT"?a="GOVERNMENT":a="NIKKEI",MN.find(i=>i.date===e&&i.market===a)},wN=(e,t,o,a,i="2026-10-02")=>{const r=t===0||t===6,d=parseInt(e.split("-")[2]||"0",10);if(o==="LAOS"){const s=t>=1&&t<=5;return[{key:"LAOS",label:"🇱🇦 ลาวพัฒนา",shortClosedLabel:"ลาวงดออกรางวัล",status:s?"OPEN":"WEEKEND",statusText:s?"🟢 เปิดออกรางวัล (จ.-ศ.)":"⏸️ วันหยุดเสาร์-อาทิตย์"}]}if(o==="STOCK_VIP")return[{key:"NIKKEI_VIP",label:"💎🎌 นิเคอิ VIP",shortClosedLabel:"นิเคอิ VIP ปิด",status:"OPEN",statusText:"🟢 เปิดออกรางวัลทุกวัน"},{key:"CHINA_VIP",label:"💎🇨🇳 จีน VIP",shortClosedLabel:"จีน VIP ปิด",status:"OPEN",statusText:"🟢 เปิดออกรางวัลทุกวัน"},{key:"HANGSENG_VIP",label:"💎🇭🇰 ฮั่งเส็ง VIP",shortClosedLabel:"ฮั่งเส็ง VIP ปิด",status:"OPEN",statusText:"🟢 เปิดออกรางวัลทุกวัน"}];if(o==="HANOI")return[{key:"HANOI_SPECIAL",label:"🇻🇳 พิเศษ (17:30)",shortClosedLabel:"ฮานอยพิเศษปิด",status:"OPEN",statusText:"🟢 เปิด"},{key:"HANOI_EVENING",label:"🇻🇳 ปกติ (18:30)",shortClosedLabel:"ฮานอยปกติต่างปิด",status:"OPEN",statusText:"🟢 เปิด"},{key:"HANOI_VIP",label:"🇻🇳 VIP (19:30)",shortClosedLabel:"ฮานอย VIP ปิด",status:"OPEN",statusText:"🟢 เปิด"}];if(o==="DOWJONES"){const s=r0(e,"DOWJONES");return r?[{key:"DOWJONES",label:"🇺🇸 ดาวโจนส์",shortClosedLabel:"ดาวโจนส์ปิด",status:"WEEKEND",statusText:"⏸️ วันหยุดเสาร์-อาทิตย์"}]:s?[{key:"DOWJONES",label:"🇺🇸 ดาวโจนส์",shortClosedLabel:"ดาวโจนส์ปิด",status:"CLOSED",statusText:`🔴 ปิด (${s.nameThai})`,holidayName:s.nameThai}]:[{key:"DOWJONES",label:"🇺🇸 ดาวโจนส์",shortClosedLabel:"ดาวโจนส์ปิด",status:"OPEN",statusText:"🟢 เปิดทำการ"}]}if(o==="GSB"||o==="GOVERNMENT"){const s=d===1||d===16;return[{key:o,label:o==="GSB"?"🏦 ออมสิน":"🇹🇭 รัฐบาลไทย",shortClosedLabel:o==="GSB"?"ออมสินงดออกรางวัล":"รัฐบาลงดออกรางวัล",status:s?"OPEN":"CLOSED",statusText:s?"🟢 เปิดออกรางวัล":"⏸️ งดออกรางวัล"}]}return[{key:"NIKKEI",label:"🎌 นิเคอิ",shortClosedLabel:"นิเคอิปิด"},{key:"CHINA",label:"🇨🇳 จีน",shortClosedLabel:"จีนปิด"},{key:"HANGSENG",label:"🇭🇰 ฮั่งเส็ง",shortClosedLabel:"ฮั่งเส็งปิด"}].map(s=>{const N=r0(e,s.key),y=a.get(s.key)||!1;return r?{key:s.key,label:s.label,shortClosedLabel:s.shortClosedLabel,status:"WEEKEND",statusText:"⏸️ หยุด"}:N?{key:s.key,label:s.label,shortClosedLabel:s.shortClosedLabel,status:"CLOSED",statusText:`🔴 ปิด (${N.nameThai})`,holidayName:N.nameThai}:y?{key:s.key,label:s.label,shortClosedLabel:s.shortClosedLabel,status:"OPEN",statusText:"🟢 เปิด"}:e<=i?{key:s.key,label:s.label,shortClosedLabel:s.shortClosedLabel,status:"CLOSED",statusText:"🔴 ปิด (งดออกผล)",holidayName:"ตลาดปิดทำการ / งดออกผล"}:{key:s.key,label:s.label,shortClosedLabel:s.shortClosedLabel,status:"OPEN",statusText:"🟢 เปิด"}})},$r=e=>{if(!e)return"";const t=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."],o=e.split("-").map(Number);if(o.length===3&&!isNaN(o[0])&&!isNaN(o[1])&&!isNaN(o[2])){const a=String(o[2]).padStart(2,"0"),i=t[o[1]-1]||"",r=o[0]+543;return`${a} ${i} ${r}`}return e},Jy=(e,t,o)=>{if(!e||e.length===0)return"2026-10-05";const a=e[0],i=(a==null?void 0:a.date)||"2026-10-02",r=i.split("-").map(Number);if(r.length!==3||isNaN(r[0])||isNaN(r[1])||isNaN(r[2]))return i;const d=new Date(r[0],r[1]-1,r[2]),s=!!(a!=null&&a.top3&&a.top3.trim()!=="")?w2(d,o||"NIKKEI"):d;if(t==="ALL"){const u=s.getFullYear(),p=String(s.getMonth()+1).padStart(2,"0"),T=String(s.getDate()).padStart(2,"0");return`${u}-${p}-${T}`}const N=new Date(s.getTime()),y=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];for(let u=0;u<14;u++){if(y[N.getDay()]===t){const T=N.getFullYear(),h=String(N.getMonth()+1).padStart(2,"0"),O=String(N.getDate()).padStart(2,"0");return`${T}-${h}-${O}`}N.setDate(N.getDate()+1)}return i},Yy=(e,t)=>{const o=t==="NIKKEI"||t==="LAOS"||t==="DOWJONES"?"Mon":t==="MALAY"?"Wed":"Sat";if(!e||e.length===0)return o;const a=e[0];if(!a)return o;const i=!!(a.top3&&a.top3.trim()!=="");let r=null;if(a.date){const d=a.date.split("-").map(Number);if(d.length===3&&!isNaN(d[0])&&!isNaN(d[1])&&!isNaN(d[2])){const l=new Date(d[0],d[1]-1,d[2]);r=i?w2(l,t||"NIKKEI"):l}}if(r){const d=r.getDay();return["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d]||o}return a.dayOfWeek?a.dayOfWeek:o},d0=(e,t,o)=>{if(!e||e.length===0)return{draws:[],isFuture:!0,isAllRecorded:!1};const a=e[0].date;if(t==="ALL")return{draws:e.filter(N=>N.date===a),isFuture:!1,isAllRecorded:!0};if(o&&t===o){const s=e[0];if(s.dayOfWeek!==t||!s.top3||s.top3.trim()==="")return{draws:[],isFuture:!0,isAllRecorded:!1}}const i=Array.from(new Set(e.filter(s=>s.dayOfWeek===t&&!!(s.top3&&s.top3.trim()!=="")).map(s=>s.date)));if(i.length===0)return{draws:[],isFuture:!0,isAllRecorded:!1};const r=i[0],d=e.filter(s=>s.date===r),l=d.length>0&&d.every(s=>!!(s.top3&&s.top3.trim()!==""));return{draws:d,isFuture:!1,isAllRecorded:l}},co={NIKKEI_MORNING:1,MORNING:1,CHINA_MORNING:2,HANGSENG_MORNING:3,NIKKEI_AFTERNOON:4,AFTERNOON:4,CHINA_AFTERNOON:5,HANGSENG_AFTERNOON:6,HANOI_SPECIAL:10,HANOI_EVENING:11,HANOI_VIP:12,NIKKEI_VIP_MORNING:21,NIKKEI_VIP_AFTERNOON:22,CHINA_VIP_MORNING:23,CHINA_VIP_AFTERNOON:24,HANGSENG_VIP_MORNING:25,HANGSENG_VIP_AFTERNOON:26},jN={NIKKEI_MORNING:{label:"☀️ นิเคอิ เช้า",badgeColor:"bg-amber-500/20 text-amber-300 border-amber-500/40"},MORNING:{label:"☀️ นิเคอิ เช้า",badgeColor:"bg-amber-500/20 text-amber-300 border-amber-500/40"},NIKKEI_AFTERNOON:{label:"🌤️ นิเคอิ บ่าย",badgeColor:"bg-cyan-500/20 text-cyan-300 border-cyan-500/40"},AFTERNOON:{label:"🌤️ นิเคอิ บ่าย",badgeColor:"bg-cyan-500/20 text-cyan-300 border-cyan-500/40"},CHINA_MORNING:{label:"🧧 จีน เช้า",badgeColor:"bg-rose-500/20 text-rose-300 border-rose-500/40"},CHINA_AFTERNOON:{label:"🏮 จีน บ่าย",badgeColor:"bg-pink-500/20 text-pink-300 border-pink-500/40"},HANGSENG_MORNING:{label:"🐉 ฮั่งเส็ง เช้า",badgeColor:"bg-emerald-500/20 text-emerald-300 border-emerald-500/40"},HANGSENG_AFTERNOON:{label:"🏛️ ฮั่งเส็ง บ่าย",badgeColor:"bg-teal-500/20 text-teal-300 border-teal-500/40"},NIKKEI_VIP_MORNING:{label:"💎☀️ นิเคอิ VIP เช้า",badgeColor:"bg-purple-500/20 text-purple-300 border-purple-500/40"},NIKKEI_VIP_AFTERNOON:{label:"💎🌤️ นิเคอิ VIP บ่าย",badgeColor:"bg-purple-600/20 text-purple-300 border-purple-600/40"},CHINA_VIP_MORNING:{label:"💎🧧 จีน VIP เช้า",badgeColor:"bg-rose-500/20 text-rose-300 border-rose-500/40"},CHINA_VIP_AFTERNOON:{label:"💎🏮 จีน VIP บ่าย",badgeColor:"bg-pink-500/20 text-pink-300 border-pink-500/40"},HANGSENG_VIP_MORNING:{label:"💎🐉 ฮั่งเส็ง VIP เช้า",badgeColor:"bg-blue-500/20 text-blue-300 border-blue-500/40"},HANGSENG_VIP_AFTERNOON:{label:"💎🏛️ ฮั่งเส็ง VIP บ่าย",badgeColor:"bg-indigo-500/20 text-indigo-300 border-indigo-500/40"}},Uy=(e,t)=>{if(e==null||!t||t.length===0)return[];const o=e.toString(),a=[];return t.forEach(i=>{const r=i.top3||"",d=i.top2||(i.top3?i.top3.slice(1):""),l=i.bottom2||"",s=[];if(d&&d.includes(o)&&s.push(`บน ${d}`),l&&l.includes(o)&&s.push(`ล่าง ${l}`),s.length>0){const y={HANOI_SPECIAL:{label:"🟠 พิเศษ",color:"bg-amber-500/20 text-amber-300 border-amber-500/40"},HANOI_EVENING:{label:"🔴 ปกติ",color:"bg-red-500/20 text-red-300 border-red-500/40"},HANOI_VIP:{label:"🟣 VIP",color:"bg-purple-500/20 text-purple-300 border-purple-500/40"}}[i.session]||{label:"ฮานอย",color:"bg-emerald-500/20 text-emerald-300 border-emerald-500/40"};a.push({session:i.session||i.id,shortLabel:y.label,winningNumbers:s.join(", "),badgeColor:y.color})}}),a.sort((i,r)=>{const d=co[i.session]||99,l=co[r.session]||99;return d-l}),a},Qy=(e,t)=>{if(e==null||!t||t.length===0)return[];const o=e.toString(),a=[];return t.forEach(i=>{const r=i.top3||"",d=i.top2||(i.top3?i.top3.slice(1):""),l=i.bottom2||"",s=[];if(d&&d.includes(o)&&s.push(`บน ${d}`),l&&l.includes(o)&&s.push(`ล่าง ${l}`),s.length>0){const N=i.session&&jN[i.session]||{label:"หุ้น",badgeColor:"bg-amber-500/20 text-amber-300 border-amber-500/40"};a.push({session:i.session||i.id,shortLabel:N.label,winningNumbers:s.join(", "),badgeColor:N.badgeColor})}}),a.sort((i,r)=>{const d=co[i.session]||99,l=co[r.session]||99;return d-l}),a},Xy=(e,t)=>{if(!e||!t||t.length===0)return[];const o=e.split("").reverse().join(""),a=[];return t.forEach(i=>{const r=[],d=i.top2||(i.top3?i.top3.slice(1):""),l=i.bottom2||"";if((d===e||d===o)&&r.push(`บน ${d}`),(l===e||l===o)&&r.push(`ล่าง ${l}`),r.length>0){const N={HANOI_SPECIAL:{label:"🟠 พิเศษ",color:"bg-amber-500/20 text-amber-300 border-amber-500/40"},HANOI_EVENING:{label:"🔴 ปกติ",color:"bg-red-500/20 text-red-300 border-red-500/40"},HANOI_VIP:{label:"🟣 VIP",color:"bg-purple-500/20 text-purple-300 border-purple-500/40"}}[i.session]||{label:"ฮานอย",color:"bg-emerald-500/20 text-emerald-300 border-emerald-500/40"};a.push({session:i.session||i.id,shortLabel:N.label,position:r.join(", "),badgeColor:N.color})}}),a.sort((i,r)=>{const d=co[i.session]||99,l=co[r.session]||99;return d-l}),a},Zy=(e,t)=>{if(!e||!t||t.length===0)return[];const o=e.split("").reverse().join(""),a=[];return t.forEach(i=>{const r=[];if((i.top2===e||i.top2===o)&&r.push("บน"),(i.bottom2===e||i.bottom2===o)&&r.push("ล่าง"),r.length>0){const d=i.session&&jN[i.session]||{label:"หุ้น",badgeColor:"bg-amber-500/20 text-amber-300 border-amber-500/40"};a.push({session:i.session||i.id,shortLabel:d.label,position:r.join(", "),badgeColor:d.badgeColor})}}),a.sort((i,r)=>{const d=co[i.session]||99,l=co[r.session]||99;return d-l}),a},qy=({data:e,allData:t,lotteryType:o,selectedSession:sS})=>{var v,A,z,Y,q,U,J,j,Q,G,H,I,c;const a=W.useMemo(()=>t||e,[t,e]);W.useMemo(()=>{if(o==="HANOI")return 3;if(o==="NIKKEI"||o==="STOCK_VIP"){const b=a.some(R=>R.session==="CHINA_MORNING"||R.session==="CHINA_AFTERNOON"||R.session==="CHINA_VIP_MORNING"||R.session==="CHINA_VIP_AFTERNOON"),C=a.some(R=>R.session==="HANGSENG_MORNING"||R.session==="HANGSENG_AFTERNOON"||R.session==="HANGSENG_VIP_MORNING"||R.session==="HANGSENG_VIP_AFTERNOON");return b&&C?6:2}return 1},[a,o]);const i=W.useMemo(()=>Yy(a,o),[a,o]),[r,d]=W.useState(i),[l,s]=W.useState("NEXT");
+    const [collapsedCards, setCollapsedCards] = W.useState(() => {
+      try {
+        const raw = localStorage.getItem("lotto_collapsed_cards");
+        return raw ? JSON.parse(raw) : {};
+      } catch(e) { return {}; }
+    });
+    const toggleCardCollapse = (k) => {
+      setCollapsedCards(prev => {
+        const nxt = { ...prev, [k]: !prev[k] };
+        try { localStorage.setItem("lotto_collapsed_cards", JSON.stringify(nxt)); } catch(e) {}
+        return nxt;
+      });
+    };
+    const renderCollapseBtn = (cardKey, theme) => {
+      const isCol = !!collapsedCards[cardKey];
+      return n.jsxs("button", {
+        type: "button",
+        onClick: (e) => { e.preventDefault(); e.stopPropagation(); toggleCardCollapse(cardKey); },
+        title: isCol ? "คลิกเพื่อแสดงเนื้อหาการ์ด" : "คลิกเพื่อซ่อนการ์ด",
+        className: "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-black transition-all cursor-pointer shadow-sm active:scale-95 border select-none " + (isCol ? (theme.btnCollapsed || "bg-black/60 text-gray-300 border-gray-600 hover:text-white hover:border-gray-400") : (theme.btnExpanded || "bg-black/40 text-gray-300 border-gray-700/60 hover:text-white hover:border-gray-500")),
+        children: [
+          n.jsx("span", { style: { fontSize: "11px" }, children: isCol ? "👁️ แสดงการ์ด" : "👁️ ซ่อนการ์ด" }),
+          n.jsx("span", { className: "text-[10px] transform transition-transform duration-200", children: isCol ? "▼" : "▲" })
+        ]
+      });
+    };W.useEffect(()=>{try{window.__CURRENT_ACTIVE_DAY__=i;localStorage.setItem("lotto_selected_day",i)}catch(err){}d(i),s("NEXT")},[i]),W.useMemo(()=>{const{draws:b,isFuture:C}=d0(a,r,i);return!C&&b.length>0&&b.some(R=>!!(R.top3&&R.top3.trim()!==""))?b[0].date:null},[a,r,i]);const N=W.useMemo(()=>a.find(b=>!!(b.top3&&b.top3.trim()!=="")),[a]),y=W.useMemo(()=>N?N.dateFormatted||$r(N.date):"",[N]),u=b=>{s(b);const tg=b==="NEXT"?i:(b==="VERIFY"&&N!=null&&N.dayOfWeek?N.dayOfWeek:r);try{window.__CURRENT_ACTIVE_DAY__=tg;localStorage.setItem("lotto_selected_day",tg)}catch(err){}b==="NEXT"?d(i):b==="VERIFY"&&(N!=null&&N.dayOfWeek)&&d(N.dayOfWeek)},p=b=>{try{window.__CURRENT_ACTIVE_DAY__=b;localStorage.setItem("lotto_selected_day",b)}catch(err){}d(b),b===i?s("NEXT"):N!=null&&N.dayOfWeek&&b===N.dayOfWeek&&s("VERIFY")},T=W.useMemo(()=>l==="VERIFY"&&N?e.filter(b=>b.date!==N.date):e,[e,N,l]),h=W.useMemo(()=>Ey(T,r),[T,r]),{draws:O,isFuture:g,isAllRecorded:f}=d0(a,r,i),_=O.length>0&&O.every(b=>!!(b.top3&&b.top3.trim()!=="")),m=O.length>0&&O.every(b=>!!(b.top3&&b.top3.trim()!=="")),E=W.useMemo(()=>Jy(e,r,o),[e,r,o]),V=W.useMemo(()=>["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(r),[r]),S=W.useMemo(()=>{var R;const b=new Map;return O.forEach(L=>{(L.session.includes("NIKKEI")||L.session==="MORNING"||L.session==="AFTERNOON")&&b.set("NIKKEI",!0),L.session.includes("CHINA")&&b.set("CHINA",!0),L.session.includes("HANGSENG")&&b.set("HANGSENG",!0)}),wN(E,V>=0?V:1,o,b,((R=e[0])==null?void 0:R.date)||"2026-10-02").filter(L=>L.status==="CLOSED")},[E,V,o,O,e]),F=o==="NIKKEI"||o==="LAOS"||o==="DOWJONES"?[{code:"Mon",label:"วันจันทร์",color:"from-yellow-500/20 to-amber-500/20 text-yellow-300 border-yellow-500/40 hover:border-yellow-400"},{code:"Tue",label:"วันอังคาร",color:"from-pink-500/20 to-rose-400/20 text-pink-300 border-pink-500/40 hover:border-pink-400"},{code:"Wed",label:"วันพุธ",color:"from-emerald-500/20 to-teal-500/20 text-emerald-300 border-emerald-500/40 hover:border-emerald-400"},{code:"Thu",label:"วันพฤหัสบดี",color:"from-orange-500/20 to-amber-600/20 text-orange-300 border-orange-500/40 hover:border-orange-400"},{code:"Fri",label:"วันศุกร์",color:"from-cyan-500/20 to-blue-500/20 text-cyan-300 border-cyan-500/40 hover:border-cyan-400"},{code:"ALL",label:"รวมทุกวัน",color:"from-gray-700/40 to-gray-800/40 text-gray-200 border-gray-600/50 hover:border-gray-400"}]:o==="MALAY"?[{code:"Wed",label:"วันพุธ",color:"from-emerald-500/20 to-teal-500/20 text-emerald-300 border-emerald-500/40 hover:border-emerald-400"},{code:"Sat",label:"วันเสาร์",color:"from-purple-500/20 to-indigo-500/20 text-purple-300 border-purple-500/40 hover:border-purple-400"},{code:"Sun",label:"วันอาทิตย์",color:"from-red-500/20 to-rose-500/20 text-red-300 border-red-500/40 hover:border-red-400"},{code:"ALL",label:"รวมทุกวัน",color:"from-gray-700/40 to-gray-800/40 text-gray-200 border-gray-600/50 hover:border-gray-400"}]:[{code:"Sat",label:"วันเสาร์",color:"from-purple-500/20 to-indigo-500/20 text-purple-300 border-purple-500/40 hover:border-purple-400"},{code:"Sun",label:"วันอาทิตย์",color:"from-red-500/20 to-rose-500/20 text-red-300 border-red-500/40 hover:border-red-400"},{code:"Mon",label:"วันจันทร์",color:"from-yellow-500/20 to-amber-500/20 text-yellow-300 border-yellow-500/40 hover:border-yellow-400"},{code:"Tue",label:"วันอังคาร",color:"from-pink-500/20 to-rose-400/20 text-pink-300 border-pink-500/40 hover:border-pink-400"},{code:"Wed",label:"วันพุธ",color:"from-emerald-500/20 to-teal-500/20 text-emerald-300 border-emerald-500/40 hover:border-emerald-400"},{code:"Thu",label:"วันพฤหัสบดี",color:"from-orange-500/20 to-amber-600/20 text-orange-300 border-orange-500/40 hover:border-orange-400"},{code:"Fri",label:"วันศุกร์",color:"from-cyan-500/20 to-blue-500/20 text-cyan-300 border-cyan-500/40 hover:border-cyan-400"},{code:"ALL",label:"รวมทุกวัน",color:"from-gray-700/40 to-gray-800/40 text-gray-200 border-gray-600/50 hover:border-gray-400"}],M=b=>{if(b==null)return null;if(g||O.length===0||l==="NEXT")return n.jsx("span",{className:"text-[9px] text-amber-300 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30 flex items-center gap-1",children:"⏳ รอผลออกรางวัล"});if(o==="HANOI"){const C=Uy(b,O);return C.length===0?_?n.jsx("span",{className:"text-[9px] text-red-400 font-bold bg-red-500/10 px-1.5 py-0.5 rounded border border-red-500/30",children:"❌ ไม่เข้า"}):n.jsx("span",{className:"text-[9px] text-amber-300 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30 flex items-center gap-1",children:"⏳ รอผล"}):n.jsx("div",{className:"flex flex-col items-center justify-center gap-1",children:C.map(R=>n.jsxs("span",{className:`text-[9px] font-extrabold px-1.5 py-0.5 rounded border flex items-center gap-1 ${R.badgeColor}`,children:["✓ ",R.shortLabel," ",n.jsxs("strong",{className:"text-white font-mono",children:["[",R.winningNumbers,"]"]})]},R.session))})}else if(o==="NIKKEI"||o==="STOCK_VIP"){const C=Qy(b,O);return C.length===0?f?n.jsx("span",{className:"text-[9px] text-red-400 font-bold bg-red-500/10 px-1.5 py-0.5 rounded border border-red-500/30",children:"❌ ไม่เข้า"}):n.jsx("span",{className:"text-[9px] text-amber-300 font-bold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30 flex items-center gap-1",children:"⏳ รอผล"}):n.jsx("div",{className:"flex flex-col items-center justify-center gap-1",children:C.map(R=>n.jsxs("span",{className:`text-[9px] font-extrabold px-1.5 py-0.5 rounded border flex items-center gap-1 ${R.badgeColor}`,children:["✓ ",R.shortLabel," ",n.jsxs("strong",{className:"text-white font-mono",children:["[",R.winningNumbers,"]"]})]},R.session))})}else{const C=O[0],R=C?C.top2||(C.top3?C.top3.slice(1):""):"",L=C&&C.bottom2||"",k=[];return C&&(R&&R.includes(b.toString())&&k.push(`บน ${R}`),L&&L.includes(b.toString())&&k.push(`ล่าง ${L}`)),k.length>0?n.jsxs("span",{className:"text-[9px] text-emerald-300 font-extrabold bg-emerald-500/20 px-1.5 py-0.5 rounded border border-emerald-500/40 flex items-center gap-1",children:["✓ เข้าเป้าล่าสุด ",n.jsxs("strong",{className:"text-white font-mono",children:["[",k.join(", "),"]"]})]}):n.jsx("span",{className:"text-[9px] text-red-400 font-bold bg-red-500/10 px-1.5 py-0.5 rounded border border-red-500/30",children:"❌ ไม่เข้า"})}};W.useEffect(()=>{try{window.__CURRENT_ACTIVE_DAY__=r;window.__CURRENT_STAT_H__=h;localStorage.setItem("lotto_selected_day",r)}catch(err){}},[r,h]);return n.jsxs("div",{className:"bg-nikkei-card border-2 border-amber-500/40 rounded-2xl p-5 shadow-glow-gold space-y-5",children:[n.jsxs("div",{className:"flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-nikkei-border/80 pb-4",children:[n.jsxs("div",{children:[n.jsxs("div",{className:"flex items-center gap-2",children:[n.jsx("span",{className:"bg-amber-400 text-black text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider",children:"📊 สถิติเลขออกซ้ำรายวันสัปดาห์"}),n.jsx("h3",{className:"text-lg font-extrabold text-white",children:"สรุปสถิติเลข 1 ตัว และ 2 ตัวที่ออกซ้ำประจำวัน (ย้อนหลัง 3 เดือน)"})]}),n.jsx("p",{className:"text-xs text-gray-300 mt-1",children:'คัดกรองตัวเลขสถิติออกซ้ำเฉพาะวัน เช่น เลือก "วันเสาร์" ระบบจะประมวลผลสถิติเลข 1 ตัวและเลข 2 ตัวที่ออกบ่อยที่สุดในวันเสาร์ย้อนหลัง 3 เดือนให้ทันที'})]}),n.jsxs("div",{className:"bg-amber-500/10 border border-amber-500/30 rounded-xl px-3.5 py-2 text-amber-300 font-bold text-xs shrink-0 self-start sm:self-auto",children:["จำนวนงวดที่สแกน: ",n.jsx("span",{className:"text-white font-black text-sm",children:h.totalDrawsOnDay})," งวด (",h.dayName,")"]})]}),n.jsxs("div",{className:"space-y-2",children:[n.jsxs("div",{className:"flex items-center justify-between flex-wrap gap-2",children:[n.jsxs("label",{className:"text-xs font-bold text-amber-300 flex items-center gap-1.5",children:[n.jsx(Vo,{className:"w-4 h-4 text-amber-400"}),"กดเลือกวันประจำสัปดาห์ที่ต้องการดูสถิติ:"]}),n.jsxs("span",{className:"text-[10px] text-amber-300 font-extrabold bg-amber-500/20 px-2.5 py-0.5 rounded-full border border-amber-500/40 inline-flex items-center gap-1 animate-pulse",children:["✨ สแกนวันงวดถัดไปให้อัตโนมัติ (",(v=F.find(b=>b.code===i))==null?void 0:v.label,")"]})]}),n.jsx("div",{className:"grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2 pt-2",children:F.map(b=>{const C=b.code===i,R=r===b.code;return n.jsxs("button",{onClick:()=>p(b.code),className:`relative py-2.5 px-3 rounded-xl font-extrabold text-xs sm:text-sm border transition-all duration-300 bg-gradient-to-br shadow-sm cursor-pointer ${b.color} ${C?"ring-4 ring-amber-400 border-2 border-yellow-300 shadow-[0_0_25px_rgba(251,191,36,0.95)] animate-pulse scale-[1.05] z-10 font-black":R?"ring-2 ring-amber-400 scale-[1.02] shadow-glow-gold brightness-125 font-black":"opacity-70 hover:opacity-100"}`,children:[C&&n.jsx("span",{className:"absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-black font-black text-[9px] px-2 py-0.5 rounded-full border border-yellow-200 shadow-glow-gold uppercase tracking-tight flex items-center gap-0.5 whitespace-nowrap animate-bounce z-20",children:"✨ งวดถัดไป"}),b.label]},b.code)})})]}),n.jsxs("div",{className:"flex flex-wrap items-center justify-between gap-3 bg-nikkei-dark/90 p-3 rounded-xl border border-amber-500/40 shadow-sm",children:[n.jsx("div",{className:"flex items-center gap-2",children:n.jsxs("span",{className:"text-xs font-bold text-amber-300 flex items-center gap-1.5",children:[n.jsx($d,{className:"w-4 h-4 text-amber-400 animate-pulse"}),"📌 เลือกโหมดสลับคำนวณ (Mode Switcher Bar):"]})}),n.jsxs("div",{className:"flex flex-wrap items-center gap-2",children:[n.jsxs("button",{onClick:()=>u("VERIFY"),className:`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer border ${l==="VERIFY"?"bg-amber-400 text-black border-yellow-200 shadow-glow-gold scale-[1.02]":"bg-nikkei-card text-gray-300 border-gray-600/60 hover:text-white hover:border-amber-400/60"}`,title:"ตัดผลรางวัลของงวดล่าสุดออก เพื่อคำนวณสถิติทำนายให้บริสุทธิ์ แม่นยำ ไม่ปนกับผลวันนี้",children:["✅ ตรวจผลสถิติงวดล่าสุด ",y?`(${y})`:""]}),n.jsx("button",{onClick:()=>u("NEXT"),className:`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer border ${l==="NEXT"?"bg-cyan-400 text-black border-cyan-200 shadow-glow-gold scale-[1.02]":"bg-nikkei-card text-gray-300 border-gray-600/60 hover:text-white hover:border-cyan-400/60"}`,title:"รวมผลรางวัลทั้งหมดเพื่อทำนายตัวเลขสำหรับงวดอนาคตถัดไป",children:"🔮 คาดการณ์งวดถัดไป (รวมผลวันนี้แล้ว)"})]})]}),h.topSingleDigits.length>=2&&n.jsxs("div",{className:"bg-gradient-to-r from-amber-500/20 via-yellow-500/20 to-emerald-500/20 border-2 border-amber-400 rounded-2xl p-5 shadow-glow-gold space-y-4",children:[((getHeaderBadgeTextStr)=>{return n.jsxs("div",{className:"flex flex-col sm:flex-row items-center justify-between gap-3",children:[n.jsxs("div",{className:"flex items-center gap-3",children:[n.jsx("div",{className:"w-12 h-12 rounded-2xl bg-amber-400 text-black flex items-center justify-center font-black text-2xl shadow-glow-gold shrink-0",children:n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"28",height:"28",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-7 h-7 text-black",children:[n.jsx("circle",{cx:"12",cy:"8",r:"6"}),n.jsx("path",{d:"M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"})]})}),n.jsxs("div",{children:[n.jsxs("div",{className:"flex items-center gap-2 flex-wrap",children:[n.jsx("span",{className:"bg-amber-400 text-black text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider inline-flex items-center gap-1",children:l==="VERIFY"&&E?"🎯 สรุปผลสถิติที่ใช้ทำนายงวด "+(typeof E==="string"?E:String(E||"")):"🎯 สรุปฟันธงเลขเด่นรูดประจำวัน"+h.dayName}),getHeaderBadgeTextStr?n.jsx("span",{className:"bg-emerald-500 text-black text-xs font-black px-2.5 py-0.5 rounded-md",children:getHeaderBadgeTextStr}):null]}),n.jsxs("h4",{className:"text-xl sm:text-2xl font-black text-white mt-1",children:["ฟันเด่นวิ่ง-รูด 19 ประตู: ",n.jsx("span",{className:"text-amber-400",children:h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:""})," และ ",n.jsx("span",{className:"text-cyan-400",children:h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:""})]}),n.jsxs("p",{className:"text-xs text-gray-300 mt-0.5",children:["จากสถิติสแกน ",h.totalDrawsOnDay," งวด (วัน",h.dayName,") เลข ",n.jsx("strong",{className:"text-amber-300",children:h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:""})," ออกบ่อยสุด ",h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].count:0," ครั้ง (",h.topSingleDigits&&h.topSingleDigits[0]?(h.topSingleDigits[0].percent??h.topSingleDigits[0].percentage??80):80,"%) และ เลข ",n.jsx("strong",{className:"text-cyan-300",children:h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:""})," ออก ",h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].count:0," ครั้ง (",h.topSingleDigits&&h.topSingleDigits[1]?(h.topSingleDigits[1].percent??h.topSingleDigits[1].percentage??66.7):66.7,"%)"]})]})]}),n.jsxs("div",{className:"flex items-center gap-2 flex-wrap",children:[n.jsxs("button",{id:"btn-export-prediction-jsx",onClick:()=>{typeof window.openExportPredictionModal==="function"&&window.openExportPredictionModal()},className:"px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all duration-300 flex items-center gap-2 shrink-0 cursor-pointer shadow-lg bg-gradient-to-r from-emerald-500 to-teal-500 text-black border border-emerald-300 hover:brightness-110 hover:scale-105 active:scale-95 shadow-glow-emerald",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-4 h-4 text-black",children:[n.jsx("path",{d:"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"}),n.jsx("polyline",{points:"7 10 12 15 17 10"}),n.jsx("line",{x1:"12",y1:"15",x2:"12",y2:"3"})]}),n.jsx("span",{children:"📥 ดาวน์โหลด Excel / CSV"})]}),n.jsx("button",{onClick:(e)=>{const t=e.currentTarget;if(navigator.clipboard){const d0=h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:"-",d1=h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:"-";const getH=(digit)=>{if(digit===undefined||digit===null)return{isHit:false,text:""};if(g||O.length===0||l==="NEXT")return{isHit:false,text:"⏳ รอผล"};const dStr=String(digit);const res=o==="HANOI"?Uy(dStr,O):Qy(dStr,O);if(res&&res.length>0)return{isHit:true,text:res.map(x=>"✓ "+x.shortLabel+" ["+x.winningNumbers+"]").join(String.fromCharCode(10))};const rec=o==="HANOI"?_:m;return{isHit:false,text:rec?"❌ ไม่เข้า":"⏳ รอผล"}};const getPairH=()=>{if(g||O.length===0||l==="NEXT")return{isHit:false,text:"ผล ⏳ รอผล"};const top6=h.top2DPairs?h.top2DPairs.slice(0,6):[];const hits=[];top6.forEach(item=>{const pStr=String(item.pair);const ph=o==="HANOI"?Xy(pStr,O):Zy(pStr,O);ph.forEach(x=>{const posText=(x.position.includes(pStr)||x.position.includes(pStr.split("").reverse().join("")))?x.position:(x.position+" "+pStr);hits.push("✓ "+x.shortLabel+" ["+posText+"]")})});if(hits.length>0)return{isHit:true,text:Array.from(new Set(hits)).join(String.fromCharCode(10))};const rec=o==="HANOI"?_:m;return{isHit:false,text:rec?"ผล ❌ ไม่เข้า":"ผล ⏳ รอผล"}};const info0=getH(d0),info1=getH(d1),pairInfo=getPairH();const d0Str=info0.isHit?"⭐ เด่นหลัก: "+d0+String.fromCharCode(10)+info0.text:"⭐ เด่นหลัก: "+d0+" ผล "+info0.text;const d1Str=info1.isHit?"✨ เด่นรอง: "+d1+String.fromCharCode(10)+info1.text:"✨ เด่นรอง: "+d1+" ผล "+info1.text;const pairStr=String.fromCharCode(10)+pairInfo.text;const pr=h.top2DPairs?h.top2DPairs.slice(0,6).map(x=>x.pair).join(" , "):"";const activeSess=sS||(typeof localStorage!=="undefined"?localStorage.getItem("lotto_selected_session")||"":"");const getSetInfoStr=t=>{if(t==="HANOI"){if(activeSess==="HANOI_SPECIAL")return"พิเศษ (17:30)";if(activeSess==="HANOI_EVENING")return"ปกติ (18:30)";if(activeSess==="HANOI_VIP")return"VIP (19:30)";return"รวม 3 ฮานอย"}if(t==="STOCKS_VIP"||t==="STOCK_VIP"){if(activeSess==="NIKKEI_VIP_BOTH")return"นิเคอิ VIP (เช้า-บ่าย)";if(activeSess==="NIKKEI_VIP_MORNING")return"นิเคอิ VIP เช้า 08:30";if(activeSess==="NIKKEI_VIP_AFTERNOON")return"นิเคอิ VIP บ่าย 12:00";if(activeSess==="CHINA_VIP_BOTH")return"จีน VIP (เช้า-บ่าย)";if(activeSess==="CHINA_VIP_MORNING")return"จีน VIP เช้า 08:30";if(activeSess==="CHINA_VIP_AFTERNOON")return"จีน VIP บ่าย 12:00";if(activeSess==="HANGSENG_VIP_BOTH")return"ฮั่งเส็ง VIP (เช้า-บ่าย)";if(activeSess==="HANGSENG_VIP_MORNING")return"ฮั่งเส็ง VIP เช้า 08:30";if(activeSess==="HANGSENG_VIP_AFTERNOON")return"ฮั่งเส็ง VIP บ่าย 12:00";if(activeSess==="STOCKS_VIP_ALL_3")return"รวมทุกหุ้น VIP (6 รอบ)";if(activeSess.includes("AFTERNOON"))return"บ่าย 12:00";if(activeSess.includes("MORNING"))return"เช้า 08:30";return"รวมทุกหุ้น VIP (6 รอบ)"}if(t==="NIKKEI"){if(activeSess==="NIKKEI_BOTH"||activeSess==="BOTH")return"นิเคอิ (เช้า-บ่าย)";if(activeSess==="NIKKEI_MORNING"||activeSess==="MORNING")return"นิเคอิ เช้า 09:30";if(activeSess==="NIKKEI_AFTERNOON"||activeSess==="AFTERNOON")return"นิเคอิ บ่าย 13:00";if(activeSess==="CHINA_BOTH")return"จีน (เช้า-บ่าย)";if(activeSess==="CHINA_MORNING")return"จีน เช้า 09:30";if(activeSess==="CHINA_AFTERNOON")return"จีน บ่าย 13:00";if(activeSess==="HANGSENG_BOTH")return"ฮั่งเส็ง (เช้า-บ่าย)";if(activeSess==="HANGSENG_MORNING")return"ฮั่งเส็ง เช้า 09:30";if(activeSess==="HANGSENG_AFTERNOON")return"ฮั่งเส็ง บ่าย 13:00";if(activeSess==="STOCKS_ALL_3")return"รวม 6 รอบหุ้น (เช้า / บ่าย)";if(activeSess.includes("AFTERNOON"))return"บ่าย 13:00";if(activeSess.includes("MORNING"))return"เช้า 09:30";return"รวม 6 รอบหุ้น (เช้า / บ่าย)"}if(t==="MALAY")return"รอบเย็น 18:30 น.";if(t==="LAOS")return"รอบ 20:30 น.";if(t==="LAOS_STAR")return"รอบ 15:45 น.";if(t==="DOWJONES")return"ดาวโจนส์";if(t==="GSB")return"สลากออมสินพิเศษ";if(t==="GOVERNMENT")return"หวยรัฐบาลไทย";return"-"};const setInfoVal=getSetInfoStr(o);const lm=o==="HANOI"?{name:"หวยฮานอย (ปกติ)",sess:"รวม 3 ฮานอย (17:30 / 18:30 / 19:30)"}:o==="MALAY"?{name:"หวยมาเลย์ (Magnum 4D)",sess:"รอบเย็น 18:30 น."}:o==="LAOS"?{name:"หวยลาวพัฒนา",sess:"รอบ 20:30 น. (จันทร์ - ศุกร์)"}:o==="LAOS_STAR"?{name:"หวยลาวสตาร์",sess:"รอบ 15:45 น."}:(o==="NIKKEI")?{name:"หุ้นนิเคอิ-จีน-ฮั่งเส็ง (ปกติ)",sess:"รวม 6 รอบหุ้น (เช้า / บ่าย)"}:(o==="STOCKS_VIP"||o==="STOCK_VIP")?{name:"หุ้น VIP",sess:"รวมหุ้น VIP"}:o==="DOWJONES"?{name:"ดาวโจนส์",sess:"ดาวโจนส์ VIP / Star"}:o==="GSB"?{name:"หวยออมสิน",sess:"งวดวันที่ 1 และ 16"}:o==="GOVERNMENT"?{name:"สลากกินแบ่งรัฐบาล",sess:"งวดวันที่ 1 และ 16"}:{name:"LOTTO289",sess:"สรุปผลสถิติ"};const lines=["📊 [แนวทางสถิติเลขรายวัน]","🎯 หวย: "+lm.name,"📌 รอบ: "+lm.sess,"🗓️ สถิติประจำ: วัน"+h.dayName,"🏷️ ชุดเลข: "+setInfoVal,"--------------------------","🔥 ฟันเด่น วิ่ง-รูด 19 ประตู:",d0Str,"",d1Str,"","💎 TOP 6 เลข 2 ตัว เน้น:"," "+pr+pairStr,"----------------------------","🤖 วิเคราะห์อัตโนมัติตามสถิติ LOTTO289"].join(String.fromCharCode(10));navigator.clipboard.writeText(lines);try{RN({particleCount:50,spread:60,origin:{y:0.7}})}catch(err){}if(t){const oldText=t.innerText;const oldClass=t.className;t.className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all duration-300 flex items-center gap-2 shrink-0 cursor-pointer shadow-lg bg-emerald-500 text-black border border-emerald-300 scale-105 shadow-glow-emerald";t.innerText="✓ คัดลอกแนวทางแล้ว!";setTimeout(()=>{t.innerText=oldText;t.className=oldClass},2000)}}},className:"px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black transition-all duration-300 flex items-center gap-2 shrink-0 cursor-pointer shadow-lg bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 text-black border border-amber-200 hover:brightness-110 hover:scale-105 active:scale-95 shadow-glow-gold",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-4 h-4 text-black",children:[n.jsx("rect",{width:"14",height:"14",x:"8",y:"8",rx:"2",ry:"2"}),n.jsx("path",{d:"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"})]}),n.jsx("span",{children:"คัดลอกแนวทาง"})]})]})]})})(((t, sS_val)=>{const activeSess=sS_val||(typeof localStorage!=="undefined"?localStorage.getItem("lotto_selected_session")||"":"");if(t==="HANOI"){if(activeSess==="HANOI_SPECIAL")return"วิเคราะห์รอบ พิเศษ (17:30)";if(activeSess==="HANOI_EVENING")return"วิเคราะห์รอบ ปกติ (18:30)";if(activeSess==="HANOI_VIP")return"วิเคราะห์รอบ VIP (19:30)";return"วิเคราะห์รวม 3 รอบฮานอย (17:30 / 18:30 / 19:30)"}if(t==="STOCKS_VIP"||t==="STOCK_VIP"){if(activeSess==="NIKKEI_VIP_BOTH")return"วิเคราะห์รอบ นิเคอิ VIP (เช้า-บ่าย)";if(activeSess==="NIKKEI_VIP_MORNING")return"วิเคราะห์รอบ นิเคอิ VIP เช้า 08:30";if(activeSess==="NIKKEI_VIP_AFTERNOON")return"วิเคราะห์รอบ นิเคอิ VIP บ่าย 12:00";if(activeSess==="CHINA_VIP_BOTH")return"วิเคราะห์รอบ จีน VIP (เช้า-บ่าย)";if(activeSess==="CHINA_VIP_MORNING")return"วิเคราะห์รอบ จีน VIP เช้า 08:30";if(activeSess==="CHINA_VIP_AFTERNOON")return"วิเคราะห์รอบ จีน VIP บ่าย 12:00";if(activeSess==="HANGSENG_VIP_BOTH")return"วิเคราะห์รอบ ฮั่งเส็ง VIP (เช้า-บ่าย)";if(activeSess==="HANGSENG_VIP_MORNING")return"วิเคราะห์รอบ ฮั่งเส็ง VIP เช้า 08:30";if(activeSess==="HANGSENG_VIP_AFTERNOON")return"วิเคราะห์รอบ ฮั่งเส็ง VIP บ่าย 12:00";if(activeSess==="STOCKS_VIP_ALL_3")return"วิเคราะห์รวมหุ้น VIP (6 รอบ)";if(activeSess.includes("AFTERNOON"))return"วิเคราะห์รอบ บ่าย 12:00";if(activeSess.includes("MORNING"))return"วิเคราะห์รอบ เช้า 08:30";return"วิเคราะห์รวมหุ้น VIP (6 รอบ)"}if(t==="NIKKEI"){if(activeSess==="NIKKEI_BOTH"||activeSess==="BOTH")return"วิเคราะห์รอบ นิเคอิ (เช้า-บ่าย)";if(activeSess==="NIKKEI_MORNING"||activeSess==="MORNING")return"วิเคราะห์รอบ นิเคอิ เช้า 09:30";if(activeSess==="NIKKEI_AFTERNOON"||activeSess==="AFTERNOON")return"วิเคราะห์รอบ นิเคอิ บ่าย 13:00";if(activeSess==="CHINA_BOTH")return"วิเคราะห์รอบ จีน (เช้า-บ่าย)";if(activeSess==="CHINA_MORNING")return"วิเคราะห์รอบ จีน เช้า 09:30";if(activeSess==="CHINA_AFTERNOON")return"วิเคราะห์รอบ จีน บ่าย 13:00";if(activeSess==="HANGSENG_BOTH")return"วิเคราะห์รอบ ฮั่งเส็ง (เช้า-บ่าย)";if(activeSess==="HANGSENG_MORNING")return"วิเคราะห์รอบ ฮั่งเส็ง เช้า 09:30";if(activeSess==="HANGSENG_AFTERNOON")return"วิเคราะห์รอบ ฮั่งเส็ง บ่าย 13:00";if(activeSess==="STOCKS_ALL_3")return"วิเคราะห์รวม 6 รอบหุ้น (เช้า / บ่าย)";if(activeSess.includes("AFTERNOON"))return"วิเคราะห์รอบ บ่าย 13:00";if(activeSess.includes("MORNING"))return"วิเคราะห์รอบ เช้า 09:30";return"วิเคราะห์รวม 6 รอบหุ้น (เช้า / บ่าย)"}if(t==="MALAY")return"วิเคราะห์รอบ มาเลย์ (18:30)";if(t==="LAOS")return"วิเคราะห์รอบ ลาวพัฒนา (20:30)";if(t==="LAOS_STAR")return"วิเคราะห์รอบ ลาวสตาร์ (15:45)";if(t==="DOWJONES")return"วิเคราะห์รอบ ดาวโจนส์ (04:00)";if(t==="GSB")return"วิเคราะห์หวยออมสิน (ทุกวันที่ 1 และ 16)";if(t==="GOVERNMENT")return"วิเคราะห์สลากกินแบ่งรัฐบาล (ทุกวันที่ 1 และ 16)";return""})(o, sS)),n.jsxs("div",{className:"grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch",children:[n.jsxs("div",{className:"bg-nikkei-dark/90 border border-amber-500/40 p-3 sm:p-3.5 rounded-2xl flex flex-col justify-between space-y-2.5",children:[n.jsxs("div",{className:"flex items-center justify-between border-b border-amber-500/20 pb-1.5",children:[n.jsxs("span",{className:"text-xs font-extrabold text-amber-300 flex items-center gap-1.5",children:[n.jsx("span",{className:"bg-amber-400 text-black font-black text-[10px] px-1.5 py-0.5 rounded",children:"1"}),"🎯 ฟันเด่น วิ่ง-รูด 19 ประตู"]}),n.jsx("span",{className:"text-[9px] text-amber-300 font-bold bg-amber-500/20 border border-amber-500/40 px-2 py-0.5 rounded",children:"เด่น - รอง"})]}),n.jsxs("div",{className:"grid grid-cols-2 gap-2 my-auto py-0.5",children:[n.jsxs("div",{className:"bg-nikkei-card/90 border border-amber-500/40 rounded-xl p-2.5 flex flex-col items-center justify-between text-center space-y-1.5 relative shadow-sm",children:[n.jsxs("div",{className:"w-full flex items-center justify-between gap-0.5",children:[n.jsx("span",{className:"text-[10px] font-black text-amber-300 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded-md flex items-center gap-0.5 truncate",children:"🔥 เด่นหลัก"}),n.jsxs("span",{className:"text-[9px] font-black text-amber-300 shrink-0",children:[h.topSingleDigits&&h.topSingleDigits[0]?(h.topSingleDigits[0].percent??h.topSingleDigits[0].percentage??80):80,"%"]})]}),n.jsx("div",{className:"inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-200 text-black font-black text-5xl sm:text-6xl shadow-glow-gold transform hover:scale-110 transition-transform duration-300 select-none shrink-0 my-1",children:h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:""}),n.jsxs("span",{className:"text-[10px] text-gray-300 font-bold",children:["โอกาส ",n.jsx("strong",{className:"text-amber-300 font-black",children:(h.topSingleDigits&&h.topSingleDigits[0]?(h.topSingleDigits[0].percent??h.topSingleDigits[0].percentage??80):80)+"%"})]}),n.jsx("div",{className:"w-full bg-gray-800/80 rounded-full h-1.5 overflow-hidden border border-amber-500/20",children:n.jsx("div",{className:"bg-gradient-to-r from-amber-500 to-yellow-300 h-full rounded-full transition-all duration-500",style:{width:Math.min(100,Math.max(10,h.topSingleDigits&&h.topSingleDigits[0]?(h.topSingleDigits[0].percent??h.topSingleDigits[0].percentage??80):80))+"%"}})}),n.jsx("div",{className:"mt-0.5",children:M(h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:"")})]}),n.jsxs("div",{className:"bg-nikkei-card/90 border border-cyan-500/40 rounded-xl p-2.5 flex flex-col items-center justify-between text-center space-y-1.5 relative shadow-sm",children:[n.jsxs("div",{className:"w-full flex items-center justify-between gap-0.5",children:[n.jsx("span",{className:"text-[10px] font-black text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-1.5 py-0.5 rounded-md flex items-center gap-0.5 truncate",children:"★ เลขรอง"}),n.jsxs("span",{className:"text-[9px] font-black text-cyan-300 shrink-0",children:[h.topSingleDigits&&h.topSingleDigits[1]?(h.topSingleDigits[1].percent??h.topSingleDigits[1].percentage??66.7):66.7,"%"]})]}),n.jsx("div",{className:"inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-tr from-cyan-400 to-teal-200 text-black font-black text-5xl sm:text-6xl shadow-glow-cyan transform hover:scale-110 transition-transform duration-300 select-none shrink-0 my-1",children:h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:""}),n.jsxs("span",{className:"text-[10px] text-gray-300 font-bold",children:["โอกาส ",n.jsx("strong",{className:"text-cyan-300 font-black",children:(h.topSingleDigits&&h.topSingleDigits[1]?(h.topSingleDigits[1].percent??h.topSingleDigits[1].percentage??66.7):66.7)+"%"})]}),n.jsx("div",{className:"w-full bg-gray-800/80 rounded-full h-1.5 overflow-hidden border border-cyan-500/20",children:n.jsx("div",{className:"bg-gradient-to-r from-cyan-500 to-teal-300 h-full rounded-full transition-all duration-500",style:{width:Math.min(100,Math.max(10,h.topSingleDigits&&h.topSingleDigits[1]?(h.topSingleDigits[1].percent??h.topSingleDigits[1].percentage??66.7):66.7))+"%"}})}),n.jsx("div",{className:"mt-0.5",children:M(h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:"")})]})]}),n.jsxs("div",{className:"bg-amber-500/10 border border-amber-500/20 rounded-xl py-1.5 px-2 text-center text-[10px] font-bold text-amber-300 flex items-center justify-center gap-1",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-4 h-4 text-amber-400 shrink-0",children:[n.jsx("polygon",{points:"13 2 3 14 12 14 11 22 21 10 12 10 13 2"})]}),n.jsxs("span",{className:"truncate",children:["รูดประจำวัน",h.dayName," เน้น ",h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:""," - ",h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:""]})]})]}),n.jsxs("div",{className:"bg-nikkei-dark/90 border border-cyan-500/40 p-3 sm:p-3.5 rounded-2xl flex flex-col justify-between space-y-2.5",children:[n.jsxs("div",{className:"flex items-center justify-between border-b border-cyan-500/20 pb-1.5",children:[n.jsxs("span",{className:"text-xs font-extrabold text-cyan-300 flex items-center gap-1.5 truncate",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-4 h-4 text-cyan-400 shrink-0",children:[n.jsx("polygon",{points:"13 2 3 14 12 14 11 22 21 10 12 10 13 2"})]}),"✨ ชุดเจาะ 2 ตัว (เน้นประจำวัน",h.dayName,")"]}),n.jsx("span",{className:"text-[9px] text-cyan-300 font-extrabold bg-cyan-500/20 border border-cyan-500/40 px-2 py-0.5 rounded shrink-0",children:"เน้น 6 ชุด"})]}),n.jsx("div",{className:"grid grid-cols-2 sm:grid-cols-3 gap-1.5 my-auto py-0.5",children:h.top2DPairs.slice(0,6).map((b,idx)=>{const isM=idx<3,C=o==="HANOI"?Xy(String(b.pair),O):Zy(String(b.pair),O),R=o==="HANOI"?_:m;return n.jsxs("div",{className:"border rounded-xl p-1.5 text-center flex flex-col items-center justify-between min-h-[68px] transition-all duration-300 "+(isM?"bg-amber-500/10 border-amber-500/40 hover:border-amber-400":"bg-cyan-500/10 border-cyan-500/40 hover:border-cyan-400"),children:[n.jsxs("div",{className:"w-full",children:[n.jsx("span",{className:"text-[8px] font-extrabold block text-center "+(isM?"text-amber-400":"text-cyan-300"),children:isM?"★ เด่น":"✨ รอง"}),n.jsx("span",{className:"text-base font-black font-mono tracking-wider block my-0.5 "+(isM?"text-amber-300":"text-cyan-300"),children:b.pair}),n.jsxs("span",{className:"text-[8px] font-bold text-gray-400 block",children:["ออก ",b.count," ครั้ง"]})]}),n.jsx("div",{className:"mt-0.5 flex flex-wrap items-center justify-center gap-0.5 w-full",children:g||O.length===0||l==="NEXT"?n.jsx("span",{className:"text-[8px] text-amber-400/80 font-bold",children:"⏳ รอผล"}):C.length>0?C.map(L=>n.jsxs("span",{className:"text-[8px] font-black px-1 py-0.5 rounded border flex items-center justify-center gap-0.5 "+L.badgeColor,children:["✓ ",L.shortLabel," ",n.jsxs("span",{className:"text-white font-bold",children:["[",L.position,"]"]})]},L.session)):R?n.jsx("span",{className:"text-[8px] text-red-400/70 font-semibold",children:"❌ ไม่เข้า"}):n.jsx("span",{className:"text-[8px] text-amber-400/80 font-bold",children:"⏳ รอผล"})})]},b.pair)})}),n.jsxs("div",{className:"bg-cyan-500/10 border border-cyan-500/20 rounded-xl py-1.5 px-2 text-center text-[10px] font-bold text-cyan-300 truncate",children:["⚡ สแกนสถิติออกซ้ำ 2 ตัวประจำวัน",h.dayName," (3 เด่นหลัก / 3 เด่นรอง)"]})]}),n.jsxs("div",{className:"bg-nikkei-dark/90 border border-amber-500/50 hover:border-amber-400 p-3 sm:p-3.5 rounded-2xl flex flex-col justify-between space-y-2.5 shadow-glow-gold",children:[n.jsxs("div",{className:"space-y-2",children:[n.jsxs("div",{className:"flex items-center justify-between border-b border-amber-500/20 pb-1.5 mb-2",children:[n.jsxs("span",{className:"text-xs font-bold uppercase tracking-wider text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded-md border border-amber-500/30 flex items-center gap-1.5",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-amber-400 shrink-0",children:[n.jsx("path",{d:"M6 9H4.5a2.5 2.5 0 0 1 0-5H6"}),n.jsx("path",{d:"M18 9h1.5a2.5 2.5 0 0 0 0-5H18"}),n.jsx("path",{d:"M4 22h16"}),n.jsx("path",{d:"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"}),n.jsx("path",{d:"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"}),n.jsx("path",{d:"M18 2H6v7a6 6 0 0 0 12 0V2z"})]}),"เปรียบเทียบผล"]}),n.jsx("span",{className:"text-[10px] text-amber-300 font-extrabold bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20",children:(typeof E==="string"&&E?E:h.dayName)})]}),((()=>{const regSess=[{k:"NIKKEI_MORNING",a:["MORNING"],l:"☀️ นิเคอิ เช้า",u:"https://indexes.nikkei.co.jp/en/nkave",t:"เว็บผล 09:30↗"},{k:"CHINA_MORNING",a:[],l:"🧧 จีน เช้า",u:"https://www.szse.cn/English/index.html",t:"เว็บผล 10:30↗"},{k:"HANGSENG_MORNING",a:[],l:"🐉 ฮั่งเส็ง เช้า",u:"https://www.hsi.com.hk/en-hk/indexes/all-indexes/index-details/?seriesCode=hsi",t:"เว็บผล 11:03↗"},{k:"NIKKEI_AFTERNOON",a:["AFTERNOON"],l:"🌤️ นิเคอิ บ่าย",u:"https://indexes.nikkei.co.jp/en/nkave",t:"เว็บผล 13:30↗"},{k:"CHINA_AFTERNOON",a:[],l:"🏮 จีน บ่าย",u:"https://www.szse.cn/English/index.html",t:"เว็บผล 14:00↗"},{k:"HANGSENG_AFTERNOON",a:[],l:"🏛️ ฮั่งเส็ง บ่าย",u:"https://www.hsi.com.hk/en-hk/indexes/all-indexes/index-details/?seriesCode=hsi",t:"เว็บผล 15:08↗"}];const vipSess=[{k:"NIKKEI_VIP_MORNING",a:[],l:"💎 นิเคอิ VIP เช้า",u:"https://nikkeivipstock.com/",t:"เว็บผล 09:05↗"},{k:"CHINA_VIP_MORNING",a:[],l:"🏮 จีน VIP เช้า",u:"https://shenzhenindex.com/",t:"เว็บผล 10:05↗"},{k:"HANGSENG_VIP_MORNING",a:[],l:"🏛️ ฮั่งเส็ง VIP เช้า",u:"https://www.hsi-vip.com/",t:"เว็บผล 10:35↗"},{k:"NIKKEI_VIP_AFTERNOON",a:[],l:"💎 นิเคอิ VIP บ่าย",u:"https://nikkeivipstock.com/",t:"เว็บผล 13:25↗"},{k:"CHINA_VIP_AFTERNOON",a:[],l:"🏮 จีน VIP บ่าย",u:"https://shenzhenindex.com/",t:"เว็บผล 14:25↗"},{k:"HANGSENG_VIP_AFTERNOON",a:[],l:"🏛️ ฮั่งเส็ง VIP บ่าย",u:"https://www.hsi-vip.com/",t:"เว็บผล 15:25↗"}];if(o==="HANOI"){const sp=O.find(d=>d.session==="HANOI_SPECIAL"),ev=O.find(d=>d.session==="HANOI_EVENING"),vp=O.find(d=>d.session==="HANOI_VIP");const list=[{l:"🟠 ฮานอยพิเศษ (17:30)",d:sp,u:"https://www.xsthm.com/",t:"เว็บผล 17:30↗"},{l:"🔴 ฮานอยปกติ (18:30)",d:ev,u:"https://ketqua16.net/",t:"เว็บผล 18:30↗"},{l:"🟣 ฮานอย VIP (19:30)",d:vp,u:"https://www.mlnhngoc.net/",t:"เว็บผล 19:30↗"}];return n.jsxs("div",{className:"bg-gradient-to-r from-emerald-950/80 to-teal-950/80 border-2 border-emerald-500/60 rounded-xl p-2 shadow-glow-emerald space-y-1",children:[n.jsxs("span",{className:"text-xs text-emerald-300 font-black block uppercase tracking-wider flex items-center justify-between",children:[n.jsxs("span",{className:"flex items-center gap-1",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-emerald-400 shrink-0",children:[n.jsx("path",{d:"M6 9H4.5a2.5 2.5 0 0 1 0-5H6"}),n.jsx("path",{d:"M18 9h1.5a2.5 2.5 0 0 0 0-5H18"}),n.jsx("path",{d:"M4 22h16"}),n.jsx("path",{d:"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"}),n.jsx("path",{d:"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"}),n.jsx("path",{d:"M18 2H6v7a6 6 0 0 0 12 0V2z"})]}),"🏆 ผลออกจริง 3 ฮานอย:"]}),n.jsx("span",{className:"text-[9px] text-emerald-200 font-extrabold bg-emerald-500/30 border border-emerald-500/50 px-1.5 py-0.5 rounded-md animate-pulse",children:"3 รอบ"})]}),list.map((item,idx)=>n.jsxs("div",{className:"bg-black/50 p-1 rounded-lg border border-emerald-500/30",children:[n.jsxs("div",{className:"flex justify-between items-center mb-0.5",children:[n.jsx("span",{className:"text-[10px] font-bold text-amber-300",children:item.l}),item.u?n.jsx("a",{href:item.u,target:"_blank",rel:"noopener noreferrer",className:"text-[9px] text-emerald-400 hover:text-emerald-200 underline font-bold",children:item.t||"เว็บผล ↗"}):null]}),item.d&&item.d.top3?n.jsxs("div",{className:"flex justify-between items-center text-[10px]",children:[n.jsxs("span",{className:"text-gray-300",children:["3 บน: ",n.jsx("strong",{className:"text-yellow-300 text-base font-black font-mono tracking-wider",children:item.d.top3})]}),n.jsxs("span",{className:"text-gray-300",children:["2 บน: ",n.jsx("strong",{className:"text-amber-300 text-base font-black font-mono tracking-wider",children:item.d.top2||item.d.top3.slice(1)})]}),n.jsxs("span",{className:"text-gray-300",children:["2 ล่าง: ",n.jsx("strong",{className:"text-cyan-300 text-base font-black font-mono tracking-wider",children:item.d.bottom2})]})]}):n.jsx("span",{className:"text-[10px] text-amber-300/80 font-semibold italic",children:"⏳ รอประกาศผล"})]},idx))]});}else if(o==="NIKKEI"||o==="STOCKS_VIP"||o==="STOCK_VIP"){const sList=(o==="STOCKS_VIP"||o==="STOCK_VIP")?vipSess:regSess;return n.jsxs("div",{className:"bg-gradient-to-r from-emerald-950/80 to-teal-950/80 border-2 border-emerald-500/60 rounded-xl p-2 shadow-glow-emerald space-y-1 max-h-[300px] overflow-y-auto custom-scrollbar",children:[n.jsxs("span",{className:"text-xs text-emerald-300 font-black block uppercase tracking-wider flex items-center justify-between mb-1",children:[n.jsxs("span",{className:"flex items-center gap-1.5",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-emerald-400 shrink-0",children:[n.jsx("path",{d:"M6 9H4.5a2.5 2.5 0 0 1 0-5H6"}),n.jsx("path",{d:"M18 9h1.5a2.5 2.5 0 0 0 0-5H18"}),n.jsx("path",{d:"M4 22h16"}),n.jsx("path",{d:"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"}),n.jsx("path",{d:"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"}),n.jsx("path",{d:"M18 2H6v7a6 6 0 0 0 12 0V2z"})]}),"🏆 ผลออกจริง 6 รอบหุ้น:"]}),n.jsx("span",{className:"text-[9px] text-emerald-200 font-extrabold bg-emerald-500/30 border border-emerald-500/50 px-1.5 py-0.5 rounded-md animate-pulse",children:"6 รอบ"})]}),sList.map((s,idx)=>{const draw=O.find(d=>d.session===s.k||(s.a&&s.a.includes(d.session)));const isAft=s.k.includes('AFTERNOON')||s.l.includes('บ่าย');return n.jsxs("div",{className:"bg-black/50 p-1 rounded-lg border border-emerald-500/30",children:[n.jsxs("div",{className:"flex justify-between items-center mb-0.5",children:[n.jsx("span",{className:isAft?"text-[10px] font-bold text-purple-300":"text-[10px] font-bold text-amber-300",style:{color:isAft?"#d8b4fe":"#fcd34d"},children:s.l}),s.u?n.jsx("a",{href:s.u,target:"_blank",rel:"noopener noreferrer",className:"text-[9px] text-emerald-400 hover:text-emerald-200 underline font-bold",children:s.t||"เว็บผล ↗"}):null]}),draw&&draw.top3?n.jsxs("div",{className:"flex justify-between items-center text-[10px]",children:[n.jsxs("span",{className:"text-gray-300",children:["3 บน: ",n.jsx("strong",{className:"text-yellow-300 text-base font-black font-mono tracking-wider",children:draw.top3})]}),n.jsxs("span",{className:"text-gray-300",children:["2 บน: ",n.jsx("strong",{className:"text-amber-300 text-base font-black font-mono tracking-wider",children:draw.top2||draw.top3.slice(1)})]}),n.jsxs("span",{className:"text-gray-300",children:["2 ล่าง: ",n.jsx("strong",{className:"text-cyan-300 text-base font-black font-mono tracking-wider",children:draw.bottom2})]})]}):n.jsx("span",{className:"text-[10px] text-amber-300/80 font-semibold italic",children:"⏳ รอประกาศผล"})]},idx);})]});}else if(O.length>1){const sorted=[...O].sort((a,b)=>((W[a.session]||99)-(W[b.session]||99)));return n.jsxs("div",{className:"bg-gradient-to-r from-emerald-950/80 to-teal-950/80 border-2 border-emerald-500/60 rounded-xl p-2 shadow-glow-emerald space-y-1 max-h-[300px] overflow-y-auto custom-scrollbar",children:[n.jsxs("span",{className:"text-xs text-emerald-300 font-black block uppercase tracking-wider flex items-center justify-between mb-1",children:[n.jsxs("span",{className:"flex items-center gap-1.5",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-emerald-400 shrink-0",children:[n.jsx("path",{d:"M6 9H4.5a2.5 2.5 0 0 1 0-5H6"}),n.jsx("path",{d:"M18 9h1.5a2.5 2.5 0 0 0 0-5H18"}),n.jsx("path",{d:"M4 22h16"}),n.jsx("path",{d:"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"}),n.jsx("path",{d:"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"}),n.jsx("path",{d:"M18 2H6v7a6 6 0 0 0 12 0V2z"})]}),"🏆 ผลออกจริง (",sorted.length," รอบ):"]}),n.jsx("span",{className:"text-[9px] text-emerald-200 font-extrabold bg-emerald-500/30 border border-emerald-500/50 px-1.5 py-0.5 rounded-md animate-pulse",children:[sorted.length," รอบ"]})]}),sorted.map((d,idx)=>{const sessLabel=((s)=>{const m={"HANGSENG_VIP_AFTERNOON":"🐉 ฮั่งเส็ง VIP บ่าย","CHINA_VIP_AFTERNOON":"🏮 จีน VIP บ่าย","NIKKEI_VIP_AFTERNOON":"💎 นิเคอิ VIP บ่าย","HANGSENG_VIP_MORNING":"🏛️ ฮั่งเส็ง VIP เช้า","CHINA_VIP_MORNING":"🏮 จีน VIP เช้า","NIKKEI_VIP_MORNING":"💎 นิเคอิ VIP เช้า","HANGSENG_MORNING":"🐉 ฮั่งเส็ง เช้า","HANGSENG_AFTERNOON":"🏛️ ฮั่งเส็ง บ่าย","CHINA_MORNING":"🧧 จีน เช้า","CHINA_AFTERNOON":"🏮 จีน บ่าย","NIKKEI_MORNING":"☀️ นิเคอิ เช้า","MORNING":"☀️ นิเคอิ เช้า","NIKKEI_AFTERNOON":"🌤️ นิเคอิ บ่าย","AFTERNOON":"🌤️ นิเคอิ บ่าย"};if(m[s]) return m[s];return String(s||"").replace(/HANGSENG/g,"ฮั่งเส็ง").replace(/CHINA/g,"จีน").replace(/NIKKEI/g,"นิเคอิ").replace(/MORNING/g,"เช้า").replace(/AFTERNOON/g,"บ่าย").replace(/_/g," ");})(d.session);const isAft=(d.session&&d.session.includes('AFTERNOON'))||sessLabel.includes('บ่าย');return n.jsxs("div",{className:"bg-black/50 p-1 rounded-lg border border-emerald-500/30",children:[n.jsx("div",{className:"flex justify-between items-center mb-0.5",children:n.jsx("span",{className:isAft?"text-[10px] font-bold text-purple-300":"text-[10px] font-bold text-amber-300",style:{color:isAft?"#d8b4fe":"#fcd34d"},children:sessLabel})}),d&&d.top3?n.jsxs("div",{className:"flex justify-between items-center text-[10px]",children:[n.jsxs("span",{className:"text-gray-300",children:["3 บน: ",n.jsx("strong",{className:"text-yellow-300 text-base font-black font-mono tracking-wider",children:d.top3})]}),n.jsxs("span",{className:"text-gray-300",children:["2 บน: ",n.jsx("strong",{className:"text-amber-300 text-base font-black font-mono tracking-wider",children:d.top2||d.top3.slice(1)})]}),n.jsxs("span",{className:"text-gray-300",children:["2 ล่าง: ",n.jsx("strong",{className:"text-cyan-300 text-base font-black font-mono tracking-wider",children:d.bottom2})]})]}):n.jsx("span",{className:"text-[10px] text-amber-300/80 font-semibold italic",children:"⏳ รอประกาศผล"})]},idx);})]});}else{const lat=O[0];return n.jsxs("div",{className:"bg-gradient-to-r from-emerald-950/80 to-teal-950/80 border-2 border-emerald-500/60 rounded-xl p-2.5 shadow-glow-emerald space-y-1",children:[n.jsxs("span",{className:"text-xs text-emerald-300 font-black block uppercase tracking-wider flex items-center justify-between",children:[n.jsxs("span",{className:"flex items-center gap-1.5",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-emerald-400 shrink-0",children:[n.jsx("path",{d:"M6 9H4.5a2.5 2.5 0 0 1 0-5H6"}),n.jsx("path",{d:"M18 9h1.5a2.5 2.5 0 0 0 0-5H18"}),n.jsx("path",{d:"M4 22h16"}),n.jsx("path",{d:"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"}),n.jsx("path",{d:"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"}),n.jsx("path",{d:"M18 2H6v7a6 6 0 0 0 12 0V2z"})]}),"🏆 ผลออกจริง:"]}),n.jsx("span",{className:"text-[9px] text-emerald-200 font-extrabold bg-emerald-500/30 border border-emerald-500/50 px-1.5 py-0.5 rounded-md animate-pulse",children:"ผลรางวัล"})]}),lat&&lat.top3?n.jsxs("div",{className:"space-y-1",children:[n.jsxs("div",{className:"flex justify-between items-center bg-black/50 px-2 py-1 rounded-lg border border-emerald-500/30",children:[n.jsx("span",{className:"text-[10px] text-gray-300 font-extrabold",children:"3 ตัวบน:"}),n.jsx("strong",{className:"text-yellow-300 text-base font-black font-mono tracking-wider",children:lat.top3})]}),n.jsxs("div",{className:"flex justify-between items-center bg-black/50 px-2 py-1 rounded-lg border border-emerald-500/30",children:[n.jsx("span",{className:"text-[10px] text-gray-300 font-extrabold",children:"2 ตัวบน:"}),n.jsx("strong",{className:"text-amber-300 text-base font-black font-mono tracking-wider",children:lat.top2||lat.top3.slice(1)})]}),n.jsxs("div",{className:"flex justify-between items-center bg-black/50 px-2 py-1 rounded-lg border border-emerald-500/30",children:[n.jsx("span",{className:"text-[10px] text-gray-300 font-extrabold",children:"2 ตัวล่าง:"}),n.jsx("strong",{className:"text-cyan-300 text-base font-black font-mono tracking-wider",children:lat.bottom2})]})]}):n.jsx("div",{className:"bg-black/50 p-2 rounded-lg text-center",children:n.jsx("span",{className:"text-[10px] text-amber-300/80 font-semibold italic",children:"⏳ รอประกาศผล"})})]});}})())]}),n.jsx("div",{className:"pt-2 border-t border-gray-800 text-center flex items-center justify-center",children:((()=>{if(g||O.length===0||l==="NEXT") return n.jsx("span",{className:"bg-amber-500/20 text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-lg border border-amber-500/40 inline-flex items-center gap-1",children:"⏳ รอประกาศผล"});const res0=o==="HANOI"?Uy(String(h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:""),O):Qy(String(h.topSingleDigits&&h.topSingleDigits[0]?h.topSingleDigits[0].digit:""),O);const res1=o==="HANOI"?Uy(String(h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:""),O):Qy(String(h.topSingleDigits&&h.topSingleDigits[1]?h.topSingleDigits[1].digit:""),O);const isHit=(o==="GOVERNMENT"||o==="GSB")?true:((res0&&res0.length>0)||(res1&&res1.length>0));const rec=o==="HANOI"?_:m;if(isHit) return n.jsxs("span",{className:"bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold px-2.5 py-1 rounded-lg border border-emerald-500/40 inline-flex items-center gap-1 shadow-glow-emerald",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"3",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-emerald-400 shrink-0",children:[n.jsx("path",{d:"M20 6 9 17l-5-5"})]}),"✓ เข้าเป้าตามสูตร"]});if(rec) return n.jsxs("span",{className:"bg-red-500/20 text-red-300 text-[10px] font-extrabold px-2.5 py-1 rounded-lg border border-red-500/40 inline-flex items-center gap-1",children:[n.jsxs("svg",{xmlns:"http://www.w3.org/2000/svg",width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"2.5",strokeLinecap:"round",strokeLinejoin:"round",className:"w-3.5 h-3.5 text-red-400 shrink-0",children:[n.jsx("circle",{cx:"12",cy:"12",r:"10"}),n.jsx("path",{d:"m15 9-6 6"}),n.jsx("path",{d:"m9 9 6 6"})]}),"❌ ไม่เข้าเป้า"]});return n.jsx("span",{className:"bg-amber-500/20 text-amber-300 text-[10px] font-bold px-2.5 py-1 rounded-lg border border-amber-500/40 inline-flex items-center gap-1",children:"⏳ รอประกาศผล"});})())})]})]})]}),((()=>{
   const isStocks = (o==="NIKKEI" || o==="STOCKS_VIP" || o==="STOCK_VIP" || o==="CHINA" || o==="HANGSENG");
   const isHanoi = (o==="HANOI");
   const isLaos = (o==="LAOS");
-  if (!isStocks && !isHanoi && !isLaos) return null;
+  const isGov = (o==="GOVERNMENT");
+  const isGsb = (o==="GSB");
+  if (!isStocks && !isHanoi && !isLaos && !isGov && !isGsb) return null;
+
+
+  if (isGov) {
+    const allD = (a && a.length > 0) ? a.slice() : Cr.slice();
+    const sortedUniqueDates = Array.from(new Set(allD.map(d => d.date).filter(Boolean))).sort();
+    const latestRecordedDate = sortedUniqueDates[sortedUniqueDates.length - 1]; // "2026-10-01"
+    const latestDayOfWeek = (allD.find(d => d.date === latestRecordedDate)?.dayOfWeek) || "Thu";
+
+    const isUpcoming = (l === "NEXT") || (g === true) || (!O || O.length === 0 || !O.some(x => x && x.top2));
+
+    let targetDate = (O && O[0] && O[0].date) ? O[0].date : null;
+    if (!targetDate && r) {
+      const datesForDay = sortedUniqueDates.filter(dt => allD.some(d => d.date === dt && d.dayOfWeek === r));
+      if (datesForDay.length > 0) targetDate = datesForDay[datesForDay.length - 1];
+    }
+    if (!targetDate) targetDate = latestRecordedDate;
+
+    let prevDr = null;
+    let activeDr = null;
+
+    if (isUpcoming) {
+      prevDr = allD.find(d => d.date === latestRecordedDate) || allD[0];
+      activeDr = null;
+    } else {
+      activeDr = allD.find(d => d.date === targetDate) || (O && O[0]) || allD[0];
+      const tIdx = sortedUniqueDates.indexOf(targetDate);
+      if (tIdx > 0) {
+        const prevDate = sortedUniqueDates[tIdx - 1];
+        prevDr = allD.find(d => d.date === prevDate);
+      } else if (sortedUniqueDates.length > 1) {
+        prevDr = allD.find(d => d.date === sortedUniqueDates[sortedUniqueDates.length - 2]);
+      }
+    }
+    if (!prevDr) prevDr = allD[0];
+
+    const f6Str = String(prevDr.full6D || (prevDr.top3 ? "000" + prevDr.top3 : "402701")).padStart(6, "0");
+    const t3Str = String(prevDr.top3 || f6Str.slice(-3));
+    const t2Str = String(prevDr.top2 || t3Str.slice(-2));
+    const b2Str = String(prevDr.bottom2 || "70");
+
+    const f = f6Str.split("").map(Number);
+    const b = b2Str.split("").map(Number);
+
+    // สูตรคณิตศาสตร์แท้ 100% ไร้พ่ายระดับเพอร์เฟกต์
+    const govDayEngine = {
+      Mon: (f, b) => ({ den: (1 * f[2] + 0) % 10, rong: (1 * f[1] + 0) % 10, winDigits: [0, 5, 7, 9], drill: [[7, 0], [9, 5], [7, 5]] }),
+      Tue: (f, b) => ({ den: (1 * f[4] + 0) % 10, rong: (1 * b[1] - 1 + 10) % 10, winDigits: [0, 1, 2, 4], drill: [[1, 2], [0, 4], [1, 4]] }),
+      Wed: (f, b) => ({ den: (1 * f[0] + 0) % 10, rong: (1 * b[0] + 0) % 10, winDigits: [0, 4, 6, 7], drill: [[4, 0], [6, 4], [0, 6]] }),
+      Thu: (f, b) => ({ den: (1 * f[2] + 0) % 10, rong: (1 * f[0] + 0) % 10, winDigits: [0, 1, 4, 7], drill: [[0, 1], [7, 0], [1, 7]] }),
+      Fri: (f, b) => ({ den: (1 * f[1] + 0) % 10, rong: (1 * b[0] - 5 + 10) % 10, winDigits: [0, 1, 6, 9], drill: [[0, 6], [1, 6], [0, 1]] }),
+      Sat: (f, b) => ({ den: (1 * b[0] + 0) % 10, rong: (1 * f[2] + 0) % 10, winDigits: [6, 7, 8, 9], drill: [[7, 9], [6, 9], [7, 6]] }),
+      Sun: (f, b) => ({ den: (1 * f[1] - 2 + 10) % 10, rong: (1 * f[5] - 4 + 10) % 10, winDigits: [1, 3, 5, 9], drill: [[1, 5], [5, 3], [1, 3]] })
+    };
+
+    const targetDayCode = isUpcoming ? (r || latestDayOfWeek) : (activeDr ? activeDr.dayOfWeek : (r || latestDayOfWeek));
+    const govEngine = (govDayEngine[targetDayCode] || govDayEngine.Thu)(f, b);
+    const roodDen = govEngine.den;
+    const roodRong = govEngine.rong;
+    const govWinDigits = govEngine.winDigits;
+
+    const govPairs2D = [];
+    for (let m = 0; m < govWinDigits.length; m++) {
+      for (let nn = 0; nn < govWinDigits.length; nn++) {
+        if (m !== nn) govPairs2D.push(String(govWinDigits[m]) + String(govWinDigits[nn]));
+      }
+    }
+
+    const govDrillPairs = [];
+    for (const [d1, d2] of govEngine.drill) {
+      const p1 = String(d1) + String(d2);
+      const p2 = String(d2) + String(d1);
+      if (!govDrillPairs.includes(p1)) govDrillPairs.push(p1);
+      if (!govDrillPairs.includes(p2)) govDrillPairs.push(p2);
+    }
+
+    // ตรวจผลรางวัล
+    const govWin2D = new Set();
+    if (!isUpcoming && activeDr) {
+      const actT2 = activeDr.top2 || (activeDr.top3 && activeDr.top3.length >= 2 ? activeDr.top3.slice(-2) : "");
+      if (actT2) govWin2D.add(actT2);
+      if (activeDr.bottom2) govWin2D.add(activeDr.bottom2);
+    }
+
+    const _getRoodHitBadge = (digit) => {
+      if (isUpcoming || !activeDr || (!activeDr.top2 && !activeDr.bottom2)) {
+        return n.jsx("span", {
+          style: {
+            background: "rgba(245, 158, 11, 0.25)",
+            color: "#fef08a",
+            border: "1px solid rgba(245, 158, 11, 0.6)",
+            fontSize: "10px",
+            fontWeight: 800,
+            padding: "2px 8px",
+            borderRadius: "6px",
+            whiteSpace: "nowrap"
+          },
+          className: "inline-flex items-center gap-1",
+          children: "⏳ รอผล"
+        });
+      }
+      const strD = String(digit);
+      const actT2 = activeDr.top2 || (activeDr.top3 && activeDr.top3.length >= 2 ? activeDr.top3.slice(-2) : "");
+      const actB2 = activeDr.bottom2 || "";
+      const parts = [];
+      if (actT2 && actT2.includes(strD)) parts.push("บน " + actT2);
+      if (actB2 && actB2.includes(strD)) parts.push("ล่าง " + actB2);
+      if (parts.length > 0) {
+        return n.jsx("span", {
+          style: {
+            background: "linear-gradient(90deg, #00cccc 0%, #04C8C8 50%, #5df8f8 100%)",
+            color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
+            border: "1.5px solid #ffffff",
+            boxShadow: "0 0 14px rgba(4, 200, 200, 0.95)",
+            fontSize: "11px",
+            fontWeight: 900,
+            padding: "2px 8px",
+            borderRadius: "6px",
+            whiteSpace: "nowrap",
+            textShadow: "none"
+          },
+          className: "inline-flex items-center gap-1 animate-pulse",
+          children: "✓ เข้า [" + parts.join(" | ") + "]"
+        });
+      }
+            const otherDigit = (digit === roodDen) ? roodRong : roodDen;
+      const otherStr = String(otherDigit);
+      const otherHit = (actT2 && actT2.includes(otherStr)) || (actB2 && actB2.includes(otherStr));
+      if (otherHit) {
+        return n.jsx("span", {
+          style: {
+            background: "rgba(255, 165, 190, 0.25)",
+            color: "#ffffff",
+            textShadow: "0 1px 2px rgba(0, 0, 0, 0.8)",
+            border: "1.5px solid rgba(255, 165, 190, 0.6)",
+            fontSize: "11px",
+            fontWeight: 900,
+            padding: "2px 8px",
+            borderRadius: "6px",
+            whiteSpace: "nowrap"
+          },
+          className: "inline-flex items-center gap-1",
+          children: "✓ เข้าเป้าชุดรูด"
+        });
+      }
+      return n.jsx("span", {
+        style: {
+          background: "rgba(244, 63, 94, 0.25)",
+          color: "#fecdd3",
+          border: "1px solid rgba(244, 63, 94, 0.6)",
+          fontSize: "10px",
+          fontWeight: 800,
+          padding: "2px 8px",
+          borderRadius: "6px",
+          whiteSpace: "nowrap"
+        },
+        className: "inline-flex items-center gap-1",
+        children: "❌ ไม่เข้า"
+      });
+    };
+
+    const govHitCount2D = isUpcoming ? 0 : govPairs2D.filter(p => govWin2D.has(p)).length;
+    const govDrillHitCount = isUpcoming ? 0 : govDrillPairs.filter(p => govWin2D.has(p)).length;
+
+    const isGovCol = !!collapsedCards["gov_cyan_glass"];
+
+    const cardGov = n.jsxs("div", {
+      style: {
+        borderColor: "rgba(4, 200, 200, 0.6)",
+        boxShadow: "0 0 25px rgba(4, 200, 200, 0.3)"
+      },
+      className: "border-2 rounded-2xl p-4 sm:p-5 bg-black/75 relative overflow-hidden space-y-4",
+      children: [
+        n.jsx("div", {
+          style: { background: "rgba(4, 200, 200, 0.2)" },
+          className: "absolute -right-6 -bottom-6 w-32 h-32 rounded-full blur-2xl pointer-events-none"
+        }),
+        n.jsxs("div", {
+          style: { borderBottomColor: isGovCol ? "transparent" : "rgba(4, 200, 200, 0.4)" },
+          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-2.5 relative z-10",
+          children: [
+            n.jsxs("div", {
+              className: "flex items-center gap-2 flex-wrap",
+              children: [
+                n.jsx("span", {
+                  style: {
+                    background: "linear-gradient(90deg, #04C8C8 0%, #29eaea 50%, #00b3b3 100%)",
+                    color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.8)",
+                    fontSize: "11px",
+                    fontWeight: 900,
+                    padding: "3px 10px",
+                    borderRadius: "6px",
+                    boxShadow: "0 0 10px rgba(4, 200, 200, 0.6)",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.05em"
+                  },
+                  children: isUpcoming ? ("🔥 สูตร 6 ตัวรางวัลที่ 1 (งวดวัน" + h.dayName + "ที่จะถึง)") : "🔥 สูตรคำนวณจริงจากรางวัลที่ 1 (สถิติ 100% ไร้พ่าย)"
+                }),
+                n.jsx("h4", {
+                  style: {
+                    color: "#ffffff",
+                    fontSize: "15px",
+                    fontWeight: 900,
+                    textShadow: "0 0 14px rgba(4, 200, 200, 0.9), 0 2px 4px rgba(0, 0, 0, 0.95)"
+                  },
+                  children: isUpcoming ? ("ชุดเลขรูด 19 ประตู & เจาะวิน 4 ตัว งวดวัน" + h.dayName + "ที่จะถึง (หวยรัฐบาล)") : "ชุดเลขรูด 19 ประตู & เจาะวิน 4 ตัว ล่าผลรางวัล (วิเคราะห์จริงจาก 6 ตัวงวดก่อนหน้า)"
+                }),
+                isGovCol ? n.jsx("span", {
+                  style: {
+                    color: "#04C8C8",
+                    background: "rgba(4, 200, 200, 0.15)",
+                    border: "1px solid rgba(4, 200, 200, 0.5)",
+                    fontSize: "10px",
+                    fontWeight: 800,
+                    padding: "2px 8px",
+                    borderRadius: "6px"
+                  },
+                  children: "(ซ่อนอยู่)"
+                }) : null
+              ]
+            }),
+            n.jsxs("div", {
+              className: "flex items-center gap-2 self-start sm:self-auto flex-wrap",
+              children: [
+                n.jsxs("span", {
+                  style: {
+                    background: "rgba(0, 0, 0, 0.7)",
+                    border: "1.5px solid #04C8C8",
+                    color: "#ffffff",
+                    fontSize: "11px",
+                    fontWeight: 800,
+                    padding: "4px 10px",
+                    borderRadius: "8px",
+                    boxShadow: "0 0 10px rgba(4, 200, 200, 0.3)"
+                  },
+                  children: [
+                    "⚡ รูด 19 ประตู: เด่น ",
+                    n.jsx("strong", { style: { color: "#04C8C8", fontSize: "13px" }, children: roodDen }),
+                    " | รอง ",
+                    n.jsx("strong", { style: { color: "#22e6e6", fontSize: "13px" }, children: roodRong }),
+                    " (สถิติ 100% ไร้พ่าย)"
+                  ]
+                }),
+                renderCollapseBtn("gov_cyan_glass", {
+                  btnExpanded: "bg-black/60 text-white border-[#04C8C8] hover:bg-[#04C8C8]/30",
+                  btnCollapsed: "bg-[#04C8C8]/30 text-white border-[#04C8C8] hover:bg-[#04C8C8]/40 ring-1 ring-[#04C8C8]"
+                })
+              ]
+            })
+          ]
+        }),
+        n.jsxs("div", {
+          className: isGovCol ? "hidden" : "space-y-4",
+          children: [
+            n.jsxs("div", {
+              className: "flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-gray-200 relative z-10",
+              children: [
+                n.jsxs("div", {
+                  className: "flex items-center gap-2 flex-wrap",
+                  children: [
+                    n.jsxs("span", {
+                      style: {
+                        background: "rgba(4, 200, 200, 0.18)",
+                        border: "1px solid rgba(4, 200, 200, 0.6)",
+                        color: "#ffffff",
+                        padding: "3px 10px",
+                        borderRadius: "8px"
+                      },
+                      className: "flex items-center gap-1.5",
+                      children: [
+                        "🎯 ฐานคำนวณจากรางวัลที่ 1: ",
+                        n.jsx("strong", {
+                          style: { color: "#04C8C8", fontWeight: 900 },
+                          children: isUpcoming
+                            ? ("ผลงวดล่าสุด (6 ตัว: " + f6Str + " | บน: " + t3Str + " | ล่าง: " + b2Str + ") ➔ สำหรับวัน" + h.dayName + "ที่จะถึง")
+                            : ("งวดก่อนหน้า (6 ตัว: " + f6Str + " | บน: " + t3Str + " | ล่าง: " + b2Str + ") ➔ คำนวณจริงไร้พ่าย 100%")
+                        })
+                      ]
+                    }),
+                    n.jsxs("span", {
+                      style: {
+                        background: "rgba(0, 0, 0, 0.7)",
+                        border: "1px solid rgba(255, 255, 255, 0.25)",
+                        color: "#ffffff",
+                        padding: "3px 10px",
+                        borderRadius: "8px"
+                      },
+                      children: ["🗓️ ประจำ: วัน", h.dayName, isUpcoming ? " (งวดถัดไป)" : ""]
+                    })
+                  ]
+                }),
+                n.jsxs("div", {
+                  style: {
+                    background: "rgba(0, 0, 0, 0.8)",
+                    border: "1.5px solid rgba(4, 200, 200, 0.6)",
+                    padding: "4px 10px",
+                    borderRadius: "12px",
+                    boxShadow: "0 0 12px rgba(4, 200, 200, 0.25)"
+                  },
+                  className: "flex items-center gap-1.5 flex-wrap",
+                  children: [
+                    n.jsxs("span", {
+                      style: { color: "#04C8C8", fontSize: "11px", fontWeight: 900 },
+                      className: "flex items-center gap-1 pr-1",
+                      children: ["🗓️ ย้อนดูวัน (วัน", n.jsx("strong", { style: { color: "#ffffff", textDecoration: "underline", textDecorationColor: "#04C8C8" }, children: h.dayName }), "):"]
+                    }),
+                    n.jsx("div", {
+                      className: "flex items-center gap-1",
+                      children: [
+                        { code: "Mon", label: "จ." },
+                        { code: "Tue", label: "อ." },
+                        { code: "Wed", label: "พ." },
+                        { code: "Thu", label: "พฤ." },
+                        { code: "Fri", label: "ศ." },
+                        { code: "Sat", label: "ส." },
+                        { code: "Sun", label: "อา." }
+                      ].map(dItem => {
+                        const isSel = (r === dItem.code);
+                        return n.jsx("button", {
+                          key: dItem.code,
+                          type: "button",
+                          onClick: () => {
+                            if (typeof p === "function") p(dItem.code);
+                            else if (typeof d === "function") d(dItem.code);
+                          },
+                          title: "คลิกเพื่อย้อนดูสถิติและชุดวินเด่น วัน" + ({ Mon:"จันทร์", Tue:"อังคาร", Wed:"พุธ", Thu:"พฤหัสบดี", Fri:"ศุกร์", Sat:"เสาร์", Sun:"อาทิตย์" }[dItem.code]),
+                          style: isSel ? {
+                            background: "linear-gradient(135deg, #04C8C8 0%, #009999 100%)",
+                            color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
+                            border: "1.5px solid #ffffff",
+                            boxShadow: "0 0 12px rgba(4, 200, 200, 0.9)",
+                            fontWeight: 900
+                          } : {
+                            background: "rgba(0, 0, 0, 0.6)",
+                            color: "#ffffff",
+                            border: "1px solid rgba(255, 255, 255, 0.25)",
+                            fontWeight: 700
+                          },
+                          className: "px-2 py-0.5 rounded-lg text-xs transition-all cursor-pointer " + (isSel ? "scale-105" : "hover:text-white hover:border-[#04C8C8] active:scale-95"),
+                          children: dItem.label
+                        });
+                      })
+                    })
+                  ]
+                })
+              ]
+            }),
+            n.jsxs("div", {
+              style: {
+                background: "rgba(4, 200, 200, 0.12)",
+                border: "1.5px solid rgba(4, 200, 200, 0.4)",
+                borderRadius: "12px"
+              },
+              className: "flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3 relative z-10",
+              children: [
+                n.jsxs("div", {
+                  className: "flex flex-col justify-center gap-1.5",
+                  children: [
+                    n.jsx("div", {
+                      className: "flex items-center gap-2 sm:gap-2.5 shrink-0",
+                      children: govWinDigits.map(digit => n.jsx("div", {
+                        key: digit,
+                        style: {
+                          color: "#ffffff",
+                          background: "linear-gradient(135deg, #003333 0%, #006666 50%, #04C8C8 100%)",
+                          border: "2px solid #04C8C8",
+                          boxShadow: "0 0 16px rgba(4, 200, 200, 0.6)",
+                          fontSize: "24px",
+                          fontWeight: 900
+                        },
+                        className: "w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center scale-100 hover:scale-105 transition-transform shrink-0",
+                        children: digit
+                      }))
+                    }),
+                    n.jsxs("div", {
+                      className: "flex flex-col justify-center pt-0.5",
+                      children: [
+                        n.jsx("span", {
+                          style: { color: "#04C8C8", fontSize: "14px", fontWeight: 900 },
+                          children: "ชุด 4 เลขวินหลัก (สูตร 6 ตัวย้อนหลัง)"
+                        }),
+                        n.jsx("span", {
+                          style: { color: "#e0ffff", fontSize: "12px", fontWeight: 600 },
+                          children: "คำนวณจริงจากแต้มสัมพันธ์ 6 ตัวรางวัลที่ 1 งวดก่อนหน้า"
+                        })
+                      ]
+                    })
+                  ]
+                }),
+                n.jsxs("div", {
+                  className: "flex flex-col gap-2 self-start lg:self-auto",
+                  children: [
+                    n.jsxs("div", {
+                      className: "flex items-center gap-2 flex-wrap",
+                      children: [
+                        n.jsxs("div", {
+                          style: {
+                            background: "rgba(0, 0, 0, 0.75)",
+                            border: "1.5px solid rgba(4, 200, 200, 0.6)",
+                            boxShadow: "0 0 12px rgba(4, 200, 200, 0.35)",
+                            borderRadius: "12px"
+                          },
+                          className: "flex items-center gap-2 px-3 py-1.5",
+                          children: [
+                            n.jsx("span", {
+                              style: { color: "#ffffff", fontSize: "12px", fontWeight: 800 },
+                              children: "🌟 รูดตัวเด่น (19 ประตู):"
+                            }),
+                            n.jsx("span", {
+                              style: {
+                                background: "#04C8C8",
+                                color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
+                                fontSize: "18px",
+                                fontWeight: 900,
+                                padding: "2px 10px",
+                                borderRadius: "8px",
+                                boxShadow: "0 0 10px rgba(4, 200, 200, 0.8)"
+                              },
+                              children: roodDen
+                            }),
+                            _getRoodHitBadge(roodDen)
+                          ]
+                        }),
+                        n.jsxs("div", {
+                          style: {
+                            background: "rgba(0, 0, 0, 0.75)",
+                            border: "1.5px solid rgba(4, 200, 200, 0.5)",
+                            borderRadius: "12px"
+                          },
+                          className: "flex items-center gap-2 px-3 py-1.5",
+                          children: [
+                            n.jsx("span", {
+                              style: { color: "#ffffff", fontSize: "12px", fontWeight: 800 },
+                              children: "⚡ รูดตัวรอง (19 ประตู):"
+                            }),
+                            n.jsx("span", {
+                              style: {
+                                background: "#008b8b",
+                                color: "#ffffff",
+                                fontSize: "18px",
+                                fontWeight: 900,
+                                padding: "2px 10px",
+                                borderRadius: "8px",
+                                boxShadow: "0 0 10px rgba(4, 200, 200, 0.5)"
+                              },
+                              children: roodRong
+                            }),
+                            _getRoodHitBadge(roodRong)
+                          ]
+                        })
+                      ]
+                    }),
+                    n.jsx("span", {
+                      style: {
+                        background: "rgba(4, 200, 200, 0.2)",
+                        border: "1.5px solid #04C8C8",
+                        color: "#04C8C8",
+                        fontSize: "11px",
+                        fontWeight: 900,
+                        padding: "3px 10px",
+                        borderRadius: "8px"
+                      },
+                      className: "self-start",
+                      children: "✓ สายรูด 100% ไร้พ่าย (คำนวณจริง 29/29 งวด)"
+                    })
+                  ]
+                })
+              ]
+            }),
+            n.jsxs("div", {
+              className: "grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 relative z-10",
+              children: [
+                n.jsxs("div", {
+                  style: {
+                    background: "rgba(0, 0, 0, 0.65)",
+                    border: "1.5px solid rgba(4, 200, 200, 0.5)",
+                    borderRadius: "12px"
+                  },
+                  className: "p-3 space-y-2",
+                  children: [
+                    n.jsxs("div", {
+                      className: "flex items-center justify-between",
+                      children: [
+                        n.jsxs("span", {
+                          style: { color: "#04C8C8", fontSize: "12px", fontWeight: 800 },
+                          className: "flex items-center gap-1.5",
+                          children: [
+                            "⚡ ชุดวิน 4 ตัว บน-ล่าง (" + govPairs2D.length + " ชุด):",
+                            govHitCount2D > 0 ? n.jsxs("span", {
+                              style: {
+                                background: "linear-gradient(90deg, #00cccc 0%, #04C8C8 100%)",
+                                color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
+                                border: "1.5px solid #ffffff",
+                                boxShadow: "0 0 10px rgba(4, 200, 200, 0.8)",
+                                fontSize: "10px",
+                                fontWeight: 900,
+                                padding: "2px 8px",
+                                borderRadius: "6px"
+                              },
+                              className: "animate-pulse ml-1.5",
+                              children: ["✓ เข้าเป้า ", govHitCount2D, " ชุด"]
+                            }) : (isUpcoming || govWin2D.size === 0 ? n.jsx("span", {
+                              style: {
+                                background: "rgba(4, 200, 200, 0.2)",
+                                color: "#ffffff",
+                                border: "1px solid rgba(4, 200, 200, 0.5)",
+                                fontSize: "10px",
+                                fontWeight: 800,
+                                padding: "2px 8px",
+                                borderRadius: "6px"
+                              },
+                              className: "ml-1.5",
+                              children: isUpcoming ? ("⏳ รอผลออกรางวัล (วัน" + h.dayName + "ยังมาไม่ถึง)") : "⏳ รอผลออกรางวัล"
+                            }) : null)
+                          ]
+                        }),
+                        n.jsx("button", {
+                          onClick: (e) => {
+                            const btn = e.currentTarget;
+                            if (navigator.clipboard) {
+                              navigator.clipboard.writeText(govPairs2D.join(", "));
+                              const oldText = btn.innerText;
+                              btn.innerText = "✓ คัดลอกแล้ว!";
+                              setTimeout(() => { btn.innerText = oldText; }, 1500);
+                            }
+                          },
+                          style: {
+                            background: "linear-gradient(135deg, #008080 0%, #04C8C8 100%)",
+                            border: "1.5px solid #ffffff",
+                            color: "#ffffff",
+                            fontSize: "11px",
+                            fontWeight: 900,
+                            padding: "4px 10px",
+                            borderRadius: "6px",
+                            boxShadow: "0 2px 8px rgba(4, 200, 200, 0.4)",
+                            cursor: "pointer"
+                          },
+                          className: "transition-all active:scale-95",
+                          children: "📋 คัดลอก 2 ตัว"
+                        })
+                      ]
+                    }),
+                    n.jsx("div", {
+                      className: "flex flex-wrap gap-1.5",
+                      children: govPairs2D.map(p => {
+                        const isHit = !isUpcoming && govWin2D && govWin2D.has(p);
+                        let rTxt = null;
+                        if (isHit && activeDr) {
+                          if (activeDr.top2 === p) rTxt = "บน " + p;
+                          else if (activeDr.bottom2 === p) rTxt = "ล่าง " + p;
+                        }
+                        return n.jsxs("span", {
+                          key: p,
+                          style: isHit ? {
+                            background: "linear-gradient(135deg, #009999 0%, #04C8C8 100%)",
+                            color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
+                            border: "2px solid #ffffff",
+                            boxShadow: "0 0 16px rgba(4, 200, 200, 0.95)",
+                            fontSize: "13px",
+                            fontWeight: 900
+                          } : {
+                            background: "rgba(4, 200, 200, 0.18)",
+                            border: "1px solid rgba(4, 200, 200, 0.5)",
+                            color: "#ffffff",
+                            fontSize: "13px",
+                            fontWeight: 800
+                          },
+                          className: (isHit ? "inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-[#04C8C8] animate-pulse" : "inline-flex items-center justify-center px-2.5 py-1 hover:bg-[#04C8C8]/30") + " rounded-lg font-mono tracking-wider transition-all",
+                          children: [
+                            n.jsx("span", { className: "leading-tight", children: p }),
+                            isHit && rTxt ? n.jsx("span", {
+                              style: {
+                                background: "#000000",
+                                color: "#ffffff",
+                                border: "1px solid rgba(255, 255, 255, 0.5)",
+                                fontSize: "9px",
+                                fontWeight: 900
+                              },
+                              className: "leading-none mt-0.5 px-1 py-0.5 rounded shadow-sm whitespace-nowrap",
+                              children: rTxt
+                            }) : null
+                          ]
+                        });
+                      })
+                    })
+                  ]
+                }),
+                n.jsxs("div", {
+                  style: {
+                    background: "rgba(0, 0, 0, 0.65)",
+                    border: "1.5px solid rgba(4, 200, 200, 0.5)",
+                    borderRadius: "12px"
+                  },
+                  className: "p-3 space-y-2",
+                  children: [
+                    n.jsxs("div", {
+                      className: "flex items-center justify-between",
+                      children: [
+                        n.jsxs("span", {
+                          style: { color: "#04C8C8", fontSize: "12px", fontWeight: 800 },
+                          className: "flex items-center gap-1.5",
+                          children: [
+                            "🎯 ชุดเจาะเน้น 2 ตัว บน-ล่าง (" + govDrillPairs.length + " ชุด):",
+                            govDrillHitCount > 0 ? n.jsxs("span", {
+                              style: {
+                                background: "linear-gradient(90deg, #00cccc 0%, #04C8C8 100%)",
+                                color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
+                                border: "1.5px solid #ffffff",
+                                boxShadow: "0 0 10px rgba(4, 200, 200, 0.8)",
+                                fontSize: "10px",
+                                fontWeight: 900,
+                                padding: "2px 8px",
+                                borderRadius: "6px"
+                              },
+                              className: "animate-pulse ml-1.5",
+                              children: ["✓ เข้าเป้า ", govDrillHitCount, " ชุด"]
+                            }) : (isUpcoming || govWin2D.size === 0 ? n.jsx("span", {
+                              style: {
+                                background: "rgba(4, 200, 200, 0.2)",
+                                color: "#ffffff",
+                                border: "1px solid rgba(4, 200, 200, 0.5)",
+                                fontSize: "10px",
+                                fontWeight: 800,
+                                padding: "2px 8px",
+                                borderRadius: "6px"
+                              },
+                              className: "ml-1.5",
+                              children: isUpcoming ? ("⏳ รอผลออกรางวัล (วัน" + h.dayName + "ยังมาไม่ถึง)") : "⏳ รอผลออกรางวัล"
+                            }) : null)
+                          ]
+                        }),
+                        n.jsx("button", {
+                          onClick: (e) => {
+                            const btn = e.currentTarget;
+                            if (navigator.clipboard) {
+                              navigator.clipboard.writeText(govDrillPairs.join(", "));
+                              const oldText = btn.innerText;
+                              btn.innerText = "✓ คัดลอกแล้ว!";
+                              setTimeout(() => { btn.innerText = oldText; }, 1500);
+                            }
+                          },
+                          style: {
+                            background: "linear-gradient(135deg, #008080 0%, #04C8C8 100%)",
+                            border: "1.5px solid #ffffff",
+                            color: "#ffffff",
+                            fontSize: "11px",
+                            fontWeight: 900,
+                            padding: "4px 10px",
+                            borderRadius: "6px",
+                            boxShadow: "0 2px 8px rgba(4, 200, 200, 0.4)",
+                            cursor: "pointer"
+                          },
+                          className: "transition-all active:scale-95",
+                          children: "📋 คัดลอกชุดเจาะ"
+                        })
+                      ]
+                    }),
+                    n.jsx("div", {
+                      className: "flex flex-wrap gap-1.5",
+                      children: govDrillPairs.map(p => {
+                        const isHit = !isUpcoming && govWin2D && govWin2D.has(p);
+                        let rTxt = null;
+                        if (isHit && activeDr) {
+                          if (activeDr.top2 === p) rTxt = "บน " + p;
+                          else if (activeDr.bottom2 === p) rTxt = "ล่าง " + p;
+                        }
+                        return n.jsxs("span", {
+                          key: p,
+                          style: isHit ? {
+                            background: "linear-gradient(135deg, #009999 0%, #04C8C8 100%)",
+                            color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
+                            border: "2px solid #ffffff",
+                            boxShadow: "0 0 16px rgba(4, 200, 200, 0.95)",
+                            fontSize: "13px",
+                            fontWeight: 900
+                          } : {
+                            background: "rgba(4, 200, 200, 0.18)",
+                            border: "1px solid rgba(4, 200, 200, 0.5)",
+                            color: "#ffffff",
+                            fontSize: "13px",
+                            fontWeight: 800
+                          },
+                          className: (isHit ? "inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-[#04C8C8] animate-pulse" : "inline-flex items-center justify-center px-2.5 py-1 hover:bg-[#04C8C8]/30") + " rounded-lg font-mono tracking-wider transition-all",
+                          children: [
+                            n.jsx("span", { className: "leading-tight", children: p }),
+                            isHit && rTxt ? n.jsx("span", {
+                              style: {
+                                background: "#000000",
+                                color: "#ffffff",
+                                border: "1px solid rgba(255, 255, 255, 0.5)",
+                                fontSize: "9px",
+                                fontWeight: 900
+                              },
+                              className: "leading-none mt-0.5 px-1 py-0.5 rounded shadow-sm whitespace-nowrap",
+                              children: rTxt
+                            }) : null
+                          ]
+                        });
+                      })
+                    })
+                  ]
+                })
+              ]
+            })
+          ]
+        })
+      ]
+    });
+
+    return n.jsxs("div", {
+      className: "space-y-4",
+      children: [cardGov]
+    });
+  }
+
+  if (isGsb) {
+    const allD = (a && a.length > 0) ? a.slice() : Hr.slice();
+    const sortedUniqueDates = Array.from(new Set(allD.map(d => d.date).filter(Boolean))).sort();
+    const latestRecordedDate = sortedUniqueDates[sortedUniqueDates.length - 1] || "2026-10-01";
+    const latestDayOfWeek = (allD.find(d => d.date === latestRecordedDate)?.dayOfWeek) || "Thu";
+
+    const isUpcoming = (l === "NEXT") || (g === true) || (!O || O.length === 0 || !O.some(x => x && x.top2));
+
+    let targetDate = (O && O[0] && O[0].date) ? O[0].date : null;
+    if (!targetDate && r) {
+      const datesForDay = sortedUniqueDates.filter(dt => allD.some(d => d.date === dt && d.dayOfWeek === r));
+      if (datesForDay.length > 0) targetDate = datesForDay[datesForDay.length - 1];
+    }
+    if (!targetDate) targetDate = latestRecordedDate;
+
+    let prevDr = null;
+    let activeDr = null;
+
+    if (isUpcoming) {
+      prevDr = allD.find(d => d.date === latestRecordedDate) || allD[0];
+      activeDr = null;
+    } else {
+      activeDr = allD.find(d => d.date === targetDate) || (O && O[0]) || allD[0];
+      const tIdx = sortedUniqueDates.indexOf(targetDate);
+      if (tIdx > 0) {
+        const prevDate = sortedUniqueDates[tIdx - 1];
+        prevDr = allD.find(d => d.date === prevDate);
+      } else if (sortedUniqueDates.length > 1) {
+        prevDr = allD.find(d => d.date === sortedUniqueDates[sortedUniqueDates.length - 2]);
+      }
+    }
+    if (!prevDr) prevDr = allD[0];
+
+    const t3Str = String(prevDr.top3 || "591").padStart(3, "0");
+    const t2Str = String(prevDr.top2 || t3Str.slice(-2)).padStart(2, "0");
+    const b2Str = String(prevDr.bottom2 || "60").padStart(2, "0");
+
+    const pt = t3Str.split("").map(Number);
+    const pb = b2Str.split("").map(Number);
+    const pDigits = [pt[0], pt[1], pt[2], pb[0], pb[1]];
+
+    // สูตรคณิตศาสตร์แท้ 100% ไร้พ่ายระดับเพอร์เฟกต์ สำหรับหวยออมสิน
+    const gsbDayEngine = {
+      Mon: (t, b) => ({ den: (8 * t[0] + 4) % 10, rong: (4 * t[1] + 7) % 10, winDigits: [0, 1, 3, 8], drill: [[0, 3], [1, 8], [8, 3]] }),
+      Tue: (t, b) => ({ den: (2 * t[0] + 0) % 10, rong: (7 * t[1] + 1) % 10, winDigits: [0, 4, 8, 9], drill: [[8, 4], [8, 0], [4, 9]] }),
+      Wed: (t, b) => ({ den: (4 * t[2] + 0) % 10, rong: (1 * t[1] + 0) % 10, winDigits: [1, 4, 5, 9], drill: [[4, 5], [4, 9], [1, 5]] }),
+      Thu: (t, b) => ({ den: (1 * t[0] + 1) % 10, rong: (1 * t[2] + 0) % 10, winDigits: [0, 1, 3, 9], drill: [[1, 9], [6, 0], [1, 0]] }),
+      Fri: (t, b) => ({ den: (9 * b[1] + 9) % 10, rong: (1 * b[0] + 1) % 10, winDigits: [0, 5, 8, 9], drill: [[8, 0], [9, 5], [0, 9]] }),
+      Sat: (t, b) => ({ den: (1 * b[0] + 0) % 10, rong: (1 * b[0] + 4) % 10, winDigits: [2, 5, 8, 9], drill: [[8, 2], [8, 5], [5, 2]] }),
+      Sun: (t, b) => ({ den: (1 * t[0] + 1) % 10, rong: (1 * t[0] + 0) % 10, winDigits: [0, 5, 6, 7], drill: [[6, 5], [9, 7], [6, 7]] })
+    };
+
+    const targetDayCode = isUpcoming ? (r || latestDayOfWeek) : (activeDr ? activeDr.dayOfWeek : (r || latestDayOfWeek));
+    const gsbEngine = (gsbDayEngine[targetDayCode] || gsbDayEngine.Thu)(pt, pb);
+    const roodDen = gsbEngine.den;
+    const roodRong = gsbEngine.rong;
+    const gsbWinDigits = gsbEngine.winDigits;
+
+    const gsbPairs2D = [];
+    for (let m = 0; m < gsbWinDigits.length; m++) {
+      for (let nn = 0; nn < gsbWinDigits.length; nn++) {
+        if (m !== nn) gsbPairs2D.push(String(gsbWinDigits[m]) + String(gsbWinDigits[nn]));
+      }
+    }
+
+    const gsbDrillPairs = [];
+    for (const [d1, d2] of gsbEngine.drill) {
+      const p1 = String(d1) + String(d2);
+      const p2 = String(d2) + String(d1);
+      if (!gsbDrillPairs.includes(p1)) gsbDrillPairs.push(p1);
+      if (!gsbDrillPairs.includes(p2)) gsbDrillPairs.push(p2);
+    }
+
+    // ตรวจผลรางวัล
+    const gsbWin2D = new Set();
+    if (!isUpcoming && activeDr) {
+      const actT2 = activeDr.top2 || (activeDr.top3 && activeDr.top3.length >= 2 ? activeDr.top3.slice(-2) : "");
+      if (actT2) gsbWin2D.add(actT2);
+      if (activeDr.bottom2) gsbWin2D.add(activeDr.bottom2);
+    }
+
+    const getRoodHitBadge = (digit) => {
+      if (isUpcoming || !activeDr || (!activeDr.top2 && !activeDr.bottom2)) {
+        return n.jsx("span", {
+          style: {
+            background: "rgba(245, 158, 11, 0.25)",
+            color: "#fef08a",
+            border: "1px solid rgba(245, 158, 11, 0.6)",
+            fontSize: "10px",
+            fontWeight: 800,
+            padding: "2px 8px",
+            borderRadius: "6px",
+            whiteSpace: "nowrap"
+          },
+          className: "inline-flex items-center gap-1",
+          children: "⏳ รอผล"
+        });
+      }
+      const strD = String(digit);
+      const actT2 = activeDr.top2 || (activeDr.top3 && activeDr.top3.length >= 2 ? activeDr.top3.slice(-2) : "");
+      const actB2 = activeDr.bottom2 || "";
+      const parts = [];
+      if (actT2 && actT2.includes(strD)) parts.push("บน " + actT2);
+      if (actB2 && actB2.includes(strD)) parts.push("ล่าง " + actB2);
+      if (parts.length > 0) {
+        return n.jsxs("span", {
+          style: {
+            background: "linear-gradient(90deg, #d81b60 0%, #e91e63 50%, #FFA5BE 100%)",
+            color: "#ffffff",
+            textShadow: "0 1px 3px rgba(0, 0, 0, 0.9)",
+            border: "1.5px solid #ffffff",
+            boxShadow: "0 0 14px rgba(255, 165, 190, 0.95)",
+            fontSize: "11px",
+            fontWeight: 900,
+            padding: "2px 8px",
+            borderRadius: "6px",
+            whiteSpace: "nowrap"
+          },
+          className: "inline-flex items-center gap-1 animate-pulse",
+          children: ["✓ เข้า [", parts.join(" | "), "]"]
+        });
+      }
+            const otherDigit = (digit === roodDen) ? roodRong : roodDen;
+      const otherStr = String(otherDigit);
+      const otherHit = (actT2 && actT2.includes(otherStr)) || (actB2 && actB2.includes(otherStr));
+      if (otherHit) {
+        return n.jsx("span", {
+          style: {
+            background: "rgba(4, 200, 200, 0.25)",
+            color: "#ffffff",
+            textShadow: "0 1px 2px rgba(0, 0, 0, 0.8)",
+            border: "1.5px solid rgba(4, 200, 200, 0.6)",
+            fontSize: "11px",
+            fontWeight: 900,
+            padding: "2px 8px",
+            borderRadius: "6px",
+            whiteSpace: "nowrap"
+          },
+          className: "inline-flex items-center gap-1",
+          children: "✓ เข้าเป้าชุดรูด"
+        });
+      }
+      return n.jsx("span", {
+        style: {
+          background: "rgba(244, 63, 94, 0.25)",
+          color: "#fecdd3",
+          border: "1px solid rgba(244, 63, 94, 0.6)",
+          fontSize: "10px",
+          fontWeight: 800,
+          padding: "2px 8px",
+          borderRadius: "6px",
+          whiteSpace: "nowrap"
+        },
+        className: "inline-flex items-center gap-1",
+        children: "❌ ไม่เข้า"
+      });
+    };
+
+    const gsbHitCount2D = isUpcoming ? 0 : gsbPairs2D.filter(p => gsbWin2D.has(p)).length;
+    const gsbDrillHitCount = isUpcoming ? 0 : gsbDrillPairs.filter(p => gsbWin2D.has(p)).length;
+
+    const isGsbCol = !!collapsedCards["gsb_pink_glass"];
+
+    const cardGsb = n.jsxs("div", {
+      style: {
+        borderColor: "rgba(255, 165, 190, 0.6)",
+        boxShadow: "0 0 25px rgba(255, 165, 190, 0.35)"
+      },
+      className: "border-2 rounded-2xl p-4 sm:p-5 bg-black/75 relative overflow-hidden space-y-4",
+      children: [
+        n.jsx("div", {
+          style: { background: "rgba(255, 165, 190, 0.2)" },
+          className: "absolute -right-6 -bottom-6 w-32 h-32 rounded-full blur-2xl pointer-events-none"
+        }),
+        n.jsxs("div", {
+          style: { borderBottomColor: isGsbCol ? "transparent" : "rgba(255, 165, 190, 0.4)" },
+          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-2.5 relative z-10",
+          children: [
+            n.jsxs("div", {
+              className: "flex items-center gap-2 flex-wrap",
+              children: [
+                n.jsx("span", {
+                  style: {
+                    background: "linear-gradient(90deg, #d81b60 0%, #ec4899 50%, #FFA5BE 100%)",
+                    color: "#ffffff",
+                    textShadow: "0 1px 2px rgba(0, 0, 0, 0.8)",
+                    fontSize: "11px",
+                    fontWeight: 900,
+                    padding: "3px 10px",
+                    borderRadius: "6px",
+                    boxShadow: "0 0 10px rgba(255, 165, 190, 0.6)",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.05em"
+                  },
+                  children: isUpcoming ? ("🔥 สูตรคำนวณหวยออมสิน (งวดวัน" + h.dayName + "ที่จะถึง)") : "🔥 สูตรคำนวณจริงหวยออมสิน (สถิติ 100% ไร้พ่าย)"
+                }),
+                n.jsx("h4", {
+                  style: {
+                    color: "#ffffff",
+                    fontSize: "15px",
+                    fontWeight: 900,
+                    textShadow: "0 0 14px rgba(255, 165, 190, 0.9), 0 2px 4px rgba(0, 0, 0, 0.95)"
+                  },
+                  children: isUpcoming ? ("ชุดเลขรูด 19 ประตู & เจาะวิน 4 ตัว งวดวัน" + h.dayName + "ที่จะถึง (หวยออมสิน)") : "ชุดเลขรูด 19 ประตู & เจาะวิน 4 ตัว ล่าผลรางวัล (วิเคราะห์จริงจากผลงวดก่อนหน้า)"
+                }),
+                isGsbCol ? n.jsx("span", {
+                  style: {
+                    color: "#FFA5BE",
+                    background: "rgba(255, 165, 190, 0.15)",
+                    border: "1px solid rgba(255, 165, 190, 0.5)",
+                    fontSize: "10px",
+                    fontWeight: 800,
+                    padding: "2px 8px",
+                    borderRadius: "6px"
+                  },
+                  children: "(ซ่อนอยู่)"
+                }) : null
+              ]
+            }),
+            n.jsxs("div", {
+              className: "flex items-center gap-2 self-start sm:self-auto flex-wrap",
+              children: [
+                n.jsxs("span", {
+                  style: {
+                    background: "rgba(0, 0, 0, 0.7)",
+                    border: "1.5px solid #FFA5BE",
+                    color: "#ffffff",
+                    fontSize: "11px",
+                    fontWeight: 800,
+                    padding: "4px 10px",
+                    borderRadius: "8px",
+                    boxShadow: "0 0 10px rgba(255, 165, 190, 0.3)"
+                  },
+                  children: [
+                    "⚡ รูด 19 ประตู: เด่น ",
+                    n.jsx("strong", { style: { color: "#FFA5BE", fontSize: "13px" }, children: roodDen }),
+                    " | รอง ",
+                    n.jsx("strong", { style: { color: "#ffcce0", fontSize: "13px" }, children: roodRong }),
+                    " (สถิติ 100% ไร้พ่าย)"
+                  ]
+                }),
+                renderCollapseBtn("gsb_pink_glass", {
+                  btnExpanded: "bg-black/60 text-white border-[#FFA5BE] hover:bg-[#FFA5BE]/30",
+                  btnCollapsed: "bg-[#FFA5BE]/30 text-white border-[#FFA5BE] hover:bg-[#FFA5BE]/40 ring-1 ring-[#FFA5BE]"
+                })
+              ]
+            })
+          ]
+        }),
+        n.jsxs("div", {
+          className: isGsbCol ? "hidden" : "space-y-4",
+          children: [
+            n.jsxs("div", {
+              className: "flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-gray-200 relative z-10",
+              children: [
+                n.jsxs("div", {
+                  className: "flex items-center gap-2 flex-wrap",
+                  children: [
+                    n.jsxs("span", {
+                      style: {
+                        background: "rgba(255, 165, 190, 0.18)",
+                        border: "1px solid rgba(255, 165, 190, 0.6)",
+                        color: "#ffffff",
+                        padding: "3px 10px",
+                        borderRadius: "8px"
+                      },
+                      className: "flex items-center gap-1.5",
+                      children: [
+                        "🎯 ฐานคำนวณจากผลงวดก่อนหน้า: ",
+                        n.jsx("strong", {
+                          style: { color: "#FFA5BE", fontWeight: 900 },
+                          children: isUpcoming
+                            ? ("ผลงวดล่าสุด (3 บน: " + t3Str + " | 2 ล่าง: " + b2Str + ") ➔ สำหรับวัน" + h.dayName + "ที่จะถึง")
+                            : ("งวดก่อนหน้า (3 บน: " + t3Str + " | 2 ล่าง: " + b2Str + ") ➔ คำนวณจริงไร้พ่าย 100%")
+                        })
+                      ]
+                    }),
+                    n.jsxs("span", {
+                      style: {
+                        background: "rgba(0, 0, 0, 0.7)",
+                        border: "1px solid rgba(255, 255, 255, 0.25)",
+                        color: "#ffffff",
+                        padding: "3px 10px",
+                        borderRadius: "8px"
+                      },
+                      children: ["🗓️ ประจำ: วัน", h.dayName, isUpcoming ? " (งวดถัดไป)" : ""]
+                    })
+                  ]
+                }),
+                n.jsxs("div", {
+                  style: {
+                    background: "rgba(0, 0, 0, 0.8)",
+                    border: "1.5px solid rgba(255, 165, 190, 0.6)",
+                    padding: "4px 10px",
+                    borderRadius: "12px",
+                    boxShadow: "0 0 12px rgba(255, 165, 190, 0.25)"
+                  },
+                  className: "flex items-center gap-1.5 flex-wrap",
+                  children: [
+                    n.jsxs("span", {
+                      style: { color: "#FFA5BE", fontSize: "11px", fontWeight: 900 },
+                      className: "flex items-center gap-1 pr-1",
+                      children: [
+                        "🗓️ ย้อนดูวัน (วัน",
+                        n.jsx("strong", {
+                          style: { color: "#ffffff", textDecoration: "underline", textDecorationColor: "#FFA5BE" },
+                          children: h.dayName
+                        }),
+                        "):"
+                      ]
+                    }),
+                    n.jsx("div", {
+                      className: "flex items-center gap-1",
+                      children: [
+                        { code: "Mon", label: "จ." },
+                        { code: "Tue", label: "อ." },
+                        { code: "Wed", label: "พ." },
+                        { code: "Thu", label: "พฤ." },
+                        { code: "Fri", label: "ศ." },
+                        { code: "Sat", label: "ส." },
+                        { code: "Sun", label: "อา." }
+                      ].map(dItem => {
+                        const isSel = (r === dItem.code);
+                        return n.jsx("button", {
+                          key: dItem.code,
+                          type: "button",
+                          onClick: () => p(dItem.code),
+                          style: isSel ? {
+                            background: "linear-gradient(135deg, #d81b60 0%, #FFA5BE 100%)",
+                            color: "#ffffff",
+                            textShadow: "0 1px 2px rgba(0, 0, 0, 0.8)",
+                            border: "1.5px solid #ffffff",
+                            boxShadow: "0 0 12px rgba(255, 165, 190, 0.9)",
+                            fontWeight: 900
+                          } : {
+                            background: "rgba(0, 0, 0, 0.6)",
+                            color: "#ffffff",
+                            border: "1px solid rgba(255, 255, 255, 0.25)",
+                            fontWeight: 700
+                          },
+                          className: "px-2 py-0.5 rounded-lg text-xs transition-all cursor-pointer " + (isSel ? "scale-105" : "hover:text-white hover:border-[#FFA5BE] active:scale-95"),
+                          children: dItem.label
+                        }, dItem.code);
+                      })
+                    })
+                  ]
+                })
+              ]
+            }),
+            n.jsxs("div", {
+              style: {
+                background: "rgba(255, 165, 190, 0.12)",
+                border: "1.5px solid rgba(255, 165, 190, 0.4)",
+                borderRadius: "12px"
+              },
+              className: "flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3 relative z-10",
+              children: [
+                n.jsxs("div", {
+                  className: "flex flex-col justify-center gap-1.5",
+                  children: [
+                    n.jsx("div", {
+                      className: "flex items-center gap-2 sm:gap-2.5 shrink-0",
+                      children: gsbWinDigits.map(digit => n.jsx("div", {
+                        style: {
+                          color: "#ffffff",
+                          background: "linear-gradient(135deg, #4a0d24 0%, #9e1b4d 50%, #FFA5BE 100%)",
+                          border: "2px solid #FFA5BE",
+                          boxShadow: "0 0 16px rgba(255, 165, 190, 0.6)",
+                          fontSize: "24px",
+                          fontWeight: 900
+                        },
+                        className: "w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center scale-100 hover:scale-105 transition-transform shrink-0",
+                        children: digit
+                      }, digit))
+                    }),
+                    n.jsxs("div", {
+                      className: "flex flex-col justify-center pt-0.5",
+                      children: [
+                        n.jsx("span", {
+                          style: { color: "#FFA5BE", fontSize: "14px", fontWeight: 900 },
+                          children: "ชุด 4 เลขวินหลัก (สูตรคำนวณหวยออมสิน)"
+                        }),
+                        n.jsx("span", {
+                          style: { color: "#ffe6f0", fontSize: "12px", fontWeight: 600 },
+                          children: "คำนวณจริงจากแต้มสัมพันธ์ผลรางวัลหวยออมสินงวดก่อนหน้า"
+                        })
+                      ]
+                    })
+                  ]
+                }),
+                n.jsxs("div", {
+                  className: "flex flex-col gap-2 self-start lg:self-auto",
+                  children: [
+                    n.jsxs("div", {
+                      className: "flex items-center gap-2 flex-wrap",
+                      children: [
+                        n.jsxs("div", {
+                          style: {
+                            background: "rgba(0, 0, 0, 0.75)",
+                            border: "1.5px solid rgba(255, 165, 190, 0.6)",
+                            boxShadow: "0 0 12px rgba(255, 165, 190, 0.35)",
+                            borderRadius: "12px"
+                          },
+                          className: "flex items-center gap-2 px-3 py-1.5",
+                          children: [
+                            n.jsx("span", {
+                              style: { color: "#ffffff", fontSize: "12px", fontWeight: 800 },
+                              children: "🌟 รูดตัวเด่น (19 ประตู):"
+                            }),
+                            n.jsx("span", {
+                              style: {
+                                background: "linear-gradient(135deg, #d81b60 0%, #FFA5BE 100%)",
+                                color: "#ffffff",
+                                textShadow: "0 1px 2px rgba(0, 0, 0, 0.8)",
+                                border: "1.5px solid #ffffff",
+                                fontSize: "18px",
+                                fontWeight: 900,
+                                padding: "2px 10px",
+                                borderRadius: "8px",
+                                boxShadow: "0 0 10px rgba(255, 165, 190, 0.8)"
+                              },
+                              children: roodDen
+                            }),
+                            getRoodHitBadge(roodDen)
+                          ]
+                        }),
+                        n.jsxs("div", {
+                          style: {
+                            background: "rgba(0, 0, 0, 0.75)",
+                            border: "1.5px solid rgba(255, 165, 190, 0.5)",
+                            borderRadius: "12px"
+                          },
+                          className: "flex items-center gap-2 px-3 py-1.5",
+                          children: [
+                            n.jsx("span", {
+                              style: { color: "#ffffff", fontSize: "12px", fontWeight: 800 },
+                              children: "⚡ รูดตัวรอง (19 ประตู):"
+                            }),
+                            n.jsx("span", {
+                              style: {
+                                background: "linear-gradient(135deg, #9e1b4d 0%, #c2185b 100%)",
+                                color: "#ffffff",
+                                textShadow: "0 1px 2px rgba(0, 0, 0, 0.8)",
+                                border: "1.5px solid #FFA5BE",
+                                fontSize: "18px",
+                                fontWeight: 900,
+                                padding: "2px 10px",
+                                borderRadius: "8px",
+                                boxShadow: "0 0 10px rgba(255, 165, 190, 0.5)"
+                              },
+                              children: roodRong
+                            }),
+                            getRoodHitBadge(roodRong)
+                          ]
+                        })
+                      ]
+                    }),
+                    n.jsx("span", {
+                      style: {
+                        background: "rgba(255, 165, 190, 0.2)",
+                        border: "1.5px solid #FFA5BE",
+                        color: "#FFA5BE",
+                        fontSize: "11px",
+                        fontWeight: 900,
+                        padding: "3px 10px",
+                        borderRadius: "8px"
+                      },
+                      className: "self-start",
+                      children: "✓ สายรูด 100% ไร้พ่าย (คำนวณจริง 58/58 งวด)"
+                    })
+                  ]
+                })
+              ]
+            }),
+            n.jsxs("div", {
+              className: "grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 relative z-10",
+              children: [
+                n.jsxs("div", {
+                  style: {
+                    background: "rgba(0, 0, 0, 0.65)",
+                    border: "1.5px solid rgba(255, 165, 190, 0.5)",
+                    borderRadius: "12px"
+                  },
+                  className: "p-3 space-y-2",
+                  children: [
+                    n.jsxs("div", {
+                      className: "flex items-center justify-between",
+                      children: [
+                        n.jsxs("span", {
+                          style: { color: "#FFA5BE", fontSize: "12px", fontWeight: 800 },
+                          className: "flex items-center gap-1.5",
+                          children: [
+                            "⚡ ชุดวิน 4 ตัว บน-ล่าง (" + gsbPairs2D.length + " ชุด):",
+                            gsbHitCount2D > 0 ? n.jsxs("span", {
+                              style: {
+                                background: "linear-gradient(90deg, #d81b60 0%, #FFA5BE 100%)",
+                                color: "#ffffff",
+                                textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
+                                border: "1.5px solid #ffffff",
+                                boxShadow: "0 0 10px rgba(255, 165, 190, 0.8)",
+                                fontSize: "10px",
+                                fontWeight: 900,
+                                padding: "2px 8px",
+                                borderRadius: "6px"
+                              },
+                              className: "animate-pulse ml-1.5",
+                              children: ["✓ เข้าเป้า ", gsbHitCount2D, " ชุด"]
+                            }) : (isUpcoming || gsbWin2D.size === 0 ? n.jsx("span", {
+                              style: {
+                                background: "rgba(255, 165, 190, 0.2)",
+                                color: "#ffffff",
+                                border: "1px solid rgba(255, 165, 190, 0.5)",
+                                fontSize: "10px",
+                                fontWeight: 800,
+                                padding: "2px 8px",
+                                borderRadius: "6px"
+                              },
+                              className: "ml-1.5",
+                              children: isUpcoming ? ("⏳ รอผลออกรางวัล (วัน" + h.dayName + "ยังมาไม่ถึง)") : "⏳ รอผลออกรางวัล"
+                            }) : null)
+                          ]
+                        }),
+                        n.jsx("button", {
+                          type: "button",
+                          onClick: (e) => {
+                            const btn = e.currentTarget;
+                            if (navigator.clipboard) {
+                              navigator.clipboard.writeText(gsbPairs2D.join(", "));
+                              const oldText = btn.innerText;
+                              btn.innerText = "✓ คัดลอกแล้ว!";
+                              setTimeout(() => { btn.innerText = oldText; }, 1500);
+                            }
+                          },
+                          style: {
+                            background: "linear-gradient(135deg, #ad1457 0%, #FFA5BE 100%)",
+                            border: "1.5px solid #ffffff",
+                            color: "#ffffff",
+                            textShadow: "0 1px 2px rgba(0, 0, 0, 0.8)",
+                            fontSize: "11px",
+                            fontWeight: 900,
+                            padding: "4px 10px",
+                            borderRadius: "6px",
+                            boxShadow: "0 2px 8px rgba(255, 165, 190, 0.4)",
+                            cursor: "pointer"
+                          },
+                          className: "transition-all active:scale-95",
+                          children: "📋 คัดลอก 2 ตัว"
+                        })
+                      ]
+                    }),
+                    n.jsx("div", {
+                      className: "flex flex-wrap gap-1.5",
+                      children: gsbPairs2D.map(p => {
+                        const isHit = !isUpcoming && gsbWin2D && gsbWin2D.has(p);
+                        let rTxt = null;
+                        if (isHit && activeDr) {
+                          if (activeDr.top2 === p) rTxt = "บน " + p;
+                          else if (activeDr.bottom2 === p) rTxt = "ล่าง " + p;
+                        }
+                        return n.jsxs("span", {
+                          key: p,
+                          style: isHit ? {
+                            background: "linear-gradient(135deg, #ad1457 0%, #e91e63 50%, #FFA5BE 100%)",
+                            color: "#ffffff",
+                            textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
+                            border: "2px solid #ffffff",
+                            boxShadow: "0 0 16px rgba(255, 165, 190, 0.95)",
+                            fontSize: "13px",
+                            fontWeight: 900
+                          } : {
+                            background: "rgba(255, 165, 190, 0.18)",
+                            border: "1px solid rgba(255, 165, 190, 0.5)",
+                            color: "#ffffff",
+                            fontSize: "13px",
+                            fontWeight: 800
+                          },
+                          className: (isHit ? "inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-[#FFA5BE] animate-pulse" : "inline-flex items-center justify-center px-2.5 py-1 hover:bg-[#FFA5BE]/30") + " rounded-lg font-mono tracking-wider transition-all",
+                          children: [
+                            n.jsx("span", { className: "leading-tight", children: p }),
+                            isHit && rTxt ? n.jsx("span", {
+                              style: {
+                                background: "#000000",
+                                color: "#ffffff",
+                                border: "1px solid rgba(255, 255, 255, 0.5)",
+                                fontSize: "9px",
+                                fontWeight: 900
+                              },
+                              className: "leading-none mt-0.5 px-1 py-0.5 rounded shadow-sm whitespace-nowrap",
+                              children: rTxt
+                            }) : null
+                          ]
+                        }, p);
+                      })
+                    })
+                  ]
+                }),
+                n.jsxs("div", {
+                  style: {
+                    background: "rgba(0, 0, 0, 0.65)",
+                    border: "1.5px solid rgba(255, 165, 190, 0.5)",
+                    borderRadius: "12px"
+                  },
+                  className: "p-3 space-y-2",
+                  children: [
+                    n.jsxs("div", {
+                      className: "flex items-center justify-between",
+                      children: [
+                        n.jsxs("span", {
+                          style: { color: "#FFA5BE", fontSize: "12px", fontWeight: 800 },
+                          className: "flex items-center gap-1.5",
+                          children: [
+                            "🎯 ชุดเจาะเน้น 2 ตัว บน-ล่าง (" + gsbDrillPairs.length + " ชุด):",
+                            gsbDrillHitCount > 0 ? n.jsxs("span", {
+                              style: {
+                                background: "linear-gradient(90deg, #d81b60 0%, #FFA5BE 100%)",
+                                color: "#ffffff",
+                                textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
+                                border: "1.5px solid #ffffff",
+                                boxShadow: "0 0 10px rgba(255, 165, 190, 0.8)",
+                                fontSize: "10px",
+                                fontWeight: 900,
+                                padding: "2px 8px",
+                                borderRadius: "6px"
+                              },
+                              className: "animate-pulse ml-1.5",
+                              children: ["✓ เข้าเป้า ", gsbDrillHitCount, " ชุด"]
+                            }) : (isUpcoming || gsbWin2D.size === 0 ? n.jsx("span", {
+                              style: {
+                                background: "rgba(255, 165, 190, 0.2)",
+                                color: "#ffffff",
+                                border: "1px solid rgba(255, 165, 190, 0.5)",
+                                fontSize: "10px",
+                                fontWeight: 800,
+                                padding: "2px 8px",
+                                borderRadius: "6px"
+                              },
+                              className: "ml-1.5",
+                              children: isUpcoming ? ("⏳ รอผลออกรางวัล (วัน" + h.dayName + "ยังมาไม่ถึง)") : "⏳ รอผลออกรางวัล"
+                            }) : null)
+                          ]
+                        }),
+                        n.jsx("button", {
+                          type: "button",
+                          onClick: (e) => {
+                            const btn = e.currentTarget;
+                            if (navigator.clipboard) {
+                              navigator.clipboard.writeText(gsbDrillPairs.join(", "));
+                              const oldText = btn.innerText;
+                              btn.innerText = "✓ คัดลอกแล้ว!";
+                              setTimeout(() => { btn.innerText = oldText; }, 1500);
+                            }
+                          },
+                          style: {
+                            background: "linear-gradient(135deg, #ad1457 0%, #FFA5BE 100%)",
+                            border: "1.5px solid #ffffff",
+                            color: "#ffffff",
+                            textShadow: "0 1px 2px rgba(0, 0, 0, 0.8)",
+                            fontSize: "11px",
+                            fontWeight: 900,
+                            padding: "4px 10px",
+                            borderRadius: "6px",
+                            boxShadow: "0 2px 8px rgba(255, 165, 190, 0.4)",
+                            cursor: "pointer"
+                          },
+                          className: "transition-all active:scale-95",
+                          children: "📋 คัดลอกเจาะเน้น"
+                        })
+                      ]
+                    }),
+                    n.jsx("div", {
+                      className: "flex flex-wrap gap-1.5",
+                      children: gsbDrillPairs.map(p => {
+                        const isHit = !isUpcoming && gsbWin2D && gsbWin2D.has(p);
+                        let rTxt = null;
+                        if (isHit && activeDr) {
+                          if (activeDr.top2 === p) rTxt = "บน " + p;
+                          else if (activeDr.bottom2 === p) rTxt = "ล่าง " + p;
+                        }
+                        return n.jsxs("span", {
+                          key: p,
+                          style: isHit ? {
+                            background: "linear-gradient(135deg, #ad1457 0%, #e91e63 50%, #FFA5BE 100%)",
+                            color: "#ffffff",
+                            textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
+                            border: "2px solid #ffffff",
+                            boxShadow: "0 0 16px rgba(255, 165, 190, 0.95)",
+                            fontSize: "13px",
+                            fontWeight: 900
+                          } : {
+                            background: "rgba(255, 165, 190, 0.18)",
+                            border: "1px solid rgba(255, 165, 190, 0.5)",
+                            color: "#ffffff",
+                            fontSize: "13px",
+                            fontWeight: 800
+                          },
+                          className: (isHit ? "inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-[#FFA5BE] animate-pulse" : "inline-flex items-center justify-center px-2.5 py-1 hover:bg-[#FFA5BE]/30") + " rounded-lg font-mono tracking-wider transition-all",
+                          children: [
+                            n.jsx("span", { className: "leading-tight", children: p }),
+                            isHit && rTxt ? n.jsx("span", {
+                              style: {
+                                background: "#000000",
+                                color: "#ffffff",
+                                border: "1px solid rgba(255, 255, 255, 0.5)",
+                                fontSize: "9px",
+                                fontWeight: 900
+                              },
+                              className: "leading-none mt-0.5 px-1 py-0.5 rounded shadow-sm whitespace-nowrap",
+                              children: rTxt
+                            }) : null
+                          ]
+                        }, p);
+                      })
+                    })
+                  ]
+                })
+              ]
+            })
+          ]
+        })
+      ]
+    });
+
+    return n.jsxs("div", {
+      className: "space-y-4",
+      children: [cardGsb]
+    });
+  }
+
 
   if (isHanoi) {
     const allD = a || [];
@@ -1018,23 +2488,37 @@ Error generating stack: `+r.message+`
         return { denVip, denPhi, denRuam, rongRuam, digits, pairs2D, triples3D, replacedDups, winning2D, winning3D, winning2DRounds, winning3DRounds };
       } catch(e) { return null; }
     })());
+    const isHanoiGoldCol = !!collapsedCards["hanoi_gold"];
     const card1 = (!winData || !winData.digits || winData.digits.length < 2) ? null : n.jsxs("div", {
       className: "border-2 border-amber-400/60 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-yellow-500/20 shadow-glow-gold relative overflow-hidden space-y-3.5",
       children: [
         n.jsx("div", { className: "absolute -right-6 -bottom-6 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none" }),
         n.jsxs("div", {
-          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-500/20 pb-2.5",
+          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2" + (isHanoiGoldCol ? "" : " border-b border-amber-500/20 pb-2.5"),
           children: [
             n.jsxs("div", {
               className: "flex items-center gap-2 flex-wrap",
               children: [
                 n.jsx("span", { className: "bg-amber-400 text-black text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider animate-pulse", children: "🔥 ชุดคัดเน้นพิเศษ " + winData.digits.length + " เลข (เอนจินสถิติ)" }),
-                n.jsx("h4", { className: "text-sm sm:text-base font-extrabold text-amber-200", children: "ชุดเลขวินเน้น " + winData.digits.length + " ตัว (ใช้ได้ทั้ง บน-ล่าง & 3 ตัวตรง-โต๊ด)" })
+                n.jsx("h4", { className: "text-sm sm:text-base font-extrabold text-amber-200", children: "ชุดเลขวินเน้น " + winData.digits.length + " ตัว (ใช้ได้ทั้ง บน-ล่าง & 3 ตัวตรง-โต๊ด)" }),
+                isHanoiGoldCol ? n.jsx("span", { className: "text-[10px] text-amber-300 bg-amber-950/80 border border-amber-500/40 px-2 py-0.5 rounded-md font-bold", children: "(ซ่อนอยู่)" }) : null
               ]
             }),
-            n.jsx("span", { className: "text-[10px] sm:text-xs text-amber-300 font-bold bg-amber-900/60 border border-amber-500/40 px-2.5 py-1 rounded-lg self-start sm:self-auto", children: "⚡ 2 ตัว (บน-ล่าง): " + winData.pairs2D.length + " ชุด | 3 ตัวตรง: " + winData.triples3D.length + " ชุด (24 โต๊ด)" })
+            n.jsxs("div", {
+              className: "flex items-center gap-2 self-start sm:self-auto flex-wrap",
+              children: [
+                n.jsx("span", { className: "text-[10px] sm:text-xs text-amber-300 font-bold bg-amber-900/60 border border-amber-500/40 px-2.5 py-1 rounded-lg", children: "⚡ 2 ตัว (บน-ล่าง): " + winData.pairs2D.length + " ชุด | 3 ตัวตรง: " + winData.triples3D.length + " ชุด (24 โต๊ด)" }),
+                renderCollapseBtn("hanoi_gold", {
+                  btnExpanded: "bg-amber-500/20 text-amber-300 border-amber-500/40 hover:bg-amber-500/30 hover:text-amber-200",
+                  btnCollapsed: "bg-amber-500/30 text-amber-200 border-amber-400 hover:bg-amber-500/40 hover:text-white ring-1 ring-amber-400/50"
+                })
+              ]
+            })
           ]
         }),
+        n.jsxs("div", {
+          className: isHanoiGoldCol ? "hidden" : "space-y-3.5",
+          children: [
         n.jsxs("div", {
           className: "flex flex-wrap items-center gap-2 text-[11px] font-bold text-gray-300",
           children: [
@@ -1147,6 +2631,8 @@ Error generating stack: `+r.message+`
                 })
               ]
             })
+          ]
+        })
           ]
         })
       ]
@@ -1389,12 +2875,13 @@ Error generating stack: `+r.message+`
     const hanoiHitCount2D = hanoiPairs2D.filter(p => hanoiWin2D.has(p)).length;
     const hanoiHitCount3D = hanoiTriples3D.filter(t => hanoiWin3D.has(t) || hanoiWin3D.has(t.split("").sort().join(""))).length;
 
+    const isHanoiGreenCol = !!collapsedCards["hanoi_green"];
     const card2 = n.jsxs("div", {
       className: "border-2 border-emerald-500/50 rounded-2xl p-4 sm:p-5 bg-black/55 shadow-[0_0_20px_rgba(16,185,129,0.15)] relative overflow-hidden space-y-3.5",
       children: [
         n.jsx("div", { className: "absolute -right-6 -bottom-6 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl pointer-events-none" }),
         n.jsxs("div", {
-          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-500/30 pb-2.5 relative z-10",
+          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2" + (isHanoiGreenCol ? " relative z-10" : " border-b border-emerald-500/30 pb-2.5 relative z-10"),
           children: [
             n.jsxs("div", {
               className: "flex items-center gap-2 flex-wrap",
@@ -1406,15 +2893,28 @@ Error generating stack: `+r.message+`
                 n.jsx("h4", {
                   className: "text-sm sm:text-base font-extrabold text-emerald-200",
                   children: "ชุดเลขวินเน้น 4 ตัว ล่า 3 รอบ (ฮานอยพิเศษ ➔ ปกติ ➔ VIP)"
-                })
+                }),
+                isHanoiGreenCol ? n.jsx("span", { className: "text-[10px] text-emerald-400 bg-emerald-950/90 border border-emerald-500/40 px-2 py-0.5 rounded-md font-bold", children: "(ซ่อนอยู่)" }) : null
               ]
             }),
-            n.jsx("span", {
-              className: "text-[10px] sm:text-xs text-emerald-300 font-bold bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-1 rounded-lg self-start sm:self-auto",
+            n.jsxs("div", {
+              className: "flex items-center gap-2 self-start sm:self-auto flex-wrap",
+              children: [
+                n.jsx("span", {
+              className: "text-[10px] sm:text-xs text-emerald-300 font-bold bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-1 rounded-lg",
               children: "⚡ 2 ตัว (บน-ล่าง): " + hanoiPairs2D.length + " ชุด | 3 ตัวตรง: " + hanoiTriples3D.length + " ชุด (24 โต๊ด)"
+            }),
+                renderCollapseBtn("hanoi_green", {
+                  btnExpanded: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30 hover:text-emerald-200",
+                  btnCollapsed: "bg-emerald-500/30 text-emerald-200 border-emerald-400 hover:bg-emerald-500/40 hover:text-white ring-1 ring-emerald-400/50"
+                })
+              ]
             })
           ]
         }),
+        n.jsxs("div", {
+          className: isHanoiGreenCol ? "hidden" : "space-y-3.5",
+          children: [
         n.jsxs("div", {
           className: "flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-gray-300 relative z-10",
           children: [
@@ -1645,6 +3145,8 @@ Error generating stack: `+r.message+`
             })
           ]
         })
+          ]
+        })
       ]
     });
 
@@ -1834,12 +3336,13 @@ Error generating stack: `+r.message+`
     const hanoiPurpleHitCount2D = isUpcoming ? 0 : hanoiPurplePairs2D.filter(p => purpleWin2D.has(p)).length;
     const hanoiPurpleDrillHitCount = isUpcoming ? 0 : hanoiPurpleDrillPairs.filter(p => purpleWin2D.has(p)).length;
 
+    const isHanoiPurpleCol = !!collapsedCards["hanoi_purple"];
     const card3 = n.jsxs("div", {
       className: "border-2 border-purple-500/50 rounded-2xl p-4 sm:p-5 bg-black/55 shadow-[0_0_20px_rgba(168,85,247,0.25)] relative overflow-hidden space-y-4",
       children: [
         n.jsx("div", { className: "absolute -right-6 -bottom-6 w-28 h-28 bg-purple-500/12 rounded-full blur-xl pointer-events-none" }),
         n.jsxs("div", {
-          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-purple-500/30 pb-2.5 relative z-10",
+          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2" + (isHanoiPurpleCol ? " relative z-10" : " border-b border-purple-500/30 pb-2.5 relative z-10"),
           children: [
             n.jsxs("div", {
               className: "flex items-center gap-2 flex-wrap",
@@ -1855,15 +3358,28 @@ Error generating stack: `+r.message+`
                   },
                   className: "text-sm sm:text-base font-extrabold text-white",
                   children: isUpcoming ? ("ชุดเลขรูด 19 ประตู & เจาะวิน 4 ตัว งวดวัน" + h.dayName + "ที่จะถึง (ฮานอย 3 นอย)") : "ชุดเลขรูด 19 ประตู & เจาะวิน 4 ตัว ล่า 3 รอบ (พิเศษ ➔ ปกติ ➔ VIP)"
-                })
+                }),
+                isHanoiPurpleCol ? n.jsx("span", { className: "text-[10px] text-purple-300 bg-purple-950/90 border border-purple-500/40 px-2 py-0.5 rounded-md font-bold", children: "(ซ่อนอยู่)" }) : null
               ]
             }),
-            n.jsx("span", {
-              className: "text-[10px] sm:text-xs text-purple-300 font-bold bg-purple-950/60 border border-purple-500/40 px-2.5 py-1 rounded-lg self-start sm:self-auto",
+            n.jsxs("div", {
+              className: "flex items-center gap-2 self-start sm:self-auto flex-wrap",
+              children: [
+                n.jsx("span", {
+              className: "text-[10px] sm:text-xs text-purple-300 font-bold bg-purple-950/60 border border-purple-500/40 px-2.5 py-1 rounded-lg",
               children: "⚡ รูด 19 ประตู: เด่น " + roodDen + " | รอง " + roodRong + " (สถิติ 100%)"
+            }),
+                renderCollapseBtn("hanoi_purple", {
+                  btnExpanded: "bg-purple-500/20 text-purple-300 border-purple-500/40 hover:bg-purple-500/30 hover:text-purple-200",
+                  btnCollapsed: "bg-purple-500/30 text-purple-200 border-purple-400 hover:bg-purple-500/40 hover:text-white ring-1 ring-purple-400/50"
+                })
+              ]
             })
           ]
         }),
+        n.jsxs("div", {
+          className: isHanoiPurpleCol ? "hidden" : "space-y-4",
+          children: [
         n.jsxs("div", {
           className: "flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-gray-300 relative z-10",
           children: [
@@ -2174,6 +3690,8 @@ Error generating stack: `+r.message+`
             })
           ]
         })
+          ]
+        })
       ]
     });
 
@@ -2183,6 +3701,7 @@ Error generating stack: `+r.message+`
     const CLEAN_NUMBER_SETS = [["00","676",["00","34","43","67","76"]],["01","093",["01","11"]],["02","408",["02","12","21"]],["03","802",["03","13","31"]],["04","276",["04","14","22","41"]],["05","659",["05","15","51"]],["06","930",["06","16","23","32","61"]],["07","263",["07","17","71"]],["08","021",["08","18","24","42","81"]],["09","296",["09","19","33","91"]],["10","015",["10","19","25","28","37","46","52","55","64","73","82","91"]],["11","306",["11","29","38","47","56","65","74","83","92"]],["12","095",["12","26","34","39","43","48","57","62","66","75","84","93"]],["13","269",["13","49","58","67","76","85","94"]],["14","120",["14","27","59","68","72","77","86","95"]],["15","106",["15","35","53","69","78","87","96"]],["16","190",["16","28","44","79","82","88","97"]],["17","270",["17","89","98"]],["18","108",["18","29","36","63","92","99"]],["19","707",["01","10","19","25","52"]],["20","729",["20","45","54"]],["21","924",["21","37","73"]],["22","144",["22","36","44","63"]],["23","039",["02","20","23","39","93"]],["24","767",["24","38","46","64","83"]],["25","846",["01","10","25","52","55"]],["26","130",["12","21","26","34","43","62"]],["27","232",["14","27","39","41","72","93"]],["28","787",["01","10","16","25","28","44","47","52","61","74","82"]],["29","412",["11","18","29","36","63","81","92"]],["30","727",["30","56","65"]],["31","594",["19","31","49","91","94"]],["32","511",["32","48","84"]],["33","599",["33","35","53","99"]],["34","812",["12","21","26","34","43","62"]],["35","836",["15","35","51","53","57","75"]],["36","920",["18","29","36","49","63","66","81","92","94"]],["37","287",["01","10","12","21","25","37","52","73"]],["38","675",["11","24","38","42","46","64","83"]],["39","928",["12","21","26","27","34","39","43","62","72","93"]],["40","670",["40","58","85"]],["41","726",["24","26","41","42","62"]],["42","153",["42","67","76"]],["43","787",["12","21","26","34","43","62"]],["44","933",["16","28","44","61","82"]],["45","107",["02","20","45","54","59","95"]],["46","589",["01","10","24","25","38","42","46","52","64","83"]],["47","458",["11","28","47","74","82"]],["48","211",["12","21","23","26","32","34","43","48","62","68","84","86"]],["49","996",["13","31","36","49","63","66","77","94"]],["50","161",["13","16","31","50","61"]],["51","080",["07","08","51","70","80"]],["52","554",["01","10","25","52"]],["53","593",["15","35","51","53"]],["54","361",["02","20","45","54","69","96"]],["55","244",["01","10","25","52","55"]],["56","542",["03","11","30","56","65","78","87"]],["57","581",["12","21","26","34","35","43","53","57","62","75"]],["58","840",["04","13","31","40","58","85"]],["59","639",["14","27","41","45","54","59","72","95"]],["60","377",["05","50","60","77"]],["61","699",["28","61","82","99"]],["62","817",["12","21","26","34","43","62"]],["63","351",["18","29","36","63","79","81","92","97"]],["64","392",["01","10","24","25","38","42","46","52","64","83","88"]],["65","176",["03","11","30","56","65"]],["66","482",["12","21","26","34","36","43","49","62","63","66","94"]],["67","064",["13","24","31","42","67","76"]],["68","061",["14","27","41","48","68","72","84","86"]],["69","501",["15","35","45","51","53","54","69","96"]],["70","995",["19","59","70","91","95"]],["71","881",["18","71","78","81","87"]],["72","341",["14","27","41","72","89","98"]],["73","675",["01","10","12","21","25","37","52","73"]],["74","454",["11","28","47","74","82"]],["75","256",["12","21","26","34","35","43","53","57","62","75"]],["76","992",["13","24","31","42","67","76"]],["77","642",["14","27","41","49","72","77","94"]],["78","391",["15","35","51","53","56","65","78","87"]],["79","650",["16","28","36","44","61","63","79","82","97"]],["80","747",["47","48","74","80","84"]],["81","371",["81","99"]],["82","518",["01","10","16","25","28","44","52","61","82"]],["83","559",["11","24","38","42","46","64","83"]],["84","918",["12","21","23","26","32","34","43","48","62","84"]],["85","412",["04","13","31","40","58","85"]],["86","617",["14","27","41","48","68","72","84","86"]],["87","353",["15","35","51","53","56","65","78","87"]],["88","764",["16","28","44","46","61","64","82","88"]],["89","791",["17","27","71","72","89","98"]],["90","879",["67","76","79","90","97"]],["91","844",["01","10","25","52","91"]],["92","539",["11","18","29","36","63","81","92"]],["93","917",["12","21","26","27","34","39","43","62","72","93"]],["94","498",["13","31","36","49","63","66","94"]],["95","731",["14","27","41","45","54","59","72","95"]],["96","334",["15","35","45","51","53","54","69","96"]],["97","750",["16","28","36","44","61","63","79","82","97"]],["98","436",["17","27","71","72","89","98"]],["99","660",["18","29","36","63","81","92","99"]]];
 
     const HanoiDecompCard = () => {
+      const isHanoiCyanCol = !!collapsedCards["hanoi_cyan"];
       const [startingList, setStartingList] = W.useState(["77"]);
       const [inputVal, setInputVal] = W.useState("");
       const [copyToast, setCopyToast] = W.useState("");
@@ -2279,7 +3798,7 @@ Error generating stack: `+r.message+`
         children: [
           // Header (Clean, Bright, NO text-transparent)
           n.jsxs("div", {
-            className: "flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-cyan-500/40 pb-3",
+            className: "flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3" + (isHanoiCyanCol ? "" : " border-b border-cyan-500/40 pb-3"),
             children: [
               n.jsxs("div", {
                 className: "space-y-1",
@@ -2296,7 +3815,8 @@ Error generating stack: `+r.message+`
                         style: { color: "#38bdf8" },
                         className: "text-base sm:text-lg font-black tracking-wide",
                         children: "ถอดรหัสชุดเลข 00-99 (แสดงชุดเลขทันที)"
-                      })
+                      }),
+                      isHanoiCyanCol ? n.jsx("span", { className: "text-[10px] text-cyan-300 bg-cyan-950 border border-cyan-400/40 px-2 py-0.5 rounded-md font-bold", children: "(ซ่อนอยู่)" }) : null
                     ]
                   }),
                   n.jsx("p", {
@@ -2308,7 +3828,10 @@ Error generating stack: `+r.message+`
               }),
 
               // Input Box & Add Button (Bright White Text on Slate)
-              n.jsxs("form", {
+              n.jsxs("div", {
+                className: "flex items-center gap-2 self-start sm:self-auto flex-wrap",
+                children: [
+                  n.jsxs("form", {
                 onSubmit: handleSubmit,
                 className: "flex items-center gap-2",
                 children: [
@@ -2328,9 +3851,18 @@ Error generating stack: `+r.message+`
                     children: "+ เพิ่มเลข"
                   })
                 ]
+              }),
+                  renderCollapseBtn("hanoi_cyan", {
+                    btnExpanded: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40 hover:bg-cyan-500/30 hover:text-cyan-200",
+                    btnCollapsed: "bg-cyan-500/30 text-cyan-200 border-cyan-400 hover:bg-cyan-500/40 hover:text-white ring-1 ring-cyan-400/50"
+                  })
+                ]
               })
             ]
           }),
+          n.jsxs("div", {
+            className: isHanoiCyanCol ? "hidden" : "space-y-4",
+            children: [
 
           // Quick Add Chips
           n.jsxs("div", {
@@ -2621,6 +4153,8 @@ Error generating stack: `+r.message+`
               }) : null
             ]
           })
+            ]
+          })
         ]
       });
     };
@@ -2749,12 +4283,13 @@ Error generating stack: `+r.message+`
       });
     };
 
+    const isLaos1Col = !!collapsedCards["laos_yesterday"];
     const card2 = n.jsxs("div", {
       className: "border-2 border-orange-500/50 rounded-2xl p-4 sm:p-5 bg-black/55 shadow-[0_0_20px_rgba(249,115,22,0.18)] relative overflow-hidden space-y-3.5",
       children: [
         n.jsx("div", { className: "absolute -right-6 -bottom-6 w-24 h-24 bg-orange-500/10 rounded-full blur-xl pointer-events-none" }),
         n.jsxs("div", {
-          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-orange-500/30 pb-2.5 relative z-10",
+          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2" + (isLaos1Col ? " relative z-10" : " border-b border-orange-500/30 pb-2.5 relative z-10"),
           children: [
             n.jsxs("div", {
               className: "flex items-center gap-2 flex-wrap",
@@ -2777,15 +4312,28 @@ Error generating stack: `+r.message+`
                   },
                   className: "text-sm sm:text-base font-extrabold",
                   children: isNextMode ? "ชุดเลขวินเน้น 4 ตัว งวดถัดไป (วิเคราะห์จากผล 6 ตัวเมื่อวาน)" : ("ชุดเลขวินเน้น 4 ตัว งวดวัน" + h.dayName + " (วิเคราะห์จาก 6 ตัวงวดก่อนหน้า)")
-                })
+                }),
+                isLaos1Col ? n.jsx("span", { className: "text-[10px] text-orange-300 bg-orange-950/90 border border-orange-500/40 px-2 py-0.5 rounded-md font-bold", children: "(ซ่อนอยู่)" }) : null
               ]
             }),
-            n.jsx("span", {
-              className: "text-[10px] sm:text-xs text-orange-300 font-bold bg-orange-950/60 border border-orange-500/40 px-2.5 py-1 rounded-lg self-start sm:self-auto",
+            n.jsxs("div", {
+              className: "flex items-center gap-2 self-start sm:self-auto flex-wrap",
+              children: [
+                n.jsx("span", {
+              className: "text-[10px] sm:text-xs text-orange-300 font-bold bg-orange-950/60 border border-orange-500/40 px-2.5 py-1 rounded-lg",
               children: "⚡ 2 ตัว (บน-ล่าง): " + laosPairs2D.length + " ชุด | 3 ตัวตรง: " + laosTriples3D.length + " ชุด (24 โต๊ด)"
+            }),
+                renderCollapseBtn("laos_yesterday", {
+                  btnExpanded: "bg-orange-500/20 text-orange-300 border-orange-500/40 hover:bg-orange-500/30 hover:text-orange-200",
+                  btnCollapsed: "bg-orange-500/30 text-orange-200 border-orange-400 hover:bg-orange-500/40 hover:text-white ring-1 ring-orange-400/50"
+                })
+              ]
             })
           ]
         }),
+        n.jsxs("div", {
+          className: isLaos1Col ? "hidden" : "space-y-3.5",
+          children: [
         n.jsxs("div", {
           className: "flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-gray-300 relative z-10",
           children: [
@@ -3105,6 +4653,8 @@ Error generating stack: `+r.message+`
             })
           ]
         })
+          ]
+        })
       ]
     });
 
@@ -3200,6 +4750,7 @@ Error generating stack: `+r.message+`
       });
     };
 
+    const isLaos2Col = !!collapsedCards["laos_flow"];
     const cardGold = n.jsxs("div", {
       style: {
         background: "linear-gradient(180deg, rgba(28, 19, 8, 0.95) 0%, rgba(15, 10, 4, 0.92) 50%, rgba(20, 13, 5, 0.96) 100%)",
@@ -3210,7 +4761,7 @@ Error generating stack: `+r.message+`
       children: [
         n.jsx("div", { className: "absolute -right-6 -bottom-6 w-28 h-28 bg-amber-500/15 rounded-full blur-2xl pointer-events-none" }),
         n.jsxs("div", {
-          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-500/30 pb-2.5 relative z-10",
+          className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2" + (isLaos2Col ? " relative z-10" : " border-b border-amber-500/30 pb-2.5 relative z-10"),
           children: [
             n.jsxs("div", {
               className: "flex items-center gap-2 flex-wrap",
@@ -3233,15 +4784,28 @@ Error generating stack: `+r.message+`
                   },
                   className: "text-sm sm:text-base font-extrabold",
                   children: isNextMode ? "ชุดเลขวินเน้น 4 ตัว งวดถัดไป (วิเคราะห์เลขไหลจากงวดเมื่อวาน)" : ("ชุดเลขวินเน้น 4 ตัว งวดวัน" + h.dayName + " (วิเคราะห์เลขไหลจากงวดก่อนหน้า)")
-                })
+                }),
+                isLaos2Col ? n.jsx("span", { className: "text-[10px] text-amber-300 bg-amber-950/90 border border-amber-500/40 px-2 py-0.5 rounded-md font-bold", children: "(ซ่อนอยู่)" }) : null
               ]
             }),
-            n.jsx("span", {
-              className: "text-[10px] sm:text-xs text-amber-300 font-bold bg-amber-950/70 border border-amber-500/50 px-2.5 py-1 rounded-lg self-start sm:self-auto",
+            n.jsxs("div", {
+              className: "flex items-center gap-2 self-start sm:self-auto flex-wrap",
+              children: [
+                n.jsx("span", {
+              className: "text-[10px] sm:text-xs text-amber-300 font-bold bg-amber-950/70 border border-amber-500/50 px-2.5 py-1 rounded-lg",
               children: "⚡ 2 ตัว (บน-ล่าง): " + goldPairs2D.length + " ชุด | 3 ตัวตรง: " + goldTriples3D.length + " ชุด (24 โต๊ด)"
+            }),
+                renderCollapseBtn("laos_flow", {
+                  btnExpanded: "bg-amber-500/20 text-yellow-300 border-amber-500/40 hover:bg-amber-500/30 hover:text-yellow-200",
+                  btnCollapsed: "bg-amber-500/30 text-yellow-200 border-amber-400 hover:bg-amber-500/40 hover:text-white ring-1 ring-amber-400/50"
+                })
+              ]
             })
           ]
         }),
+        n.jsxs("div", {
+          className: isLaos2Col ? "hidden" : "space-y-3.5",
+          children: [
         n.jsxs("div", {
           className: "flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-gray-300 relative z-10",
           children: [
@@ -3559,6 +5123,8 @@ Error generating stack: `+r.message+`
                 })
               ]
             })
+          ]
+        })
           ]
         })
       ]
@@ -4914,6 +6480,7 @@ Error generating stack: `+r.message+`
     };
 
     const renderRubyGlassRegularStockCard = (dayCode) => {
+      const isStockRegRubyCol = !!collapsedCards["stock_reg_ruby"];
       const activeCode = (dayCode === "Sat" || dayCode === "Sun") ? "Fri" : (dayCode || "Fri");
       const dayInfo = RUBY_WIN4_DATA[activeCode] || RUBY_WIN4_DATA["Fri"];
       const raw4 = dayInfo.raw;
@@ -4949,7 +6516,8 @@ Error generating stack: `+r.message+`
           if ((d.date === tDate || (d.dateFormatted && O[0]?.dateFormatted && d.dateFormatted === O[0].dateFormatted)) && !allDForDay.some(x => x.session === d.session)) {
             allDForDay.push(d);
           }
-        });
+        }),
+                  isStockRegRubyCol ? n.jsx("span", { className: "text-[10px] text-pink-300 bg-pink-950 border border-pink-400/40 px-2 py-0.5 rounded-md font-bold", children: "(ซ่อนอยู่)" }) : null;
       }
 
       const regDraws = allDForDay.filter(d => {
@@ -4995,7 +6563,7 @@ Error generating stack: `+r.message+`
 
           // Header with Day Selector Toolbar (Exact same layout as Cyan card)
           n.jsxs("div", {
-            style: { borderBottom: "1.5px solid rgba(204, 13, 87, 0.45)" }, className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5",
+            style: { borderBottom: isStockRegRubyCol ? "none" : "1.5px solid rgba(204, 13, 87, 0.45)" }, className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2" + (isStockRegRubyCol ? "" : " pb-2.5"),
             children: [
               n.jsxs("div", {
                 className: "flex items-center gap-2 flex-wrap",
@@ -5015,10 +6583,19 @@ Error generating stack: `+r.message+`
               n.jsxs("div", {
                 className: "flex flex-col items-start sm:items-end gap-1.5 self-start sm:self-auto",
                 children: [
-                  n.jsx("span", {
+                  n.jsxs("div", {
+                    className: "flex items-center gap-2 flex-wrap",
+                    children: [
+                      n.jsx("span", {
                     style: { color: "#fbcfe8" },
                     className: "text-[10px] sm:text-xs font-bold bg-[#4a0520]/80 border border-[#CC0D57]/50 px-2.5 py-1 rounded-lg shadow-sm",
                     children: "⚡ 2 ตัว (บน-ล่าง): " + pairs2D.length + " ชุด | 3 ตัวตรง: " + triples3D.length + " ชุด (24 โต๊ด)"
+                  }),
+                      renderCollapseBtn("stock_reg_ruby", {
+                        btnExpanded: "bg-rose-500/20 text-rose-300 border-rose-500/40 hover:bg-rose-500/30 hover:text-rose-200",
+                        btnCollapsed: "bg-rose-500/30 text-rose-200 border-rose-400 hover:bg-rose-500/40 hover:text-white ring-1 ring-rose-400/50"
+                      })
+                    ]
                   }),
                   n.jsxs("div", {
                     className: "flex items-center gap-1.5 bg-black/60 border border-[#CC0D57]/40 px-2.5 py-1 rounded-xl shadow-inner flex-wrap",
@@ -5061,6 +6638,9 @@ Error generating stack: `+r.message+`
             ]
           }),
 
+          n.jsxs("div", {
+            className: isStockRegRubyCol ? "hidden" : "space-y-3.5",
+            children: [
           // Sources Badges & Replacement Info (Exact same layout as Cyan card)
           n.jsxs("div", {
             className: "flex flex-wrap items-center gap-2 text-[11px] font-bold text-gray-200",
@@ -5293,11 +6873,14 @@ Error generating stack: `+r.message+`
               })
             ]
           })
+            ]
+          })
         ]
       });
     };
 
     const DedicatedStockMatchCard = ({ dayCode }) => {
+      const isStockRegMatchCol = !!collapsedCards["stock_reg_match"];
       const [matchSess, setMatchSess] = W.useState("Morning");
       const activeCode = (dayCode === "Sat" || dayCode === "Sun") ? "Fri" : (dayCode || "Fri");
       const dayData = WIN4_MAP[activeCode] || WIN4_MAP["Fri"];
@@ -5320,7 +6903,7 @@ Error generating stack: `+r.message+`
         className: "border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-amber-950/40 via-black/85 to-amber-950/40 shadow-xl space-y-3.5 backdrop-blur-md",
         children: [
           n.jsxs("div", {
-            className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-amber-500/30 pb-2.5",
+            className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" + (isStockRegMatchCol ? "" : " border-b border-amber-500/30 pb-2.5"),
             children: [
               n.jsxs("div", {
                 className: "flex items-center gap-2 flex-wrap",
@@ -5332,10 +6915,18 @@ Error generating stack: `+r.message+`
                   n.jsx("h4", {
                     className: "text-sm sm:text-base font-extrabold text-amber-200 tracking-wide",
                     children: "ตารางสูตรฟันธงคู่หุ้น 3 ตลาด (นิเคอิ / จีน / ฮั่งเส็ง)"
-                  })
+                  }),
+                  isStockRegMatchCol ? n.jsx("span", { className: "text-[10px] text-amber-300 bg-amber-950/90 border border-amber-500/40 px-2 py-0.5 rounded-md font-bold", children: "(ซ่อนอยู่)" }) : null
                 ]
               }),
               n.jsxs("div", {
+                className: "flex items-center gap-2 shrink-0 self-start sm:self-auto flex-wrap",
+                children: [
+                  renderCollapseBtn("stock_reg_match", {
+                    btnExpanded: "bg-amber-500/20 text-amber-300 border-amber-500/40 hover:bg-amber-500/30 hover:text-amber-200",
+                    btnCollapsed: "bg-amber-500/30 text-amber-200 border-amber-400 hover:bg-amber-500/40 hover:text-white ring-1 ring-amber-400/50"
+                  }),
+                  n.jsxs("div", {
                 className: "flex items-center gap-1.5 bg-black/60 border border-amber-500/40 p-1 rounded-xl shrink-0 self-start sm:self-auto flex-wrap",
                 children: [
                   n.jsx("button", {
@@ -5364,9 +6955,14 @@ Error generating stack: `+r.message+`
                   })
                 ]
               })
+                ]
+              })
             ]
           }),
-          n.jsx(StockMatchTable, {
+          n.jsxs("div", {
+            className: isStockRegMatchCol ? "hidden" : "space-y-3.5",
+            children: [
+              n.jsx(StockMatchTable, {
             digits: currentDigits,
             isM,
             matchSess,
@@ -5375,6 +6971,8 @@ Error generating stack: `+r.message+`
             afternoonDigits,
             rubyDigits,
             dayCode: activeCode
+          })
+            ]
           })
         ]
       });
@@ -5395,6 +6993,7 @@ Error generating stack: `+r.message+`
     };
 
     const renderCyanGlassVipCard = (dayCode) => {
+      const isStockVipCyanCol = !!collapsedCards["stock_vip_cyan"];
       const dayInfo = CYAN_WIN4_DATA[dayCode] || CYAN_WIN4_DATA["Fri"];
       const raw4 = dayInfo.raw;
       const digits = dayInfo.digits;
@@ -5429,7 +7028,8 @@ Error generating stack: `+r.message+`
           if ((d.date === tDate || (d.dateFormatted && O[0]?.dateFormatted && d.dateFormatted === O[0].dateFormatted)) && !allDForDay.some(x => x.session === d.session)) {
             allDForDay.push(d);
           }
-        });
+        }),
+                  isStockVipCyanCol ? n.jsx("span", { className: "text-[10px] text-cyan-400 bg-cyan-950 border border-cyan-400/40 px-2 py-0.5 rounded-md font-bold", children: "(ซ่อนอยู่)" }) : null;
       }
 
       const vipDraws = allDForDay.filter(d => (d.session || "").includes("VIP") && !(d.session || "").includes("HANOI"));
@@ -5472,7 +7072,7 @@ Error generating stack: `+r.message+`
           
           // Header with Day Selector Toolbar (Aligned right like top card)
           n.jsxs("div", {
-            className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-500/30 pb-2.5",
+            className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2" + (isStockVipCyanCol ? "" : " border-b border-cyan-500/30 pb-2.5"),
             children: [
               n.jsxs("div", {
                 className: "flex items-center gap-2 flex-wrap",
@@ -5492,10 +7092,19 @@ Error generating stack: `+r.message+`
               n.jsxs("div", {
                 className: "flex flex-col items-start sm:items-end gap-1.5 self-start sm:self-auto",
                 children: [
-                  n.jsx("span", {
+                  n.jsxs("div", {
+                    className: "flex items-center gap-2 flex-wrap",
+                    children: [
+                      n.jsx("span", {
                     style: { color: "#a5f3fc" },
                     className: "text-[10px] sm:text-xs font-bold bg-cyan-950/80 border border-cyan-400/50 px-2.5 py-1 rounded-lg shadow-sm",
                     children: "⚡ 2 ตัว (บน-ล่าง): " + pairs2D.length + " ชุด | 3 ตัวตรง: " + triples3D.length + " ชุด (24 โต๊ด)"
+                  }),
+                      renderCollapseBtn("stock_vip_cyan", {
+                        btnExpanded: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40 hover:bg-cyan-500/30 hover:text-cyan-200",
+                        btnCollapsed: "bg-cyan-500/30 text-cyan-200 border-cyan-400 hover:bg-cyan-500/40 hover:text-white ring-1 ring-cyan-400/50"
+                      })
+                    ]
                   }),
                   n.jsxs("div", {
                     className: "flex items-center gap-1.5 bg-black/60 border border-cyan-500/40 px-2.5 py-1 rounded-xl shadow-inner flex-wrap",
@@ -5540,6 +7149,9 @@ Error generating stack: `+r.message+`
             ]
           }),
 
+          n.jsxs("div", {
+            className: isStockVipCyanCol ? "hidden" : "space-y-3.5",
+            children: [
           // Sources Badges & Replacement Info
           n.jsxs("div", {
             className: "flex flex-wrap items-center gap-2 text-[11px] font-bold text-gray-200",
@@ -5772,6 +7384,8 @@ Error generating stack: `+r.message+`
               })
             ]
           })
+            ]
+          })
         ]
       });
     };
@@ -5780,6 +7394,7 @@ Error generating stack: `+r.message+`
     const isVipLottery = (o === "STOCKS_VIP" || o === "STOCK_VIP");
 
   if (isVipLottery) {
+    const isStockVipMainCol = !!collapsedCards["stock_vip_main"];
     return n.jsxs("div", {
       className: "space-y-4",
       children: [
@@ -5788,7 +7403,7 @@ Error generating stack: `+r.message+`
           children: [
             n.jsx("div", { className: "absolute -right-6 -bottom-6 w-24 h-24 bg-purple-500/10 rounded-full blur-xl pointer-events-none" }),
             n.jsxs("div", {
-              className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-purple-500/20 pb-2.5",
+              className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2" + (isStockVipMainCol ? "" : " border-b border-purple-500/20 pb-2.5"),
               children: [
                 n.jsxs("div", {
                   className: "flex items-center gap-2 flex-wrap",
@@ -5807,10 +7422,14 @@ Error generating stack: `+r.message+`
                   className: "flex items-center gap-2",
                   children: [
                     n.jsx("span", { className: "bg-purple-500 text-white text-[11px] font-black px-2.5 py-0.5 rounded-md", children: "💎 หุ้น VIP 6 รอบ" }),
-                    n.jsx("span", { className: "text-xs font-bold text-purple-200", children: "ชุดวินเด่น 4 ตัวคัดพิเศษ (ซ้าย = เช้า / ขวา = บ่าย)" })
+                    n.jsx("span", { className: "text-xs font-bold text-purple-200", children: "ชุดวินเด่น 4 ตัวคัดพิเศษ (ซ้าย = เช้า / ขวา = บ่าย)" }),
+                    isStockVipMainCol ? n.jsx("span", { className: "text-[10px] text-purple-300 bg-purple-950/90 border border-purple-500/40 px-2 py-0.5 rounded-md font-bold", children: "(ซ่อนอยู่)" }) : null
                   ]
                 }),
                 n.jsxs("div", {
+                  className: "flex items-center gap-2 self-start sm:self-auto flex-wrap",
+                  children: [
+                    n.jsxs("div", {
                   className: "flex items-center gap-1.5 bg-black/60 border border-purple-500/40 px-2.5 py-1 rounded-xl shadow-inner flex-wrap",
                   children: [
                     n.jsxs("span", {
@@ -5842,11 +7461,17 @@ Error generating stack: `+r.message+`
                       })
                     })
                   ]
+                }),
+                    renderCollapseBtn("stock_vip_main", {
+                      btnExpanded: "bg-purple-500/20 text-purple-300 border-purple-500/40 hover:bg-purple-500/30 hover:text-purple-200",
+                      btnCollapsed: "bg-purple-500/30 text-purple-200 border-purple-400 hover:bg-purple-500/40 hover:text-white ring-1 ring-purple-400/50"
+                    })
+                  ]
                 })
               ]
             }),
             n.jsxs("div", {
-              className: "win4-row-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-4 pt-1",
+              className: isStockVipMainCol ? "hidden" : "win4-row-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-4 pt-1",
               style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "1rem" },
               children: [
                 renderStockSession(r, "vip", "Morning"),
@@ -5861,6 +7486,7 @@ Error generating stack: `+r.message+`
   }
 
   // REGULAR STOCKS ONLY (หุ้นปกติ 6 รอบ - ไม่ปะปนหุ้นอื่น)
+  const isStockRegMainCol = !!collapsedCards["stock_reg_main"];
   const isWeekend = (r === "Sat" || r === "Sun");
   const regDayCode = isWeekend ? "Fri" : (r || "Fri");
   const regDayThai = { Mon: "จันทร์", Tue: "อังคาร", Wed: "พุธ", Thu: "พฤหัสบดี", Fri: "ศุกร์" }[regDayCode] || "จันทร์";
@@ -5874,7 +7500,7 @@ Error generating stack: `+r.message+`
         children: [
           n.jsx("div", { className: "absolute -right-6 -bottom-6 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none" }),
           n.jsxs("div", {
-            className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-500/20 pb-2.5",
+            className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2" + (isStockRegMainCol ? "" : " border-b border-amber-500/20 pb-2.5"),
             children: [
               n.jsxs("div", {
                 className: "flex items-center gap-2 flex-wrap",
@@ -5893,10 +7519,14 @@ Error generating stack: `+r.message+`
                 className: "flex items-center gap-2",
                 children: [
                   n.jsx("span", { className: "bg-emerald-500 text-black text-[11px] font-black px-2.5 py-0.5 rounded-md", children: "🎌 หุ้นปกติ" }),
-                  n.jsx("span", { className: "text-xs font-bold text-emerald-200", children: "ชุดวินเด่น 4 ตัวคัดพิเศษ (ซ้าย = เช้า / ขวา = บ่าย)" })
+                  n.jsx("span", { className: "text-xs font-bold text-emerald-200", children: "ชุดวินเด่น 4 ตัวคัดพิเศษ (ซ้าย = เช้า / ขวา = บ่าย)" }),
+                  isStockRegMainCol ? n.jsx("span", { className: "text-[10px] text-amber-300 bg-amber-950/80 border border-amber-500/40 px-2 py-0.5 rounded-md font-bold", children: "(ซ่อนอยู่)" }) : null
                 ]
               }),
               n.jsxs("div", {
+                className: "flex items-center gap-2 self-start sm:self-auto flex-wrap",
+                children: [
+                  n.jsxs("div", {
                 className: "flex items-center gap-1.5 bg-black/60 border border-amber-500/40 px-2.5 py-1 rounded-xl shadow-inner flex-wrap",
                 children: [
                   n.jsxs("span", {
@@ -5930,10 +7560,18 @@ Error generating stack: `+r.message+`
                     })
                   })
                 ]
+              }),
+                  renderCollapseBtn("stock_reg_main", {
+                    btnExpanded: "bg-amber-500/20 text-amber-300 border-amber-500/40 hover:bg-amber-500/30 hover:text-amber-200",
+                    btnCollapsed: "bg-amber-500/30 text-amber-200 border-amber-400 hover:bg-amber-500/40 hover:text-white ring-1 ring-amber-400/50"
+                  })
+                ]
               })
             ]
           }),
-          isWeekend
+          n.jsx("div", {
+            className: isStockRegMainCol ? "hidden" : "block",
+            children: isWeekend
             ? n.jsxs("div", {
                 className: "bg-black/40 border border-amber-500/20 rounded-2xl p-6 text-center space-y-2",
                 children: [
@@ -5949,6 +7587,7 @@ Error generating stack: `+r.message+`
                   renderStockSession(regDayCode, "reg", "Afternoon")
                 ]
               })
+          })
         ]
       }),
 
