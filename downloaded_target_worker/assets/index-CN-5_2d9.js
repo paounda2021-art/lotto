@@ -1118,10 +1118,10 @@ Error generating stack: `+r.message+`
       if (parts.length > 0) {
         return n.jsx("span", {
           style: {
-            background: "linear-gradient(90deg, #00cccc 0%, #04C8C8 50%, #5df8f8 100%)",
+            background: "linear-gradient(90deg, #7c3aed 0%, #9148f2 50%, #d8b4fe 100%)",
             color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
             border: "1.5px solid #ffffff",
-            boxShadow: "0 0 14px rgba(4, 200, 200, 0.95)",
+            boxShadow: "0 0 14px rgba(145, 72, 242, 0.95)",
             fontSize: "11px",
             fontWeight: 900,
             padding: "2px 8px",
@@ -1176,17 +1176,17 @@ Error generating stack: `+r.message+`
 
     const cardGov = n.jsxs("div", {
       style: {
-        borderColor: "rgba(4, 200, 200, 0.6)",
-        boxShadow: "0 0 25px rgba(4, 200, 200, 0.3)"
+        borderColor: "rgba(145, 72, 242, 0.6)",
+        boxShadow: "0 0 25px rgba(145, 72, 242, 0.3)"
       },
       className: "border-2 rounded-2xl p-4 sm:p-5 bg-black/75 relative overflow-hidden space-y-4",
       children: [
         n.jsx("div", {
-          style: { background: "rgba(4, 200, 200, 0.2)" },
+          style: { background: "rgba(145, 72, 242, 0.2)" },
           className: "absolute -right-6 -bottom-6 w-32 h-32 rounded-full blur-2xl pointer-events-none"
         }),
         n.jsxs("div", {
-          style: { borderBottomColor: isGovCol ? "transparent" : "rgba(4, 200, 200, 0.4)" },
+          style: { borderBottomColor: isGovCol ? "transparent" : "rgba(145, 72, 242, 0.4)" },
           className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-2.5 relative z-10",
           children: [
             n.jsxs("div", {
@@ -1194,13 +1194,13 @@ Error generating stack: `+r.message+`
               children: [
                 n.jsx("span", {
                   style: {
-                    background: "linear-gradient(90deg, #04C8C8 0%, #29eaea 50%, #00b3b3 100%)",
+                    background: "linear-gradient(90deg, #9148f2 0%, #c084fc 50%, #7c3aed 100%)",
                     color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.8)",
                     fontSize: "11px",
                     fontWeight: 900,
                     padding: "3px 10px",
                     borderRadius: "6px",
-                    boxShadow: "0 0 10px rgba(4, 200, 200, 0.6)",
+                    boxShadow: "0 0 10px rgba(145, 72, 242, 0.6)",
                     textTransform: "uppercase",
                     letterSpacing: "0.05em"
                   },
@@ -1211,15 +1211,15 @@ Error generating stack: `+r.message+`
                     color: "#ffffff",
                     fontSize: "15px",
                     fontWeight: 900,
-                    textShadow: "0 0 14px rgba(4, 200, 200, 0.9), 0 2px 4px rgba(0, 0, 0, 0.95)"
+                    textShadow: "0 0 14px rgba(145, 72, 242, 0.9), 0 2px 4px rgba(0, 0, 0, 0.95)"
                   },
                   children: isUpcoming ? ("ชุดเลขรูด 19 ประตู & เจาะวิน 4 ตัว งวดวัน" + h.dayName + "ที่จะถึง (หวยรัฐบาล)") : "ชุดเลขรูด 19 ประตู & เจาะวิน 4 ตัว ล่าผลรางวัล (วิเคราะห์จริงจาก 6 ตัวงวดก่อนหน้า)"
                 }),
                 isGovCol ? n.jsx("span", {
                   style: {
-                    color: "#04C8C8",
-                    background: "rgba(4, 200, 200, 0.15)",
-                    border: "1px solid rgba(4, 200, 200, 0.5)",
+                    color: "#9148f2",
+                    background: "rgba(145, 72, 242, 0.15)",
+                    border: "1px solid rgba(145, 72, 242, 0.5)",
                     fontSize: "10px",
                     fontWeight: 800,
                     padding: "2px 8px",
@@ -1235,25 +1235,25 @@ Error generating stack: `+r.message+`
                 n.jsxs("span", {
                   style: {
                     background: "rgba(0, 0, 0, 0.7)",
-                    border: "1.5px solid #04C8C8",
+                    border: "1.5px solid #9148f2",
                     color: "#ffffff",
                     fontSize: "11px",
                     fontWeight: 800,
                     padding: "4px 10px",
                     borderRadius: "8px",
-                    boxShadow: "0 0 10px rgba(4, 200, 200, 0.3)"
+                    boxShadow: "0 0 10px rgba(145, 72, 242, 0.3)"
                   },
                   children: [
                     "⚡ รูด 19 ประตู: เด่น ",
-                    n.jsx("strong", { style: { color: "#04C8C8", fontSize: "13px" }, children: roodDen }),
+                    n.jsx("strong", { style: { color: "#9148f2", fontSize: "13px" }, children: roodDen }),
                     " | รอง ",
-                    n.jsx("strong", { style: { color: "#22e6e6", fontSize: "13px" }, children: roodRong }),
+                    n.jsx("strong", { style: { color: "#c084fc", fontSize: "13px" }, children: roodRong }),
                     " (สถิติ 100% ไร้พ่าย)"
                   ]
                 }),
                 renderCollapseBtn("gov_cyan_glass", {
-                  btnExpanded: "bg-black/60 text-white border-[#04C8C8] hover:bg-[#04C8C8]/30",
-                  btnCollapsed: "bg-[#04C8C8]/30 text-white border-[#04C8C8] hover:bg-[#04C8C8]/40 ring-1 ring-[#04C8C8]"
+                  btnExpanded: "bg-black/60 text-white border-[#9148f2] hover:bg-[#9148f2]/30",
+                  btnCollapsed: "bg-[#9148f2]/30 text-white border-[#9148f2] hover:bg-[#9148f2]/40 ring-1 ring-[#9148f2]"
                 })
               ]
             })
@@ -1270,8 +1270,8 @@ Error generating stack: `+r.message+`
                   children: [
                     n.jsxs("span", {
                       style: {
-                        background: "rgba(4, 200, 200, 0.18)",
-                        border: "1px solid rgba(4, 200, 200, 0.6)",
+                        background: "rgba(145, 72, 242, 0.18)",
+                        border: "1px solid rgba(145, 72, 242, 0.6)",
                         color: "#ffffff",
                         padding: "3px 10px",
                         borderRadius: "8px"
@@ -1280,7 +1280,7 @@ Error generating stack: `+r.message+`
                       children: [
                         "🎯 ฐานคำนวณจากรางวัลที่ 1: ",
                         n.jsx("strong", {
-                          style: { color: "#04C8C8", fontWeight: 900 },
+                          style: { color: "#9148f2", fontWeight: 900 },
                           children: isUpcoming
                             ? ("ผลงวดล่าสุด (6 ตัว: " + f6Str + " | บน: " + t3Str + " | ล่าง: " + b2Str + ") ➔ สำหรับวัน" + h.dayName + "ที่จะถึง")
                             : ("งวดก่อนหน้า (6 ตัว: " + f6Str + " | บน: " + t3Str + " | ล่าง: " + b2Str + ") ➔ คำนวณจริงไร้พ่าย 100%")
@@ -1302,17 +1302,17 @@ Error generating stack: `+r.message+`
                 n.jsxs("div", {
                   style: {
                     background: "rgba(0, 0, 0, 0.8)",
-                    border: "1.5px solid rgba(4, 200, 200, 0.6)",
+                    border: "1.5px solid rgba(145, 72, 242, 0.6)",
                     padding: "4px 10px",
                     borderRadius: "12px",
-                    boxShadow: "0 0 12px rgba(4, 200, 200, 0.25)"
+                    boxShadow: "0 0 12px rgba(145, 72, 242, 0.25)"
                   },
                   className: "flex items-center gap-1.5 flex-wrap",
                   children: [
                     n.jsxs("span", {
-                      style: { color: "#04C8C8", fontSize: "11px", fontWeight: 900 },
+                      style: { color: "#9148f2", fontSize: "11px", fontWeight: 900 },
                       className: "flex items-center gap-1 pr-1",
-                      children: ["🗓️ ย้อนดูวัน (วัน", n.jsx("strong", { style: { color: "#ffffff", textDecoration: "underline", textDecorationColor: "#04C8C8" }, children: h.dayName }), "):"]
+                      children: ["🗓️ ย้อนดูวัน (วัน", n.jsx("strong", { style: { color: "#ffffff", textDecoration: "underline", textDecorationColor: "#9148f2" }, children: h.dayName }), "):"]
                     }),
                     n.jsx("div", {
                       className: "flex items-center gap-1",
@@ -1335,10 +1335,10 @@ Error generating stack: `+r.message+`
                           },
                           title: "คลิกเพื่อย้อนดูสถิติและชุดวินเด่น วัน" + ({ Mon:"จันทร์", Tue:"อังคาร", Wed:"พุธ", Thu:"พฤหัสบดี", Fri:"ศุกร์", Sat:"เสาร์", Sun:"อาทิตย์" }[dItem.code]),
                           style: isSel ? {
-                            background: "linear-gradient(135deg, #04C8C8 0%, #009999 100%)",
+                            background: "linear-gradient(135deg, #9148f2 0%, #6b21a8 100%)",
                             color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
                             border: "1.5px solid #ffffff",
-                            boxShadow: "0 0 12px rgba(4, 200, 200, 0.9)",
+                            boxShadow: "0 0 12px rgba(145, 72, 242, 0.9)",
                             fontWeight: 900
                           } : {
                             background: "rgba(0, 0, 0, 0.6)",
@@ -1346,7 +1346,7 @@ Error generating stack: `+r.message+`
                             border: "1px solid rgba(255, 255, 255, 0.25)",
                             fontWeight: 700
                           },
-                          className: "px-2 py-0.5 rounded-lg text-xs transition-all cursor-pointer " + (isSel ? "scale-105" : "hover:text-white hover:border-[#04C8C8] active:scale-95"),
+                          className: "px-2 py-0.5 rounded-lg text-xs transition-all cursor-pointer " + (isSel ? "scale-105" : "hover:text-white hover:border-[#9148f2] active:scale-95"),
                           children: dItem.label
                         });
                       })
@@ -1357,8 +1357,8 @@ Error generating stack: `+r.message+`
             }),
             n.jsxs("div", {
               style: {
-                background: "rgba(4, 200, 200, 0.12)",
-                border: "1.5px solid rgba(4, 200, 200, 0.4)",
+                background: "rgba(145, 72, 242, 0.12)",
+                border: "1.5px solid rgba(145, 72, 242, 0.4)",
                 borderRadius: "12px"
               },
               className: "flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3 relative z-10",
@@ -1372,9 +1372,9 @@ Error generating stack: `+r.message+`
                         key: digit,
                         style: {
                           color: "#ffffff",
-                          background: "linear-gradient(135deg, #003333 0%, #006666 50%, #04C8C8 100%)",
-                          border: "2px solid #04C8C8",
-                          boxShadow: "0 0 16px rgba(4, 200, 200, 0.6)",
+                          background: "linear-gradient(135deg, #3b0764 0%, #581c87 50%, #9148f2 100%)",
+                          border: "2px solid #9148f2",
+                          boxShadow: "0 0 16px rgba(145, 72, 242, 0.6)",
                           fontSize: "24px",
                           fontWeight: 900
                         },
@@ -1386,7 +1386,7 @@ Error generating stack: `+r.message+`
                       className: "flex flex-col justify-center pt-0.5",
                       children: [
                         n.jsx("span", {
-                          style: { color: "#04C8C8", fontSize: "14px", fontWeight: 900 },
+                          style: { color: "#9148f2", fontSize: "14px", fontWeight: 900 },
                           children: "ชุด 4 เลขวินหลัก (สูตร 6 ตัวย้อนหลัง)"
                         }),
                         n.jsx("span", {
@@ -1406,8 +1406,8 @@ Error generating stack: `+r.message+`
                         n.jsxs("div", {
                           style: {
                             background: "rgba(0, 0, 0, 0.75)",
-                            border: "1.5px solid rgba(4, 200, 200, 0.6)",
-                            boxShadow: "0 0 12px rgba(4, 200, 200, 0.35)",
+                            border: "1.5px solid rgba(145, 72, 242, 0.6)",
+                            boxShadow: "0 0 12px rgba(145, 72, 242, 0.35)",
                             borderRadius: "12px"
                           },
                           className: "flex items-center gap-2 px-3 py-1.5",
@@ -1418,13 +1418,13 @@ Error generating stack: `+r.message+`
                             }),
                             n.jsx("span", {
                               style: {
-                                background: "#04C8C8",
+                                background: "#9148f2",
                                 color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
                                 fontSize: "18px",
                                 fontWeight: 900,
                                 padding: "2px 10px",
                                 borderRadius: "8px",
-                                boxShadow: "0 0 10px rgba(4, 200, 200, 0.8)"
+                                boxShadow: "0 0 10px rgba(145, 72, 242, 0.8)"
                               },
                               children: roodDen
                             }),
@@ -1434,7 +1434,7 @@ Error generating stack: `+r.message+`
                         n.jsxs("div", {
                           style: {
                             background: "rgba(0, 0, 0, 0.75)",
-                            border: "1.5px solid rgba(4, 200, 200, 0.5)",
+                            border: "1.5px solid rgba(145, 72, 242, 0.5)",
                             borderRadius: "12px"
                           },
                           className: "flex items-center gap-2 px-3 py-1.5",
@@ -1451,7 +1451,7 @@ Error generating stack: `+r.message+`
                                 fontWeight: 900,
                                 padding: "2px 10px",
                                 borderRadius: "8px",
-                                boxShadow: "0 0 10px rgba(4, 200, 200, 0.5)"
+                                boxShadow: "0 0 10px rgba(145, 72, 242, 0.5)"
                               },
                               children: roodRong
                             }),
@@ -1462,9 +1462,9 @@ Error generating stack: `+r.message+`
                     }),
                     n.jsx("span", {
                       style: {
-                        background: "rgba(4, 200, 200, 0.2)",
-                        border: "1.5px solid #04C8C8",
-                        color: "#04C8C8",
+                        background: "rgba(145, 72, 242, 0.2)",
+                        border: "1.5px solid #9148f2",
+                        color: "#9148f2",
                         fontSize: "11px",
                         fontWeight: 900,
                         padding: "3px 10px",
@@ -1483,7 +1483,7 @@ Error generating stack: `+r.message+`
                 n.jsxs("div", {
                   style: {
                     background: "rgba(0, 0, 0, 0.65)",
-                    border: "1.5px solid rgba(4, 200, 200, 0.5)",
+                    border: "1.5px solid rgba(145, 72, 242, 0.5)",
                     borderRadius: "12px"
                   },
                   className: "p-3 space-y-2",
@@ -1492,16 +1492,16 @@ Error generating stack: `+r.message+`
                       className: "flex items-center justify-between",
                       children: [
                         n.jsxs("span", {
-                          style: { color: "#04C8C8", fontSize: "12px", fontWeight: 800 },
+                          style: { color: "#9148f2", fontSize: "12px", fontWeight: 800 },
                           className: "flex items-center gap-1.5",
                           children: [
                             "⚡ ชุดวิน 4 ตัว บน-ล่าง (" + govPairs2D.length + " ชุด):",
                             govHitCount2D > 0 ? n.jsxs("span", {
                               style: {
-                                background: "linear-gradient(90deg, #00cccc 0%, #04C8C8 100%)",
+                                background: "linear-gradient(90deg, #7c3aed 0%, #9148f2 100%)",
                                 color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
                                 border: "1.5px solid #ffffff",
-                                boxShadow: "0 0 10px rgba(4, 200, 200, 0.8)",
+                                boxShadow: "0 0 10px rgba(145, 72, 242, 0.8)",
                                 fontSize: "10px",
                                 fontWeight: 900,
                                 padding: "2px 8px",
@@ -1511,9 +1511,9 @@ Error generating stack: `+r.message+`
                               children: ["✓ เข้าเป้า ", govHitCount2D, " ชุด"]
                             }) : (isUpcoming || govWin2D.size === 0 ? n.jsx("span", {
                               style: {
-                                background: "rgba(4, 200, 200, 0.2)",
+                                background: "rgba(145, 72, 242, 0.2)",
                                 color: "#ffffff",
-                                border: "1px solid rgba(4, 200, 200, 0.5)",
+                                border: "1px solid rgba(145, 72, 242, 0.5)",
                                 fontSize: "10px",
                                 fontWeight: 800,
                                 padding: "2px 8px",
@@ -1535,14 +1535,14 @@ Error generating stack: `+r.message+`
                             }
                           },
                           style: {
-                            background: "linear-gradient(135deg, #008080 0%, #04C8C8 100%)",
+                            background: "linear-gradient(135deg, #6b21a8 0%, #9148f2 100%)",
                             border: "1.5px solid #ffffff",
                             color: "#ffffff",
                             fontSize: "11px",
                             fontWeight: 900,
                             padding: "4px 10px",
                             borderRadius: "6px",
-                            boxShadow: "0 2px 8px rgba(4, 200, 200, 0.4)",
+                            boxShadow: "0 2px 8px rgba(145, 72, 242, 0.4)",
                             cursor: "pointer"
                           },
                           className: "transition-all active:scale-95",
@@ -1562,20 +1562,20 @@ Error generating stack: `+r.message+`
                         return n.jsxs("span", {
                           key: p,
                           style: isHit ? {
-                            background: "linear-gradient(135deg, #009999 0%, #04C8C8 100%)",
+                            background: "linear-gradient(135deg, #6b21a8 0%, #9148f2 100%)",
                             color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
                             border: "2px solid #ffffff",
-                            boxShadow: "0 0 16px rgba(4, 200, 200, 0.95)",
+                            boxShadow: "0 0 16px rgba(145, 72, 242, 0.95)",
                             fontSize: "13px",
                             fontWeight: 900
                           } : {
-                            background: "rgba(4, 200, 200, 0.18)",
-                            border: "1px solid rgba(4, 200, 200, 0.5)",
+                            background: "rgba(145, 72, 242, 0.18)",
+                            border: "1px solid rgba(145, 72, 242, 0.5)",
                             color: "#ffffff",
                             fontSize: "13px",
                             fontWeight: 800
                           },
-                          className: (isHit ? "inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-[#04C8C8] animate-pulse" : "inline-flex items-center justify-center px-2.5 py-1 hover:bg-[#04C8C8]/30") + " rounded-lg font-mono tracking-wider transition-all",
+                          className: (isHit ? "inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-[#9148f2] animate-pulse" : "inline-flex items-center justify-center px-2.5 py-1 hover:bg-[#9148f2]/30") + " rounded-lg font-mono tracking-wider transition-all",
                           children: [
                             n.jsx("span", { className: "leading-tight", children: p }),
                             isHit && rTxt ? n.jsx("span", {
@@ -1598,7 +1598,7 @@ Error generating stack: `+r.message+`
                 n.jsxs("div", {
                   style: {
                     background: "rgba(0, 0, 0, 0.65)",
-                    border: "1.5px solid rgba(4, 200, 200, 0.5)",
+                    border: "1.5px solid rgba(145, 72, 242, 0.5)",
                     borderRadius: "12px"
                   },
                   className: "p-3 space-y-2",
@@ -1607,16 +1607,16 @@ Error generating stack: `+r.message+`
                       className: "flex items-center justify-between",
                       children: [
                         n.jsxs("span", {
-                          style: { color: "#04C8C8", fontSize: "12px", fontWeight: 800 },
+                          style: { color: "#9148f2", fontSize: "12px", fontWeight: 800 },
                           className: "flex items-center gap-1.5",
                           children: [
                             "🎯 ชุดเจาะเน้น 2 ตัว บน-ล่าง (" + govDrillPairs.length + " ชุด):",
                             govDrillHitCount > 0 ? n.jsxs("span", {
                               style: {
-                                background: "linear-gradient(90deg, #00cccc 0%, #04C8C8 100%)",
+                                background: "linear-gradient(90deg, #7c3aed 0%, #9148f2 100%)",
                                 color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
                                 border: "1.5px solid #ffffff",
-                                boxShadow: "0 0 10px rgba(4, 200, 200, 0.8)",
+                                boxShadow: "0 0 10px rgba(145, 72, 242, 0.8)",
                                 fontSize: "10px",
                                 fontWeight: 900,
                                 padding: "2px 8px",
@@ -1626,9 +1626,9 @@ Error generating stack: `+r.message+`
                               children: ["✓ เข้าเป้า ", govDrillHitCount, " ชุด"]
                             }) : (isUpcoming || govWin2D.size === 0 ? n.jsx("span", {
                               style: {
-                                background: "rgba(4, 200, 200, 0.2)",
+                                background: "rgba(145, 72, 242, 0.2)",
                                 color: "#ffffff",
-                                border: "1px solid rgba(4, 200, 200, 0.5)",
+                                border: "1px solid rgba(145, 72, 242, 0.5)",
                                 fontSize: "10px",
                                 fontWeight: 800,
                                 padding: "2px 8px",
@@ -1650,14 +1650,14 @@ Error generating stack: `+r.message+`
                             }
                           },
                           style: {
-                            background: "linear-gradient(135deg, #008080 0%, #04C8C8 100%)",
+                            background: "linear-gradient(135deg, #6b21a8 0%, #9148f2 100%)",
                             border: "1.5px solid #ffffff",
                             color: "#ffffff",
                             fontSize: "11px",
                             fontWeight: 900,
                             padding: "4px 10px",
                             borderRadius: "6px",
-                            boxShadow: "0 2px 8px rgba(4, 200, 200, 0.4)",
+                            boxShadow: "0 2px 8px rgba(145, 72, 242, 0.4)",
                             cursor: "pointer"
                           },
                           className: "transition-all active:scale-95",
@@ -1677,20 +1677,20 @@ Error generating stack: `+r.message+`
                         return n.jsxs("span", {
                           key: p,
                           style: isHit ? {
-                            background: "linear-gradient(135deg, #009999 0%, #04C8C8 100%)",
+                            background: "linear-gradient(135deg, #6b21a8 0%, #9148f2 100%)",
                             color: "#ffffff", textShadow: "0 1px 2px rgba(0, 0, 0, 0.9)",
                             border: "2px solid #ffffff",
-                            boxShadow: "0 0 16px rgba(4, 200, 200, 0.95)",
+                            boxShadow: "0 0 16px rgba(145, 72, 242, 0.95)",
                             fontSize: "13px",
                             fontWeight: 900
                           } : {
-                            background: "rgba(4, 200, 200, 0.18)",
-                            border: "1px solid rgba(4, 200, 200, 0.5)",
+                            background: "rgba(145, 72, 242, 0.18)",
+                            border: "1px solid rgba(145, 72, 242, 0.5)",
                             color: "#ffffff",
                             fontSize: "13px",
                             fontWeight: 800
                           },
-                          className: (isHit ? "inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-[#04C8C8] animate-pulse" : "inline-flex items-center justify-center px-2.5 py-1 hover:bg-[#04C8C8]/30") + " rounded-lg font-mono tracking-wider transition-all",
+                          className: (isHit ? "inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-[#9148f2] animate-pulse" : "inline-flex items-center justify-center px-2.5 py-1 hover:bg-[#9148f2]/30") + " rounded-lg font-mono tracking-wider transition-all",
                           children: [
                             n.jsx("span", { className: "leading-tight", children: p }),
                             isHit && rTxt ? n.jsx("span", {
@@ -1895,10 +1895,10 @@ Error generating stack: `+r.message+`
       if (otherHit) {
         return n.jsx("span", {
           style: {
-            background: "rgba(4, 200, 200, 0.25)",
+            background: "rgba(255, 165, 190, 0.25)",
             color: "#ffffff",
             textShadow: "0 1px 2px rgba(0, 0, 0, 0.8)",
-            border: "1.5px solid rgba(4, 200, 200, 0.6)",
+            border: "1.5px solid rgba(255, 165, 190, 0.6)",
             fontSize: "11px",
             fontWeight: 900,
             padding: "2px 8px",

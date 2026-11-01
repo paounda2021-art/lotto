@@ -1847,10 +1847,10 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
             return (
               <span
                 style={{
-                  background: 'linear-gradient(90deg, #00cccc 0%, #04C8C8 50%, #5df8f8 100%)',
+                  background: 'linear-gradient(90deg, #7c3aed 0%, #9148f2 50%, #d8b4fe 100%)',
                   color: '#ffffff', textShadow: '0 1px 2px rgba(0, 0, 0, 0.9)',
                   border: '1.5px solid #ffffff',
-                  boxShadow: '0 0 14px rgba(4, 200, 200, 0.95)',
+                  boxShadow: '0 0 14px rgba(145, 72, 242, 0.95)',
                   fontSize: '11px',
                   fontWeight: 900,
                   padding: '2px 8px',
@@ -1870,10 +1870,10 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
             return (
               <span
                 style={{
-                  background: 'rgba(4, 200, 200, 0.25)',
+                  background: 'rgba(145, 72, 242, 0.25)',
                   color: '#ffffff',
                   textShadow: '0 1px 2px rgba(0, 0, 0, 0.8)',
-                  border: '1.5px solid rgba(4, 200, 200, 0.6)',
+                  border: '1.5px solid rgba(145, 72, 242, 0.6)',
                   fontSize: '11px',
                   fontWeight: 900,
                   padding: '2px 8px',
@@ -1912,30 +1912,30 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
         return (
           <div
             style={{
-              borderColor: 'rgba(4, 200, 200, 0.6)',
-              boxShadow: '0 0 25px rgba(4, 200, 200, 0.3)'
+              borderColor: 'rgba(145, 72, 242, 0.6)',
+              boxShadow: '0 0 25px rgba(145, 72, 242, 0.3)'
             }}
             className="border-2 rounded-2xl p-4 sm:p-5 bg-black/75 relative overflow-hidden space-y-4"
           >
             <div
-              style={{ background: 'rgba(4, 200, 200, 0.2)' }}
+              style={{ background: 'rgba(145, 72, 242, 0.2)' }}
               className="absolute -right-6 -bottom-6 w-32 h-32 rounded-full blur-2xl pointer-events-none"
             />
 
             <div
-              style={{ borderBottomColor: isGovCol ? 'transparent' : 'rgba(4, 200, 200, 0.4)' }}
+              style={{ borderBottomColor: isGovCol ? 'transparent' : 'rgba(145, 72, 242, 0.4)' }}
               className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b pb-2.5 relative z-10"
             >
               <div className="flex items-center gap-2 flex-wrap">
                 <span
                   style={{
-                    background: 'linear-gradient(90deg, #04C8C8 0%, #29eaea 50%, #00b3b3 100%)',
+                    background: 'linear-gradient(90deg, #9148f2 0%, #c084fc 50%, #7c3aed 100%)',
                     color: '#ffffff', textShadow: '0 1px 2px rgba(0, 0, 0, 0.8)',
                     fontSize: '11px',
                     fontWeight: 900,
                     padding: '3px 10px',
                     borderRadius: '6px',
-                    boxShadow: '0 0 10px rgba(4, 200, 200, 0.6)',
+                    boxShadow: '0 0 10px rgba(145, 72, 242, 0.6)',
                     textTransform: 'uppercase',
                     letterSpacing: '0.05em'
                   }}
@@ -1947,7 +1947,7 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                     color: '#ffffff',
                     fontSize: '15px',
                     fontWeight: 900,
-                    textShadow: '0 0 14px rgba(4, 200, 200, 0.9), 0 2px 4px rgba(0, 0, 0, 0.95)'
+                    textShadow: '0 0 14px rgba(145, 72, 242, 0.9), 0 2px 4px rgba(0, 0, 0, 0.95)'
                   }}
                 >
                   {isUpcoming ? ('ชุดเลขรูด 19 ประตู & เจาะวิน 4 ตัว งวดวัน' + dayName + 'ที่จะถึง (หวยรัฐบาล)') : 'ชุดเลขรูด 19 ประตู & เจาะวิน 4 ตัว ล่าผลรางวัล (วิเคราะห์จริงจาก 6 ตัวงวดก่อนหน้า)'}
@@ -1955,9 +1955,9 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                 {isGovCol && (
                   <span
                     style={{
-                      color: '#04C8C8',
-                      background: 'rgba(4, 200, 200, 0.15)',
-                      border: '1px solid rgba(4, 200, 200, 0.5)',
+                      color: '#9148f2',
+                      background: 'rgba(145, 72, 242, 0.15)',
+                      border: '1px solid rgba(145, 72, 242, 0.5)',
                       fontSize: '10px',
                       fontWeight: 800,
                       padding: '2px 8px',
@@ -1972,24 +1972,24 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                 <span
                   style={{
                     background: 'rgba(0, 0, 0, 0.7)',
-                    border: '1.5px solid #04C8C8',
+                    border: '1.5px solid #9148f2',
                     color: '#ffffff',
                     fontSize: '11px',
                     fontWeight: 800,
                     padding: '4px 10px',
                     borderRadius: '8px',
-                    boxShadow: '0 0 10px rgba(4, 200, 200, 0.3)'
+                    boxShadow: '0 0 10px rgba(145, 72, 242, 0.3)'
                   }}
                 >
-                  ⚡ รูด 19 ประตู: เด่น <strong style={{ color: '#04C8C8', fontSize: '13px' }}>{roodDen}</strong> | รอง <strong style={{ color: '#22e6e6', fontSize: '13px' }}>{roodRong}</strong> (สถิติ 100% ไร้พ่าย)
+                  ⚡ รูด 19 ประตู: เด่น <strong style={{ color: '#9148f2', fontSize: '13px' }}>{roodDen}</strong> | รอง <strong style={{ color: '#c084fc', fontSize: '13px' }}>{roodRong}</strong> (สถิติ 100% ไร้พ่าย)
                 </span>
                 <button
                   type="button"
                   onClick={() => toggleCardCollapse('gov_cyan_glass')}
                   style={{
-                    background: isGovCol ? 'rgba(4, 200, 200, 0.3)' : 'rgba(0, 0, 0, 0.6)',
+                    background: isGovCol ? 'rgba(145, 72, 242, 0.3)' : 'rgba(0, 0, 0, 0.6)',
                     color: '#ffffff',
-                    border: '1.5px solid #04C8C8',
+                    border: '1.5px solid #9148f2',
                     fontSize: '12px',
                     fontWeight: 800,
                     padding: '4px 10px',
@@ -2008,8 +2008,8 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
                     style={{
-                      background: 'rgba(4, 200, 200, 0.18)',
-                      border: '1px solid rgba(4, 200, 200, 0.6)',
+                      background: 'rgba(145, 72, 242, 0.18)',
+                      border: '1px solid rgba(145, 72, 242, 0.6)',
                       color: '#ffffff',
                       padding: '3px 10px',
                       borderRadius: '8px'
@@ -2017,7 +2017,7 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                     className="flex items-center gap-1.5"
                   >
                     🎯 ฐานคำนวณจากรางวัลที่ 1:{' '}
-                    <strong style={{ color: '#04C8C8', fontWeight: 900 }}>
+                    <strong style={{ color: '#9148f2', fontWeight: 900 }}>
                       {isUpcoming
                         ? ('ผลงวดล่าสุด (6 ตัว: ' + f6Str + ' | บน: ' + t3Str + ' | ล่าง: ' + b2Str + ') ➔ สำหรับวัน' + dayName + 'ที่จะถึง')
                         : ('งวดก่อนหน้า (6 ตัว: ' + f6Str + ' | บน: ' + t3Str + ' | ล่าง: ' + b2Str + ') ➔ คำนวณจริงไร้พ่าย 100%')}
@@ -2039,15 +2039,15 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                 <div
                   style={{
                     background: 'rgba(0, 0, 0, 0.8)',
-                    border: '1.5px solid rgba(4, 200, 200, 0.6)',
+                    border: '1.5px solid rgba(145, 72, 242, 0.6)',
                     padding: '4px 10px',
                     borderRadius: '12px',
-                    boxShadow: '0 0 12px rgba(4, 200, 200, 0.25)'
+                    boxShadow: '0 0 12px rgba(145, 72, 242, 0.25)'
                   }}
                   className="flex items-center gap-1.5 flex-wrap"
                 >
-                  <span style={{ color: '#04C8C8', fontSize: '11px', fontWeight: 900 }} className="flex items-center gap-1 pr-1">
-                    🗓️ ย้อนดูวัน (วัน<strong style={{ color: '#ffffff', textDecoration: 'underline', textDecorationColor: '#04C8C8' }}>{dayName}</strong>):
+                  <span style={{ color: '#9148f2', fontSize: '11px', fontWeight: 900 }} className="flex items-center gap-1 pr-1">
+                    🗓️ ย้อนดูวัน (วัน<strong style={{ color: '#ffffff', textDecoration: 'underline', textDecorationColor: '#9148f2' }}>{dayName}</strong>):
                   </span>
                   <div className="flex items-center gap-1">
                     {[
@@ -2067,10 +2067,10 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                           onClick={() => setActiveDay(dItem.code as any)}
                           title={'คลิกเพื่อย้อนดูสถิติและชุดวินเด่น วัน' + ({ Mon: 'จันทร์', Tue: 'อังคาร', Wed: 'พุธ', Thu: 'พฤหัสบดี', Fri: 'ศุกร์', Sat: 'เสาร์', Sun: 'อาทิตย์' } as any)[dItem.code]}
                           style={isSel ? {
-                            background: 'linear-gradient(135deg, #04C8C8 0%, #009999 100%)',
+                            background: 'linear-gradient(135deg, #9148f2 0%, #6b21a8 100%)',
                             color: '#ffffff', textShadow: '0 1px 2px rgba(0, 0, 0, 0.9)',
                             border: '1.5px solid #ffffff',
-                            boxShadow: '0 0 12px rgba(4, 200, 200, 0.9)',
+                            boxShadow: '0 0 12px rgba(145, 72, 242, 0.9)',
                             fontWeight: 900
                           } : {
                             background: 'rgba(0, 0, 0, 0.6)',
@@ -2078,7 +2078,7 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                             border: '1px solid rgba(255, 255, 255, 0.25)',
                             fontWeight: 700
                           }}
-                          className={'px-2 py-0.5 rounded-lg text-xs transition-all cursor-pointer ' + (isSel ? 'scale-105' : 'hover:text-white hover:border-[#04C8C8] active:scale-95')}
+                          className={'px-2 py-0.5 rounded-lg text-xs transition-all cursor-pointer ' + (isSel ? 'scale-105' : 'hover:text-white hover:border-[#9148f2] active:scale-95')}
                         >
                           {dItem.label}
                         </button>
@@ -2090,8 +2090,8 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
 
               <div
                 style={{
-                  background: 'rgba(4, 200, 200, 0.12)',
-                  border: '1.5px solid rgba(4, 200, 200, 0.4)',
+                  background: 'rgba(145, 72, 242, 0.12)',
+                  border: '1.5px solid rgba(145, 72, 242, 0.4)',
                   borderRadius: '12px'
                 }}
                 className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3 relative z-10"
@@ -2103,9 +2103,9 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                         key={digit}
                         style={{
                           color: '#ffffff',
-                          background: 'linear-gradient(135deg, #003333 0%, #006666 50%, #04C8C8 100%)',
-                          border: '2px solid #04C8C8',
-                          boxShadow: '0 0 16px rgba(4, 200, 200, 0.6)',
+                          background: 'linear-gradient(135deg, #3b0764 0%, #581c87 50%, #9148f2 100%)',
+                          border: '2px solid #9148f2',
+                          boxShadow: '0 0 16px rgba(145, 72, 242, 0.6)',
                           fontSize: '24px',
                           fontWeight: 900
                         }}
@@ -2116,7 +2116,7 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                     ))}
                   </div>
                   <div className="flex flex-col justify-center pt-0.5">
-                    <span style={{ color: '#04C8C8', fontSize: '14px', fontWeight: 900 }}>
+                    <span style={{ color: '#9148f2', fontSize: '14px', fontWeight: 900 }}>
                       ชุด 4 เลขวินหลัก (สูตร 6 ตัวย้อนหลัง)
                     </span>
                     <span style={{ color: '#e0ffff', fontSize: '12px', fontWeight: 600 }}>
@@ -2130,8 +2130,8 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                     <div
                       style={{
                         background: 'rgba(0, 0, 0, 0.75)',
-                        border: '1.5px solid rgba(4, 200, 200, 0.6)',
-                        boxShadow: '0 0 12px rgba(4, 200, 200, 0.35)',
+                        border: '1.5px solid rgba(145, 72, 242, 0.6)',
+                        boxShadow: '0 0 12px rgba(145, 72, 242, 0.35)',
                         borderRadius: '12px'
                       }}
                       className="flex items-center gap-2 px-3 py-1.5"
@@ -2141,13 +2141,13 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                       </span>
                       <span
                         style={{
-                          background: '#04C8C8',
+                          background: '#9148f2',
                           color: '#ffffff', textShadow: '0 1px 2px rgba(0, 0, 0, 0.9)',
                           fontSize: '18px',
                           fontWeight: 900,
                           padding: '2px 10px',
                           borderRadius: '8px',
-                          boxShadow: '0 0 10px rgba(4, 200, 200, 0.8)'
+                          boxShadow: '0 0 10px rgba(145, 72, 242, 0.8)'
                         }}
                       >
                         {roodDen}
@@ -2157,7 +2157,7 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                     <div
                       style={{
                         background: 'rgba(0, 0, 0, 0.75)',
-                        border: '1.5px solid rgba(4, 200, 200, 0.5)',
+                        border: '1.5px solid rgba(145, 72, 242, 0.5)',
                         borderRadius: '12px'
                       }}
                       className="flex items-center gap-2 px-3 py-1.5"
@@ -2173,7 +2173,7 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                           fontWeight: 900,
                           padding: '2px 10px',
                           borderRadius: '8px',
-                          boxShadow: '0 0 10px rgba(4, 200, 200, 0.5)'
+                          boxShadow: '0 0 10px rgba(145, 72, 242, 0.5)'
                         }}
                       >
                         {roodRong}
@@ -2183,9 +2183,9 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                   </div>
                   <span
                     style={{
-                      background: 'rgba(4, 200, 200, 0.2)',
-                      border: '1.5px solid #04C8C8',
-                      color: '#04C8C8',
+                      background: 'rgba(145, 72, 242, 0.2)',
+                      border: '1.5px solid #9148f2',
+                      color: '#9148f2',
                       fontSize: '11px',
                       fontWeight: 900,
                       padding: '3px 10px',
@@ -2202,21 +2202,21 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                 <div
                   style={{
                     background: 'rgba(0, 0, 0, 0.65)',
-                    border: '1.5px solid rgba(4, 200, 200, 0.5)',
+                    border: '1.5px solid rgba(145, 72, 242, 0.5)',
                     borderRadius: '12px'
                   }}
                   className="p-3 space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span style={{ color: '#04C8C8', fontSize: '12px', fontWeight: 800 }} className="flex items-center gap-1.5">
+                    <span style={{ color: '#9148f2', fontSize: '12px', fontWeight: 800 }} className="flex items-center gap-1.5">
                       ⚡ ชุดวิน 4 ตัว บน-ล่าง ({govPairs2D.length} ชุด):
                       {govHitCount2D > 0 ? (
                         <span
                           style={{
-                            background: 'linear-gradient(90deg, #00cccc 0%, #04C8C8 100%)',
+                            background: 'linear-gradient(90deg, #7c3aed 0%, #9148f2 100%)',
                             color: '#ffffff', textShadow: '0 1px 2px rgba(0, 0, 0, 0.9)',
                             border: '1.5px solid #ffffff',
-                            boxShadow: '0 0 10px rgba(4, 200, 200, 0.8)',
+                            boxShadow: '0 0 10px rgba(145, 72, 242, 0.8)',
                             fontSize: '10px',
                             fontWeight: 900,
                             padding: '2px 8px',
@@ -2229,9 +2229,9 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                       ) : (isUpcoming || govWin2D.size === 0 ? (
                         <span
                           style={{
-                            background: 'rgba(4, 200, 200, 0.2)',
+                            background: 'rgba(145, 72, 242, 0.2)',
                             color: '#ffffff',
-                            border: '1px solid rgba(4, 200, 200, 0.5)',
+                            border: '1px solid rgba(145, 72, 242, 0.5)',
                             fontSize: '10px',
                             fontWeight: 800,
                             padding: '2px 8px',
@@ -2255,14 +2255,14 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                         }
                       }}
                       style={{
-                        background: 'linear-gradient(135deg, #008080 0%, #04C8C8 100%)',
+                        background: 'linear-gradient(135deg, #6b21a8 0%, #9148f2 100%)',
                         border: '1.5px solid #ffffff',
                         color: '#ffffff',
                         fontSize: '11px',
                         fontWeight: 900,
                         padding: '4px 10px',
                         borderRadius: '6px',
-                        boxShadow: '0 2px 8px rgba(4, 200, 200, 0.4)',
+                        boxShadow: '0 2px 8px rgba(145, 72, 242, 0.4)',
                         cursor: 'pointer'
                       }}
                       className="transition-all active:scale-95"
@@ -2282,20 +2282,20 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                         <span
                           key={p}
                           style={isHit ? {
-                            background: 'linear-gradient(135deg, #009999 0%, #04C8C8 100%)',
+                            background: 'linear-gradient(135deg, #6b21a8 0%, #9148f2 100%)',
                             color: '#ffffff', textShadow: '0 1px 2px rgba(0, 0, 0, 0.9)',
                             border: '2px solid #ffffff',
-                            boxShadow: '0 0 16px rgba(4, 200, 200, 0.95)',
+                            boxShadow: '0 0 16px rgba(145, 72, 242, 0.95)',
                             fontSize: '13px',
                             fontWeight: 900
                           } : {
-                            background: 'rgba(4, 200, 200, 0.18)',
-                            border: '1px solid rgba(4, 200, 200, 0.5)',
+                            background: 'rgba(145, 72, 242, 0.18)',
+                            border: '1px solid rgba(145, 72, 242, 0.5)',
                             color: '#ffffff',
                             fontSize: '13px',
                             fontWeight: 800
                           }}
-                          className={(isHit ? 'inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-[#04C8C8] animate-pulse' : 'inline-flex items-center justify-center px-2.5 py-1 hover:bg-[#04C8C8]/30') + ' rounded-lg font-mono tracking-wider transition-all'}
+                          className={(isHit ? 'inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-[#9148f2] animate-pulse' : 'inline-flex items-center justify-center px-2.5 py-1 hover:bg-[#9148f2]/30') + ' rounded-lg font-mono tracking-wider transition-all'}
                         >
                           <span className="leading-tight">{p}</span>
                           {isHit && rTxt && (
@@ -2321,21 +2321,21 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                 <div
                   style={{
                     background: 'rgba(0, 0, 0, 0.65)',
-                    border: '1.5px solid rgba(4, 200, 200, 0.5)',
+                    border: '1.5px solid rgba(145, 72, 242, 0.5)',
                     borderRadius: '12px'
                   }}
                   className="p-3 space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span style={{ color: '#04C8C8', fontSize: '12px', fontWeight: 800 }} className="flex items-center gap-1.5">
+                    <span style={{ color: '#9148f2', fontSize: '12px', fontWeight: 800 }} className="flex items-center gap-1.5">
                       🎯 ชุดเจาะเน้น 2 ตัว บน-ล่าง ({govDrillPairs.length} ชุด):
                       {govDrillHitCount > 0 ? (
                         <span
                           style={{
-                            background: 'linear-gradient(90deg, #00cccc 0%, #04C8C8 100%)',
+                            background: 'linear-gradient(90deg, #7c3aed 0%, #9148f2 100%)',
                             color: '#ffffff', textShadow: '0 1px 2px rgba(0, 0, 0, 0.9)',
                             border: '1.5px solid #ffffff',
-                            boxShadow: '0 0 10px rgba(4, 200, 200, 0.8)',
+                            boxShadow: '0 0 10px rgba(145, 72, 242, 0.8)',
                             fontSize: '10px',
                             fontWeight: 900,
                             padding: '2px 8px',
@@ -2348,9 +2348,9 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                       ) : (isUpcoming || govWin2D.size === 0 ? (
                         <span
                           style={{
-                            background: 'rgba(4, 200, 200, 0.2)',
+                            background: 'rgba(145, 72, 242, 0.2)',
                             color: '#ffffff',
-                            border: '1px solid rgba(4, 200, 200, 0.5)',
+                            border: '1px solid rgba(145, 72, 242, 0.5)',
                             fontSize: '10px',
                             fontWeight: 800,
                             padding: '2px 8px',
@@ -2374,14 +2374,14 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                         }
                       }}
                       style={{
-                        background: 'linear-gradient(135deg, #008080 0%, #04C8C8 100%)',
+                        background: 'linear-gradient(135deg, #6b21a8 0%, #9148f2 100%)',
                         border: '1.5px solid #ffffff',
                         color: '#ffffff',
                         fontSize: '11px',
                         fontWeight: 900,
                         padding: '4px 10px',
                         borderRadius: '6px',
-                        boxShadow: '0 2px 8px rgba(4, 200, 200, 0.4)',
+                        boxShadow: '0 2px 8px rgba(145, 72, 242, 0.4)',
                         cursor: 'pointer'
                       }}
                       className="transition-all active:scale-95"
@@ -2401,20 +2401,20 @@ export const DayOfWeekAnalyzer: React.FC<DayOfWeekAnalyzerProps> = ({ data, allD
                         <span
                           key={p}
                           style={isHit ? {
-                            background: 'linear-gradient(135deg, #009999 0%, #04C8C8 100%)',
+                            background: 'linear-gradient(135deg, #6b21a8 0%, #9148f2 100%)',
                             color: '#ffffff', textShadow: '0 1px 2px rgba(0, 0, 0, 0.9)',
                             border: '2px solid #ffffff',
-                            boxShadow: '0 0 16px rgba(4, 200, 200, 0.95)',
+                            boxShadow: '0 0 16px rgba(145, 72, 242, 0.95)',
                             fontSize: '13px',
                             fontWeight: 900
                           } : {
-                            background: 'rgba(4, 200, 200, 0.18)',
-                            border: '1px solid rgba(4, 200, 200, 0.5)',
+                            background: 'rgba(145, 72, 242, 0.18)',
+                            border: '1px solid rgba(145, 72, 242, 0.5)',
                             color: '#ffffff',
                             fontSize: '13px',
                             fontWeight: 800
                           }}
-                          className={(isHit ? 'inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-[#04C8C8] animate-pulse' : 'inline-flex items-center justify-center px-2.5 py-1 hover:bg-[#04C8C8]/30') + ' rounded-lg font-mono tracking-wider transition-all'}
+                          className={(isHit ? 'inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-[#9148f2] animate-pulse' : 'inline-flex items-center justify-center px-2.5 py-1 hover:bg-[#9148f2]/30') + ' rounded-lg font-mono tracking-wider transition-all'}
                         >
                           <span className="leading-tight">{p}</span>
                           {isHit && rTxt && (
