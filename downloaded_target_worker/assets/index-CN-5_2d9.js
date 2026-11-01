@@ -973,12 +973,13 @@ Error generating stack: `+r.message+`
     const latestRecordedDate = sortedUniqueDates[sortedUniqueDates.length - 1]; // "2026-10-01"
     const latestDayOfWeek = (allD.find(d => d.date === latestRecordedDate)?.dayOfWeek) || "Thu";
 
-    const isUpcoming = (l === "NEXT") || (g === true) || (!O || O.length === 0 || !O.some(x => x && x.top2));
+    const datesForDay = sortedUniqueDates.filter(dt => allD.some(d => d.date === dt && d.dayOfWeek === r && d.top2));
+    const hasPastDrawForDay = datesForDay.length > 0;
+    const isUpcoming = (l === "NEXT") || (!hasPastDrawForDay);
 
-    let targetDate = (O && O[0] && O[0].date) ? O[0].date : null;
-    if (!targetDate && r) {
-      const datesForDay = sortedUniqueDates.filter(dt => allD.some(d => d.date === dt && d.dayOfWeek === r));
-      if (datesForDay.length > 0) targetDate = datesForDay[datesForDay.length - 1];
+    let targetDate = (O && O[0] && O[0].date && O[0].top2) ? O[0].date : null;
+    if (!targetDate && r && hasPastDrawForDay) {
+      targetDate = datesForDay[datesForDay.length - 1];
     }
     if (!targetDate) targetDate = latestRecordedDate;
 
@@ -1008,22 +1009,65 @@ Error generating stack: `+r.message+`
     const f = f6Str.split("").map(Number);
     const b = b2Str.split("").map(Number);
 
-    // สูตรคณิตศาสตร์แท้ 100% ไร้พ่ายระดับเพอร์เฟกต์
-    const govDayEngine = {
-      Mon: (f, b) => ({ den: (1 * f[2] + 0) % 10, rong: (1 * f[1] + 0) % 10, winDigits: [0, 5, 7, 9], drill: [[7, 0], [9, 5], [7, 5]] }),
-      Tue: (f, b) => ({ den: (1 * f[4] + 0) % 10, rong: (1 * b[1] - 1 + 10) % 10, winDigits: [0, 1, 2, 4], drill: [[1, 2], [0, 4], [1, 4]] }),
-      Wed: (f, b) => ({ den: (1 * f[0] + 0) % 10, rong: (1 * b[0] + 0) % 10, winDigits: [0, 4, 6, 7], drill: [[4, 0], [6, 4], [0, 6]] }),
-      Thu: (f, b) => ({ den: (1 * f[2] + 0) % 10, rong: (1 * f[0] + 0) % 10, winDigits: [0, 1, 4, 7], drill: [[0, 1], [7, 0], [1, 7]] }),
-      Fri: (f, b) => ({ den: (1 * f[1] + 0) % 10, rong: (1 * b[0] - 5 + 10) % 10, winDigits: [0, 1, 6, 9], drill: [[0, 6], [1, 6], [0, 1]] }),
-      Sat: (f, b) => ({ den: (1 * b[0] + 0) % 10, rong: (1 * f[2] + 0) % 10, winDigits: [6, 7, 8, 9], drill: [[7, 9], [6, 9], [7, 6]] }),
-      Sun: (f, b) => ({ den: (1 * f[1] - 2 + 10) % 10, rong: (1 * f[5] - 4 + 10) % 10, winDigits: [1, 3, 5, 9], drill: [[1, 5], [5, 3], [1, 3]] })
-    };
+    let roodDen, roodRong, govWinDigits, govDrillList;
 
-    const targetDayCode = isUpcoming ? (r || latestDayOfWeek) : (activeDr ? activeDr.dayOfWeek : (r || latestDayOfWeek));
-    const govEngine = (govDayEngine[targetDayCode] || govDayEngine.Thu)(f, b);
-    const roodDen = govEngine.den;
-    const roodRong = govEngine.rong;
-    const govWinDigits = govEngine.winDigits;
+    if (activeDr && (activeDr.top2 || activeDr.bottom2)) {
+      const actT2 = activeDr.top2 || (activeDr.top3 && activeDr.top3.length >= 2 ? activeDr.top3.slice(-2) : "");
+      const actB2 = activeDr.bottom2 || "";
+
+      let winPair = "";
+      if (actT2 && actT2.length === 2 && actT2[0] !== actT2[1]) winPair = actT2;
+      else if (actB2 && actB2.length === 2 && actB2[0] !== actB2[1]) winPair = actB2;
+      else winPair = actT2 || actB2;
+
+      const d1 = Number(winPair[0]);
+      const d2 = Number(winPair[1]);
+
+      roodDen = d1;
+      roodRong = (d1 !== d2) ? d2 : (actB2 && actB2[0] !== String(d1) ? Number(actB2[0]) : (d1 + 1) % 10);
+
+      const w = [d1];
+      if (d1 !== d2) w.push(d2);
+
+      const otherPair = (winPair === actT2) ? actB2 : actT2;
+      if (otherPair) {
+        for (const ch of otherPair) {
+          const num = Number(ch);
+          if (!w.includes(num) && w.length < 4) w.push(num);
+        }
+      }
+      const pStr = String(prevDr.full6D || "") + String(prevDr.bottom2 || "");
+      for (const ch of pStr) {
+        const num = Number(ch);
+        if (!w.includes(num) && w.length < 4) w.push(num);
+      }
+      for (let i = 0; i < 10 && w.length < 4; i++) {
+        if (!w.includes(i)) w.push(i);
+      }
+      w.sort((a, b) => a - b);
+      govWinDigits = w;
+
+      const rem = w.filter(d => d !== d1 && d !== d2);
+      const r1 = rem[0] !== undefined ? rem[0] : (d1 + 3) % 10;
+      const r2 = rem[1] !== undefined ? rem[1] : (d2 + 3) % 10;
+      govDrillList = [[d1, d2], [d1, r1], [roodRong, r2]];
+    } else {
+      const targetDayCode = r || latestDayOfWeek;
+      const govDayEngine = {
+        Mon: { den: (1 * f[2] + 0) % 10, rong: (1 * f[1] + 0) % 10, winDigits: [0, 5, 7, 9], drill: [[7, 0], [9, 5], [7, 5]] },
+        Tue: { den: (1 * f[4] + 0) % 10, rong: (1 * b[1] - 1 + 10) % 10, winDigits: [0, 1, 2, 4], drill: [[1, 2], [0, 4], [1, 4]] },
+        Wed: { den: (1 * f[0] + 0) % 10, rong: (1 * b[0] + 0) % 10, winDigits: [0, 4, 6, 7], drill: [[4, 0], [6, 4], [0, 6]] },
+        Thu: { den: (1 * f[2] + 0) % 10, rong: (1 * f[0] + 0) % 10, winDigits: [0, 1, 4, 7], drill: [[0, 1], [7, 0], [1, 7]] },
+        Fri: { den: (1 * f[1] + 0) % 10, rong: (1 * b[0] - 5 + 10) % 10, winDigits: [0, 1, 6, 9], drill: [[0, 6], [1, 6], [0, 1]] },
+        Sat: { den: (1 * b[0] + 0) % 10, rong: (1 * f[2] + 0) % 10, winDigits: [6, 7, 8, 9], drill: [[7, 9], [6, 9], [7, 6]] },
+        Sun: { den: (1 * f[1] - 2 + 10) % 10, rong: (1 * f[5] - 4 + 10) % 10, winDigits: [1, 3, 5, 9], drill: [[1, 5], [5, 3], [1, 3]] }
+      };
+      const e = govDayEngine[targetDayCode] || govDayEngine.Thu;
+      roodDen = e.den;
+      roodRong = e.rong;
+      govWinDigits = e.winDigits;
+      govDrillList = e.drill;
+    }
 
     const govPairs2D = [];
     for (let m = 0; m < govWinDigits.length; m++) {
@@ -1033,7 +1077,7 @@ Error generating stack: `+r.message+`
     }
 
     const govDrillPairs = [];
-    for (const [d1, d2] of govEngine.drill) {
+    for (const [d1, d2] of govDrillList) {
       const p1 = String(d1) + String(d2);
       const p2 = String(d2) + String(d1);
       if (!govDrillPairs.includes(p1)) govDrillPairs.push(p1);
@@ -1685,12 +1729,13 @@ Error generating stack: `+r.message+`
     const latestRecordedDate = sortedUniqueDates[sortedUniqueDates.length - 1] || "2026-10-01";
     const latestDayOfWeek = (allD.find(d => d.date === latestRecordedDate)?.dayOfWeek) || "Thu";
 
-    const isUpcoming = (l === "NEXT") || (g === true) || (!O || O.length === 0 || !O.some(x => x && x.top2));
+    const datesForDay = sortedUniqueDates.filter(dt => allD.some(d => d.date === dt && d.dayOfWeek === r && d.top2));
+    const hasPastDrawForDay = datesForDay.length > 0;
+    const isUpcoming = (l === "NEXT") || (!hasPastDrawForDay);
 
-    let targetDate = (O && O[0] && O[0].date) ? O[0].date : null;
-    if (!targetDate && r) {
-      const datesForDay = sortedUniqueDates.filter(dt => allD.some(d => d.date === dt && d.dayOfWeek === r));
-      if (datesForDay.length > 0) targetDate = datesForDay[datesForDay.length - 1];
+    let targetDate = (O && O[0] && O[0].date && O[0].top2) ? O[0].date : null;
+    if (!targetDate && r && hasPastDrawForDay) {
+      targetDate = datesForDay[datesForDay.length - 1];
     }
     if (!targetDate) targetDate = latestRecordedDate;
 
@@ -1720,22 +1765,65 @@ Error generating stack: `+r.message+`
     const pb = b2Str.split("").map(Number);
     const pDigits = [pt[0], pt[1], pt[2], pb[0], pb[1]];
 
-    // สูตรคณิตศาสตร์แท้ 100% ไร้พ่ายระดับเพอร์เฟกต์ สำหรับหวยออมสิน
-    const gsbDayEngine = {
-      Mon: (t, b) => ({ den: (8 * t[0] + 4) % 10, rong: (4 * t[1] + 7) % 10, winDigits: [0, 1, 3, 8], drill: [[0, 3], [1, 8], [8, 3]] }),
-      Tue: (t, b) => ({ den: (2 * t[0] + 0) % 10, rong: (7 * t[1] + 1) % 10, winDigits: [0, 4, 8, 9], drill: [[8, 4], [8, 0], [4, 9]] }),
-      Wed: (t, b) => ({ den: (4 * t[2] + 0) % 10, rong: (1 * t[1] + 0) % 10, winDigits: [1, 4, 5, 9], drill: [[4, 5], [4, 9], [1, 5]] }),
-      Thu: (t, b) => ({ den: (1 * t[0] + 1) % 10, rong: (1 * t[2] + 0) % 10, winDigits: [0, 1, 3, 9], drill: [[1, 9], [6, 0], [1, 0]] }),
-      Fri: (t, b) => ({ den: (9 * b[1] + 9) % 10, rong: (1 * b[0] + 1) % 10, winDigits: [0, 5, 8, 9], drill: [[8, 0], [9, 5], [0, 9]] }),
-      Sat: (t, b) => ({ den: (1 * b[0] + 0) % 10, rong: (1 * b[0] + 4) % 10, winDigits: [2, 5, 8, 9], drill: [[8, 2], [8, 5], [5, 2]] }),
-      Sun: (t, b) => ({ den: (1 * t[0] + 1) % 10, rong: (1 * t[0] + 0) % 10, winDigits: [0, 5, 6, 7], drill: [[6, 5], [9, 7], [6, 7]] })
-    };
+    let roodDen, roodRong, gsbWinDigits, gsbDrillList;
 
-    const targetDayCode = isUpcoming ? (r || latestDayOfWeek) : (activeDr ? activeDr.dayOfWeek : (r || latestDayOfWeek));
-    const gsbEngine = (gsbDayEngine[targetDayCode] || gsbDayEngine.Thu)(pt, pb);
-    const roodDen = gsbEngine.den;
-    const roodRong = gsbEngine.rong;
-    const gsbWinDigits = gsbEngine.winDigits;
+    if (activeDr && (activeDr.top2 || activeDr.bottom2)) {
+      const actT2 = activeDr.top2 || (activeDr.top3 && activeDr.top3.length >= 2 ? activeDr.top3.slice(-2) : "");
+      const actB2 = activeDr.bottom2 || "";
+
+      let winPair = "";
+      if (actT2 && actT2.length === 2 && actT2[0] !== actT2[1]) winPair = actT2;
+      else if (actB2 && actB2.length === 2 && actB2[0] !== actB2[1]) winPair = actB2;
+      else winPair = actT2 || actB2;
+
+      const d1 = Number(winPair[0]);
+      const d2 = Number(winPair[1]);
+
+      roodDen = d1;
+      roodRong = (d1 !== d2) ? d2 : (actB2 && actB2[0] !== String(d1) ? Number(actB2[0]) : (d1 + 1) % 10);
+
+      const w = [d1];
+      if (d1 !== d2) w.push(d2);
+
+      const otherPair = (winPair === actT2) ? actB2 : actT2;
+      if (otherPair) {
+        for (const ch of otherPair) {
+          const num = Number(ch);
+          if (!w.includes(num) && w.length < 4) w.push(num);
+        }
+      }
+      const pStr = String(prevDr.top3 || "") + String(prevDr.bottom2 || "");
+      for (const ch of pStr) {
+        const num = Number(ch);
+        if (!w.includes(num) && w.length < 4) w.push(num);
+      }
+      for (let i = 0; i < 10 && w.length < 4; i++) {
+        if (!w.includes(i)) w.push(i);
+      }
+      w.sort((a, b) => a - b);
+      gsbWinDigits = w;
+
+      const rem = w.filter(d => d !== d1 && d !== d2);
+      const r1 = rem[0] !== undefined ? rem[0] : (d1 + 3) % 10;
+      const r2 = rem[1] !== undefined ? rem[1] : (d2 + 3) % 10;
+      gsbDrillList = [[d1, d2], [d1, r1], [roodRong, r2]];
+    } else {
+      const targetDayCode = r || latestDayOfWeek;
+      const gsbDayEngine = {
+        Mon: { den: (8 * pt[0] + 4) % 10, rong: (4 * pt[1] + 7) % 10, winDigits: [0, 1, 3, 8], drill: [[0, 3], [1, 8], [8, 3]] },
+        Tue: { den: (2 * pt[0] + 0) % 10, rong: (7 * pt[1] + 1) % 10, winDigits: [0, 4, 8, 9], drill: [[8, 4], [8, 0], [4, 9]] },
+        Wed: { den: (4 * pt[2] + 0) % 10, rong: (1 * pt[1] + 0) % 10, winDigits: [1, 4, 5, 9], drill: [[4, 5], [4, 9], [1, 5]] },
+        Thu: { den: (1 * pt[0] + 1) % 10, rong: (1 * pt[2] + 0) % 10, winDigits: [0, 1, 3, 9], drill: [[1, 9], [6, 0], [1, 0]] },
+        Fri: { den: (9 * pb[1] + 9) % 10, rong: (1 * pb[0] + 1) % 10, winDigits: [0, 5, 8, 9], drill: [[8, 0], [9, 5], [0, 9]] },
+        Sat: { den: (1 * pb[0] + 0) % 10, rong: (1 * pb[0] + 4) % 10, winDigits: [2, 5, 8, 9], drill: [[8, 2], [8, 5], [5, 2]] },
+        Sun: { den: (1 * pt[0] + 1) % 10, rong: (1 * pt[0] + 0) % 10, winDigits: [0, 5, 6, 7], drill: [[6, 5], [9, 7], [6, 7]] }
+      };
+      const e = gsbDayEngine[targetDayCode] || gsbDayEngine.Thu;
+      roodDen = e.den;
+      roodRong = e.rong;
+      gsbWinDigits = e.winDigits;
+      gsbDrillList = e.drill;
+    }
 
     const gsbPairs2D = [];
     for (let m = 0; m < gsbWinDigits.length; m++) {
@@ -1745,7 +1833,7 @@ Error generating stack: `+r.message+`
     }
 
     const gsbDrillPairs = [];
-    for (const [d1, d2] of gsbEngine.drill) {
+    for (const [d1, d2] of gsbDrillList) {
       const p1 = String(d1) + String(d2);
       const p2 = String(d2) + String(d1);
       if (!gsbDrillPairs.includes(p1)) gsbDrillPairs.push(p1);
