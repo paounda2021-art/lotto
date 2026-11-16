@@ -10946,36 +10946,36 @@ Error generating stack: `+r.message+`
     "mornDigits": [
       5,
       0,
-      4,
-      7
+      1,
+      9
     ],
     "mornCands": [
       0,
-      4,
-      7
+      1,
+      9
     ],
     "morn4Pairs": [
       "50",
-      "84",
-      "57",
-      "85"
+      "51",
+      "89",
+      "80"
     ],
     "aftDigits": [
       5,
       0,
-      4,
+      1,
       7
     ],
     "aftCands": [
       0,
-      4,
+      1,
       7
     ],
     "aft4Pairs": [
-      "84",
       "78",
       "50",
-      "48"
+      "51",
+      "80"
     ]
   },
   "Tue": {
