@@ -10942,40 +10942,40 @@ Error generating stack: `+r.message+`
     const MODEL_A_REGULAR_STOCK_DATA = {
   "Mon": {
     "den": 5,
-    "rong": 6,
+    "rong": 8,
     "mornDigits": [
       5,
-      1,
-      2,
+      0,
+      4,
       7
     ],
     "mornCands": [
-      1,
-      2,
+      0,
+      4,
       7
     ],
     "morn4Pairs": [
+      "50",
+      "84",
       "57",
-      "15",
-      "61",
-      "26"
+      "85"
     ],
     "aftDigits": [
       5,
-      1,
-      8,
-      9
+      0,
+      4,
+      7
     ],
     "aftCands": [
-      1,
-      8,
-      9
+      0,
+      4,
+      7
     ],
     "aft4Pairs": [
-      "95",
-      "51",
-      "59",
-      "85"
+      "84",
+      "78",
+      "50",
+      "48"
     ]
   },
   "Tue": {
