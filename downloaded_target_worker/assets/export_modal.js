@@ -10,6 +10,7 @@
   let activeDay = 'ALL';
   let activeWeeks = 4;
   let activeMonths = 3;
+  let activeSessionFilter = 'ALL';
   window.__KV_DRAWS__ = window.__KV_DRAWS__ || {};
 
   // Background fetch fallback for draws
@@ -30,21 +31,45 @@
 
   const LOTTERY_CONFIG = [
     { id: 'CURRENT', label: '⭐ หวยที่กำลังวิเคราะห์อยู่ (ตามหน้าจอ)', keys: [] },
+
+    // หุ้นปกติ
+    { id: 'NIKKEI_ALL', label: '🎌 รวมหุ้นปกติ 6 รอบ (เช้า-บ่าย)', keys: ['lotto_data_nikkei_morning', 'lotto_data_nikkei_afternoon', 'lotto_data_china_morning', 'lotto_data_china_afternoon', 'lotto_data_hangseng_morning', 'lotto_data_hangseng_afternoon'] },
+    { id: 'NIKKEI_ALL_MORNING', label: '☀️ รวมหุ้นปกติ - เฉพาะรอบเช้า 3 หุ้น [เด่น-รอง]', keys: ['lotto_data_nikkei_morning', 'lotto_data_china_morning', 'lotto_data_hangseng_morning'] },
+    { id: 'NIKKEI_ALL_AFTERNOON', label: '🌙 รวมหุ้นปกติ - เฉพาะรอบบ่าย 3 หุ้น [เด่น-รอง]', keys: ['lotto_data_nikkei_afternoon', 'lotto_data_china_afternoon', 'lotto_data_hangseng_afternoon'] },
+    { id: 'NIKKEI', label: '☀️ นิเคอิ (รวมเช้า-บ่าย)', keys: ['lotto_data_nikkei_morning', 'lotto_data_nikkei_afternoon'] },
+    { id: 'NIKKEI_MORNING', label: '☀️ นิเคอิ - เฉพาะรอบเช้า (09:30) [เด่น-รอง]', keys: ['lotto_data_nikkei_morning'] },
+    { id: 'NIKKEI_AFTERNOON', label: '🌤️ นิเคอิ - เฉพาะรอบบ่าย (13:00) [เด่น-รอง]', keys: ['lotto_data_nikkei_afternoon'] },
+    { id: 'CHINA', label: '🇨🇳 จีน (รวมเช้า-บ่าย)', keys: ['lotto_data_china_morning', 'lotto_data_china_afternoon'] },
+    { id: 'CHINA_MORNING', label: '🧧 จีน - เฉพาะรอบเช้า (10:35) [เด่น-รอง]', keys: ['lotto_data_china_morning'] },
+    { id: 'CHINA_AFTERNOON', label: '🏮 จีน - เฉพาะรอบบ่าย (14:00) [เด่น-รอง]', keys: ['lotto_data_china_afternoon'] },
+    { id: 'HANGSENG', label: '🇭🇰 ฮั่งเส็ง (รวมเช้า-บ่าย)', keys: ['lotto_data_hangseng_morning', 'lotto_data_hangseng_afternoon'] },
+    { id: 'HANGSENG_MORNING', label: '🐉 ฮั่งเส็ง - เฉพาะรอบเช้า (11:00) [เด่น-รอง]', keys: ['lotto_data_hangseng_morning'] },
+    { id: 'HANGSENG_AFTERNOON', label: '🏛️ ฮั่งเส็ง - เฉพาะรอบบ่าย (15:00) [เด่น-รอง]', keys: ['lotto_data_hangseng_afternoon'] },
+
+    // หุ้น VIP
+    { id: 'STOCKS_VIP_ALL', label: '💎 รวมหุ้น VIP 6 รอบ (เช้า-บ่าย)', keys: ['lotto_data_nikkei_vip_morning', 'lotto_data_nikkei_vip_afternoon', 'lotto_data_china_vip_morning', 'lotto_data_china_vip_afternoon', 'lotto_data_hangseng_vip_morning', 'lotto_data_hangseng_vip_afternoon'] },
+    { id: 'STOCKS_VIP_ALL_MORNING', label: '💎 รวมหุ้น VIP - เฉพาะรอบเช้า 3 หุ้น [เด่น-รอง]', keys: ['lotto_data_nikkei_vip_morning', 'lotto_data_china_vip_morning', 'lotto_data_hangseng_vip_morning'] },
+    { id: 'STOCKS_VIP_ALL_AFTERNOON', label: '🌙 รวมหุ้น VIP - เฉพาะรอบบ่าย 3 หุ้น [เด่น-รอง]', keys: ['lotto_data_nikkei_vip_afternoon', 'lotto_data_china_vip_afternoon', 'lotto_data_hangseng_vip_afternoon'] },
+    { id: 'NIKKEI_VIP', label: '💎 นิเคอิ VIP (รวมเช้า-บ่าย)', keys: ['lotto_data_nikkei_vip_morning', 'lotto_data_nikkei_vip_afternoon'] },
+    { id: 'NIKKEI_VIP_MORNING', label: '💎 นิเคอิ VIP - เฉพาะรอบเช้า (09:30) [เด่น-รอง]', keys: ['lotto_data_nikkei_vip_morning'] },
+    { id: 'NIKKEI_VIP_AFTERNOON', label: '💎 นิเคอิ VIP - เฉพาะรอบบ่าย (13:00) [เด่น-รอง]', keys: ['lotto_data_nikkei_vip_afternoon'] },
+    { id: 'CHINA_VIP', label: '🏮 จีน VIP (รวมเช้า-บ่าย)', keys: ['lotto_data_china_vip_morning', 'lotto_data_china_vip_afternoon'] },
+    { id: 'CHINA_VIP_MORNING', label: '🏮 จีน VIP - เฉพาะรอบเช้า (09:30) [เด่น-รอง]', keys: ['lotto_data_china_vip_morning'] },
+    { id: 'CHINA_VIP_AFTERNOON', label: '🏮 จีน VIP - เฉพาะรอบบ่าย (14:00) [เด่น-รอง]', keys: ['lotto_data_china_vip_afternoon'] },
+    { id: 'HANGSENG_VIP', label: '🏛️ ฮั่งเส็ง VIP (รวมเช้า-บ่าย)', keys: ['lotto_data_hangseng_vip_morning', 'lotto_data_hangseng_vip_afternoon'] },
+    { id: 'HANGSENG_VIP_MORNING', label: '🏛️ ฮั่งเส็ง VIP - เฉพาะรอบเช้า (11:00) [เด่น-รอง]', keys: ['lotto_data_hangseng_vip_morning'] },
+    { id: 'HANGSENG_VIP_AFTERNOON', label: '🐉 ฮั่งเส็ง VIP - เฉพาะรอบบ่าย (15:30) [เด่น-รอง]', keys: ['lotto_data_hangseng_vip_afternoon'] },
+
+    // ฮานอย
     { id: 'HANOI_ALL', label: '🇻🇳 ฮานอย (รวม 3 รอบ: พิเศษ / ปกติ / VIP)', keys: ['lotto_data_hanoi_special', 'lotto_data_hanoi', 'lotto_data_hanoi_vip'] },
-    { id: 'HANOI_SPECIAL', label: '🟠 ฮานอยพิเศษ (17:30)', keys: ['lotto_data_hanoi_special'] },
-    { id: 'HANOI_EVENING', label: '🔴 ฮานอยปกติ (18:30)', keys: ['lotto_data_hanoi'] },
-    { id: 'HANOI_VIP', label: '🟣 ฮานอย VIP (19:30)', keys: ['lotto_data_hanoi_vip'] },
-    { id: 'LAOS', label: '🇱🇦 ลาวพัฒนา (20:30)', keys: ['lotto_data_laos'] },
-    { id: 'NIKKEI_ALL', label: '🎌 หุ้นปกติ (นิเคอิ / จีน / ฮั่งเส็ง 6 รอบ)', keys: ['lotto_data_nikkei_morning', 'lotto_data_nikkei_afternoon', 'lotto_data_china_morning', 'lotto_data_china_afternoon', 'lotto_data_hangseng_morning', 'lotto_data_hangseng_afternoon'] },
-    { id: 'NIKKEI', label: '☀️ นิเคอิ (เช้า-บ่าย)', keys: ['lotto_data_nikkei_morning', 'lotto_data_nikkei_afternoon'] },
-    { id: 'CHINA', label: '🇨🇳 จีน (เช้า-บ่าย)', keys: ['lotto_data_china_morning', 'lotto_data_china_afternoon'] },
-    { id: 'HANGSENG', label: '🇭🇰 ฮั่งเส็ง (เช้า-บ่าย)', keys: ['lotto_data_hangseng_morning', 'lotto_data_hangseng_afternoon'] },
-    { id: 'STOCKS_VIP_ALL', label: '💎 หุ้น VIP (นิเคอิ / จีน / ฮั่งเส็ง VIP 6 รอบ)', keys: ['lotto_data_nikkei_vip_morning', 'lotto_data_nikkei_vip_afternoon', 'lotto_data_china_vip_morning', 'lotto_data_china_vip_afternoon', 'lotto_data_hangseng_vip_morning', 'lotto_data_hangseng_vip_afternoon'] },
-    { id: 'NIKKEI_VIP', label: '💎 นิเคอิ VIP (เช้า-บ่าย)', keys: ['lotto_data_nikkei_vip_morning', 'lotto_data_nikkei_vip_afternoon'] },
-    { id: 'CHINA_VIP', label: '🏮 จีน VIP (เช้า-บ่าย)', keys: ['lotto_data_china_vip_morning', 'lotto_data_china_vip_afternoon'] },
-    { id: 'HANGSENG_VIP', label: '🏛️ ฮั่งเส็ง VIP (เช้า-บ่าย)', keys: ['lotto_data_hangseng_vip_morning', 'lotto_data_hangseng_vip_afternoon'] },
-    { id: 'GSB', label: '🏦 หวยออมสิน (13:00)', keys: ['lotto_data_gsb'] },
-    { id: 'GOVERNMENT', label: '🇹🇭 หวยรัฐบาลไทย (15:30)', keys: ['lotto_data_gov'] },
+    { id: 'HANOI_SPECIAL', label: '🟠 ฮานอยพิเศษ (17:30) [เด่น-รอง]', keys: ['lotto_data_hanoi_special'] },
+    { id: 'HANOI_EVENING', label: '🔴 ฮานอยปกติ (18:30) [เด่น-รอง]', keys: ['lotto_data_hanoi'] },
+    { id: 'HANOI_VIP', label: '🟣 ฮานอย VIP (19:30) [เด่น-รอง]', keys: ['lotto_data_hanoi_vip'] },
+
+    // อื่นๆ
+    { id: 'LAOS', label: '🇱🇦 ลาวพัฒนา (20:30) [เด่น-รอง]', keys: ['lotto_data_laos'] },
+    { id: 'GSB', label: '🏦 หวยออมสิน (13:00) [เด่น-รอง]', keys: ['lotto_data_gsb'] },
+    { id: 'GOVERNMENT', label: '🇹🇭 หวยรัฐบาลไทย (15:30) [เด่น-รอง]', keys: ['lotto_data_gov'] },
   ];
 
   const DAYS = [
@@ -188,23 +213,30 @@
 
   function filterDrawsByRange(allDraws) {
     if (!allDraws || allDraws.length === 0) return [];
-    const dateList = Array.from(new Set(allDraws.map(d => d.date))).filter(Boolean).sort().reverse();
 
+    let filteredBySession = allDraws;
+    if (activeSessionFilter === 'MORNING') {
+      filteredBySession = allDraws.filter(d => d.session && (d.session.includes('MORNING') || d.session === 'MORNING'));
+    } else if (activeSessionFilter === 'AFTERNOON') {
+      filteredBySession = allDraws.filter(d => d.session && (d.session.includes('AFTERNOON') || d.session === 'AFTERNOON'));
+    }
+
+    const dateList = Array.from(new Set(filteredBySession.map(d => d.date))).filter(Boolean).sort().reverse();
     if (activeRangeType === 'DAILY') {
-      if (activeDay === 'ALL') return allDraws;
-      return allDraws.filter(d => d.dayOfWeek === activeDay);
+      if (activeDay === 'ALL') return filteredBySession;
+      return filteredBySession.filter(d => d.dayOfWeek === activeDay);
     }
     if (activeRangeType === 'WEEKLY') {
       const takeDates = dateList.slice(0, activeWeeks * 7);
       const set = new Set(takeDates);
-      return allDraws.filter(d => set.has(d.date));
+      return filteredBySession.filter(d => set.has(d.date));
     }
     if (activeRangeType === 'MONTHLY') {
       const takeDates = dateList.slice(0, activeMonths * 30);
       const set = new Set(takeDates);
-      return allDraws.filter(d => set.has(d.date));
+      return filteredBySession.filter(d => set.has(d.date));
     }
-    return allDraws;
+    return filteredBySession;
   }
 
   function analyzeDigitsForSubset(draws, targetDayOfWeek) {
@@ -407,15 +439,59 @@
       }
 
       for (const dr of dayDraws) {
+        // Calculate session-specific prediction for THIS round (เช้า vs บ่าย)
+        const isM = dr.session && (dr.session.includes('MORNING') || dr.session === 'MORNING');
+        const isA = dr.session && (dr.session.includes('AFTERNOON') || dr.session === 'AFTERNOON');
+        let sessionDraws = allDraws.filter(d => (d.date || '') < dt);
+        if (isM) {
+          const mOnly = sessionDraws.filter(d => d.session && (d.session.includes('MORNING') || d.session === 'MORNING'));
+          if (mOnly.length >= 3) sessionDraws = mOnly;
+        } else if (isA) {
+          const aOnly = sessionDraws.filter(d => d.session && (d.session.includes('AFTERNOON') || d.session === 'AFTERNOON'));
+          if (aOnly.length >= 3) sessionDraws = aOnly;
+        }
+        const sessionAnalysis = analyzeDigitsForSubset(sessionDraws.length > 5 ? sessionDraws : (allDraws.length > 0 ? allDraws : [dr]), dayOfWeek);
+
+        const rowD0 = (sessionAnalysis.topDigits && sessionAnalysis.topDigits[0]) ? sessionAnalysis.topDigits[0].digit : d0;
+        const rowD1 = (sessionAnalysis.topDigits && sessionAnalysis.topDigits[1]) ? sessionAnalysis.topDigits[1].digit : d1;
+        const rowD0Count = (sessionAnalysis.topDigits && sessionAnalysis.topDigits[0]) ? sessionAnalysis.topDigits[0].count : d0Count;
+        const rowD0Percent = (sessionAnalysis.topDigits && sessionAnalysis.topDigits[0]) ? sessionAnalysis.topDigits[0].percent : d0Percent;
+        const rowD1Count = (sessionAnalysis.topDigits && sessionAnalysis.topDigits[1]) ? sessionAnalysis.topDigits[1].count : d1Count;
+        const rowD1Percent = (sessionAnalysis.topDigits && sessionAnalysis.topDigits[1]) ? sessionAnalysis.topDigits[1].percent : d1Percent;
+        const rowTop6 = (sessionAnalysis.topPairs || []).map(p => p.pair);
+        const rowTop6Str = rowTop6.length > 0 ? rowTop6.join(', ') : top6Str;
+
+        const formatSessThai = (s, lot) => {
+          if (!s) return '-';
+          if (s === 'NIKKEI_MORNING' || (lot === 'NIKKEI' && s === 'MORNING')) return '☀️ นิเคอิ (รอบเช้า 09:30)';
+          if (s === 'NIKKEI_AFTERNOON' || (lot === 'NIKKEI' && s === 'AFTERNOON')) return '🌤️ นิเคอิ (รอบบ่าย 13:00)';
+          if (s === 'CHINA_MORNING') return '🧧 จีน (รอบเช้า 10:35)';
+          if (s === 'CHINA_AFTERNOON') return '🏮 จีน (รอบบ่าย 14:00)';
+          if (s === 'HANGSENG_MORNING') return '🐉 ฮั่งเส็ง (รอบเช้า 11:00)';
+          if (s === 'HANGSENG_AFTERNOON') return '🏛️ ฮั่งเส็ง (รอบบ่าย 15:00)';
+          if (s === 'NIKKEI_VIP_MORNING') return '💎 นิเคอิ VIP (รอบเช้า 09:30)';
+          if (s === 'NIKKEI_VIP_AFTERNOON') return '💎 นิเคอิ VIP (รอบบ่าย 13:00)';
+          if (s === 'CHINA_VIP_MORNING') return '🏮 จีน VIP (รอบเช้า 09:30)';
+          if (s === 'CHINA_VIP_AFTERNOON') return '🏮 จีน VIP (รอบบ่าย 14:00)';
+          if (s === 'HANGSENG_VIP_MORNING') return '🏛️ ฮั่งเส็ง VIP (รอบเช้า 11:00)';
+          if (s === 'HANGSENG_VIP_AFTERNOON') return '🐉 ฮั่งเส็ง VIP (รอบบ่าย 15:30)';
+          if (s === 'HANOI_SPECIAL') return '🟠 ฮานอยพิเศษ (17:30)';
+          if (s === 'HANOI_EVENING') return '🔴 ฮานอยปกติ (18:30)';
+          if (s === 'HANOI_VIP') return '🟣 ฮานอย VIP (19:30)';
+          if (s === 'LAOS_EVENING') return '🇱🇦 ลาวพัฒนา (20:30)';
+          if (s === 'GSB_BIWEEKLY') return '🏦 หวยออมสิน (13:00)';
+          if (s === 'GOV_BIWEEKLY') return '🇹🇭 หวยรัฐบาลไทย (15:30)';
+          return s;
+        };
         const top3 = dr.top3 || '';
         const top2 = dr.top2 || (top3.length >= 2 ? top3.slice(-2) : '');
         const b2 = dr.bottom2 || '';
         const sess = dr.session || dr.lotteryType || '';
 
         // Check hits for Main and Secondary
-        const hitMain = top2.includes(String(d0)) || b2.includes(String(d0));
-        const hitSub = top2.includes(String(d1)) || b2.includes(String(d1));
-        const hitPair = top6Pairs.includes(top2) || top6Pairs.includes(b2);
+        const hitMain = top2.includes(String(rowD0)) || b2.includes(String(rowD0));
+        const hitSub = top2.includes(String(rowD1)) || b2.includes(String(rowD1));
+        const hitPair = rowTop6.includes(top2) || rowTop6.includes(b2);
 
         // Check hits for Win4 (2D & 3D)
         const hitWin4Top2 = win4Pairs2D.includes(top2);
@@ -449,21 +525,21 @@
           'วันที่': dateFormatted,
           'วันประจำสัปดาห์': dayName,
           'ประเภทหวย': dr.lotteryType || activeLottery,
-          'รอบออกรางวัล': sess,
-          'เด่นหลัก (ฟันตัวเดียว)': d0,
-          'สถิติเด่นหลัก': d0Count > 0 ? (d0Count + ' ครั้ง (' + d0Percent + '%)') : '-',
-          'เด่นรอง': d1,
-          'สถิติเด่นรอง': d1Count > 0 ? (d1Count + ' ครั้ง (' + d1Percent + '%)') : '-',
-          'ฟันเด่นวิ่ง-รูด 19 ประตู': d0 + ' และ ' + d1,
+          'รอบออกรางวัล': formatSessThai(sess, dr.lotteryType || activeLottery),
+          'เด่นหลัก (ฟันตัวเดียว)': rowD0,
+          'สถิติเด่นหลัก': rowD0Count > 0 ? (rowD0Count + ' ครั้ง (' + rowD0Percent + '%)') : '-',
+          'เด่นรอง': rowD1,
+          'สถิติเด่นรอง': rowD1Count > 0 ? (rowD1Count + ' ครั้ง (' + rowD1Percent + '%)') : '-',
+          'ฟันเด่นวิ่ง-รูด 19 ประตู': rowD0 + ' และ ' + rowD1,
           'ชุดคัดเน้นพิเศษ 4 เลข': win4Str,
-          'TOP 6 เลข 2 ตัวเน้น': top6Str,
+          'TOP 6 เลข 2 ตัวเน้น': rowTop6Str,
           'ผล 3 ตัวบน': top3 || '-',
           'ผล 2 ตัวบน': top2 || '-',
           'ผล 2 ตัวล่าง': b2 || '-',
-          'วิ่ง-รูด เด่นหลัก': hitMain ? ('เข้า (' + (top2.includes(String(d0)) ? 'บน ' + top2 : '') + ' ' + (b2.includes(String(d0)) ? 'ล่าง ' + b2 : '') + ')').trim() : (top3 ? 'ไม่เข้า' : 'รอผล'),
-          'วิ่ง-รูด เด่นรอง': hitSub ? ('เข้า (' + (top2.includes(String(d1)) ? 'บน ' + top2 : '') + ' ' + (b2.includes(String(d1)) ? 'ล่าง ' + b2 : '') + ')').trim() : (top3 ? 'ไม่เข้า' : 'รอผล'),
+          'วิ่ง-รูด เด่นหลัก': hitMain ? ('เข้า (' + (top2.includes(String(rowD0)) ? 'บน ' + top2 : '') + ' ' + (b2.includes(String(rowD0)) ? 'ล่าง ' + b2 : '') + ')').trim() : (top3 ? 'ไม่เข้า' : 'รอผล'),
+          'วิ่ง-รูด เด่นรอง': hitSub ? ('เข้า (' + (top2.includes(String(rowD1)) ? 'บน ' + top2 : '') + ' ' + (b2.includes(String(rowD1)) ? 'ล่าง ' + b2 : '') + ')').trim() : (top3 ? 'ไม่เข้า' : 'รอผล'),
           'เข้าเป้าชุดเน้น 4 เลข': hitWin4Status,
-          'เข้า 2 ตัวเน้น': hitPair ? ('เข้า (' + (top6Pairs.includes(top2) ? 'บน ' + top2 : '') + ' ' + (top6Pairs.includes(b2) ? 'ล่าง ' + b2 : '') + ')').trim() : (top3 ? 'ไม่เข้า' : 'รอผล'),
+          'เข้า 2 ตัวเน้น': hitPair ? ('เข้า (' + (rowTop6.includes(top2) ? 'บน ' + top2 : '') + ' ' + (rowTop6.includes(b2) ? 'ล่าง ' + b2 : '') + ')').trim() : (top3 ? 'ไม่เข้า' : 'รอผล'),
           'สรุปผล': status
         });
       }
@@ -551,6 +627,49 @@
 
     const allDraws = getDrawsForLottery(activeLottery);
     const filtered = filterDrawsByRange(allDraws);
+    // Update session buttons UI
+    modalContainer.querySelectorAll('.export-session-btn').forEach(btn => {
+      const s = btn.getAttribute('data-session');
+      if (s === activeSessionFilter) {
+        btn.style.background = '#f59e0b';
+        btn.style.color = '#000';
+        btn.style.borderColor = '#fbbf24';
+        btn.style.fontWeight = '900';
+      } else {
+        btn.style.background = 'rgba(0,0,0,0.3)';
+        btn.style.color = '#fff';
+        btn.style.borderColor = 'rgba(255,255,255,0.15)';
+        btn.style.fontWeight = 'normal';
+      }
+    });
+
+    // Update Live Preview box
+    const previewBox = modalContainer.querySelector('#export-live-preview');
+    if (previewBox && filtered.length > 0) {
+      const sample = filtered[0];
+      const dow = sample.dayOfWeek || 'Mon';
+      const analysis = analyzeDigitsForSubset(filtered, dow);
+      const prevD0 = (analysis.topDigits && analysis.topDigits[0]) ? analysis.topDigits[0].digit : '-';
+      const prevD1 = (analysis.topDigits && analysis.topDigits[1]) ? analysis.topDigits[1].digit : '-';
+      const prevTop6 = (analysis.topPairs || []).map(p => p.pair).join(', ') || '-';
+
+      let roundName = 'รวมทุกรอบ';
+      if (activeSessionFilter === 'MORNING' || activeLottery.includes('_MORNING')) roundName = 'รอบเช้า';
+      else if (activeSessionFilter === 'AFTERNOON' || activeLottery.includes('_AFTERNOON')) roundName = 'รอบบ่าย';
+
+      const titleEl = modalContainer.querySelector('#export-preview-title');
+      const dateEl = modalContainer.querySelector('#export-preview-date');
+      const d0El = modalContainer.querySelector('#export-preview-d0');
+      const d1El = modalContainer.querySelector('#export-preview-d1');
+      const top6El = modalContainer.querySelector('#export-preview-top6');
+
+      if (titleEl) titleEl.innerText = '🎯 สรุปเลขฟันธงเด่น-รอง (' + roundName + '):';
+      if (dateEl) dateEl.innerText = (sample.dateFormatted || sample.date) + ' (' + (sample.dayNameThai ? 'วัน' + sample.dayNameThai : dow) + ')';
+      if (d0El) d0El.innerText = prevD0;
+      if (d1El) d1El.innerText = prevD1;
+      if (top6El) top6El.innerText = prevTop6;
+    }
+
     const countDisplay = modalContainer.querySelector('#export-count-display');
     if (countDisplay) {
       countDisplay.innerText = filtered.length + ' งวด (' + (Array.from(new Set(filtered.map(d=>d.date))).length) + ' วัน)';
@@ -590,13 +709,46 @@
 
           <!-- Select Lottery -->
           <div style="margin-bottom:14px;">
-            <label style="display:block;font-size:12px;font-weight:bold;color:#fcd34d;margin-bottom:6px;">🎯 เลือกประเภทหวย:</label>
+            <label style="display:block;font-size:12px;font-weight:bold;color:#fcd34d;margin-bottom:6px;">🎯 1. เลือกประเภทหวย:</label>
             <select id="export-lottery-select" style="width:100%;background:rgba(0,0,0,0.5);border:1px solid rgba(245,158,11,0.4);border-radius:10px;padding:9px 12px;color:#fff;font-size:13px;font-weight:bold;outline:none;">
               ${lottoOptions}
             </select>
           </div>
 
-          <!-- Select Range Type -->
+          <!-- Select Session (แยกเช้า / บ่าย) -->
+          <div id="export-session-filter-container" style="margin-bottom:14px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);border-radius:12px;padding:10px 12px;">
+            <label style="display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:bold;color:#fcd34d;margin-bottom:6px;">
+              <span>⚡ 1.5 เลือกรอบออกรางวัล (แยกเช้า-บ่าย):</span>
+              <span style="font-size:10px;color:#34d399;font-weight:800;">✨ คำนวณเด่น-รอง ตามรอบจริง</span>
+            </label>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+              <button class="export-session-btn" data-session="ALL" style="padding:6px;border-radius:8px;border:1px solid #f59e0b;background:#f59e0b;color:#000;font-size:11px;font-weight:900;cursor:pointer;">☀️-🌙 รวมเช้า-บ่าย</button>
+              <button class="export-session-btn" data-session="MORNING" style="padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(0,0,0,0.3);color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">☀️ เฉพาะรอบเช้า [เด่น-รอง]</button>
+              <button class="export-session-btn" data-session="AFTERNOON" style="padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(0,0,0,0.3);color:#fff;font-size:11px;font-weight:bold;cursor:pointer;">🌙 เฉพาะรอบบ่าย [เด่น-รอง]</button>
+            </div>
+          </div>
+
+          <!-- Live Preview Card for เด่นหลัก & เด่นรอง -->
+          <div id="export-live-preview" style="background:rgba(0,0,0,0.6);border:1px solid rgba(245,158,11,0.35);border-radius:12px;padding:10px 14px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <span style="font-size:11px;font-weight:bold;color:#fcd34d;" id="export-preview-title">🎯 สรุปเลขฟันธงเด่น-รอง:</span>
+              <span style="font-size:10px;color:#9ca3af;" id="export-preview-date">-</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;">
+              <div style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.4);border-radius:8px;padding:6px;">
+                <span style="display:block;font-size:10px;color:#fcd34d;font-weight:bold;">🎯 เด่นหลัก (ฟันตัวเดียว)</span>
+                <span id="export-preview-d0" style="font-size:22px;font-weight:900;color:#fbbf24;font-family:monospace;">-</span>
+              </div>
+              <div style="background:rgba(6,182,212,0.15);border:1px solid rgba(6,182,212,0.4);border-radius:8px;padding:6px;">
+                <span style="display:block;font-size:10px;color:#67e8f9;font-weight:bold;">🎯 เด่นรอง (วิ่ง-รูด)</span>
+                <span id="export-preview-d1" style="font-size:22px;font-weight:900;color:#22d3ee;font-family:monospace;">-</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:4px;border-top:1px solid rgba(255,255,255,0.1);font-size:10px;color:#d1d5db;">
+              <span>🔥 TOP 6 เลข 2 ตัวเน้น:</span>
+              <span id="export-preview-top6" style="color:#fef08a;font-weight:bold;font-family:monospace;">-</span>
+            </div>
+          </div>          <!-- Select Range Type -->
           <div style="margin-bottom:14px;">
             <label style="display:block;font-size:12px;font-weight:bold;color:#fcd34d;margin-bottom:6px;">⏱️ เลือกรูปแบบช่วงเวลา:</label>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
@@ -671,6 +823,9 @@
       const sel = modalContainer.querySelector('#export-lottery-select');
       sel.onchange = (e) => {
         activeLottery = e.target.value;
+        if (activeLottery.includes('_MORNING')) activeSessionFilter = 'MORNING';
+        else if (activeLottery.includes('_AFTERNOON')) activeSessionFilter = 'AFTERNOON';
+        else activeSessionFilter = 'ALL';
         updateModalUI();
       };
 
@@ -2166,5 +2321,525 @@
       });
     }
   }
+
+
+// Implementation of Hanoi Purple Export Modal to be appended to export_modal.js
+
+const purpleModalCode = `
+  // =========================================================================
+  // Hanoi Purple Card Custom Date Range Export Modal
+  // =========================================================================
+  let purpleModalContainer = null;
+  let purpleActivePreset = 30; // 7, 15, 30, 60, 90, 'ALL', 'CUSTOM'
+  let purpleStartDate = '';
+  let purpleEndDate = '';
+  let purpleDayFilter = 'ALL';
+
+  function getHanoiDatasets() {
+    const kv = window.__KV_DRAWS__ || {};
+    const spc = kv.lotto_data_hanoi_special || [];
+    const reg = kv.lotto_data_hanoi || [];
+    const vip = kv.lotto_data_hanoi_vip || [];
+    return { spc, reg, vip };
+  }
+
+  function getSortedPurpleDates() {
+    const { spc } = getHanoiDatasets();
+    return [...new Set(spc.map(s => s.date).filter(Boolean))].sort().reverse();
+  }
+
+  function updatePurpleModalUI() {
+    if (!purpleModalContainer) return;
+
+    const allDates = getSortedPurpleDates();
+    if (allDates.length === 0) return;
+
+    const latestDate = allDates[0];
+    const oldestDate = allDates[allDates.length - 1];
+
+    if (!purpleEndDate) purpleEndDate = latestDate;
+
+    if (purpleActivePreset !== 'CUSTOM') {
+      if (purpleActivePreset === 'ALL') {
+        purpleStartDate = oldestDate;
+      } else {
+        const count = Number(purpleActivePreset) || 30;
+        const targetIdx = Math.min(count - 1, allDates.length - 1);
+        purpleStartDate = allDates[targetIdx] || oldestDate;
+      }
+    }
+
+    const startInput = purpleModalContainer.querySelector('#purple-range-start');
+    const endInput = purpleModalContainer.querySelector('#purple-range-end');
+    if (startInput) startInput.value = purpleStartDate;
+    if (endInput) endInput.value = purpleEndDate;
+
+    // Preset buttons styling
+    purpleModalContainer.querySelectorAll('.purple-preset-btn').forEach(btn => {
+      const p = btn.getAttribute('data-preset');
+      if (String(p) === String(purpleActivePreset)) {
+        btn.style.background = 'linear-gradient(135deg, #c084fc, #9333ea)';
+        btn.style.color = '#ffffff';
+        btn.style.borderColor = '#e9d5ff';
+        btn.style.boxShadow = '0 0 12px rgba(192, 132, 252, 0.6)';
+      } else {
+        btn.style.background = 'rgba(255,255,255,0.06)';
+        btn.style.color = '#d8b4fe';
+        btn.style.borderColor = 'rgba(168, 85, 247, 0.25)';
+        btn.style.boxShadow = 'none';
+      }
+    });
+
+    // Day filter buttons styling
+    purpleModalContainer.querySelectorAll('.purple-day-btn').forEach(btn => {
+      const d = btn.getAttribute('data-day');
+      if (d === purpleDayFilter) {
+        btn.style.background = 'linear-gradient(135deg, #f59e0b, #d97706)';
+        btn.style.color = '#000000';
+        btn.style.borderColor = '#fef3c7';
+        btn.style.fontWeight = '900';
+      } else {
+        btn.style.background = 'rgba(0,0,0,0.4)';
+        btn.style.color = '#e2e8f0';
+        btn.style.borderColor = 'rgba(255,255,255,0.15)';
+        btn.style.fontWeight = 'normal';
+      }
+    });
+
+    // Count matching days
+    const { spc, reg, vip } = getHanoiDatasets();
+    const spcMap = {}; spc.forEach(s => spcMap[s.date] = s);
+
+    const matchingDates = allDates.filter(dt => {
+      if (purpleStartDate && dt < purpleStartDate) return false;
+      if (purpleEndDate && dt > purpleEndDate) return false;
+      if (purpleDayFilter && purpleDayFilter !== 'ALL') {
+        const sDraw = spcMap[dt];
+        if (sDraw && sDraw.dayOfWeek !== purpleDayFilter) return false;
+      }
+      return true;
+    });
+
+    const infoEl = purpleModalContainer.querySelector('#purple-modal-info');
+    if (infoEl) {
+      if (matchingDates.length === 0) {
+        infoEl.innerHTML = '<span style="color:#f87171;">⚠️ ไม่พบข้อมูลงวดในช่วงวันที่เลือก กรุณาเลือกช่วงวันใหม่</span>';
+      } else {
+        const dStart = matchingDates[matchingDates.length - 1];
+        const dEnd = matchingDates[0];
+        infoEl.innerHTML = '🗓️ ช่วงวันที่เลือก: <strong style="color:#fef08a;">' + dStart + ' ถึง ' + dEnd + '</strong> | พบข้อมูลทั้งหมด: <strong style="color:#4ade80;font-size:14px;">' + matchingDates.length + ' งวด</strong>';
+      }
+    }
+  }
+
+  function generatePurpleExportData() {
+    const { spc, reg, vip } = getHanoiDatasets();
+    const spcMap = {}; spc.forEach(s => spcMap[s.date] = s);
+    const regMap = {}; reg.forEach(r => regMap[r.date] = r);
+    const vipMap = {}; vip.forEach(v => vipMap[v.date] = v);
+
+    const allDates = getSortedPurpleDates();
+    const matchingDates = allDates.filter(dt => {
+      if (purpleStartDate && dt < purpleStartDate) return false;
+      if (purpleEndDate && dt > purpleEndDate) return false;
+      if (purpleDayFilter && purpleDayFilter !== 'ALL') {
+        const sDraw = spcMap[dt];
+        if (sDraw && sDraw.dayOfWeek !== purpleDayFilter) return false;
+      }
+      return true;
+    });
+
+    const tableRows = [];
+    let totalDays = 0, roodHits = 0, round1Hits = 0, round2Hits = 0, round3Hits = 0;
+    let denHits = 0, rongHits = 0, win2DHits = 0, drillHits = 0, win3DHits = 0;
+
+    matchingDates.forEach(curDate => {
+      const curIdx = spc.findIndex(s => s.date === curDate);
+      const prevData = spc[curIdx + 1];
+      if (!prevData) return;
+
+      totalDays++;
+      const sDraw = spcMap[curDate];
+      const rDraw = regMap[curDate];
+      const vDraw = vipMap[curDate];
+
+      const f5 = String(prevData.prize5d || prevData.full5 || ('00' + prevData.top3));
+      const t3 = String(prevData.top3 || '');
+      const b2 = String(prevData.bottom2 || '');
+
+      const sTop = t3.split('').reduce((a, b) => a + Number(b), 0) % 10;
+      const sBot = b2.split('').reduce((a, b) => a + Number(b), 0) % 10;
+      const s5D = f5.split('').reduce((a, b) => a + Number(b), 0) % 10;
+
+      const roodDen = sTop;
+      let roodRong = (sBot !== sTop) ? sBot : s5D;
+      if (roodRong === roodDen) roodRong = (roodDen + 5) % 10;
+
+      const cand = [];
+      const seen = new Set();
+      const pushCand = (x) => {
+        if (x !== undefined && !isNaN(x) && !seen.has(x) && cand.length < 4) {
+          seen.add(x); cand.push(x);
+        }
+      };
+      pushCand(roodDen);
+      pushCand(roodRong);
+      pushCand(s5D);
+      if (f5.length >= 2) pushCand(Number(f5[1]));
+      if (f5.length >= 1) pushCand(Number(f5[0]));
+      if (b2.length >= 2) pushCand(Number(b2[1]));
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(pushCand);
+
+      const digits4 = cand.slice(0, 4).sort((a, b) => a - b);
+
+      const pairs2D = [];
+      for (let i = 0; i < digits4.length; i++) {
+        for (let j = 0; j < digits4.length; j++) {
+          if (i !== j) pairs2D.push(String(digits4[i]) + String(digits4[j]));
+        }
+      }
+
+      const triples3D = [];
+      for (let i = 0; i < digits4.length; i++) {
+        for (let j = i + 1; j < digits4.length; j++) {
+          for (let k = j + 1; k < digits4.length; k++) {
+            triples3D.push(String(digits4[i]) + String(digits4[j]) + String(digits4[k]));
+          }
+        }
+      }
+
+      const drillPairs = [];
+      const addDrill = (a, b) => {
+        if (a !== undefined && b !== undefined && a !== b) {
+          const p1 = String(a) + String(b);
+          const p2 = String(b) + String(a);
+          if (!drillPairs.includes(p1)) drillPairs.push(p1);
+          if (!drillPairs.includes(p2)) drillPairs.push(p2);
+        }
+      };
+      if (f5.length >= 2) addDrill(f5[0], f5[1]);
+      addDrill(roodDen, roodRong);
+      if (b2.length >= 2 && t3.length >= 2) addDrill(b2[1], t3[1]);
+      if (f5.length >= 2) addDrill(roodDen, f5[1]);
+
+      const sessions = [
+        { name: 'พิเศษ', top3: sDraw?.top3 || '-', top2: sDraw?.top2 || (sDraw?.top3?.slice(-2) || '-'), bot2: sDraw?.bottom2 || '-' },
+        { name: 'ปกติ', top3: rDraw?.top3 || '-', top2: rDraw?.top2 || (rDraw?.top3?.slice(-2) || '-'), bot2: rDraw?.bottom2 || '-' },
+        { name: 'VIP', top3: vDraw?.top3 || '-', top2: vDraw?.top2 || (vDraw?.top3?.slice(-2) || '-'), bot2: vDraw?.bottom2 || '-' }
+      ];
+
+      let hasDen = false, hasRong = false, firstCloseRound = '-';
+      const denHitsList = [], rongHitsList = [];
+      const win2DHitsList = [], drillHitsList = [], win3DHitsList = [];
+      let isOHit = false;
+
+      sessions.forEach(sess => {
+        const t2 = sess.top2;
+        const b2 = sess.bot2;
+        const t3 = sess.top3;
+
+        const denHitTop = t2.includes(String(roodDen));
+        const denHitBot = b2.includes(String(roodDen));
+        if (denHitTop || denHitBot) {
+          hasDen = true;
+          isOHit = true;
+          if (denHitTop) denHitsList.push(sess.name + ' บน ' + t2);
+          if (denHitBot) denHitsList.push(sess.name + ' ล่าง ' + b2);
+          if (firstCloseRound === '-') firstCloseRound = sess.name + ' (' + t2 + '/' + b2 + ')';
+        }
+
+        const rongHitTop = t2.includes(String(roodRong));
+        const rongHitBot = b2.includes(String(roodRong));
+        if (rongHitTop || rongHitBot) {
+          hasRong = true;
+          if (rongHitTop) rongHitsList.push(sess.name + ' บน ' + t2);
+          if (rongHitBot) rongHitsList.push(sess.name + ' ล่าง ' + b2);
+          if (firstCloseRound === '-') firstCloseRound = sess.name + ' (' + t2 + '/' + b2 + ')';
+        }
+
+        pairs2D.forEach(p => {
+          if (t2 === p) win2DHitsList.push(sess.name + ' บน ' + p);
+          if (b2 === p) win2DHitsList.push(sess.name + ' ล่าง ' + p);
+        });
+
+        drillPairs.forEach(p => {
+          if (t2 === p) drillHitsList.push(sess.name + ' บน ' + p);
+          if (b2 === p) drillHitsList.push(sess.name + ' ล่าง ' + p);
+        });
+
+        triples3D.forEach(t => {
+          if (t3 === t) win3DHitsList.push(sess.name + ' ตรง ' + t);
+          else if (t3.split('').sort().join('') === t.split('').sort().join('')) win3DHitsList.push(sess.name + ' โต๊ด ' + t);
+        });
+      });
+
+      const isRoodHit = hasDen || hasRong;
+      if (isRoodHit) roodHits++;
+      if (hasDen) denHits++;
+      if (hasRong) rongHits++;
+
+      if (firstCloseRound.startsWith('พิเศษ')) round1Hits++;
+      else if (firstCloseRound.startsWith('ปกติ')) round2Hits++;
+      else if (firstCloseRound.startsWith('VIP')) round3Hits++;
+
+      if (win2DHitsList.length > 0) win2DHits++;
+      if (drillHitsList.length > 0) drillHits++;
+      if (win3DHitsList.length > 0) win3DHits++;
+
+      tableRows.push({
+        'วันที่': curDate,
+        'วัน': sDraw?.dayNameThai || '',
+        '5D พิเศษงวดก่อน': f5,
+        '3ตัวบนงวดก่อน': t3,
+        '2ตัวล่างงวดก่อน': b2,
+        'เลขเด่น': roodDen,
+        'เลขรอง': roodRong,
+        '4ตัววิน': digits4.join(', '),
+        'รูด 19 ประตู เข้า/ไม่เข้า': isRoodHit ? 'เข้าเป้า ✅' : 'หลุด ❌',
+        'รอบที่ปิดงาน': firstCloseRound,
+        'รายละเอียดการเข้ารูด': [...denHitsList, ...rongHitsList].join(', ') || '-',
+        'ผลนอยพิเศษ (17:30)': sessions[0].top3 + ' / ' + sessions[0].bot2,
+        'ผลนอยปกติ (18:30)': sessions[1].top3 + ' / ' + sessions[1].bot2,
+        'ผลนอย VIP (19:30)': sessions[2].top3 + ' / ' + sessions[2].bot2,
+        'เลขเช็คเด่นรูด (O)': roodDen,
+        'ผลเช็ค 2ตัวบน-ล่าง (P)': isOHit ? 'เข้าเป้า 2 ตัว ✅' : 'ไม่เข้า ❌',
+        'วิน 2 ตัว (12 ชุด)': win2DHitsList.length > 0 ? 'เข้าเป้า ✅ (' + win2DHitsList.join(', ') + ')' : 'ไม่เข้า ❌',
+        'ชุดเจาะเน้น (8 ชุด)': drillHitsList.length > 0 ? 'เข้าเป้า ✅ (' + drillHitsList.join(', ') + ')' : 'ไม่เข้า ❌',
+        'วิน 3 ตัว (4 ชุด)': win3DHitsList.length > 0 ? 'เข้าเป้า ✅ (' + win3DHitsList.join(', ') + ')' : 'ไม่เข้า ❌',
+        '12 ชุดวิน 2 ตัว': pairs2D.join(', '),
+        '8 ชุดเจาะเน้น': drillPairs.join(', '),
+        '4 ชุดวิน 3 ตัวตรง': triples3D.join(', ')
+      });
+    });
+
+    const dStart = matchingDates[matchingDates.length - 1] || '-';
+    const dEnd = matchingDates[0] || '-';
+    const pct = (n, d) => d > 0 ? ((n / d) * 100).toFixed(1) + '%' : '0.0%';
+
+    const summaryRows = [
+      { 'ตัวชี้วัดความแม่นยำ (KPI)': 'ช่วงวันที่เลือกดาวน์โหลด: ' + dStart + ' ถึง ' + dEnd, 'จำนวนงวดที่เข้า': totalDays + ' งวด', 'จากทั้งหมด': totalDays + ' งวด', 'อัตราความแม่นยำ (%)': '100.0%' },
+      { 'ตัวชี้วัดความแม่นยำ (KPI)': '🎯 รูด 19 ประตู เด่น-รอง (ล่า 3 รอบ พิเศษ ➔ ปกติ ➔ VIP)', 'จำนวนงวดที่เข้า': roodHits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(roodHits, totalDays) },
+      { 'ตัวชี้วัดความแม่นยำ (KPI)': '⚡ ปิดงานตั้งแต่รอบแรก: ฮานอยพิเศษ (17:30)', 'จำนวนงวดที่เข้า': round1Hits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(round1Hits, totalDays) },
+      { 'ตัวชี้วัดความแม่นยำ (KPI)': '⚡ ปิดงานรอบสอง: ฮานอยปกติ (18:30)', 'จำนวนงวดที่เข้า': round2Hits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(round2Hits, totalDays) },
+      { 'ตัวชี้วัดความแม่นยำ (KPI)': '⚡ ปิดงานรอบสาม: ฮานอย VIP (19:30)', 'จำนวนงวดที่เข้า': round3Hits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(round3Hits, totalDays) },
+      { 'ตัวชี้วัดความแม่นยำ (KPI)': '⭐ เลขเด่นเข้าเป้า (ในรอบใดรอบหนึ่งของวัน)', 'จำนวนงวดที่เข้า': denHits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(denHits, totalDays) },
+      { 'ตัวชี้วัดความแม่นยำ (KPI)': '⭐ เลขรองเข้าเป้า (ในรอบใดรอบหนึ่งของวัน)', 'จำนวนงวดที่เข้า': rongHits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(rongHits, totalDays) },
+      { 'ตัวชี้วัดความแม่นยำ (KPI)': '✨ ชุดเลขวิน 2 ตัว บน-ล่าง (12 ชุด)', 'จำนวนงวดที่เข้า': win2DHits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(win2DHits, totalDays) },
+      { 'ตัวชี้วัดความแม่นยำ (KPI)': '🔥 ชุดเจาะเน้น 2 ตัว (8 ชุด)', 'จำนวนงวดที่เข้า': drillHits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(drillHits, totalDays) },
+      { 'ตัวชี้วัดความแม่นยำ (KPI)': '🏆 ชุดวิน 3 ตัวตรง-โต๊ด (4 ชุด / 24 โต๊ด)', 'จำนวนงวดที่เข้า': win3DHits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(win3DHits, totalDays) }
+    ];
+
+    return { tableRows, summaryRows, dStart, dEnd, totalDays };
+  }
+
+  function downloadPurpleExcel() {
+    const { tableRows, summaryRows, dStart, dEnd, totalDays } = generatePurpleExportData();
+    if (!tableRows || tableRows.length === 0) {
+      alert('ไม่พบข้อมูลงวดสำหรับดาวน์โหลดในช่วงวันที่เลือก');
+      return;
+    }
+
+    if (window.XLSX) {
+      const wb = window.XLSX.utils.book_new();
+      const wsSum = window.XLSX.utils.json_to_sheet(summaryRows);
+      const wsTab = window.XLSX.utils.json_to_sheet(tableRows);
+
+      wsTab['!cols'] = [
+        { wch: 14 }, { wch: 10 }, { wch: 16 }, { wch: 14 }, { wch: 14 },
+        { wch: 10 }, { wch: 10 }, { wch: 14 }, { wch: 18 }, { wch: 18 },
+        { wch: 28 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 14 },
+        { wch: 22 }, { wch: 24 }, { wch: 24 }, { wch: 22 }, { wch: 30 },
+        { wch: 22 }, { wch: 20 }
+      ];
+
+      window.XLSX.utils.book_append_sheet(wb, wsSum, 'สรุปสถิติความแม่นยำ');
+      window.XLSX.utils.book_append_sheet(wb, wsTab, 'ตารางสถิติย้อนหลัง');
+
+      const filename = 'รายงานสถิติการ์ดม่วง_3ฮานอย_' + dStart + '_ถึง_' + dEnd + '.xlsx';
+      window.XLSX.writeFile(wb, filename);
+    } else {
+      downloadPurpleCSV();
+    }
+  }
+
+  function downloadPurpleCSV() {
+    const { tableRows, dStart, dEnd } = generatePurpleExportData();
+    if (!tableRows || tableRows.length === 0) {
+      alert('ไม่พบข้อมูลงวดสำหรับดาวน์โหลด');
+      return;
+    }
+    const headers = Object.keys(tableRows[0]);
+    const csvContent = '\\uFEFF' + [
+      headers.join(','),
+      ...tableRows.map(row => headers.map(h => '"' + String(row[h] || '').replace(/"/g, '""') + '"').join(','))
+    ].join('\\r\\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'รายงานสถิติการ์ดม่วง_3ฮานอย_' + dStart + '_ถึง_' + dEnd + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  window.openHanoiPurpleExportModal = function() {
+    if (!purpleModalContainer) {
+      purpleModalContainer = document.createElement('div');
+      purpleModalContainer.id = 'hanoi-purple-export-modal';
+      purpleModalContainer.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);z-index:999999;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Prompt,Inter,sans-serif;';
+
+      const DAYS_PURPLE = [
+        { code: 'ALL', label: 'ทุกวัน' },
+        { code: 'Mon', label: 'จันทร์' },
+        { code: 'Tue', label: 'อังคาร' },
+        { code: 'Wed', label: 'พุธ' },
+        { code: 'Thu', label: 'พฤหัส' },
+        { code: 'Fri', label: 'ศุกร์' },
+        { code: 'Sat', label: 'เสาร์' },
+        { code: 'Sun', label: 'อาทิตย์' }
+      ];
+
+      const dayBtnsHtml = DAYS_PURPLE.map(d => 
+        '<button class="purple-day-btn" data-day="' + d.code + '" style="padding:5px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(0,0,0,0.4);color:#e2e8f0;font-size:11px;cursor:pointer;transition:all 0.15s;">' + d.label + '</button>'
+      ).join('');
+
+      purpleModalContainer.innerHTML = \`
+        <div style="background:linear-gradient(145deg,#1f0a2e 0%,#12041d 50%,#090110 100%);border:2px solid rgba(192,132,252,0.6);border-radius:22px;max-width:540px;width:100%;padding:22px;box-shadow:0 20px 45px rgba(0,0,0,0.9), 0 0 35px rgba(168,85,247,0.3);color:#fff;position:relative;">
+          
+          <!-- Header -->
+          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(192,132,252,0.3);padding-bottom:12px;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#c084fc,#9333ea);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 15px rgba(192,132,252,0.5);">
+                📊
+              </div>
+              <div>
+                <h3 style="font-size:16px;font-weight:900;margin:0;color:#f3e8ff;letter-spacing:0.3px;">ดาวน์โหลดสถิติการ์ดม่วง (3 ฮานอย)</h3>
+                <span style="font-size:11px;color:#d8b4fe;">สูตรนอยพิเศษ 5 ตัวงวดเมื่อวาน • รูด 19 ประตู & เจาะวิน 4 ตัว</span>
+              </div>
+            </div>
+            <button id="purple-modal-close" style="width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#d8b4fe;font-size:16px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;">✕</button>
+          </div>
+
+          <!-- Section 1: Presets -->
+          <div style="margin-bottom:14px;">
+            <label style="display:block;font-size:12px;font-weight:bold;color:#f5d0fe;margin-bottom:8px;">⚡ เลือกช่วงวันที่แบบด่วน:</label>
+            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;">
+              <button class="purple-preset-btn" data-preset="7" style="padding:7px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">7 วันล่าสุด</button>
+              <button class="purple-preset-btn" data-preset="15" style="padding:7px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">15 วันล่าสุด</button>
+              <button class="purple-preset-btn" data-preset="30" style="padding:7px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">30 วัน (1 เดือน)</button>
+              <button class="purple-preset-btn" data-preset="60" style="padding:7px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">60 วัน (2 เดือน)</button>
+              <button class="purple-preset-btn" data-preset="90" style="padding:7px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">90 วัน (3 เดือน)</button>
+              <button class="purple-preset-btn" data-preset="ALL" style="padding:7px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">ทั้งหมดในระบบ</button>
+            </div>
+          </div>
+
+          <!-- Section 2: Custom Date Range -->
+          <div style="background:rgba(0,0,0,0.35);border:1px solid rgba(192,132,252,0.25);border-radius:12px;padding:12px;margin-bottom:14px;">
+            <label style="display:block;font-size:12px;font-weight:bold;color:#f5d0fe;margin-bottom:8px;">📅 หรือ ระบุช่วงวันที่เอง (กำหนดเอง):</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div>
+                <span style="display:block;font-size:10px;color:#c084fc;margin-bottom:4px;">วันที่เริ่มต้น:</span>
+                <input type="date" id="purple-range-start" style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(192,132,252,0.4);background:#0d0214;color:#fff;font-size:12px;font-family:inherit;outline:none;" />
+              </div>
+              <div>
+                <span style="display:block;font-size:10px;color:#c084fc;margin-bottom:4px;">วันที่สิ้นสุด:</span>
+                <input type="date" id="purple-range-end" style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(192,132,252,0.4);background:#0d0214;color:#fff;font-size:12px;font-family:inherit;outline:none;" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Day of Week Filter -->
+          <div style="margin-bottom:16px;">
+            <label style="display:block;font-size:12px;font-weight:bold;color:#f5d0fe;margin-bottom:8px;">📆 กรองเฉพาะวันในสัปดาห์ (ถ้าต้องการ):</label>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              \${dayBtnsHtml}
+            </div>
+          </div>
+
+          <!-- Section 4: Live Info Summary Box -->
+          <div id="purple-modal-info" style="background:rgba(88,28,135,0.3);border:1px solid rgba(192,132,252,0.35);border-radius:10px;padding:10px 14px;font-size:12px;color:#e9d5ff;margin-bottom:18px;min-height:38px;display:flex;align-items:center;">
+            กำลังโหลดข้อมูลสรุป...
+          </div>
+
+          <!-- Section 5: Action Buttons -->
+          <div style="display:flex;gap:10px;">
+            <button id="purple-btn-download-excel" style="flex:1;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,0.3);background:linear-gradient(135deg,#a855f7 0%,#7e22ce 100%);color:#fff;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 15px rgba(168,85,247,0.4);transition:all 0.15s;">
+              <span>📊</span>
+              <span>ดาวน์โหลด Excel (.xlsx)</span>
+            </button>
+            <button id="purple-btn-download-csv" style="padding:11px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#d8b4fe;font-weight:bold;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.15s;">
+              <span>📄</span>
+              <span>CSV</span>
+            </button>
+          </div>
+
+        </div>
+      \`;
+
+      document.body.appendChild(purpleModalContainer);
+
+      // Event listeners
+      purpleModalContainer.querySelector('#purple-modal-close').onclick = function() {
+        purpleModalContainer.style.display = 'none';
+      };
+
+      purpleModalContainer.onclick = function(e) {
+        if (e.target === purpleModalContainer) {
+          purpleModalContainer.style.display = 'none';
+        }
+      };
+
+      // Preset clicks
+      purpleModalContainer.querySelectorAll('.purple-preset-btn').forEach(btn => {
+        btn.onclick = function() {
+          const p = this.getAttribute('data-preset');
+          purpleActivePreset = p;
+          updatePurpleModalUI();
+        };
+      });
+
+      // Day filter clicks
+      purpleModalContainer.querySelectorAll('.purple-day-btn').forEach(btn => {
+        btn.onclick = function() {
+          purpleDayFilter = this.getAttribute('data-day');
+          updatePurpleModalUI();
+        };
+      });
+
+      // Date input changes
+      const startInp = purpleModalContainer.querySelector('#purple-range-start');
+      const endInp = purpleModalContainer.querySelector('#purple-range-end');
+      if (startInp) {
+        startInp.onchange = function() {
+          purpleStartDate = this.value;
+          purpleActivePreset = 'CUSTOM';
+          updatePurpleModalUI();
+        };
+      }
+      if (endInp) {
+        endInp.onchange = function() {
+          purpleEndDate = this.value;
+          purpleActivePreset = 'CUSTOM';
+          updatePurpleModalUI();
+        };
+      }
+
+      // Download buttons
+      purpleModalContainer.querySelector('#purple-btn-download-excel').onclick = function() {
+        downloadPurpleExcel();
+      };
+      purpleModalContainer.querySelector('#purple-btn-download-csv').onclick = function() {
+        downloadPurpleCSV();
+      };
+    }
+
+    purpleModalContainer.style.display = 'flex';
+    updatePurpleModalUI();
+  };
+`;
+
 
 })();

@@ -3438,9 +3438,15 @@ Error generating stack: `+r.message+`
               className: "text-[10px] sm:text-xs text-purple-300 font-bold bg-purple-950/60 border border-purple-500/40 px-2.5 py-1 rounded-lg",
               children: "⚡ รูด 19 ประตู: เด่น " + roodDen + " | รอง " + roodRong + " (สถิติ 100%)"
             }),
-                n.jsx("a", {
-                  href: "/hanoi_purple_card_report.xlsx",
-                  download: "รายงานสถิติการ์ดม่วง_3ฮานอย_รูด19ประตู_วิน4ตัว.xlsx",
+                n.jsx("button", {
+                  type: "button",
+                  onClick: () => {
+                    if (typeof window.openHanoiPurpleExportModal === "function") {
+                      window.openHanoiPurpleExportModal();
+                    } else {
+                      window.location.href = "/hanoi_purple_card_report.xlsx";
+                    }
+                  },
                   style: {
                     background: "linear-gradient(135deg, rgba(168, 85, 247, 0.95) 0%, rgba(126, 34, 206, 0.95) 100%)",
                     border: "1px solid rgba(216, 180, 254, 0.6)",
