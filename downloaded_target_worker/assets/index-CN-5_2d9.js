@@ -6974,22 +6974,24 @@ Error generating stack: `+r.message+`
                           className: "flex flex-wrap gap-1.5",
                           children: burTopDirect.map(p => {
                             const isHit = !isNextMode && activeDr && activeDr.top2 === p;
-                            return n.jsx("span", {
+                            return n.jsxs("span", {
                               key: p,
                               style: isHit ? {
-                                background: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
-                                color: "#ffffff",
+                                background: "linear-gradient(135deg, #10b981 0%, #34d399 50%, #6ee7b7 100%)",
+                                color: "#000000",
                                 border: "2px solid #ffffff",
                                 boxShadow: "0 0 16px rgba(16, 185, 129, 0.95), 0 0 6px rgba(52, 211, 153, 0.8)",
-                                textShadow: "0 1px 2px rgba(0,0,0,0.5)"
+                                textShadow: "none"
                               } : {
                                 background: "rgba(159, 18, 57, 0.28)",
                                 border: "1px solid rgba(251, 113, 133, 0.4)",
                                 color: "#ffffff"
                               },
-                              className: "px-2.5 py-1 rounded-lg font-black font-mono text-xs sm:text-sm tracking-wider transition-all " +
-                                (isHit ? "scale-110 ring-2 ring-emerald-400 animate-pulse" : "hover:bg-rose-800/40"),
-                              children: p
+                              className: (isHit ? "inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-emerald-400 animate-pulse" : "inline-flex items-center justify-center px-2.5 py-1 hover:bg-rose-800/40") + " rounded-lg font-black font-mono text-xs sm:text-sm tracking-wider transition-all",
+                              children: [
+                                n.jsx("span", { className: "leading-tight", children: p }),
+                                isHit ? n.jsx("span", { className: "text-[9px] font-extrabold leading-none mt-0.5 px-1 py-0.5 rounded bg-black/85 text-white shadow-sm border border-white/30 whitespace-nowrap", children: "บน" }) : null
+                              ]
                             });
                           })
                         })
@@ -7007,22 +7009,24 @@ Error generating stack: `+r.message+`
                           className: "flex flex-wrap gap-1.5",
                           children: burTopRev.map(p => {
                             const isHit = !isNextMode && activeDr && activeDr.top2 === p;
-                            return n.jsx("span", {
+                            return n.jsxs("span", {
                               key: p,
                               style: isHit ? {
                                 background: "linear-gradient(135deg, #0d9488 0%, #14b8a6 50%, #2dd4bf 100%)",
-                                color: "#ffffff",
+                                color: "#000000",
                                 border: "2px solid #ffffff",
                                 boxShadow: "0 0 16px rgba(20, 184, 166, 0.95)",
-                                textShadow: "0 1px 2px rgba(0,0,0,0.5)"
+                                textShadow: "none"
                               } : {
                                 background: "rgba(76, 5, 25, 0.35)",
                                 border: "1px dashed rgba(251, 113, 133, 0.35)",
                                 color: "#fda4af"
                               },
-                              className: "px-2 py-0.5 rounded-md font-black font-mono text-xs tracking-wider transition-all " +
-                                (isHit ? "scale-110 ring-2 ring-teal-400 animate-pulse text-white" : "hover:bg-rose-900/40"),
-                              children: p
+                              className: (isHit ? "inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[32px] scale-110 ring-2 ring-teal-400 animate-pulse" : "inline-flex items-center justify-center px-2 py-0.5 hover:bg-rose-900/40") + " rounded-md font-black font-mono text-xs tracking-wider transition-all",
+                              children: [
+                                n.jsx("span", { className: "leading-tight", children: p }),
+                                isHit ? n.jsx("span", { className: "text-[9px] font-extrabold leading-none mt-0.5 px-1 py-0.5 rounded bg-black/85 text-white shadow-sm border border-white/30 whitespace-nowrap", children: "บน" }) : null
+                              ]
                             });
                           })
                         })
@@ -7170,22 +7174,24 @@ Error generating stack: `+r.message+`
                           className: "flex flex-wrap gap-1.5",
                           children: burBotDirect.map(p => {
                             const isHit = !isNextMode && activeDr && activeDr.bottom2 === p;
-                            return n.jsx("span", {
+                            return n.jsxs("span", {
                               key: p,
                               style: isHit ? {
-                                background: "linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%)",
-                                color: "#ffffff",
+                                background: "linear-gradient(135deg, #10b981 0%, #34d399 50%, #6ee7b7 100%)",
+                                color: "#000000",
                                 border: "2px solid #ffffff",
                                 boxShadow: "0 0 16px rgba(16, 185, 129, 0.95), 0 0 6px rgba(52, 211, 153, 0.8)",
-                                textShadow: "0 1px 2px rgba(0,0,0,0.5)"
+                                textShadow: "none"
                               } : {
                                 background: "rgba(159, 18, 57, 0.28)",
                                 border: "1px solid rgba(251, 113, 133, 0.4)",
                                 color: "#ffffff"
                               },
-                              className: "px-2.5 py-1 rounded-lg font-black font-mono text-xs sm:text-sm tracking-wider transition-all " +
-                                (isHit ? "scale-110 ring-2 ring-emerald-400 animate-pulse" : "hover:bg-rose-800/40"),
-                              children: p
+                              className: (isHit ? "inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[36px] scale-110 ring-2 ring-emerald-400 animate-pulse" : "inline-flex items-center justify-center px-2.5 py-1 hover:bg-rose-800/40") + " rounded-lg font-black font-mono text-xs sm:text-sm tracking-wider transition-all",
+                              children: [
+                                n.jsx("span", { className: "leading-tight", children: p }),
+                                isHit ? n.jsx("span", { className: "text-[9px] font-extrabold leading-none mt-0.5 px-1 py-0.5 rounded bg-black/85 text-white shadow-sm border border-white/30 whitespace-nowrap", children: "ล่าง" }) : null
+                              ]
                             });
                           })
                         })
@@ -7203,22 +7209,24 @@ Error generating stack: `+r.message+`
                           className: "flex flex-wrap gap-1.5",
                           children: burBotRev.map(p => {
                             const isHit = !isNextMode && activeDr && activeDr.bottom2 === p;
-                            return n.jsx("span", {
+                            return n.jsxs("span", {
                               key: p,
                               style: isHit ? {
                                 background: "linear-gradient(135deg, #0d9488 0%, #14b8a6 50%, #2dd4bf 100%)",
-                                color: "#ffffff",
+                                color: "#000000",
                                 border: "2px solid #ffffff",
                                 boxShadow: "0 0 16px rgba(20, 184, 166, 0.95)",
-                                textShadow: "0 1px 2px rgba(0,0,0,0.5)"
+                                textShadow: "none"
                               } : {
                                 background: "rgba(76, 5, 25, 0.35)",
                                 border: "1px dashed rgba(251, 113, 133, 0.35)",
                                 color: "#fda4af"
                               },
-                              className: "px-2 py-0.5 rounded-md font-black font-mono text-xs tracking-wider transition-all " +
-                                (isHit ? "scale-110 ring-2 ring-teal-400 animate-pulse text-white" : "hover:bg-rose-900/40"),
-                              children: p
+                              className: (isHit ? "inline-flex flex-col items-center justify-center px-2 py-0.5 min-w-[32px] scale-110 ring-2 ring-teal-400 animate-pulse" : "inline-flex items-center justify-center px-2 py-0.5 hover:bg-rose-900/40") + " rounded-md font-black font-mono text-xs tracking-wider transition-all",
+                              children: [
+                                n.jsx("span", { className: "leading-tight", children: p }),
+                                isHit ? n.jsx("span", { className: "text-[9px] font-extrabold leading-none mt-0.5 px-1 py-0.5 rounded bg-black/85 text-white shadow-sm border border-white/30 whitespace-nowrap", children: "ล่าง" }) : null
+                              ]
                             });
                           })
                         })
