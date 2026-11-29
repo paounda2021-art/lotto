@@ -4370,24 +4370,21 @@ Error generating stack: `+r.message+`
     // ============================================================
     // ============================================================
     // ============================================================
+    // ============================================================
     // การ์ดใหม่ (ธีมสีฟ้าธารน้ำแข็งกลาส Glacier Ice Blue Glass):
     // ทางเลือก A: ชุดเลขรูด 19 ประตู & เจาะวิน ล่า 3 นอย (พิเศษ ➔ ปกติ ➔ VIP) จาก Hanoi4.xlsx
     // ============================================================
     const HANOI_GLACIER_CHASE_DATA = {
       Mon: {
         dayThai: "วันจันทร์",
-        date: "23 พ.ย. 2569",
+        date: "30 พ.ย. 2569",
         label: "จ.",
         digits: [2, 3, 4, 5],
         kooDen: [1, 3, 4, 5],
         roodDen: 1,
         roodRong: 2,
         drill: ["01", "10", "03", "30", "16", "61", "79", "97"],
-        pastDraws: [
-          { round: "พิเศษ", top3: "884", top2: "84", bot2: "55" },
-          { round: "ปกติ", top3: "495", top2: "95", bot2: "45" },
-          { round: "VIP", top3: "271", top2: "71", bot2: "61" }
-        ]
+        pastDraws: []
       },
       Tue: {
         dayThai: "วันอังคาร",
@@ -4481,8 +4478,8 @@ Error generating stack: `+r.message+`
       }
     };
 
-    const activeGlacierDayCode = (typeof r !== "undefined" && r && HANOI_GLACIER_CHASE_DATA[r]) ? r : ((h && h.dayOfWeek ? h.dayOfWeek : "Sun") && HANOI_GLACIER_CHASE_DATA[(h && h.dayOfWeek ? h.dayOfWeek : "Sun")] ? (h && h.dayOfWeek ? h.dayOfWeek : "Sun") : "Sun");
-    const curGlacierCfg = HANOI_GLACIER_CHASE_DATA[activeGlacierDayCode] || HANOI_GLACIER_CHASE_DATA["Sun"];
+    const activeGlacierDayCode = (typeof r !== "undefined" && r && HANOI_GLACIER_CHASE_DATA[r]) ? r : ((h && h.dayOfWeek ? h.dayOfWeek : "Mon") && HANOI_GLACIER_CHASE_DATA[(h && h.dayOfWeek ? h.dayOfWeek : "Mon")] ? (h && h.dayOfWeek ? h.dayOfWeek : "Mon") : "Mon");
+    const curGlacierCfg = HANOI_GLACIER_CHASE_DATA[activeGlacierDayCode] || HANOI_GLACIER_CHASE_DATA["Mon"];
     const glacierDigits = curGlacierCfg.digits;
     const glacierKooDen = curGlacierCfg.kooDen || [0, 2, 4, 8];
     const glacierRoodDen = curGlacierCfg.roodDen;
@@ -4531,28 +4528,6 @@ Error generating stack: `+r.message+`
 
     // เช็คเป้าวันต่อวัน (ตาม 3 นอย: ฮานอยพิเศษ ➔ ฮานอยปกติ ➔ ฮานอย VIP)
     const liveDraws = [...(curGlacierCfg.pastDraws || [])];
-    if (activeGlacierDayCode === "Sun") {
-      try {
-        if (typeof localStorage !== "undefined") {
-          const rawVip = localStorage.getItem("lotto_data_hanoi_vip");
-          if (rawVip) {
-            const arr = JSON.parse(rawVip);
-            const found = Array.isArray(arr) ? arr.find(dr => (dr.dateFormatted && dr.dateFormatted.includes("29 พ.ย.")) || dr.date === "2026-11-29") : null;
-            if (found && (found.top2 || found.top3)) {
-              const vipIdx = liveDraws.findIndex(d => d.round === "VIP");
-              const vObj = {
-                round: "VIP",
-                top3: found.top3 || (found.top2 ? "0" + found.top2 : ""),
-                top2: found.top2 || (found.top3 ? found.top3.slice(-2) : ""),
-                bot2: found.bottom2 || "37"
-              };
-              if (vipIdx !== -1) liveDraws[vipIdx] = vObj;
-              else liveDraws.push(vObj);
-            }
-          }
-        }
-      } catch(e) {}
-    }
 
     const hasVip = liveDraws.some(d => d.round === "VIP" && d.top2 && String(d.top2).trim() !== "");
     let glacierIsWaiting = false;
