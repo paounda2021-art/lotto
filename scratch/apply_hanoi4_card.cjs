@@ -30,7 +30,7 @@ function updateHanoi4Card(filePath) {
         pastDraws: [
           { round: "พิเศษ", top3: "599", top2: "99", bot2: "79" },
           { round: "ปกติ", top3: "369", top2: "69", bot2: "01" },
-          { round: "VIP", top3: "720", top2: "20", bot2: "27" }
+          { round: "VIP", top3: "551", top2: "51", bot2: "02" }
         ]
       },
       Tue: {
@@ -171,6 +171,58 @@ function updateHanoi4Card(filePath) {
 
     // เช็คเป้าวันต่อวัน (ตาม 3 นอย: ฮานอยพิเศษ ➔ ฮานอยปกติ ➔ ฮานอย VIP)
     const liveDraws = [...(curGlacierCfg.pastDraws || [])];
+
+    // ตรวจสอบผลรางวัลล่าสุดจากฐานข้อมูลใน scope (targetDraws O) และ localStorage เพิ่มเติม
+    if (typeof O !== "undefined" && Array.isArray(O)) {
+      O.forEach(d => {
+        if (!d) return;
+        const sess = String(d.session || d.id || "");
+        let rName = "";
+        if (sess.includes("SPECIAL") || sess.includes("พิเศษ")) rName = "พิเศษ";
+        else if (sess.includes("VIP")) rName = "VIP";
+        else if (sess.includes("EVENING") || sess.includes("ปกติ")) rName = "ปกติ";
+
+        if (rName && (d.top2 || d.bottom2 || d.top3)) {
+          const t2 = d.top2 || (d.top3 ? d.top3.slice(-2) : "");
+          const b2 = d.bottom2 || "";
+          const t3 = d.top3 || "";
+          const exIdx = liveDraws.findIndex(x => x.round === rName);
+          const obj = { round: rName, top3: t3, top2: t2, bot2: b2 };
+          if (exIdx !== -1) liveDraws[exIdx] = obj;
+          else liveDraws.push(obj);
+        }
+      });
+    }
+
+    try {
+      if (typeof localStorage !== "undefined") {
+        ['lotto_data_hanoi_special', 'lotto_data_hanoi', 'lotto_data_hanoi_vip'].forEach(key => {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr) && arr.length > 0) {
+              const latest = arr.find(d => (d.date && d.date.includes("2026-11-30")) || (d.dateFormatted && d.dateFormatted.includes("30 พ.ย."))) || arr[0];
+              if (latest && (latest.top2 || latest.bottom2 || latest.top3)) {
+                let rName = "";
+                if (key.includes("special")) rName = "พิเศษ";
+                else if (key.includes("vip")) rName = "VIP";
+                else rName = "ปกติ";
+                
+                const t2 = latest.top2 || (latest.top3 ? latest.top3.slice(-2) : "");
+                const b2 = latest.bottom2 || "";
+                const t3 = latest.top3 || "";
+                const exIdx = liveDraws.findIndex(x => x.round === rName);
+                if (exIdx !== -1) {
+                  if (t2) liveDraws[exIdx].top2 = t2;
+                  if (b2) liveDraws[exIdx].bot2 = b2;
+                  if (t3) liveDraws[exIdx].top3 = t3;
+                }
+              }
+            }
+          }
+        });
+      }
+    } catch(e) {}
 
     const hasVip = liveDraws.some(d => d.round === "VIP" && d.top2 && String(d.top2).trim() !== "");
     let glacierIsWaiting = false;
