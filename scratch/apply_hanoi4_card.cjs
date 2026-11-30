@@ -27,22 +27,22 @@ function updateHanoi4Card(filePath) {
         roodDen: 1,
         roodRong: 2,
         drill: ["01", "10", "03", "30", "16", "61", "79", "97"],
-        pastDraws: []
+        pastDraws: [
+          { round: "พิเศษ", top3: "599", top2: "99", bot2: "79" },
+          { round: "ปกติ", top3: "369", top2: "69", bot2: "01" },
+          { round: "VIP", top3: "720", top2: "20", bot2: "27" }
+        ]
       },
       Tue: {
         dayThai: "วันอังคาร",
-        date: "24 พ.ย. 2569",
+        date: "1 ธ.ค. 2569",
         label: "อ.",
         digits: [1, 0, 4, 6],
         kooDen: [0, 4, 5, 6],
         roodDen: 1,
         roodRong: 8,
         drill: ["14", "41", "16", "61", "29", "92", "89", "98"],
-        pastDraws: [
-          { round: "พิเศษ", top3: "810", top2: "10", bot2: "04" },
-          { round: "ปกติ", top3: "489", top2: "89", bot2: "30" },
-          { round: "VIP", top3: "095", top2: "95", bot2: "66" }
-        ]
+        pastDraws: []
       },
       Wed: {
         dayThai: "วันพุธ",
