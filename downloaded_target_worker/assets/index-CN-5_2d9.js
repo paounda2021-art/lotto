@@ -4372,6 +4372,7 @@ Error generating stack: `+r.message+`
     // ============================================================
     // ============================================================
     // ============================================================
+    // ============================================================
     // การ์ดใหม่ (ธีมสีฟ้าธารน้ำแข็งกลาส Glacier Ice Blue Glass):
     // ทางเลือก A: ชุดเลขรูด 19 ประตู & เจาะวิน ล่า 3 นอย (พิเศษ ➔ ปกติ ➔ VIP) จาก Hanoi4.xlsx
     // ============================================================
@@ -4487,8 +4488,14 @@ Error generating stack: `+r.message+`
     const glacierRoodRong = curGlacierCfg.roodRong;
     const glacierDrillPairs = curGlacierCfg.drill;
 
-    // ชุดเจาะประกบคู่เด่น 4 ชุด (รูดตัวเด่น x 4 เลขคู่เด่นรอง เช่น เสาร์: 51, 52, 57, 59)
-    const glacierKooPairs4 = glacierKooDen.map(d => String(glacierRoodDen) + String(d));
+    // ชุดเจาะประกบคู่เด่น (รูดตัวเด่น x 4 เลขคู่เด่นรอง ทั้งตัวตรงและตัวกลับ)
+    const glacierKooPairs4 = [];
+    glacierKooDen.forEach(d => {
+      const p1 = String(glacierRoodDen) + String(d);
+      const p2 = String(d) + String(glacierRoodDen);
+      if (!glacierKooPairs4.includes(p1)) glacierKooPairs4.push(p1);
+      if (!glacierKooPairs4.includes(p2)) glacierKooPairs4.push(p2);
+    });
 
     const glacierPairs2D = [];
     for (let i = 0; i < glacierDigits.length; i++) {
@@ -4550,10 +4557,7 @@ Error generating stack: `+r.message+`
     const glacierHitCount2D = glacierIsWaiting ? 0 : glacierPairs2D.filter(p => glacierWin2D.has(p)).length;
     const glacierHitCount3D = glacierIsWaiting ? 0 : glacierTriples3D.filter(t => glacierWin3D.has(t) || glacierWin3D.has(t.split("").sort().join(""))).length;
     const glacierDrillHitCount = glacierIsWaiting ? 0 : glacierDrillPairs.filter(p => glacierWin2D.has(p)).length;
-    const glacierHitCountKoo4 = glacierIsWaiting ? 0 : glacierKooPairs4.filter(p => {
-      const rev = p.split("").reverse().join("");
-      return glacierWin2D.has(p) || glacierWin2D.has(rev);
-    }).length;
+    const glacierHitCountKoo4 = glacierIsWaiting ? 0 : glacierKooPairs4.filter(p => glacierWin2D.has(p)).length;
 
     const _getGlacierHitRoundText = (num) => {
       if (!num || !glacierRoundMap2D.has(num)) return "";
@@ -5120,7 +5124,7 @@ Error generating stack: `+r.message+`
                                   style: { color: "#a5f3fc" },
                                   className: "text-xs font-bold text-cyan-300 flex items-center gap-1.5",
                                   children: [
-                                    "🎯 ชุดเจาะประกบคู่เด่น (" + glacierKooPairs4.length + " ชุด):",
+                                    "🎯 ชุดเจาะประกบคู่เด่น (" + glacierKooPairs4.length + " ชุด ไป-กลับ):",
                                     glacierHitCountKoo4 > 0 ? n.jsxs("span", {
                                       style: {
                                         background: "linear-gradient(90deg, #0284c7 0%, #06b6d4 50%, #38bdf8 100%)",
@@ -5162,20 +5166,15 @@ Error generating stack: `+r.message+`
                                     boxShadow: "0 2px 8px rgba(6, 182, 212, 0.3)"
                                   },
                                   className: "text-[10px] text-white font-black px-2.5 py-1 rounded-md transition-all cursor-pointer shadow-sm active:scale-95",
-                                  children: "📋 คัดลอก 4 ชุดประกบ"
+                                  children: "📋 คัดลอก " + glacierKooPairs4.length + " ชุดประกบ (ไป-กลับ)"
                                 })
                               ]
                             }),
                             n.jsx("div", {
                               className: "flex flex-wrap gap-1.5",
                               children: glacierKooPairs4.map(p => {
-                                const rev = p.split("").reverse().join("");
-                                const isHit = !glacierIsWaiting && (glacierWin2D.has(p) || glacierWin2D.has(rev));
-                                let rTxt = "";
-                                if (isHit) {
-                                  if (glacierRoundMap2D.has(p)) rTxt = Array.from(glacierRoundMap2D.get(p)).join(",") + " " + p;
-                                  else if (glacierRoundMap2D.has(rev)) rTxt = Array.from(glacierRoundMap2D.get(rev)).join(",") + " " + rev;
-                                }
+                                const isHit = !glacierIsWaiting && glacierWin2D.has(p);
+                                const rTxt = isHit ? _getGlacierHitRoundText(p) : "";
                                 return n.jsxs("span", {
                                   key: p,
                                   style: isHit ? {
