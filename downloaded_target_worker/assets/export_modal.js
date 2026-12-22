@@ -2322,30 +2322,77 @@
     }
   }
 
-
-// Implementation of Hanoi Purple Export Modal to be appended to export_modal.js
-
-const purpleModalCode = `
-  // =========================================================================
-  // Hanoi Purple Card Custom Date Range Export Modal
+// =========================================================================
+  // Upgraded Hanoi Purple Export Modal (รองรับเลือกช่วงวันที่ ย้อนหลังรายเดือนจนปัจจุบัน)
   // =========================================================================
   let purpleModalContainer = null;
-  let purpleActivePreset = 30; // 7, 15, 30, 60, 90, 'ALL', 'CUSTOM'
+  let purpleActivePreset = 'CURRENT_MONTH_TO_NOW'; // 'CURRENT_MONTH_TO_NOW', 7, 15, 30, 60, 90, 'ALL', 'MONTH_YYYY_MM', 'CUSTOM'
+  let purpleSelectedMonth = '';
   let purpleStartDate = '';
   let purpleEndDate = '';
   let purpleDayFilter = 'ALL';
 
+  const THAI_MONTHS_FULL = [
+    'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+    'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+  ];
+  const THAI_MONTHS_SHORT = [
+    'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
+    'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'
+  ];
+
   function getHanoiDatasets() {
     const kv = window.__KV_DRAWS__ || {};
-    const spc = kv.lotto_data_hanoi_special || [];
-    const reg = kv.lotto_data_hanoi || [];
-    const vip = kv.lotto_data_hanoi_vip || [];
+    let spc = kv.lotto_data_hanoi_special || [];
+    let reg = kv.lotto_data_hanoi || [];
+    let vip = kv.lotto_data_hanoi_vip || [];
+    try {
+      if ((!spc || spc.length === 0) && localStorage.getItem('lotto_data_hanoi_special')) {
+        spc = JSON.parse(localStorage.getItem('lotto_data_hanoi_special'));
+      }
+      if ((!reg || reg.length === 0) && localStorage.getItem('lotto_data_hanoi')) {
+        reg = JSON.parse(localStorage.getItem('lotto_data_hanoi'));
+      }
+      if ((!vip || vip.length === 0) && localStorage.getItem('lotto_data_hanoi_vip')) {
+        vip = JSON.parse(localStorage.getItem('lotto_data_hanoi_vip'));
+      }
+    } catch(e) {}
     return { spc, reg, vip };
   }
 
   function getSortedPurpleDates() {
     const { spc } = getHanoiDatasets();
     return [...new Set(spc.map(s => s.date).filter(Boolean))].sort().reverse();
+  }
+
+  function getAvailablePurpleMonths() {
+    const allDates = getSortedPurpleDates();
+    const monthGroups = {};
+    allDates.forEach(dt => {
+      const ym = dt.slice(0, 7);
+      if (!monthGroups[ym]) monthGroups[ym] = [];
+      monthGroups[ym].push(dt);
+    });
+
+    return Object.keys(monthGroups).sort().reverse().map(ym => {
+      const parts = ym.split('-');
+      const y = Number(parts[0]);
+      const m = Number(parts[1]) - 1;
+      const datesInMonth = monthGroups[ym];
+      const isCurrentMonth = (allDates.length > 0 && ym === allDates[0].slice(0, 7));
+      const thaiYear = y + 543;
+      const labelShort = THAI_MONTHS_SHORT[m] + ' ' + (thaiYear % 100);
+      const labelFull = THAI_MONTHS_FULL[m] + ' ' + thaiYear;
+      return {
+        ym,
+        count: datesInMonth.length,
+        startDate: datesInMonth[datesInMonth.length - 1],
+        endDate: isCurrentMonth ? allDates[0] : datesInMonth[0],
+        isCurrentMonth,
+        labelShort,
+        labelFull
+      };
+    });
   }
 
   function updatePurpleModalUI() {
@@ -2356,58 +2403,96 @@ const purpleModalCode = `
 
     const latestDate = allDates[0];
     const oldestDate = allDates[allDates.length - 1];
+    const months = getAvailablePurpleMonths();
 
-    if (!purpleEndDate) purpleEndDate = latestDate;
-
-    if (purpleActivePreset !== 'CUSTOM') {
-      if (purpleActivePreset === 'ALL') {
-        purpleStartDate = oldestDate;
-      } else {
-        const count = Number(purpleActivePreset) || 30;
-        const targetIdx = Math.min(count - 1, allDates.length - 1);
-        purpleStartDate = allDates[targetIdx] || oldestDate;
+    // 1. Calculate Start & End Date based on active preset
+    if (purpleActivePreset === 'CURRENT_MONTH_TO_NOW') {
+      const curYm = latestDate.slice(0, 7);
+      const curMonthDates = allDates.filter(d => d.startsWith(curYm));
+      purpleStartDate = curMonthDates[curMonthDates.length - 1] || curYm + '-01';
+      purpleEndDate = latestDate;
+      purpleSelectedMonth = curYm;
+    } else if (purpleActivePreset === 'ALL') {
+      purpleStartDate = oldestDate;
+      purpleEndDate = latestDate;
+      purpleSelectedMonth = '';
+    } else if (typeof purpleActivePreset === 'string' && purpleActivePreset.startsWith('MONTH_')) {
+      const ym = purpleActivePreset.replace('MONTH_', '');
+      const mObj = months.find(m => m.ym === ym);
+      if (mObj) {
+        purpleStartDate = mObj.startDate;
+        purpleEndDate = mObj.endDate;
+        purpleSelectedMonth = ym;
       }
+    } else if (!isNaN(Number(purpleActivePreset))) {
+      const count = Number(purpleActivePreset) || 30;
+      const targetIdx = Math.min(count - 1, allDates.length - 1);
+      purpleStartDate = allDates[targetIdx] || oldestDate;
+      purpleEndDate = latestDate;
+      purpleSelectedMonth = '';
     }
 
+    // Fallbacks
+    if (!purpleStartDate) purpleStartDate = oldestDate;
+    if (!purpleEndDate) purpleEndDate = latestDate;
+
+    // 2. Sync Input Fields
     const startInput = purpleModalContainer.querySelector('#purple-range-start');
     const endInput = purpleModalContainer.querySelector('#purple-range-end');
     if (startInput) startInput.value = purpleStartDate;
     if (endInput) endInput.value = purpleEndDate;
 
-    // Preset buttons styling
+    // 3. Preset Buttons Styling
     purpleModalContainer.querySelectorAll('.purple-preset-btn').forEach(btn => {
       const p = btn.getAttribute('data-preset');
-      if (String(p) === String(purpleActivePreset)) {
-        btn.style.background = 'linear-gradient(135deg, #c084fc, #9333ea)';
-        btn.style.color = '#ffffff';
-        btn.style.borderColor = '#e9d5ff';
-        btn.style.boxShadow = '0 0 12px rgba(192, 132, 252, 0.6)';
-      } else {
-        btn.style.background = 'rgba(255,255,255,0.06)';
-        btn.style.color = '#d8b4fe';
-        btn.style.borderColor = 'rgba(168, 85, 247, 0.25)';
-        btn.style.boxShadow = 'none';
-      }
+      const isSel = (String(p) === String(purpleActivePreset));
+      btn.style.background = isSel
+        ? 'linear-gradient(135deg, #c084fc 0%, #9333ea 100%)'
+        : 'rgba(255,255,255,0.06)';
+      btn.style.color = isSel ? '#ffffff' : '#d8b4fe';
+      btn.style.borderColor = isSel ? '#f3e8ff' : 'rgba(168, 85, 247, 0.25)';
+      btn.style.boxShadow = isSel ? '0 0 14px rgba(192, 132, 252, 0.65)' : 'none';
+      btn.style.fontWeight = isSel ? '900' : 'normal';
     });
 
-    // Day filter buttons styling
+    // 4. Month Buttons Styling
+    purpleModalContainer.querySelectorAll('.purple-month-btn').forEach(btn => {
+      const ym = btn.getAttribute('data-ym');
+      const isSel = (purpleActivePreset === ('MONTH_' + ym) || (purpleActivePreset === 'CURRENT_MONTH_TO_NOW' && btn.getAttribute('data-is-cur') === 'true'));
+      btn.style.background = isSel
+        ? 'linear-gradient(135deg, #ec4899 0%, #a855f7 100%)'
+        : 'rgba(0,0,0,0.45)';
+      btn.style.color = isSel ? '#ffffff' : '#f0abfc';
+      btn.style.borderColor = isSel ? '#fdf2f8' : 'rgba(236, 72, 153, 0.35)';
+      btn.style.boxShadow = isSel ? '0 0 14px rgba(236, 72, 153, 0.7)' : 'none';
+      btn.style.fontWeight = isSel ? '900' : 'bold';
+    });
+
+    // 5. Month Select Dropdown Sync
+    const monthSelect = purpleModalContainer.querySelector('#purple-month-select');
+    if (monthSelect) {
+      if (purpleSelectedMonth) {
+        monthSelect.value = purpleSelectedMonth;
+      } else {
+        monthSelect.value = '';
+      }
+    }
+
+    // 6. Day of Week Filter Buttons Styling
     purpleModalContainer.querySelectorAll('.purple-day-btn').forEach(btn => {
       const d = btn.getAttribute('data-day');
-      if (d === purpleDayFilter) {
-        btn.style.background = 'linear-gradient(135deg, #f59e0b, #d97706)';
-        btn.style.color = '#000000';
-        btn.style.borderColor = '#fef3c7';
-        btn.style.fontWeight = '900';
-      } else {
-        btn.style.background = 'rgba(0,0,0,0.4)';
-        btn.style.color = '#e2e8f0';
-        btn.style.borderColor = 'rgba(255,255,255,0.15)';
-        btn.style.fontWeight = 'normal';
-      }
+      const isSel = (d === purpleDayFilter);
+      btn.style.background = isSel
+        ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)'
+        : 'rgba(0,0,0,0.4)';
+      btn.style.color = isSel ? '#000000' : '#e2e8f0';
+      btn.style.borderColor = isSel ? '#fef3c7' : 'rgba(255,255,255,0.15)';
+      btn.style.boxShadow = isSel ? '0 0 10px rgba(245, 158, 11, 0.5)' : 'none';
+      btn.style.fontWeight = isSel ? '900' : 'normal';
     });
 
-    // Count matching days
-    const { spc, reg, vip } = getHanoiDatasets();
+    // 7. Live Info Summary Box Calculation
+    const { spc } = getHanoiDatasets();
     const spcMap = {}; spc.forEach(s => spcMap[s.date] = s);
 
     const matchingDates = allDates.filter(dt => {
@@ -2423,23 +2508,36 @@ const purpleModalCode = `
     const infoEl = purpleModalContainer.querySelector('#purple-modal-info');
     if (infoEl) {
       if (matchingDates.length === 0) {
-        infoEl.innerHTML = '<span style="color:#f87171;">⚠️ ไม่พบข้อมูลงวดในช่วงวันที่เลือก กรุณาเลือกช่วงวันใหม่</span>';
+        infoEl.innerHTML = '<span style="color:#f87171;font-weight:bold;">⚠️ ไม่พบข้อมูลงวดในช่วงวันที่เลือก กรุณาเลือกช่วงวันใหม่</span>';
       } else {
         const dStart = matchingDates[matchingDates.length - 1];
         const dEnd = matchingDates[0];
-        infoEl.innerHTML = '🗓️ ช่วงวันที่เลือก: <strong style="color:#fef08a;">' + dStart + ' ถึง ' + dEnd + '</strong> | พบข้อมูลทั้งหมด: <strong style="color:#4ade80;font-size:14px;">' + matchingDates.length + ' งวด</strong>';
+        const isUpToNow = (dEnd === latestDate);
+        infoEl.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:8px;">
+            <div>
+              <span style="color:#d8b4fe;font-size:11px;">📅 ช่วงที่เลือก:</span>
+              <strong style="color:#fef08a;font-size:12px;margin-left:4px;">${dStart} ถึง ${dEnd}</strong>
+              ${isUpToNow ? '<span style="background:rgba(34,197,94,0.25);border:1px solid #4ade80;color:#86efac;font-size:10px;padding:1px 6px;border-radius:6px;margin-left:6px;font-weight:bold;">✓ จนถึงปัจจุบัน</span>' : ''}
+            </div>
+            <div>
+              <span style="color:#d8b4fe;font-size:11px;">พบทั้งหมด:</span>
+              <strong style="color:#4ade80;font-size:14px;margin-left:4px;">${matchingDates.length} งวด</strong>
+            </div>
+          </div>
+        `;
       }
     }
   }
 
   function generatePurpleExportData() {
     const { spc, reg, vip } = getHanoiDatasets();
-    const spcMap = {}; spc.forEach(s => spcMap[s.date] = s);
-    const regMap = {}; reg.forEach(r => regMap[r.date] = r);
-    const vipMap = {}; vip.forEach(v => vipMap[v.date] = v);
+    const spcMap = {}; spc.forEach(s => { if (s && s.date) spcMap[s.date] = s; });
+    const regMap = {}; reg.forEach(r => { if (r && r.date) regMap[r.date] = r; });
+    const vipMap = {}; vip.forEach(v => { if (v && v.date) vipMap[v.date] = v; });
 
-    const allDates = getSortedPurpleDates();
-    const matchingDates = allDates.filter(dt => {
+    const allDatesDesc = getSortedPurpleDates();
+    const matchingDates = allDatesDesc.filter(dt => {
       if (purpleStartDate && dt < purpleStartDate) return false;
       if (purpleEndDate && dt > purpleEndDate) return false;
       if (purpleDayFilter && purpleDayFilter !== 'ALL') {
@@ -2449,13 +2547,52 @@ const purpleModalCode = `
       return true;
     });
 
+    const PURPLE_DAY_RULES = {
+      Mon: {
+        d: (f) => [(f.s5_2 * f.sum_s5 + 6) % 10, (f.s5_1 - f.sum_s3 + 16) % 10, (f.sb_1 - f.s5_3 + 18) % 10, (f.s5_3 * f.s5_4 + 3) % 10],
+        sel: [[0,1],[0,2],[1,2],[1,3],[2,3]],
+        extra: null
+      },
+      Tue: {
+        d: (f) => [(f.s5_0 - f.sum_s5 + 19) % 10, (f.s5_4 * f.sum_s5 + 7) % 10, (f.s5_1 + f.sum_s3 + 8) % 10, (f.s5_4 - f.sum_sb + 15) % 10],
+        sel: [[0,1],[0,2],[0,3],[1,2]],
+        extra: (f) => [(f.s5_0 + 4) % 10, (f.s5_4 + f.sum_s3 + 6) % 10]
+      },
+      Wed: {
+        d: (f) => [(f.s5_3 + 1) % 10, (f.s5_2 + f.sum_s3 + 3) % 10, (f.sb_0 + f.sum_sb + 4) % 10, (f.s5_2 + f.sum_s5 + 8) % 10],
+        sel: [[0,1],[0,2],[0,3],[1,2],[2,3]],
+        extra: null
+      },
+      Thu: {
+        d: (f) => [(f.s5_2 - f.sb_0 + 13) % 10, (f.sb_0 * f.sb_1 + 3) % 10, (f.sb_1 * f.sum_s5 + 7) % 10, (f.s5_4 * f.sb_1 + 4) % 10],
+        sel: [[0,1],[0,2],[0,3],[2,3]],
+        extra: (f) => [(f.s5_0 + 5) % 10, (f.s5_3 + f.sum_sb + 6) % 10]
+      },
+      Fri: {
+        d: (f) => [(f.sb_1 + 2) % 10, (f.s5_1 + f.sum_s3 + 6) % 10, (f.s5_4 + f.sum_s3 + 4) % 10, (f.s5_3 - f.s5_2 + 19) % 10],
+        sel: [[0,1],[0,2],[0,3],[2,3]],
+        extra: (f) => [(f.s5_0 + 0) % 10, (f.s5_0 + 6) % 10]
+      },
+      Sat: {
+        d: (f) => [(f.s5_0 - f.s5_2 + 19) % 10, (f.s5_0 + f.sb_0 + 5) % 10, (f.s5_2 - f.sum_sb + 12) % 10, (f.s5_1 + f.sb_0 + 6) % 10],
+        sel: [[0,1],[0,2],[0,3],[1,2],[1,3]],
+        extra: null
+      },
+      Sun: {
+        d: (f) => [(f.sum_sb * f.sum_s5) % 10, (f.sum_s3 - f.sb_0 + 13) % 10, (f.sum_sb - f.s5_3 + 11) % 10, (f.s5_4 + f.sb_1 + 8) % 10],
+        sel: [[0,1],[0,2],[0,3],[1,2],[2,3]],
+        extra: null
+      }
+    };
+
     const tableRows = [];
     let totalDays = 0, roodHits = 0, round1Hits = 0, round2Hits = 0, round3Hits = 0;
     let denHits = 0, rongHits = 0, win2DHits = 0, drillHits = 0, win3DHits = 0;
 
     matchingDates.forEach(curDate => {
-      const curIdx = spc.findIndex(s => s.date === curDate);
-      const prevData = spc[curIdx + 1];
+      const curIdx = allDatesDesc.indexOf(curDate);
+      const prevDate = curIdx >= 0 ? allDatesDesc[curIdx + 1] : null;
+      const prevData = prevDate ? spcMap[prevDate] : null;
       if (!prevData) return;
 
       totalDays++;
@@ -2463,34 +2600,36 @@ const purpleModalCode = `
       const rDraw = regMap[curDate];
       const vDraw = vipMap[curDate];
 
-      const f5 = String(prevData.prize5d || prevData.full5 || ('00' + prevData.top3));
-      const t3 = String(prevData.top3 || '');
-      const b2 = String(prevData.bottom2 || '');
+      const f5 = String(prevData.prize5d || prevData.full5 || prevData.full6D || ('00' + prevData.top3)).slice(-5).padStart(5, '0');
+      const t3 = String(prevData.top3 || '').slice(-3).padStart(3, '0');
+      const b2 = String(prevData.bottom2 || '').slice(-2).padStart(2, '0');
 
-      const sTop = t3.split('').reduce((a, b) => a + Number(b), 0) % 10;
-      const sBot = b2.split('').reduce((a, b) => a + Number(b), 0) % 10;
-      const s5D = f5.split('').reduce((a, b) => a + Number(b), 0) % 10;
+      const s5 = f5.split('').map(Number);
+      const s3 = t3.split('').map(Number);
+      const sb = b2.split('').map(Number);
+      const f = {
+        s5_0: s5[0], s5_1: s5[1], s5_2: s5[2], s5_3: s5[3], s5_4: s5[4],
+        sb_0: sb[0], sb_1: sb[1],
+        sum_s3: (s3[0] + s3[1] + s3[2]) % 10,
+        sum_sb: (sb[0] + sb[1]) % 10,
+        sum_s5: (s5[0] + s5[1] + s5[2] + s5[3] + s5[4]) % 10
+      };
 
-      const roodDen = sTop;
-      let roodRong = (sBot !== sTop) ? sBot : s5D;
+      const roodDen = (f.s5_1 - f.sum_s5 + 10) % 10;
+      let roodRong = (f.s5_3 - f.sum_s3 + 12) % 10;
       if (roodRong === roodDen) roodRong = (roodDen + 5) % 10;
 
-      const cand = [];
+      const dayCode = (sDraw && sDraw.dayOfWeek) || 'Mon';
+      const rule = PURPLE_DAY_RULES[dayCode] || PURPLE_DAY_RULES.Mon;
+      const raw4 = [];
       const seen = new Set();
-      const pushCand = (x) => {
-        if (x !== undefined && !isNaN(x) && !seen.has(x) && cand.length < 4) {
-          seen.add(x); cand.push(x);
-        }
-      };
-      pushCand(roodDen);
-      pushCand(roodRong);
-      pushCand(s5D);
-      if (f5.length >= 2) pushCand(Number(f5[1]));
-      if (f5.length >= 1) pushCand(Number(f5[0]));
-      if (b2.length >= 2) pushCand(Number(b2[1]));
-      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(pushCand);
-
-      const digits4 = cand.slice(0, 4).sort((a, b) => a - b);
+      for (const x of rule.d(f)) {
+        let v = ((x % 10) + 10) % 10;
+        while (seen.has(v)) v = (v + 1) % 10;
+        seen.add(v);
+        raw4.push(v);
+      }
+      const digits4 = raw4.slice().sort((a, b) => a - b);
 
       const pairs2D = [];
       for (let i = 0; i < digits4.length; i++) {
@@ -2517,10 +2656,11 @@ const purpleModalCode = `
           if (!drillPairs.includes(p2)) drillPairs.push(p2);
         }
       };
-      if (f5.length >= 2) addDrill(f5[0], f5[1]);
-      addDrill(roodDen, roodRong);
-      if (b2.length >= 2 && t3.length >= 2) addDrill(b2[1], t3[1]);
-      if (f5.length >= 2) addDrill(roodDen, f5[1]);
+      rule.sel.forEach(([i, j]) => addDrill(raw4[i], raw4[j]));
+      if (rule.extra) {
+        const ex = rule.extra(f);
+        addDrill(ex[0], ex[1]);
+      }
 
       const sessions = [
         { name: 'พิเศษ', top3: sDraw?.top3 || '-', top2: sDraw?.top2 || (sDraw?.top3?.slice(-2) || '-'), bot2: sDraw?.bottom2 || '-' },
@@ -2540,21 +2680,20 @@ const purpleModalCode = `
 
         const denHitTop = t2.includes(String(roodDen));
         const denHitBot = b2.includes(String(roodDen));
-        if (denHitTop || denHitBot) {
-          hasDen = true;
-          isOHit = true;
-          if (denHitTop) denHitsList.push(sess.name + ' บน ' + t2);
-          if (denHitBot) denHitsList.push(sess.name + ' ล่าง ' + b2);
-          if (firstCloseRound === '-') firstCloseRound = sess.name + ' (' + t2 + '/' + b2 + ')';
-        }
-
         const rongHitTop = t2.includes(String(roodRong));
         const rongHitBot = b2.includes(String(roodRong));
+
+        if (denHitTop || denHitBot) {
+          hasDen = true;
+          denHitsList.push(sess.name + ' (' + (denHitTop ? 'บน ' + t2 : '') + (denHitTop && denHitBot ? ' ' : '') + (denHitBot ? 'ล่าง ' + b2 : '') + ')');
+        }
         if (rongHitTop || rongHitBot) {
           hasRong = true;
-          if (rongHitTop) rongHitsList.push(sess.name + ' บน ' + t2);
-          if (rongHitBot) rongHitsList.push(sess.name + ' ล่าง ' + b2);
-          if (firstCloseRound === '-') firstCloseRound = sess.name + ' (' + t2 + '/' + b2 + ')';
+          rongHitsList.push(sess.name + ' (' + (rongHitTop ? 'บน ' + t2 : '') + (rongHitTop && rongHitBot ? ' ' : '') + (rongHitBot ? 'ล่าง ' + b2 : '') + ')');
+        }
+
+        if ((denHitTop || denHitBot || rongHitTop || rongHitBot) && firstCloseRound === '-') {
+          firstCloseRound = sess.name;
         }
 
         pairs2D.forEach(p => {
@@ -2562,71 +2701,72 @@ const purpleModalCode = `
           if (b2 === p) win2DHitsList.push(sess.name + ' ล่าง ' + p);
         });
 
-        drillPairs.forEach(p => {
-          if (t2 === p) drillHitsList.push(sess.name + ' บน ' + p);
-          if (b2 === p) drillHitsList.push(sess.name + ' ล่าง ' + p);
+        drillPairs.forEach(dp => {
+          if (t2 === dp) drillHitsList.push(sess.name + ' บน ' + dp);
+          if (b2 === dp) drillHitsList.push(sess.name + ' ล่าง ' + dp);
         });
 
-        triples3D.forEach(t => {
-          if (t3 === t) win3DHitsList.push(sess.name + ' ตรง ' + t);
-          else if (t3.split('').sort().join('') === t.split('').sort().join('')) win3DHitsList.push(sess.name + ' โต๊ด ' + t);
+        triples3D.forEach(tr => {
+          if (t3 === tr) win3DHitsList.push(sess.name + ' ตรง ' + tr);
+          else if (t3.length === 3 && tr.length === 3 && t3.split('').sort().join('') === tr.split('').sort().join('')) {
+            win3DHitsList.push(sess.name + ' โต๊ด ' + tr);
+          }
         });
       });
 
-      const isRoodHit = hasDen || hasRong;
-      if (isRoodHit) roodHits++;
+      if (hasDen || hasRong) {
+        roodHits++;
+        isOHit = true;
+        if (firstCloseRound === 'พิเศษ') round1Hits++;
+        else if (firstCloseRound === 'ปกติ') round2Hits++;
+        else if (firstCloseRound === 'VIP') round3Hits++;
+      }
       if (hasDen) denHits++;
       if (hasRong) rongHits++;
-
-      if (firstCloseRound.startsWith('พิเศษ')) round1Hits++;
-      else if (firstCloseRound.startsWith('ปกติ')) round2Hits++;
-      else if (firstCloseRound.startsWith('VIP')) round3Hits++;
-
       if (win2DHitsList.length > 0) win2DHits++;
       if (drillHitsList.length > 0) drillHits++;
       if (win3DHitsList.length > 0) win3DHits++;
 
+      const dayThai = { Mon: 'จันทร์', Tue: 'อังคาร', Wed: 'พุธ', Thu: 'พฤหัสบดี', Fri: 'ศุกร์', Sat: 'เสาร์', Sun: 'อาทิตย์' }[sDraw?.dayOfWeek] || (sDraw?.dayOfWeek || '');
+
       tableRows.push({
+        'งวดที่': totalDays,
         'วันที่': curDate,
-        'วัน': sDraw?.dayNameThai || '',
-        '5D พิเศษงวดก่อน': f5,
-        '3ตัวบนงวดก่อน': t3,
-        '2ตัวล่างงวดก่อน': b2,
-        'เลขเด่น': roodDen,
-        'เลขรอง': roodRong,
-        '4ตัววิน': digits4.join(', '),
-        'รูด 19 ประตู เข้า/ไม่เข้า': isRoodHit ? 'เข้าเป้า ✅' : 'หลุด ❌',
-        'รอบที่ปิดงาน': firstCloseRound,
-        'รายละเอียดการเข้ารูด': [...denHitsList, ...rongHitsList].join(', ') || '-',
-        'ผลนอยพิเศษ (17:30)': sessions[0].top3 + ' / ' + sessions[0].bot2,
-        'ผลนอยปกติ (18:30)': sessions[1].top3 + ' / ' + sessions[1].bot2,
-        'ผลนอย VIP (19:30)': sessions[2].top3 + ' / ' + sessions[2].bot2,
-        'เลขเช็คเด่นรูด (O)': roodDen,
-        'ผลเช็ค 2ตัวบน-ล่าง (P)': isOHit ? 'เข้าเป้า 2 ตัว ✅' : 'ไม่เข้า ❌',
-        'วิน 2 ตัว (12 ชุด)': win2DHitsList.length > 0 ? 'เข้าเป้า ✅ (' + win2DHitsList.join(', ') + ')' : 'ไม่เข้า ❌',
-        'ชุดเจาะเน้น (8 ชุด)': drillHitsList.length > 0 ? 'เข้าเป้า ✅ (' + drillHitsList.join(', ') + ')' : 'ไม่เข้า ❌',
-        'วิน 3 ตัว (4 ชุด)': win3DHitsList.length > 0 ? 'เข้าเป้า ✅ (' + win3DHitsList.join(', ') + ')' : 'ไม่เข้า ❌',
-        '12 ชุดวิน 2 ตัว': pairs2D.join(', '),
-        '8 ชุดเจาะเน้น': drillPairs.join(', '),
-        '4 ชุดวิน 3 ตัวตรง': triples3D.join(', ')
+        'วัน': dayThai,
+        'ผลงวดก่อน (5 ตัว)': f5,
+        'ผลงวดก่อน (บน/ล่าง)': t3 + ' / ' + b2,
+        'เด่น (รูด)': roodDen,
+        'รอง (รูด)': roodRong,
+        'วิน 4 ตัว': digits4.join(' '),
+        'เจาะเน้น 2 ตัว': drillPairs.join(' '),
+        'ผลพิเศษ (บน/ล่าง)': sessions[0].top3 + ' / ' + sessions[0].bot2,
+        'ผลปกติ (บน/ล่าง)': sessions[1].top3 + ' / ' + sessions[1].bot2,
+        'ผล VIP (บน/ล่าง)': sessions[2].top3 + ' / ' + sessions[2].bot2,
+        'เข้าเป้ารูด 19 ประตู': isOHit ? '✓ เข้าเป้า' : '❌ หลุด',
+        'ไม้ที่ปิดงาน': firstCloseRound !== '-' ? ('ไม้ ' + (firstCloseRound === 'พิเศษ' ? '1 (พิเศษ)' : firstCloseRound === 'ปกติ' ? '2 (ปกติ)' : '3 (VIP)')) : '-',
+        ['ผลรูดตัวเด่น [' + roodDen + ']']: denHitsList.length > 0 ? denHitsList.join(', ') : '-',
+        ['ผลรูดตัวรอง [' + roodRong + ']']: rongHitsList.length > 0 ? rongHitsList.join(', ') : '-',
+        'ผลวิน 2 ตัวตรง': win2DHitsList.length > 0 ? win2DHitsList.join(', ') : '-',
+        'ผลเจาะเน้น 2 ตัว': drillHitsList.length > 0 ? drillHitsList.join(', ') : '-',
+        'ผลวิน 3 ตัวตรง/โต๊ด': win3DHitsList.length > 0 ? win3DHitsList.join(', ') : '-'
       });
     });
 
-    const dStart = matchingDates[matchingDates.length - 1] || '-';
-    const dEnd = matchingDates[0] || '-';
-    const pct = (n, d) => d > 0 ? ((n / d) * 100).toFixed(1) + '%' : '0.0%';
+    const dStart = matchingDates.length > 0 ? matchingDates[matchingDates.length - 1] : '';
+    const dEnd = matchingDates.length > 0 ? matchingDates[0] : '';
 
     const summaryRows = [
-      { 'ตัวชี้วัดความแม่นยำ (KPI)': 'ช่วงวันที่เลือกดาวน์โหลด: ' + dStart + ' ถึง ' + dEnd, 'จำนวนงวดที่เข้า': totalDays + ' งวด', 'จากทั้งหมด': totalDays + ' งวด', 'อัตราความแม่นยำ (%)': '100.0%' },
-      { 'ตัวชี้วัดความแม่นยำ (KPI)': '🎯 รูด 19 ประตู เด่น-รอง (ล่า 3 รอบ พิเศษ ➔ ปกติ ➔ VIP)', 'จำนวนงวดที่เข้า': roodHits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(roodHits, totalDays) },
-      { 'ตัวชี้วัดความแม่นยำ (KPI)': '⚡ ปิดงานตั้งแต่รอบแรก: ฮานอยพิเศษ (17:30)', 'จำนวนงวดที่เข้า': round1Hits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(round1Hits, totalDays) },
-      { 'ตัวชี้วัดความแม่นยำ (KPI)': '⚡ ปิดงานรอบสอง: ฮานอยปกติ (18:30)', 'จำนวนงวดที่เข้า': round2Hits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(round2Hits, totalDays) },
-      { 'ตัวชี้วัดความแม่นยำ (KPI)': '⚡ ปิดงานรอบสาม: ฮานอย VIP (19:30)', 'จำนวนงวดที่เข้า': round3Hits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(round3Hits, totalDays) },
-      { 'ตัวชี้วัดความแม่นยำ (KPI)': '⭐ เลขเด่นเข้าเป้า (ในรอบใดรอบหนึ่งของวัน)', 'จำนวนงวดที่เข้า': denHits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(denHits, totalDays) },
-      { 'ตัวชี้วัดความแม่นยำ (KPI)': '⭐ เลขรองเข้าเป้า (ในรอบใดรอบหนึ่งของวัน)', 'จำนวนงวดที่เข้า': rongHits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(rongHits, totalDays) },
-      { 'ตัวชี้วัดความแม่นยำ (KPI)': '✨ ชุดเลขวิน 2 ตัว บน-ล่าง (12 ชุด)', 'จำนวนงวดที่เข้า': win2DHits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(win2DHits, totalDays) },
-      { 'ตัวชี้วัดความแม่นยำ (KPI)': '🔥 ชุดเจาะเน้น 2 ตัว (8 ชุด)', 'จำนวนงวดที่เข้า': drillHits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(drillHits, totalDays) },
-      { 'ตัวชี้วัดความแม่นยำ (KPI)': '🏆 ชุดวิน 3 ตัวตรง-โต๊ด (4 ชุด / 24 โต๊ด)', 'จำนวนงวดที่เข้า': win3DHits, 'จากทั้งหมด': totalDays, 'อัตราความแม่นยำ (%)': pct(win3DHits, totalDays) }
+      { 'หัวข้อสรุป': 'ช่วงวันที่วิเคราะห์', 'รายละเอียด': dStart + ' ถึง ' + dEnd },
+      { 'หัวข้อสรุป': 'จำนวนงวดทั้งหมด', 'รายละเอียด': totalDays + ' งวด' },
+      { 'หัวข้อสรุป': 'ความแม่นยำสายรูด 19 ประตู (3 นอย)', 'รายละเอียด': roodHits + ' / ' + totalDays + ' (' + (totalDays ? ((roodHits / totalDays) * 100).toFixed(2) : 0) + '%)' },
+      { 'หัวข้อสรุป': 'ปิดงานสำเร็จที่ ไม้ 1 (พิเศษ)', 'รายละเอียด': round1Hits + ' งวด (' + (totalDays ? ((round1Hits / totalDays) * 100).toFixed(2) : 0) + '%)' },
+      { 'หัวข้อสรุป': 'ปิดงานสำเร็จที่ ไม้ 2 (ปกติ)', 'รายละเอียด': round2Hits + ' งวด (' + (totalDays ? ((round2Hits / totalDays) * 100).toFixed(2) : 0) + '%)' },
+      { 'หัวข้อสรุป': 'ปิดงานสำเร็จที่ ไม้ 3 (VIP)', 'รายละเอียด': round3Hits + ' งวด (' + (totalDays ? ((round3Hits / totalDays) * 100).toFixed(2) : 0) + '%)' },
+      { 'หัวข้อสรุป': 'รูดตัวเด่น เข้าเป้า', 'รายละเอียด': denHits + ' / ' + totalDays + ' (' + (totalDays ? ((denHits / totalDays) * 100).toFixed(2) : 0) + '%)' },
+      { 'หัวข้อสรุป': 'รูดตัวรอง เข้าเป้า', 'รายละเอียด': rongHits + ' / ' + totalDays + ' (' + (totalDays ? ((rongHits / totalDays) * 100).toFixed(2) : 0) + '%)' },
+      { 'หัวข้อสรุป': 'ชุดวิน 2 ตัวตรง เข้าเป้า', 'รายละเอียด': win2DHits + ' / ' + totalDays + ' (' + (totalDays ? ((win2DHits / totalDays) * 100).toFixed(2) : 0) + '%)' },
+      { 'หัวข้อสรุป': 'ชุดเจาะเน้น 2 ตัว เข้าเป้า', 'รายละเอียด': drillHits + ' / ' + totalDays + ' (' + (totalDays ? ((drillHits / totalDays) * 100).toFixed(2) : 0) + '%)' },
+      { 'หัวข้อสรุป': 'ชุดวิน 3 ตัวตรง/โต๊ด เข้าเป้า', 'รายละเอียด': win3DHits + ' / ' + totalDays + ' (' + (totalDays ? ((win3DHits / totalDays) * 100).toFixed(2) : 0) + '%)' }
     ];
 
     return { tableRows, summaryRows, dStart, dEnd, totalDays };
@@ -2645,11 +2785,10 @@ const purpleModalCode = `
       const wsTab = window.XLSX.utils.json_to_sheet(tableRows);
 
       wsTab['!cols'] = [
-        { wch: 14 }, { wch: 10 }, { wch: 16 }, { wch: 14 }, { wch: 14 },
+        { wch: 8 }, { wch: 13 }, { wch: 11 }, { wch: 18 }, { wch: 16 },
         { wch: 10 }, { wch: 10 }, { wch: 14 }, { wch: 18 }, { wch: 18 },
-        { wch: 28 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 14 },
-        { wch: 22 }, { wch: 24 }, { wch: 24 }, { wch: 22 }, { wch: 30 },
-        { wch: 22 }, { wch: 20 }
+        { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 26 },
+        { wch: 26 }, { wch: 24 }, { wch: 24 }, { wch: 24 }
       ];
 
       window.XLSX.utils.book_append_sheet(wb, wsSum, 'สรุปสถิติความแม่นยำ');
@@ -2669,10 +2808,10 @@ const purpleModalCode = `
       return;
     }
     const headers = Object.keys(tableRows[0]);
-    const csvContent = '\\uFEFF' + [
+    const csvContent = '\uFEFF' + [
       headers.join(','),
       ...tableRows.map(row => headers.map(h => '"' + String(row[h] || '').replace(/"/g, '""') + '"').join(','))
-    ].join('\\r\\n');
+    ].join('\r\n');
 
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -2685,161 +2824,278 @@ const purpleModalCode = `
     URL.revokeObjectURL(url);
   }
 
-  window.openHanoiPurpleExportModal = function() {
+  window.openHanoiPurpleExportModal = async function() {
+    // Check if datasets need to be fetched
+    const kv = window.__KV_DRAWS__ || {};
+    if (!kv.lotto_data_hanoi_special || kv.lotto_data_hanoi_special.length === 0) {
+      try {
+        const res = await fetch('/api/draws');
+        const data = await res.json();
+        if (data && data.datasets) {
+          window.__KV_DRAWS__ = data.datasets;
+        }
+      } catch(e) {}
+    }
+
+    const months = getAvailablePurpleMonths();
+    const allDates = getSortedPurpleDates();
+    const latestDate = allDates[0] || '';
+    const curYm = latestDate ? latestDate.slice(0, 7) : '';
+
+    const DAYS_PURPLE = [
+      { code: 'ALL', label: 'ทุกวัน' },
+      { code: 'Mon', label: 'จันทร์' },
+      { code: 'Tue', label: 'อังคาร' },
+      { code: 'Wed', label: 'พุธ' },
+      { code: 'Thu', label: 'พฤหัส' },
+      { code: 'Fri', label: 'ศุกร์' },
+      { code: 'Sat', label: 'เสาร์' },
+      { code: 'Sun', label: 'อาทิตย์' }
+    ];
+
+    const dayBtnsHtml = DAYS_PURPLE.map(d => 
+      '<button class="purple-day-btn" data-day="' + d.code + '" style="padding:5px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(0,0,0,0.4);color:#e2e8f0;font-size:11px;cursor:pointer;transition:all 0.15s;">' + d.label + '</button>'
+    ).join('');
+
+    // Generate Month Buttons (e.g. พ.ย. 69, ต.ค. 69, ก.ย. 69, ส.ค. 69, etc.)
+    const monthBtnsHtml = months.slice(0, 6).map(m => {
+      const isCur = m.isCurrentMonth;
+      return '<button class="purple-month-btn" data-ym="' + m.ym + '" data-is-cur="' + isCur + '" style="padding:6px 10px;border-radius:9px;border:1px solid rgba(236,72,153,0.35);font-size:11px;font-weight:bold;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:4px;">' +
+        '<span>' + (isCur ? '📌 ' : '🗓️ ') + m.labelShort + '</span>' +
+        '<span style="font-size:9px;opacity:0.8;">(' + m.count + 'งวด)</span>' +
+      '</button>';
+    }).join('');
+
+    // Month Select Dropdown Options
+    const monthSelectOptions = months.map(m => {
+      return '<option value="' + m.ym + '">' + m.labelFull + (m.isCurrentMonth ? ' (ปัจจุบัน - ถึงวันนี้)' : ' (เต็มเดือน)') + ' • ' + m.count + ' งวด</option>';
+    }).join('');
+
     if (!purpleModalContainer) {
       purpleModalContainer = document.createElement('div');
       purpleModalContainer.id = 'hanoi-purple-export-modal';
       purpleModalContainer.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);z-index:999999;display:flex;align-items:center;justify-content:center;padding:16px;font-family:Prompt,Inter,sans-serif;';
+    }
 
-      const DAYS_PURPLE = [
-        { code: 'ALL', label: 'ทุกวัน' },
-        { code: 'Mon', label: 'จันทร์' },
-        { code: 'Tue', label: 'อังคาร' },
-        { code: 'Wed', label: 'พุธ' },
-        { code: 'Thu', label: 'พฤหัส' },
-        { code: 'Fri', label: 'ศุกร์' },
-        { code: 'Sat', label: 'เสาร์' },
-        { code: 'Sun', label: 'อาทิตย์' }
-      ];
-
-      const dayBtnsHtml = DAYS_PURPLE.map(d => 
-        '<button class="purple-day-btn" data-day="' + d.code + '" style="padding:5px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(0,0,0,0.4);color:#e2e8f0;font-size:11px;cursor:pointer;transition:all 0.15s;">' + d.label + '</button>'
-      ).join('');
-
-      purpleModalContainer.innerHTML = \`
-        <div style="background:linear-gradient(145deg,#1f0a2e 0%,#12041d 50%,#090110 100%);border:2px solid rgba(192,132,252,0.6);border-radius:22px;max-width:540px;width:100%;padding:22px;box-shadow:0 20px 45px rgba(0,0,0,0.9), 0 0 35px rgba(168,85,247,0.3);color:#fff;position:relative;">
-          
-          <!-- Header -->
-          <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(192,132,252,0.3);padding-bottom:12px;margin-bottom:16px;">
-            <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#c084fc,#9333ea);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 15px rgba(192,132,252,0.5);">
-                📊
-              </div>
-              <div>
-                <h3 style="font-size:16px;font-weight:900;margin:0;color:#f3e8ff;letter-spacing:0.3px;">ดาวน์โหลดสถิติการ์ดม่วง (3 ฮานอย)</h3>
-                <span style="font-size:11px;color:#d8b4fe;">สูตรนอยพิเศษ 5 ตัวงวดเมื่อวาน • รูด 19 ประตู & เจาะวิน 4 ตัว</span>
-              </div>
+    purpleModalContainer.innerHTML = `
+      <div style="background:linear-gradient(145deg,#1f0a2e 0%,#12041d 50%,#090110 100%);border:2px solid rgba(192,132,252,0.6);border-radius:24px;max-width:580px;width:100%;max-height:92vh;overflow-y:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.9), 0 0 40px rgba(168,85,247,0.35);color:#fff;position:relative;">
+        
+        <!-- Header -->
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(192,132,252,0.3);padding-bottom:12px;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#c084fc,#9333ea);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 15px rgba(192,132,252,0.5);">
+              📊
             </div>
-            <button id="purple-modal-close" style="width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#d8b4fe;font-size:16px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;">✕</button>
-          </div>
-
-          <!-- Section 1: Presets -->
-          <div style="margin-bottom:14px;">
-            <label style="display:block;font-size:12px;font-weight:bold;color:#f5d0fe;margin-bottom:8px;">⚡ เลือกช่วงวันที่แบบด่วน:</label>
-            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;">
-              <button class="purple-preset-btn" data-preset="7" style="padding:7px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">7 วันล่าสุด</button>
-              <button class="purple-preset-btn" data-preset="15" style="padding:7px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">15 วันล่าสุด</button>
-              <button class="purple-preset-btn" data-preset="30" style="padding:7px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">30 วัน (1 เดือน)</button>
-              <button class="purple-preset-btn" data-preset="60" style="padding:7px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">60 วัน (2 เดือน)</button>
-              <button class="purple-preset-btn" data-preset="90" style="padding:7px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">90 วัน (3 เดือน)</button>
-              <button class="purple-preset-btn" data-preset="ALL" style="padding:7px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">ทั้งหมดในระบบ</button>
+            <div>
+              <h3 style="font-size:16px;font-weight:900;margin:0;color:#f3e8ff;letter-spacing:0.3px;">ดาวน์โหลดสถิติการ์ดม่วง (3 ฮานอย)</h3>
+              <span style="font-size:11px;color:#d8b4fe;">สูตรนอยพิเศษ 5 ตัวงวดเมื่อวาน • เลือกช่วงเวลาย้อนหลังรายเดือนจนปัจจุบัน</span>
             </div>
           </div>
-
-          <!-- Section 2: Custom Date Range -->
-          <div style="background:rgba(0,0,0,0.35);border:1px solid rgba(192,132,252,0.25);border-radius:12px;padding:12px;margin-bottom:14px;">
-            <label style="display:block;font-size:12px;font-weight:bold;color:#f5d0fe;margin-bottom:8px;">📅 หรือ ระบุช่วงวันที่เอง (กำหนดเอง):</label>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <div>
-                <span style="display:block;font-size:10px;color:#c084fc;margin-bottom:4px;">วันที่เริ่มต้น:</span>
-                <input type="date" id="purple-range-start" style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(192,132,252,0.4);background:#0d0214;color:#fff;font-size:12px;font-family:inherit;outline:none;" />
-              </div>
-              <div>
-                <span style="display:block;font-size:10px;color:#c084fc;margin-bottom:4px;">วันที่สิ้นสุด:</span>
-                <input type="date" id="purple-range-end" style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(192,132,252,0.4);background:#0d0214;color:#fff;font-size:12px;font-family:inherit;outline:none;" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Section 3: Day of Week Filter -->
-          <div style="margin-bottom:16px;">
-            <label style="display:block;font-size:12px;font-weight:bold;color:#f5d0fe;margin-bottom:8px;">📆 กรองเฉพาะวันในสัปดาห์ (ถ้าต้องการ):</label>
-            <div style="display:flex;flex-wrap:wrap;gap:6px;">
-              \${dayBtnsHtml}
-            </div>
-          </div>
-
-          <!-- Section 4: Live Info Summary Box -->
-          <div id="purple-modal-info" style="background:rgba(88,28,135,0.3);border:1px solid rgba(192,132,252,0.35);border-radius:10px;padding:10px 14px;font-size:12px;color:#e9d5ff;margin-bottom:18px;min-height:38px;display:flex;align-items:center;">
-            กำลังโหลดข้อมูลสรุป...
-          </div>
-
-          <!-- Section 5: Action Buttons -->
-          <div style="display:flex;gap:10px;">
-            <button id="purple-btn-download-excel" style="flex:1;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,0.3);background:linear-gradient(135deg,#a855f7 0%,#7e22ce 100%);color:#fff;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 15px rgba(168,85,247,0.4);transition:all 0.15s;">
-              <span>📊</span>
-              <span>ดาวน์โหลด Excel (.xlsx)</span>
-            </button>
-            <button id="purple-btn-download-csv" style="padding:11px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#d8b4fe;font-weight:bold;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.15s;">
-              <span>📄</span>
-              <span>CSV</span>
-            </button>
-          </div>
-
+          <button id="purple-modal-close" style="width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#d8b4fe;font-size:16px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;">✕</button>
         </div>
-      \`;
 
+        <!-- Section 1: ย้อนหลังจนถึงปัจจุบัน (Historical up to Present) -->
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <label style="font-size:12px;font-weight:900;color:#f5d0fe;display:flex;align-items:center;gap:6px;">
+              <span>⚡</span>
+              <span>เลือกช่วงย้อนหลังจนถึงปัจจุบัน:</span>
+            </label>
+            <span style="font-size:10px;color:#a855f7;font-weight:bold;">(นับจากงวดล่าสุดย้อนหลัง)</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:7px;">
+            <button class="purple-preset-btn" data-preset="CURRENT_MONTH_TO_NOW" style="padding:8px 6px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">📌 เดือนนี้ ➔ ปัจจุบัน</button>
+            <button class="purple-preset-btn" data-preset="15" style="padding:8px 6px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">🚀 15 วัน ➔ ปัจจุบัน</button>
+            <button class="purple-preset-btn" data-preset="30" style="padding:8px 6px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">🚀 30 วัน (1 ด.) ➔ ปัจจุบัน</button>
+            <button class="purple-preset-btn" data-preset="60" style="padding:8px 6px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">🚀 60 วัน (2 ด.) ➔ ปัจจุบัน</button>
+            <button class="purple-preset-btn" data-preset="90" style="padding:8px 6px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">🚀 90 วัน (3 ด.) ➔ ปัจจุบัน</button>
+            <button class="purple-preset-btn" data-preset="ALL" style="padding:8px 6px;border-radius:10px;border:1px solid rgba(168,85,247,0.25);font-size:11px;font-weight:bold;cursor:pointer;">🌐 ทั้งหมด ➔ ปัจจุบัน</button>
+          </div>
+        </div>
+
+        <!-- Section 2: เลือกรายเดือนย้อนหลัง (Monthly Selection) -->
+        <div style="background:rgba(236,72,153,0.08);border:1px solid rgba(236,72,153,0.3);border-radius:14px;padding:12px;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <label style="font-size:12px;font-weight:900;color:#fbcfe8;display:flex;align-items:center;gap:6px;">
+              <span>🗓️</span>
+              <span>เลือกสถิติรายเดือนย้อนหลัง:</span>
+            </label>
+            <span style="font-size:10px;color:#f472b6;">(คลิกเลือกเดือนเพื่อโหลดเต็มเดือน)</span>
+          </div>
+
+          <!-- Month Quick Buttons -->
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(110px, 1fr));gap:6px;margin-bottom:8px;">
+            ${monthBtnsHtml}
+          </div>
+
+          <!-- Month Select Dropdown for All Months -->
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:11px;color:#fbcfe8;white-space:nowrap;">หรือเลือกเดือน:</span>
+            <select id="purple-month-select" style="flex:1;padding:6px 10px;border-radius:8px;border:1px solid rgba(236,72,153,0.4);background:#1a0524;color:#fdf2f8;font-size:12px;font-family:inherit;outline:none;cursor:pointer;">
+              <option value="">-- เลือกเดือนย้อนหลังในระบบ --</option>
+              ${monthSelectOptions}
+            </select>
+          </div>
+        </div>
+
+        <!-- Section 3: Custom Date Range -->
+        <div style="background:rgba(0,0,0,0.4);border:1px solid rgba(192,132,252,0.25);border-radius:14px;padding:12px;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <label style="font-size:12px;font-weight:900;color:#f5d0fe;display:flex;align-items:center;gap:6px;">
+              <span>📅</span>
+              <span>ระบุช่วงวันที่เอง (กำหนดเอง):</span>
+            </label>
+            <div style="display:flex;gap:6px;">
+              <button id="purple-shortcut-today" type="button" style="padding:2px 8px;border-radius:6px;border:1px solid rgba(74,222,128,0.5);background:rgba(34,197,94,0.15);color:#86efac;font-size:10px;font-weight:bold;cursor:pointer;">🎯 ตั้งถึงงวดปัจจุบัน</button>
+              <button id="purple-shortcut-oldest" type="button" style="padding:2px 8px;border-radius:6px;border:1px solid rgba(192,132,252,0.4);background:rgba(168,85,247,0.15);color:#d8b4fe;font-size:10px;cursor:pointer;">⏮️ วันแรกสุด</button>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <span style="display:block;font-size:10px;color:#c084fc;margin-bottom:4px;">วันที่เริ่มต้น:</span>
+              <input type="date" id="purple-range-start" style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(192,132,252,0.4);background:#0d0214;color:#fff;font-size:12px;font-family:inherit;outline:none;box-sizing:border-box;" />
+            </div>
+            <div>
+              <span style="display:block;font-size:10px;color:#c084fc;margin-bottom:4px;">วันที่สิ้นสุด:</span>
+              <input type="date" id="purple-range-end" style="width:100%;padding:7px 10px;border-radius:8px;border:1px solid rgba(192,132,252,0.4);background:#0d0214;color:#fff;font-size:12px;font-family:inherit;outline:none;box-sizing:border-box;" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Day of Week Filter -->
+        <div style="margin-bottom:14px;">
+          <label style="display:block;font-size:12px;font-weight:bold;color:#f5d0fe;margin-bottom:6px;">📆 กรองเฉพาะวันในสัปดาห์ (ถ้าต้องการ):</label>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${dayBtnsHtml}
+          </div>
+        </div>
+
+        <!-- Section 5: Live Info Summary Box -->
+        <div id="purple-modal-info" style="background:rgba(88,28,135,0.35);border:1px solid rgba(192,132,252,0.4);border-radius:12px;padding:10px 14px;font-size:12px;color:#e9d5ff;margin-bottom:16px;min-height:38px;display:flex;align-items:center;">
+          กำลังโหลดข้อมูลสรุป...
+        </div>
+
+        <!-- Section 6: Action Buttons -->
+        <div style="display:flex;gap:10px;">
+          <button id="purple-btn-download-excel" style="flex:1;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.3);background:linear-gradient(135deg,#a855f7 0%,#7e22ce 100%);color:#fff;font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 18px rgba(168,85,247,0.45);transition:all 0.15s;">
+            <span style="font-size:16px;">📊</span>
+            <span>ดาวน์โหลด Excel (.xlsx)</span>
+          </button>
+          <button id="purple-btn-download-csv" style="padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#d8b4fe;font-weight:bold;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.15s;">
+            <span style="font-size:14px;">📄</span>
+            <span>CSV</span>
+          </button>
+        </div>
+
+      </div>
+    `;
+
+    if (!document.getElementById('hanoi-purple-export-modal')) {
       document.body.appendChild(purpleModalContainer);
+    }
 
-      // Event listeners
-      purpleModalContainer.querySelector('#purple-modal-close').onclick = function() {
+    // Bind Event Listeners
+    purpleModalContainer.querySelector('#purple-modal-close').onclick = function() {
+      purpleModalContainer.style.display = 'none';
+    };
+
+    purpleModalContainer.onclick = function(e) {
+      if (e.target === purpleModalContainer) {
         purpleModalContainer.style.display = 'none';
-      };
+      }
+    };
 
-      purpleModalContainer.onclick = function(e) {
-        if (e.target === purpleModalContainer) {
-          purpleModalContainer.style.display = 'none';
+    // Presets Click
+    purpleModalContainer.querySelectorAll('.purple-preset-btn').forEach(btn => {
+      btn.onclick = function() {
+        const p = this.getAttribute('data-preset');
+        purpleActivePreset = p;
+        updatePurpleModalUI();
+      };
+    });
+
+    // Month Buttons Click
+    purpleModalContainer.querySelectorAll('.purple-month-btn').forEach(btn => {
+      btn.onclick = function() {
+        const ym = this.getAttribute('data-ym');
+        purpleActivePreset = 'MONTH_' + ym;
+        updatePurpleModalUI();
+      };
+    });
+
+    // Month Select Dropdown Change
+    const monthSelectEl = purpleModalContainer.querySelector('#purple-month-select');
+    if (monthSelectEl) {
+      monthSelectEl.onchange = function() {
+        if (this.value) {
+          purpleActivePreset = 'MONTH_' + this.value;
+          updatePurpleModalUI();
         }
       };
+    }
 
-      // Preset clicks
-      purpleModalContainer.querySelectorAll('.purple-preset-btn').forEach(btn => {
-        btn.onclick = function() {
-          const p = this.getAttribute('data-preset');
-          purpleActivePreset = p;
-          updatePurpleModalUI();
-        };
-      });
-
-      // Day filter clicks
-      purpleModalContainer.querySelectorAll('.purple-day-btn').forEach(btn => {
-        btn.onclick = function() {
-          purpleDayFilter = this.getAttribute('data-day');
-          updatePurpleModalUI();
-        };
-      });
-
-      // Date input changes
-      const startInp = purpleModalContainer.querySelector('#purple-range-start');
-      const endInp = purpleModalContainer.querySelector('#purple-range-end');
-      if (startInp) {
-        startInp.onchange = function() {
-          purpleStartDate = this.value;
-          purpleActivePreset = 'CUSTOM';
-          updatePurpleModalUI();
-        };
-      }
-      if (endInp) {
-        endInp.onchange = function() {
-          purpleEndDate = this.value;
-          purpleActivePreset = 'CUSTOM';
-          updatePurpleModalUI();
-        };
-      }
-
-      // Download buttons
-      purpleModalContainer.querySelector('#purple-btn-download-excel').onclick = function() {
-        downloadPurpleExcel();
+    // Day filter click
+    purpleModalContainer.querySelectorAll('.purple-day-btn').forEach(btn => {
+      btn.onclick = function() {
+        purpleDayFilter = this.getAttribute('data-day');
+        updatePurpleModalUI();
       };
-      purpleModalContainer.querySelector('#purple-btn-download-csv').onclick = function() {
-        downloadPurpleCSV();
+    });
+
+    // Date Shortcuts
+    const btnToday = purpleModalContainer.querySelector('#purple-shortcut-today');
+    if (btnToday) {
+      btnToday.onclick = function() {
+        const dates = getSortedPurpleDates();
+        if (dates.length > 0) {
+          purpleEndDate = dates[0];
+          purpleActivePreset = 'CUSTOM';
+          updatePurpleModalUI();
+        }
       };
     }
+
+    const btnOldest = purpleModalContainer.querySelector('#purple-shortcut-oldest');
+    if (btnOldest) {
+      btnOldest.onclick = function() {
+        const dates = getSortedPurpleDates();
+        if (dates.length > 0) {
+          purpleStartDate = dates[dates.length - 1];
+          purpleActivePreset = 'CUSTOM';
+          updatePurpleModalUI();
+        }
+      };
+    }
+
+    // Date input change
+    const startInp = purpleModalContainer.querySelector('#purple-range-start');
+    const endInp = purpleModalContainer.querySelector('#purple-range-end');
+    if (startInp) {
+      startInp.onchange = function() {
+        purpleStartDate = this.value;
+        purpleActivePreset = 'CUSTOM';
+        updatePurpleModalUI();
+      };
+    }
+    if (endInp) {
+      endInp.onchange = function() {
+        purpleEndDate = this.value;
+        purpleActivePreset = 'CUSTOM';
+        updatePurpleModalUI();
+      };
+    }
+
+    // Download buttons
+    purpleModalContainer.querySelector('#purple-btn-download-excel').onclick = function() {
+      downloadPurpleExcel();
+    };
+    purpleModalContainer.querySelector('#purple-btn-download-csv').onclick = function() {
+      downloadPurpleCSV();
+    };
 
     purpleModalContainer.style.display = 'flex';
     updatePurpleModalUI();
   };
-`;
 
 
 })();
