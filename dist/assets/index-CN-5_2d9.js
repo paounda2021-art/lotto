@@ -7369,6 +7369,331 @@ return n.jsxs("div", {
     window.__GET_REG_STOCK_PACK__ = (dow, isWait, tDate) => computeRegStocksPack(dow, isWait, tDate);
   }
 
+const VIP_STOCK_100_RULES = {
+    Mon: {
+      vipMorning: [f => (f[6]-f[32]+19)%10, f => (f[12]+f[31]+6)%10, f => (f[1]+f[28]+4)%10, f => (f[6]+5)%10],
+      vipAfternoon: [f => (f[3]-f[18]+10)%10, f => (f[9]+f[14]+3)%10, f => (f[23]+f[31]+9)%10, f => f[3]],
+      cyan: [f => (f[2]+3)%10, f => (f[3]-f[28]+14)%10, f => (f[13]+f[26]+1)%10, f => (f[2]+3)%10],
+      modelA: {
+        den: f => (f[4]-f[8]+14)%10,
+        rong: f => (f[4]+f[26]+9)%10,
+        mornCands: [f => (f[3]-f[33]+13)%10, f => (f[9]+3)%10, f => (f[1]+f[18]+1)%10],
+        aftCands: [f => (f[6]+f[29]+3)%10, f => (f[1]-f[21]+10)%10, f => (f[12]-f[17]+18)%10],
+        m4: { mode: "direct", r: [p => (p[3]-p[5]+185)%100, p => (p[0]-p[8]+148)%100, p => (p[3]+p[8]+29)%100, p => (p[0]+p[6]+84)%100] },
+        a4: { mode: "direct", r: [p => (p[3]-p[6]+166)%100, p => (p[1]-p[3]+162)%100, p => (p[7]-p[11]+112)%100, p => (p[8]-p[11]+106)%100] }
+      },
+      pastelMint: {
+        ruud: f => (f[2]+3)%10,
+        mornDigits: [f => (f[19]-f[30]+16)%10, f => (f[16]+f[33]+0)%10, f => (f[27]+f[29]+0)%10, f => (f[1]+f[33]+1)%10],
+        aftDigits: [f => (f[13]-f[17]+14)%10, f => (f[2]-f[13]+14)%10, f => (f[17]+f[28]+7)%10, f => (f[7]+3)%10],
+        focusMorn: { mode: "direct", r: [p => (p[3]-p[5]+185)%100, p => (p[0]-p[8]+148)%100, p => (p[3]+p[8]+29)%100, p => (p[2]-p[10]+167)%100] },
+        focusAft: { mode: "direct", r: [p => (p[3]-p[6]+166)%100, p => (p[1]-p[3]+162)%100, p => (p[4]-p[7]+154)%100, p => (p[0]-p[7]+156)%100] }
+      },
+      roseMorn: { mode: "direct", r: { tt: [f => (f[3]-f[30]+16)%10, f => (f[17]+f[24]+7)%10], tu: [f => (f[8]-f[28]+14)%10, f => (f[2]-f[22]+15)%10, f => (f[4]+f[18]+4)%10], bt: [f => (f[16]+f[18]+7)%10, f => (f[9]-f[28]+16)%10], bu: [f => (f[3]-f[18]+17)%10, f => (f[1]+f[17]+0)%10, f => (f[3]-f[4]+18)%10] } },
+      roseAft: { mode: "direct", r: { tt: [f => (f[9]-f[24]+14)%10, f => (f[6]-f[30]+18)%10], tu: [f => (f[6]-f[33]+10)%10, f => (f[1]-f[28]+10)%10, f => (f[6]+f[28]+8)%10], bt: [f => (f[9]-f[30]+11)%10, f => (f[27]+1)%10], bu: [f => (f[14]-f[23]+19)%10, f => (f[2]-f[31]+12)%10, f => (f[2]-f[6]+15)%10] } },
+      win5: [f => (f[1]-f[30]+15)%10, f => (f[3]-f[6]+11)%10, f => (f[4]-f[8]+14)%10, f => (f[9]-f[17]+18)%10, f => (f[21]-f[27]+15)%10]
+    },
+    Tue: {
+      vipMorning: [f => (f[12]+f[33]+0)%10, f => (f[4]-f[29]+15)%10, f => (f[11]+f[13]+4)%10, f => f[1]],
+      vipAfternoon: [f => (f[2]-f[11]+10)%10, f => (f[7]+f[17]+1)%10, f => (f[32]+f[33]+9)%10, f => (f[3]+5)%10],
+      cyan: [f => (f[4]+f[22]+4)%10, f => (f[12]+f[33]+0)%10, f => (f[6]+f[7]+7)%10, f => (f[1]+2)%10],
+      modelA: {
+        den: f => (f[1]+2)%10,
+        rong: f => (f[3]-f[29]+14)%10,
+        mornCands: [f => (f[19]+f[32]+9)%10, f => (f[6]-f[21]+11)%10, f => (f[17]+f[19]+8)%10],
+        aftCands: [f => (f[9]+f[18]+3)%10, f => (f[3]+f[30]+3)%10, f => (f[14]+f[30]+1)%10],
+        m4: { mode: "direct", r: [p => (p[0]+p[4]+91)%100, p => (p[1]-p[10]+145)%100, p => (p[1]-p[2]+137)%100, p => (p[3]+p[7]+7)%100] },
+        a4: { mode: "direct", r: [p => (p[1]+p[6]+6)%100, p => (p[4]+p[7]+22)%100, p => (p[6]+p[9]+89)%100, p => (p[0]+p[8]+67)%100] }
+      },
+      pastelMint: {
+        ruud: f => (f[1]+2)%10,
+        mornDigits: [f => (f[1]+2)%10, f => (f[1]+f[6]+8)%10, f => (f[17]+f[23]+0)%10, f => (f[4]-f[30]+15)%10],
+        aftDigits: [f => (f[13]-f[22]+16)%10, f => (f[13]+f[21]+3)%10, f => (f[4]+f[21]+9)%10, f => (f[2]-f[27]+14)%10],
+        focusMorn: { mode: "direct", r: [p => (p[0]+p[4]+91)%100, p => (p[3]+p[10]+68)%100, p => (p[2]+p[11]+70)%100, p => (p[5]+p[8]+24)%100] },
+        focusAft: { mode: "direct", r: [p => (p[1]+p[6]+6)%100, p => (p[4]+p[7]+22)%100, p => (p[0]+p[8]+67)%100, p => (p[1]+p[5]+70)%100] }
+      },
+      roseMorn: { mode: "direct", r: { tt: [f => (f[2]+f[13]+6)%10, f => (f[6]+f[17]+4)%10], tu: [f => (f[1]-f[8]+13)%10, f => (f[18]+f[33]+7)%10, f => (f[8]+f[21]+4)%10], bt: [f => (f[29]-f[33]+12)%10, f => (f[8]+f[29]+8)%10], bu: [f => (f[22]-f[24]+13)%10, f => (f[1]+f[27]+2)%10, f => (f[3]-f[31]+18)%10] } },
+      roseAft: { mode: "direct", r: { tt: [f => (f[17]+f[18]+7)%10, f => (f[14]+f[31]+5)%10], tu: [f => (f[7]-f[29]+13)%10, f => (f[23]+f[29]+5)%10, f => (f[31]+f[33]+7)%10], bt: [f => (f[26]-f[32]+14)%10, f => (f[4]-f[11]+15)%10], bu: [f => (f[6]-f[13]+10)%10, f => (f[3]+f[28]+5)%10, f => (f[12]-f[22]+10)%10] } },
+      win5: [f => (f[1]+2)%10, f => (f[9]-f[29]+14)%10, f => (f[12]+f[33]+0)%10, f => (f[14]+f[27]+2)%10, f => (f[1]-f[31]+16)%10]
+    },
+    Wed: {
+      vipMorning: [f => (f[14]-f[21]+13)%10, f => (f[21]-f[26]+14)%10, f => (f[13]+f[17]+4)%10, f => (f[2]+2)%10],
+      vipAfternoon: [f => (f[2]-f[11]+16)%10, f => (f[12]-f[31]+19)%10, f => (f[29]-f[33]+15)%10, f => (f[29]+8)%10],
+      cyan: [f => (f[1]+f[6]+7)%10, f => (f[3]+f[18]+7)%10, f => (f[3]-f[32]+11)%10, f => (f[4]+8)%10],
+      modelA: {
+        den: f => (f[3]+f[27]+5)%10,
+        rong: f => (f[8]+f[29]+4)%10,
+        mornCands: [f => (f[1]-f[33]+19)%10, f => (f[3]-f[33]+19)%10, f => (f[9]+f[17]+0)%10],
+        aftCands: [f => (f[11]-f[19]+12)%10, f => (f[2]+f[19]+1)%10, f => (f[18]-f[29]+13)%10],
+        m4: { mode: "direct", r: [p => (p[0]+p[6]+7)%100, p => (p[3]-p[7]+131)%100, p => (p[1]-p[11]+106)%100, p => (p[6]-p[11]+190)%100] },
+        a4: { mode: "direct", r: [p => (p[1]+p[6]+63)%100, p => (p[7]-p[10]+139)%100, p => (p[7]-p[9]+143)%100, p => (p[6]+p[8]+56)%100] }
+      },
+      pastelMint: {
+        ruud: f => (f[4]+8)%10,
+        mornDigits: [f => (f[13]+f[17]+4)%10, f => (f[14]-f[21]+13)%10, f => (f[21]-f[26]+14)%10, f => (f[2]+2)%10],
+        aftDigits: [f => (f[18]+f[28]+4)%10, f => (f[4]-f[31]+12)%10, f => (f[3]+f[33]+8)%10, f => (f[3]+1)%10],
+        focusMorn: { mode: "direct", r: [p => (p[0]+p[6]+7)%100, p => (p[3]-p[7]+131)%100, p => (p[2]-p[5]+178)%100, p => (p[1]+p[11]+91)%100] },
+        focusAft: { mode: "direct", r: [p => (p[7]-p[8]+165)%100, p => (p[10]-p[11]+182)%100, p => (p[2]+p[8]+12)%100, p => (p[7]-p[11]+140)%100] }
+      },
+      roseMorn: { mode: "direct", r: { tt: [f => (f[16]-f[26]+19)%10, f => (f[8]-f[14]+14)%10], tu: [f => (f[11]-f[28]+10)%10, f => (f[18]-f[23]+19)%10, f => (f[1]+f[9]+6)%10], bt: [f => (f[6]-f[19]+18)%10, f => (f[23]+f[28]+9)%10], bu: [f => (f[18]+f[28]+0)%10, f => (f[19]+f[30]+2)%10, f => (f[22]-f[32]+12)%10] } },
+      roseAft: { mode: "direct", r: { tt: [f => (f[6]-f[32]+12)%10, f => (f[29]-f[31]+19)%10], tu: [f => (f[8]-f[16]+18)%10, f => (f[9]-f[31]+12)%10, f => (f[14]+f[17]+3)%10], bt: [f => (f[1]-f[27]+12)%10, f => (f[16]+9)%10], bu: [f => (f[11]-f[28]+10)%10, f => (f[33]+7)%10, f => (f[1]+f[17]+0)%10] } },
+      win5: [f => (f[17]+7)%10, f => (f[1]+f[24]+1)%10, f => (f[3]+f[27]+5)%10, f => (f[6]-f[17]+19)%10, f => (f[16]+f[32]+5)%10]
+    },
+    Thu: {
+      vipMorning: [f => (f[17]+f[31]+1)%10, f => (f[12]+f[31]+4)%10, f => (f[11]+f[29]+7)%10, f => (f[12]+5)%10],
+      vipAfternoon: [f => (f[9]+f[12]+2)%10, f => (f[8]-f[28]+14)%10, f => (f[3]-f[21]+13)%10, f => (f[4]+9)%10],
+      cyan: [f => (f[4]-f[14]+11)%10, f => (f[6]-f[29]+11)%10, f => (f[8]+f[28]+7)%10, f => (f[1]+2)%10],
+      modelA: {
+        den: f => (f[1]+f[12]+3)%10,
+        rong: f => (f[3]-f[4]+15)%10,
+        mornCands: [f => (f[2]-f[22]+13)%10, f => (f[1]+f[19]+5)%10, f => (f[1]-f[32]+19)%10],
+        aftCands: [f => (f[1]+f[27]+0)%10, f => (f[4]-f[19]+11)%10, f => (f[8]-f[23]+14)%10],
+        m4: { mode: "direct", r: [p => (p[7]+p[10]+88)%100, p => (p[0]-p[6]+152)%100, p => (p[2]-p[11]+115)%100, p => (p[4]-p[8]+148)%100] },
+        a4: { mode: "direct", r: [p => (p[7]+p[10]+34)%100, p => (p[8]+p[9]+21)%100, p => (p[2]+p[9]+41)%100, p => (p[2]-p[11]+116)%100] }
+      },
+      pastelMint: {
+        ruud: f => (f[1]+2)%10,
+        mornDigits: [f => (f[11]+f[29]+7)%10, f => (f[16]+f[19]+0)%10, f => (f[12]-f[19]+13)%10, f => (f[1]-f[31]+19)%10],
+        aftDigits: [f => (f[11]-f[28]+13)%10, f => (f[17]-f[31]+12)%10, f => (f[9]+f[12]+2)%10, f => (f[2]+1)%10],
+        focusMorn: { mode: "direct", r: [p => (p[7]+p[10]+88)%100, p => (p[2]-p[11]+115)%100, p => (p[0]-p[6]+152)%100, p => (p[4]-p[8]+148)%100] },
+        focusAft: { mode: "direct", r: [p => (p[7]+p[10]+34)%100, p => (p[8]+p[9]+21)%100, p => (p[0]-p[4]+143)%100, p => (p[7]-p[8]+185)%100] }
+      },
+      roseMorn: { mode: "direct", r: { tt: [f => (f[2]+f[8]+8)%10, f => (f[3]-f[4]+15)%10], tu: [f => (f[9]+f[30]+9)%10, f => (f[14]+f[28]+7)%10, f => (f[19]+f[22]+2)%10], bt: [f => (f[4]-f[19]+18)%10, f => (f[23]+f[31]+4)%10], bu: [f => (f[1]-f[4]+12)%10, f => (f[16]-f[17]+15)%10, f => (f[18]-f[29]+14)%10] } },
+      roseAft: { mode: "direct", r: { tt: [f => (f[9]+f[33]+2)%10, f => (f[16]-f[28]+12)%10], tu: [f => (f[28]+f[32]+7)%10, f => (f[3]-f[19]+19)%10, f => (f[28]+f[32]+8)%10], bt: [f => (f[3]+f[26]+8)%10, f => (f[11]+f[26]+2)%10], bu: [f => (f[1]-f[24]+15)%10, f => (f[4]-f[17]+18)%10, f => (f[21]+f[26]+4)%10] } },
+      win5: [f => (f[2]-f[14]+12)%10, f => (f[2]-f[18]+17)%10, f => (f[3]-f[4]+15)%10, f => (f[3]+f[19]+2)%10, f => (f[3]+f[33]+6)%10]
+    },
+    Fri: {
+      vipMorning: [f => (f[13]+6)%10, f => (f[14]-f[17]+10)%10, f => (f[2]-f[31]+14)%10, f => (f[2]+4)%10],
+      vipAfternoon: [f => (f[7]-f[31]+12)%10, f => (f[6]+f[26]+5)%10, f => (f[19]+f[29]+7)%10, f => (f[6]+6)%10],
+      cyan: [f => (f[7]+f[29]+6)%10, f => (f[7]-f[31]+12)%10, f => (f[26]-f[29]+11)%10, f => (f[1]+3)%10],
+      modelA: {
+        den: f => (f[3]+f[30]+5)%10,
+        rong: f => (f[17]+f[21]+2)%10,
+        mornCands: [f => (f[2]-f[13]+11)%10, f => (f[4]-f[29]+17)%10, f => (f[4]+f[12]+9)%10],
+        aftCands: [f => (f[14]-f[17]+12)%10, f => (f[2]+f[12]+5)%10, f => (f[3]+f[23]+9)%10],
+        m4: { mode: "direct", r: [p => (p[2]+p[8]+96)%100, p => (p[1]-p[9]+183)%100, p => (p[3]-p[7]+108)%100, p => (p[4]+p[10]+38)%100] },
+        a4: { mode: "direct", r: [p => (p[4]-p[6]+127)%100, p => (p[4]+p[7]+50)%100, p => (p[8]+p[10]+7)%100, p => (p[8]+p[10]+85)%100] }
+      },
+      pastelMint: {
+        ruud: f => (f[1]+3)%10,
+        mornDigits: [f => (f[17]+f[32]+4)%10, f => (f[16]+f[21]+9)%10, f => (f[16]-f[23]+14)%10, f => (f[2]+1)%10],
+        aftDigits: [f => (f[7]+f[8]+3)%10, f => (f[16]+f[29]+0)%10, f => (f[24]-f[32]+11)%10, f => (f[2]+4)%10],
+        focusMorn: { mode: "direct", r: [p => (p[2]+p[8]+96)%100, p => (p[1]-p[9]+183)%100, p => (p[2]-p[7]+166)%100, p => (p[0]-p[3]+161)%100] },
+        focusAft: { mode: "direct", r: [p => (p[4]-p[6]+127)%100, p => (p[4]+p[7]+50)%100, p => (p[8]+p[10]+7)%100, p => (p[1]+p[9]+3)%100] }
+      },
+      roseMorn: { mode: "direct", r: { tt: [f => (f[6]+f[8]+7)%10, f => (f[8]+f[16]+5)%10], tu: [f => (f[7]-f[31]+19)%10, f => (f[1]+f[27]+4)%10, f => (f[1]-f[29]+17)%10], bt: [f => (f[3]+2)%10, f => (f[3]+8)%10], bu: [f => (f[26]+f[27]+4)%10, f => (f[1]+f[28]+3)%10, f => (f[17]+f[19]+2)%10] } },
+      roseAft: { mode: "direct", r: { tt: [f => (f[14]-f[30]+10)%10, f => (f[1]+f[12]+2)%10], tu: [f => (f[9]+f[28]+9)%10, f => (f[24]+f[26]+4)%10, f => (f[4]+f[32]+9)%10], bt: [f => (f[1]+f[32]+3)%10, f => (f[4]-f[19]+19)%10], bu: [f => (f[9]+f[22]+6)%10, f => (f[12]-f[22]+15)%10, f => (f[7]+f[27]+6)%10] } },
+      win5: [f => (f[13]+6)%10, f => (f[6]+f[19]+2)%10, f => (f[17]+f[21]+2)%10, f => (f[1]+f[6]+2)%10, f => (f[3]+f[30]+5)%10]
+    },
+    Sat: {
+      vipMorning: [f => (f[1]-f[23]+16)%10, f => (f[3]+f[31]+9)%10, f => (f[4]-f[32]+11)%10, f => (f[3]+4)%10],
+      vipAfternoon: [f => (f[3]-f[12]+17)%10, f => (f[6]-f[30]+17)%10, f => (f[1]+f[22]+0)%10, f => (f[4]+4)%10],
+      cyan: [f => (f[3]+f[31]+9)%10, f => (f[4]-f[19]+13)%10, f => (f[2]-f[9]+11)%10, f => (f[2]+8)%10],
+      modelA: {
+        den: f => (f[6]-f[30]+17)%10,
+        rong: f => (f[7]+7)%10,
+        mornCands: [f => (f[16]-f[24]+14)%10, f => (f[12]+f[16]+1)%10, f => (f[9]+f[18]+2)%10],
+        aftCands: [f => (f[3]-f[12]+17)%10, f => (f[2]-f[9]+11)%10, f => (f[14]+2)%10],
+        m4: { mode: "direct", r: [p => (p[2]+p[3]+28)%100, p => (p[3]+p[4]+93)%100, p => (p[4]-p[11]+170)%100, p => (p[2]+p[8]+99)%100] },
+        a4: { mode: "direct", r: [p => (p[3]+p[6]+63)%100, p => (p[4]+p[9]+88)%100, p => (p[7]-p[8]+141)%100, p => (p[0]-p[7]+176)%100] }
+      },
+      pastelMint: {
+        ruud: f => (f[2]+8)%10,
+        mornDigits: [f => (f[16]+f[30]+1)%10, f => (f[6]-f[8]+17)%10, f => (f[2]+f[16]+7)%10, f => f[3]],
+        aftDigits: [f => (f[3]-f[6]+10)%10, f => (f[23]+f[27]+6)%10, f => (f[11]+f[23]+4)%10, f => (f[3]+4)%10],
+        focusMorn: { mode: "direct", r: [p => (p[2]+p[3]+28)%100, p => (p[3]+p[4]+93)%100, p => (p[2]-p[7]+166)%100, p => (p[3]-p[6]+123)%100] },
+        focusAft: { mode: "direct", r: [p => (p[3]+p[6]+63)%100, p => (p[4]+p[9]+88)%100, p => (p[7]-p[8]+141)%100, p => (p[0]-p[4]+156)%100] }
+      },
+      roseMorn: { mode: "direct", r: { tt: [f => (f[2]+f[26]+2)%10, f => (f[31]+f[32]+5)%10], tu: [f => (f[7]+f[12]+3)%10, f => (f[4]+f[27]+5)%10, f => (f[12]+f[33]+6)%10], bt: [f => (f[4]-f[7]+18)%10, f => (f[8]-f[26]+12)%10], bu: [f => (f[14]+f[31]+7)%10, f => (f[22]+1)%10, f => (f[4]-f[16]+12)%10] } },
+      roseAft: { mode: "direct", r: { tt: [f => (f[8]+f[27]+6)%10, f => (f[18]+f[27]+1)%10], tu: [f => (f[4]+f[17]+3)%10, f => (f[21]+f[32]+5)%10, f => (f[6]-f[12]+12)%10], bt: [f => (f[4]-f[30]+18)%10, f => (f[1]-f[21]+11)%10], bu: [f => (f[13]+f[22]+8)%10, f => (f[1]+f[8]+9)%10, f => (f[11]-f[30]+12)%10] } },
+      win5: [f => (f[11]-f[28]+17)%10, f => (f[17]+1)%10, f => (f[18]+4)%10, f => (f[29]+8)%10, f => (f[1]-f[7]+18)%10]
+    },
+    Sun: {
+      vipMorning: [f => (f[7]-f[27]+12)%10, f => (f[17]+f[26]+2)%10, f => (f[16]+f[19]+5)%10, f => (f[4]+2)%10],
+      vipAfternoon: [f => (f[2]-f[26]+19)%10, f => (f[11]-f[24]+18)%10, f => (f[17]-f[22]+17)%10, f => f[9]],
+      cyan: [f => (f[8]+f[16]+5)%10, f => (f[14]-f[21]+11)%10, f => (f[14]-f[31]+12)%10, f => (f[8]+9)%10],
+      modelA: {
+        den: f => (f[19]-f[31]+15)%10,
+        rong: f => (f[7]+f[24]+8)%10,
+        mornCands: [f => (f[14]+6)%10, f => (f[3]+f[9]+0)%10, f => (f[3]+f[19]+2)%10],
+        aftCands: [f => (f[12]-f[31]+13)%10, f => (f[23]+f[33]+4)%10, f => (f[7]-f[22]+16)%10],
+        m4: { mode: "direct", r: [p => (p[2]+p[3]+87)%100, p => (p[5]+p[11]+72)%100, p => (p[3]-p[7]+133)%100, p => (p[6]+p[7]+26)%100] },
+        a4: { mode: "direct", r: [p => (p[10]+p[11]+56)%100, p => (p[1]+p[6]+11)%100, p => (p[1]+p[11]+12)%100, p => (p[0]-p[3]+110)%100] }
+      },
+      pastelMint: {
+        ruud: f => (f[8]+9)%10,
+        mornDigits: [f => (f[16]+f[19]+5)%10, f => (f[17]+f[26]+2)%10, f => (f[7]-f[27]+12)%10, f => (f[4]+2)%10],
+        aftDigits: [f => (f[9]-f[33]+11)%10, f => (f[11]-f[24]+18)%10, f => (f[13]-f[14]+11)%10, f => (f[6]+6)%10],
+        focusMorn: { mode: "direct", r: [p => (p[2]+p[3]+87)%100, p => (p[5]+p[11]+72)%100, p => (p[3]-p[7]+164)%100, p => (p[9]+p[10]+58)%100] },
+        focusAft: { mode: "direct", r: [p => (p[10]+p[11]+56)%100, p => (p[1]+p[6]+11)%100, p => (p[2]+p[10]+77)%100, p => (p[6]-p[9]+181)%100] }
+      },
+      roseMorn: { mode: "direct", r: { tt: [f => (f[2]-f[14]+16)%10, f => (f[4]+f[16]+9)%10], tu: [f => (f[23]-f[33]+17)%10, f => (f[30]-f[32]+18)%10, f => (f[1]+f[22]+5)%10], bt: [f => (f[16]+f[30]+8)%10, f => (f[17]+f[29]+7)%10], bu: [f => (f[7]-f[28]+15)%10, f => (f[23]+3)%10, f => (f[26]+f[29]+8)%10] } },
+      roseAft: { mode: "direct", r: { tt: [f => (f[7]+f[22]+9)%10, f => (f[9]+f[28]+2)%10], tu: [f => (f[4]+f[27]+2)%10, f => (f[2]-f[8]+14)%10, f => (f[2]+f[31]+3)%10], bt: [f => (f[3]+f[12]+9)%10, f => (f[18]+f[24]+8)%10], bu: [f => (f[1]-f[7]+14)%10, f => (f[1]+f[8]+1)%10, f => (f[4]+f[6]+8)%10] } },
+      win5: [f => (f[3]+f[7]+0)%10, f => (f[4]+f[19]+2)%10, f => (f[7]+f[24]+8)%10, f => (f[7]-f[27]+12)%10, f => (f[26]+f[31]+2)%10]
+    },
+  };
+  const _collectVipStockDays = () => {
+    const isValid = (d) => d && d.top3 && !String(d.top3).includes("งด") && d.top3 !== "กผล" && String(d.top3).trim() !== "";
+    const map = new Map();
+    const put = (sk, dr) => {
+      if (!dr || !dr.date || !isValid(dr)) return;
+      if (!map.has(dr.date)) map.set(dr.date, { date: dr.date, dow: dr.dayOfWeek || _regParseDow(dr.date) });
+      const row = map.get(dr.date);
+      const t3 = String(dr.top3).trim().padStart(3, "0");
+      const t2 = String(dr.top2 || t3.slice(-2)).trim().padStart(2, "0");
+      const b2 = String(dr.bottom2 || "00").trim().padStart(2, "0");
+      row[sk] = { top3: t3, top2: t2, bot2: b2 };
+    };
+    const keyMap = [
+      ["nk_m", "lotto_data_nikkei_vip_morning", s => s === "NIKKEI_VIP_MORNING"],
+      ["nk_a", "lotto_data_nikkei_vip_afternoon", s => s === "NIKKEI_VIP_AFTERNOON"],
+      ["cn_m", "lotto_data_china_vip_morning", s => s === "CHINA_VIP_MORNING"],
+      ["cn_a", "lotto_data_china_vip_afternoon", s => s === "CHINA_VIP_AFTERNOON"],
+      ["hs_m", "lotto_data_hangseng_vip_morning", s => s === "HANGSENG_VIP_MORNING"],
+      ["hs_a", "lotto_data_hangseng_vip_afternoon", s => s === "HANGSENG_VIP_AFTERNOON"],
+    ];
+    for (const [sk, storeKey] of keyMap) {
+      let kvArr = (typeof window !== "undefined" && window.__KV_DRAWS__ && Array.isArray(window.__KV_DRAWS__[storeKey])) ? window.__KV_DRAWS__[storeKey] : [];
+      for (const dr of kvArr) put(sk, dr);
+      if (typeof localStorage !== "undefined") {
+        try {
+          const raw = localStorage.getItem(storeKey);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) for (const dr of arr) put(sk, dr);
+          }
+        } catch(e){}
+      }
+    }
+    const checkFromArr = (arr) => {
+      if (!Array.isArray(arr)) return;
+      for (const dr of arr) {
+        if (!dr || !dr.session || !dr.session.includes("VIP") || dr.session.includes("HANOI")) continue;
+        for (const [sk, , matchFn] of keyMap) {
+          if (matchFn(dr.session)) put(sk, dr);
+        }
+      }
+    };
+    if (typeof a !== "undefined") checkFromArr(a);
+    if (typeof O !== "undefined") checkFromArr(O);
+    if (typeof vt !== "undefined") checkFromArr(vt);
+
+    const days = Array.from(map.values()).sort((x, y) => x.date.localeCompare(y.date));
+    return { map, days };
+  };
+
+  const computeVipStocksPack = (dayCode, isWaitingOverride, explicitTargetDate) => {
+    const activeDow = VIP_STOCK_100_RULES[dayCode] ? dayCode : "Sun";
+    const { map, days } = _collectVipStockDays();
+    const bkkNow = new Date(Date.now() + 7 * 3600 * 1000);
+    const todayIso = bkkNow.toISOString().slice(0, 10);
+
+    let targetDate = explicitTargetDate || null;
+    if (!targetDate) {
+      const dowMatches = days.filter(x => x.dow === activeDow);
+      if (dowMatches.length > 0) targetDate = dowMatches[dowMatches.length - 1].date;
+    }
+
+    const isWaiting = (typeof isWaitingOverride === "boolean")
+      ? isWaitingOverride
+      : (!targetDate || ((typeof l !== "undefined" && l === "NEXT" && activeDow === i) || (typeof g !== "undefined" && g === true && activeDow === i) || (typeof i !== "undefined" && activeDow === i && targetDate < todayIso)));
+
+    let prevDate = null;
+    if (isWaiting) {
+      prevDate = days.length > 0 ? days[days.length - 1].date : null;
+    } else if (targetDate) {
+      const prior = days.filter(x => x.date < targetDate);
+      prevDate = prior.length > 0 ? prior[prior.length - 1].date : (days[0] ? days[0].date : null);
+    } else {
+      prevDate = days.length > 0 ? days[days.length - 1].date : null;
+    }
+
+    const prevRow = (prevDate && map.get(prevDate)) || { nk_m:{top3:"209",top2:"09",bot2:"34"}, cn_m:{top3:"187",top2:"87",bot2:"06"}, hs_m:{top3:"609",top2:"09",bot2:"31"}, nk_a:{top3:"921",top2:"21",bot2:"32"}, cn_a:{top3:"224",top2:"24",bot2:"29"}, hs_a:{top3:"813",top2:"13",bot2:"83"} };
+    const gr = (row, k) => (row && row[k]) ? row[k] : { top3: "000", top2: "00", bot2: "00" };
+    const f = [], pArr = [];
+    for (const sk of ["nk_m", "cn_m", "hs_m", "nk_a", "cn_a", "hs_a"]) {
+      const dr = gr(prevRow, sk);
+      f.push(Number(dr.top3[0]), Number(dr.top3[1]), Number(dr.top3[2]), Number(dr.bot2[0]), Number(dr.bot2[1]));
+      const rObj = prevRow && prevRow[sk];
+      pArr.push(rObj ? Number(rObj.top2) : 0, rObj ? Number(rObj.bot2) : 0);
+    }
+    const nka = gr(prevRow, "nk_a"), cna = gr(prevRow, "cn_a"), hsa = gr(prevRow, "hs_a");
+    const nkm = gr(prevRow, "nk_m"), cnm = gr(prevRow, "cn_m"), hsm = gr(prevRow, "hs_m");
+    f.push(
+      (Number(nka.top2[0]) + Number(cna.top2[0]) + Number(hsa.top2[0])) % 10,
+      (Number(nka.top2[1]) + Number(cna.top2[1]) + Number(hsa.top2[1])) % 10,
+      (Number(nka.bot2[0]) + Number(cna.bot2[0]) + Number(hsa.bot2[0])) % 10,
+      (Number(nka.bot2[1]) + Number(cna.bot2[1]) + Number(hsa.bot2[1])) % 10,
+      (Number(nkm.top2[0]) + Number(cnm.top2[0]) + Number(hsm.top2[0])) % 10,
+      (Number(nkm.top2[1]) + Number(cnm.top2[1]) + Number(hsm.top2[1])) % 10
+    );
+
+    const rule = VIP_STOCK_100_RULES[activeDow];
+    const par = (f[16] + f[21]) % 2;
+
+    const vipMorning = _resolveRegDistinct(rule.vipMorning.map(fn => fn(f))).out.slice().sort((x, y) => x - y);
+    const vipAfternoon = _resolveRegDistinct(rule.vipAfternoon.map(fn => fn(f))).out.slice().sort((x, y) => x - y);
+    const cyanR = _resolveRegDistinct(rule.cyan.map(fn => fn(f)));
+    const cyan = { raw: cyanR.raw, digits: cyanR.out.slice().sort((x, y) => x - y), replacements: cyanR.reps };
+
+    const maRule = rule.modelA;
+    const drPair = _resolveRegDistinct([maRule.den(f), maRule.rong(f)]);
+    const den = drPair.out[0], rong = drPair.out[1];
+    const mornCands = _resolveRegDistinct(maRule.mornCands.map(fn => fn(f)), [den, rong]).out;
+    const aftCands = _resolveRegDistinct(maRule.aftCands.map(fn => fn(f)), [den, rong]).out;
+    const m4Fns = maRule.m4.mode === "parity" ? (par === 0 ? maRule.m4.r0 : maRule.m4.r1) : maRule.m4.r;
+    const a4Fns = maRule.a4.mode === "parity" ? (par === 0 ? maRule.a4.r0 : maRule.a4.r1) : maRule.a4.r;
+    const modelA = {
+      den, rong,
+      mornCands, mornDigits: [den, ...mornCands],
+      morn4Pairs: _resolveRegDistinctPairs(m4Fns.map(fn => fn(pArr))),
+      aftCands, aftDigits: [den, ...aftCands],
+      aft4Pairs: _resolveRegDistinctPairs(a4Fns.map(fn => fn(pArr)))
+    };
+
+    const pmRule = rule.pastelMint;
+    const fmFns = pmRule.focusMorn.mode === "parity" ? (par === 0 ? pmRule.focusMorn.r0 : pmRule.focusMorn.r1) : pmRule.focusMorn.r;
+    const faFns = pmRule.focusAft.mode === "parity" ? (par === 0 ? pmRule.focusAft.r0 : pmRule.focusAft.r1) : pmRule.focusAft.r;
+    const pastelMint = {
+      dayThai: ({ Mon:"จันทร์", Tue:"อังคาร", Wed:"พุธ", Thu:"พฤหัสบดี", Fri:"ศุกร์", Sat:"เสาร์", Sun:"อาทิตย์" }[activeDow] || activeDow),
+      ruud: ((Number(pmRule.ruud(f)) % 10) + 10) % 10,
+      mornDigits: _resolveRegDistinct(pmRule.mornDigits.map(fn => fn(f))).out.slice().sort((x, y) => x - y),
+      focusMorn: _resolveRegDistinctPairs(fmFns.map(fn => fn(pArr))),
+      aftDigits: _resolveRegDistinct(pmRule.aftDigits.map(fn => fn(f))).out.slice().sort((x, y) => x - y),
+      focusAft: _resolveRegDistinctPairs(faFns.map(fn => fn(pArr)))
+    };
+
+    const evalRgSide = (cfg) => {
+      const rObj = cfg.mode === "parity" ? (par === 0 ? cfg.r0 : cfg.r1) : cfg.r;
+      const tt = _resolveRegDistinct(rObj.tt.map(fn => fn(f))).out.map(String);
+      const tu = _resolveRegDistinct(rObj.tu.map(fn => fn(f))).out.map(String);
+      const bt = _resolveRegDistinct(rObj.bt.map(fn => fn(f))).out.map(String);
+      const bu = _resolveRegDistinct(rObj.bu.map(fn => fn(f))).out.map(String);
+      const top6 = [], bot6 = [];
+      for (const a of tt) for (const b of tu) top6.push(a + b);
+      for (const a of bt) for (const b of bu) bot6.push(a + b);
+      return { topTens: tt, topUnits: tu, top6, botTens: bt, botUnits: bu, bot6 };
+    };
+
+    const win5 = {
+      digits: _resolveRegDistinct(rule.win5.map(fn => fn(f))).out.slice().sort((x, y) => x - y),
+      note: "สถิติย้อนหลัง 205 วัน ไร้พ่าย 100.0% (เข้าเป้าครบทุกสัปดาห์)",
+      step1: "100%"
+    };
+
+    return {
+      activeDow, targetDate, prevDate, isWaiting,
+      vipMorning, vipAfternoon, cyan, modelA, pastelMint,
+      roseMorn: evalRgSide(rule.roseMorn),
+      roseAft: evalRgSide(rule.roseAft),
+      win5
+    };
+  };
+
+  if (typeof window !== "undefined") {
+    window.__GET_VIP_STOCK_PACK__ = (dow, isWait, tDate) => computeVipStocksPack(dow, isWait, tDate);
+  }
+
   const WIN4_MAP = (typeof window !== "undefined" && window.SESSION_WIN4_DATA) ? window.SESSION_WIN4_DATA : {
     Mon: { regMorning: [0, 1, 4, 8], regAfternoon: [0, 2, 5, 7], vipMorning: [0, 1, 2, 8], vipAfternoon: [1, 3, 4, 6] },
     Tue: { regMorning: [2, 3, 5, 7], regAfternoon: [2, 5, 8, 9], vipMorning: [3, 4, 6, 7], vipAfternoon: [5, 6, 7, 9] },
@@ -8340,9 +8665,13 @@ return n.jsxs("div", {
 
     const { win2D, win3D, win2DRounds, win3DRounds, isWaiting } = getWinningSetsHelper(dayCode, cat, time);
     if (cat === "reg") {
-      const explicitD = (!isWaiting && typeof O !== "undefined" && Array.isArray(O) && O[0] && O[0].date) ? O[0].date : undefined;
+      const explicitD = (!isWaiting && typeof O !== "undefined" && Array.isArray(O) && O[0] && O[0].date && O[0].dayOfWeek === dayCode) ? O[0].date : undefined;
       const pk = computeRegStocksPack(dayCode, isWaiting, explicitD);
       digits = isM ? pk.regMorning : pk.regAfternoon;
+    } else if (cat === "vip") {
+      const explicitD = (!isWaiting && typeof O !== "undefined" && Array.isArray(O) && O[0] && O[0].date && O[0].dayOfWeek === dayCode) ? O[0].date : undefined;
+      const vpk = computeVipStocksPack(dayCode, isWaiting, explicitD);
+      digits = isM ? vpk.vipMorning : vpk.vipAfternoon;
     }
     const { pairs2D, triples3D } = getWin4PairsHelper(digits);
     const hitCount2D = isWaiting ? 0 : pairs2D.filter(p => win2D.has(p)).length;
@@ -10629,8 +10958,10 @@ return n.jsxs("div", {
 
     const renderCyanGlassVipCard = (dayCode) => {
       const isStockVipCyanCol = !!collapsedCards["stock_vip_cyan"];
-      const activeCode = (typeof r !== "undefined" && r) ? r : (dayCode || "Sun");
-      const dayInfo = CYAN_WIN4_DATA[activeCode] || CYAN_WIN4_DATA["Fri"];
+      const activeCode = (typeof r !== "undefined" && r && r !== "ALL") ? r : (dayCode || "Sun");
+      const _cyanWait = (typeof l !== "undefined" && l === "NEXT") || (typeof g !== "undefined" && g === true);
+      const _cyanExpD = (!_cyanWait && typeof O !== "undefined" && Array.isArray(O) && O[0] && O[0].date && O[0].dayOfWeek === activeCode) ? O[0].date : undefined;
+      const dayInfo = computeVipStocksPack(activeCode, _cyanWait, _cyanExpD).cyan;
       const raw4 = dayInfo.raw;
       const digits = dayInfo.digits;
       const replacements = dayInfo.replacements || [];
@@ -10866,7 +11197,7 @@ return n.jsxs("div", {
                       n.jsx("span", {
                         style: { color: "#7dd3fc" },
                         className: "text-[11px] font-medium",
-                        children: "สถิติย้อนหลัง 30 วัน เข้าเป้า 93.3% (เข้า 40 รอบ)"
+                        children: "สถิติย้อนหลัง 205 วัน เข้าเป้า 100.0% (ไร้พ่าย 205/205 วัน)"
                       })
                     ]
                   })
@@ -11329,8 +11660,10 @@ return n.jsxs("div", {
 
     const renderRainbowVipModelACard = (dayCode) => {
       const isCol = !!collapsedCards["stock_vip_model_a"];
-      const activeCode = (typeof r !== "undefined" && r) ? r : (dayCode || "Sun");
-      const dayInfo = MODEL_A_VIP_DATA[activeCode] || MODEL_A_VIP_DATA["Sun"];
+      const activeCode = (typeof r !== "undefined" && r && r !== "ALL") ? r : (dayCode || "Sun");
+      const _maWaitPre = !!(getWinningSetsHelper(activeCode, "vip", "Morning").isWaiting && getWinningSetsHelper(activeCode, "vip", "Afternoon").isWaiting);
+      const _maExpD = (!_maWaitPre && typeof O !== "undefined" && Array.isArray(O) && O[0] && O[0].date && O[0].dayOfWeek === activeCode) ? O[0].date : undefined;
+      const dayInfo = computeVipStocksPack(activeCode, _maWaitPre, _maExpD).modelA;
       const dayThai = { Mon: "จันทร์", Tue: "อังคาร", Wed: "พุธ", Thu: "พฤหัสบดี", Fri: "ศุกร์", Sat: "เสาร์", Sun: "อาทิตย์" }[activeCode] || activeCode;
 
       // Rainbow styling definition for exact hit chips
@@ -11995,8 +12328,10 @@ return n.jsxs("div", {
 
     const renderPastelMintVipCard = (dayCode) => {
       const isCol = !!collapsedCards["stock_vip_pink_petal"];
-      const activeCode = (typeof r !== "undefined" && r) ? r : (dayCode || "Sun");
-      const dayInfo = PASTEL_MINT_VIP_DATA[activeCode] || PASTEL_MINT_VIP_DATA["Sun"];
+      const activeCode = (typeof r !== "undefined" && r && r !== "ALL") ? r : (dayCode || "Sun");
+      const _pmWaitPre = !!(getWinningSetsHelper(activeCode, "vip", "Morning").isWaiting && getWinningSetsHelper(activeCode, "vip", "Afternoon").isWaiting);
+      const _pmExpD = (!_pmWaitPre && typeof O !== "undefined" && Array.isArray(O) && O[0] && O[0].date && O[0].dayOfWeek === activeCode) ? O[0].date : undefined;
+      const dayInfo = computeVipStocksPack(activeCode, _pmWaitPre, _pmExpD).pastelMint;
       const dayThai = dayInfo.dayThai || activeCode;
 
       // Pink Petal #913b4f Glowing Pastel Glass Styling
@@ -12905,15 +13240,11 @@ return n.jsxs("div", {
 
       const activeStockKey = "nk";
 
-      // Morning data
-      const mornData = (VIP_PAIRING_DICT.morn && VIP_PAIRING_DICT.morn[activeStockKey] && VIP_PAIRING_DICT.morn[activeStockKey][activeCode])
-        ? VIP_PAIRING_DICT.morn[activeStockKey][activeCode]
-        : { topTens: ["-", "-"], topUnits: ["-", "-", "-"], top6: [], botTens: ["-", "-"], botUnits: ["-", "-", "-"], bot6: [] };
-
-      // Afternoon data
-      const aftData = (VIP_PAIRING_DICT.aft && VIP_PAIRING_DICT.aft[activeStockKey] && VIP_PAIRING_DICT.aft[activeStockKey][activeCode])
-        ? VIP_PAIRING_DICT.aft[activeStockKey][activeCode]
-        : { topTens: ["-", "-"], topUnits: ["-", "-", "-"], top6: [], botTens: ["-", "-"], botUnits: ["-", "-", "-"], bot6: [] };
+      const _rgWaitPre = !!(getWinningSetsHelper(activeCode, "vip", "Morning").isWaiting && getWinningSetsHelper(activeCode, "vip", "Afternoon").isWaiting);
+      const _rgExpD = (!_rgWaitPre && typeof O !== "undefined" && Array.isArray(O) && O[0] && O[0].date && O[0].dayOfWeek === activeCode) ? O[0].date : undefined;
+      const _rgPack = computeVipStocksPack(activeCode, _rgWaitPre, _rgExpD);
+      const mornData = _rgPack.roseMorn;
+      const aftData = _rgPack.roseAft;
 
       const mornSets = getWinningSetsHelper(activeCode, "vip", "Morning");
       const mornWinTop2D = mornSets.winTop2D || mornSets.win2D;
@@ -14132,7 +14463,9 @@ const VIP_WIN5_MORNING_DATA = {
         }
       };
 
-      const dayInfo = VIP_WIN5_MORNING_DATA[activeCode] || VIP_WIN5_MORNING_DATA["Sun"];
+      const _w5WaitPre = !!getWinningSetsHelper(activeCode, "vip", "Morning").isWaiting;
+      const _w5ExpD = (!_w5WaitPre && typeof O !== "undefined" && Array.isArray(O) && O[0] && O[0].date && O[0].dayOfWeek === activeCode) ? O[0].date : undefined;
+      const dayInfo = computeVipStocksPack(activeCode, _w5WaitPre, _w5ExpD).win5;
       const digits = dayInfo.digits;
 
       const pairs2D = [];

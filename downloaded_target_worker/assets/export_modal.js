@@ -282,6 +282,14 @@
   function getWin4DigitsForLottery(lotteryCategory, dayCode, sessKey) {
     const dCode = (dayCode === 'Sat' || dayCode === 'Sun') ? 'Fri' : (dayCode || 'Fri');
     if (lotteryCategory === 'STOCK_VIP') {
+      if (typeof window !== 'undefined' && typeof window.__GET_VIP_STOCK_PACK__ === 'function') {
+        try {
+          const pk = window.__GET_VIP_STOCK_PACK__(dayCode);
+          if (sessKey && sessKey.includes('AFTERNOON')) return pk.vipAfternoon;
+          if (sessKey && sessKey.includes('MORNING')) return pk.vipMorning;
+          return pk.cyan && pk.cyan.digits ? pk.cyan.digits : pk.vipMorning;
+        } catch(e){}
+      }
       const dKey = (sessKey && sessKey.includes('AFTERNOON')) ? 'vipAfternoon' : 'vipMorning';
       return (WIN4_MAP_SYSTEM[dayCode] && WIN4_MAP_SYSTEM[dayCode][dKey]) ? WIN4_MAP_SYSTEM[dayCode][dKey] : (CYAN_WIN4_SYSTEM[dayCode] || [0, 1, 2, 6]);
     }
