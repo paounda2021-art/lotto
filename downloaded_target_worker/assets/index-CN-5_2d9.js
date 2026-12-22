@@ -10318,7 +10318,8 @@ return n.jsxs("div", {
 
           // Body: Two Panels side-by-side
           n.jsx("div", {
-            className: isCol ? "hidden" : "grid grid-cols-1 lg:grid-cols-2 gap-3.5",
+            className: isCol ? "hidden" : "grid grid-cols-1 md:grid-cols-2 gap-3.5",
+            style: isCol ? { display: "none" } : { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: "0.875rem" },
             children: [
               // PANEL 1: 3-SET ALL-DAY CHASE + 2D TOP/BOT PLUS-MINUS LINES
               n.jsxs("div", {
