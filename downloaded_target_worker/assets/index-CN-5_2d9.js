@@ -5532,97 +5532,132 @@ Error generating stack: `+r.message+`
     // ============================================================
     // คำนวณสูตรคัดแยก 2 ตัวเด่น "สิบบน" และ "สิบล่าง" (เป้าเข้าไม่หลุดเกิน 1 ครั้ง)
     // ============================================================
+    const _getLaosFeatures = (dr, p2) => {
+      const f6 = String((dr && (dr.full6D || (dr.top3 ? "000" + dr.top3 : ""))) || "048808").slice(-6).padStart(6, "0").split("").map(Number);
+      const t3 = String((dr && dr.top3) || f6.slice(-3).join("")).slice(-3).padStart(3, "0").split("").map(Number);
+      const t2 = String((dr && dr.top2) || t3.slice(-2).join("")).slice(-2).padStart(2, "0").split("").map(Number);
+      const b2 = String((dr && dr.bottom2) || f6.slice(2, 4).join("")).slice(-2).padStart(2, "0").split("").map(Number);
+
+      const pf6 = String((p2 && (p2.full6D || (p2.top3 ? "000" + p2.top3 : ""))) || f6.join("")).slice(-6).padStart(6, "0").split("").map(Number);
+      const pt2 = String((p2 && p2.top2) || t2.join("")).slice(-2).padStart(2, "0").split("").map(Number);
+      const pb2 = String((p2 && p2.bottom2) || b2.join("")).slice(-2).padStart(2, "0").split("").map(Number);
+
+      return {
+        d0: f6[0], d1: f6[1], d2: f6[2], d3: f6[3], d4: f6[4], d5: f6[5],
+        t0: t2[0], t1: t2[1], b0: b2[0], b1: b2[1],
+        t3_0: t3[0],
+        sum6: f6.reduce((a, b) => a + b, 0) % 10,
+        sum3: (t3[0] + t3[1] + t3[2]) % 10,
+        sumT2: (t2[0] + t2[1]) % 10,
+        sumB2: (b2[0] + b2[1]) % 10,
+        diffT2: Math.abs(t2[0] - t2[1]),
+        diffB2: Math.abs(b2[0] - b2[1]),
+        p2_d0: pf6[0], p2_d1: pf6[1], p2_d2: pf6[2], p2_d3: pf6[3], p2_d4: pf6[4], p2_d5: pf6[5],
+        p2_t0: pt2[0], p2_t1: pt2[1], p2_b0: pb2[0], p2_b1: pb2[1],
+        p2_sum6: pf6.reduce((a, b) => a + b, 0) % 10
+      };
+    };
+    const _resolveLaosK = (arr) => {
+      const out = [], seen = new Set();
+      for (const x of arr) {
+        let v = ((Number(x) % 10) + 10) % 10;
+        if (isNaN(v)) v = 0;
+        while (seen.has(v)) v = (v + 1) % 10;
+        seen.add(v);
+        out.push(v);
+      }
+      return out;
+    };
+
+    const LAOS_BURGUNDY_RULES = {
+      Mon: {
+        tt: [[f => (f.sum3-f.sumB2+10+2)%10, f => (f.sumT2*f.p2_d5+2)%10], [f => (f.diffT2-f.d2+10+7)%10, f => (f.d4-f.d1+10+1)%10]],
+        tu: [[f => (f.p2_d3*f.p2_b1+1)%10, f => (f.p2_d3+f.p2_d4+1)%10, f => (f.d0-f.diffB2+10+8)%10], [f => (f.d0+f.p2_d3+5)%10, f => (f.d0+f.p2_b1+5)%10, f => (f.d1*f.sumB2+5)%10]],
+        bt: [[f => (f.b0*f.p2_sum6+2)%10, f => (f.p2_b0-f.sum6+10+6)%10], [f => (f.p2_d2-f.sum6+10+6)%10, f => (f.p2_b0-f.sum6+10+6)%10]],
+        bu: [[f => (f.p2_sum6-f.b0+10+5)%10, f => (f.d4-f.p2_d3+10+9)%10, f => (f.p2_d0-f.d5+10+4)%10], [f => (f.b0-f.p2_d0+10+3)%10, f => (f.d0+f.b0+3)%10, f => (f.b0+f.p2_d1+3)%10]]
+      },
+      Tue: {
+        tt: [[f => (f.d2+f.d5+8)%10, f => (f.sum6*f.sum3+9)%10], [f => (f.d3+f.p2_b0+7)%10, f => (f.d3-f.p2_d4+10+8)%10]],
+        tu: [[f => (f.d1+f.sum6+8)%10, f => (f.sum3*f.diffB2+6)%10, f => (f.d3+f.p2_d3+6)%10], [f => (f.d3+2)%10, f => (f.b1+2)%10, f => (f.d1+f.d3+5)%10]],
+        bt: [[f => (f.d5-f.sumT2+10+6)%10, f => (f.p2_d2-f.p2_sum6+10+6)%10], [f => (f.d1+f.sumT2+9)%10, f => (f.d5-f.p2_d5+10+2)%10]],
+        bu: [[f => (f.sum3+f.p2_d4+6)%10, f => (f.p2_b0-f.p2_d3+10+7)%10, f => (f.p2_b0-f.sum6+10+8)%10], [f => (f.d0-f.p2_d3+10+8)%10, f => (f.d0-f.p2_b1+10+8)%10, f => (f.d1-f.p2_d3+10+8)%10]]
+      },
+      Wed: {
+        tt: [[f => (f.p2_b0-f.d0+10+7)%10, f => (f.d5*f.sumB2+1)%10], [f => (f.d1*f.sumB2+1)%10, f => (f.d5*f.sumB2+1)%10]],
+        tu: [[f => (f.sumT2*f.p2_d5+5)%10, f => (f.d5-f.sumB2+10+3)%10, f => (f.d1-f.b0+10+9)%10], [f => (f.d2+3)%10, f => (f.d0+f.d1+3)%10, f => (f.d0*f.d2+3)%10]],
+        bt: [[f => (f.b0*f.diffT2+8)%10, f => (f.sumT2*f.p2_d3+9)%10], [f => (f.diffT2-f.b0+10+1)%10, f => (f.p2_b0-f.sumB2+10+3)%10]],
+        bu: [[f => (f.d0+f.sum6+4)%10, f => (f.d3-f.p2_sum6+10+6)%10, f => (f.b0-f.sumT2+10+9)%10], [f => (f.d0+f.p2_d4+7)%10, f => (f.d0+f.p2_t0+7)%10, f => (f.d0-f.sumB2+10+8)%10]]
+      },
+      Thu: {
+        tt: [[f => (f.p2_d4-f.p2_d2+10+5)%10, f => (f.p2_d0-f.p2_d1+10+0)%10], [f => (f.d0+f.diffT2+7)%10, f => (f.p2_d0-f.p2_sum6+10+2)%10]],
+        tu: [[f => (f.sumT2*f.sumB2+1)%10, f => (f.d2+f.p2_sum6+0)%10, f => (f.sumT2+f.p2_sum6+8)%10], [f => (f.diffB2*f.p2_d0+9)%10, f => (f.d0*f.p2_sum6+9)%10, f => (f.sum6+f.p2_d4+9)%10]],
+        bt: [[f => (f.sum6+f.sumB2+9)%10, f => (f.d2+f.sum6+7)%10], [f => (f.sum6-f.sumB2+10+3)%10, f => (f.d0+f.b0+1)%10]],
+        bu: [[f => (f.sum6*f.p2_d5+6)%10, f => (f.d4+f.diffT2+4)%10, f => (f.d5*f.diffB2+7)%10], [f => (f.sum6+f.p2_d0+7)%10, f => (f.d3-f.d4+10+4)%10, f => (f.d3-f.t0+10+4)%10]]
+      },
+      Fri: {
+        tt: [[f => (f.sumB2-f.p2_d0+10+7)%10, f => (f.d3*f.sum6+9)%10], [f => (f.sum3-f.sumB2+10+7)%10, f => (f.p2_b0-f.sum6+10+8)%10]],
+        tu: [[f => (f.sumT2-f.p2_d0+10+0)%10, f => (f.p2_d3*f.p2_d5+5)%10, f => (f.p2_d5-f.p2_d1+10+0)%10], [f => (f.d4+f.sumB2+0)%10, f => (f.t0+f.sumB2+0)%10, f => (f.d3-f.diffT2+10+5)%10]],
+        bt: [[f => (f.sum3+f.p2_d3+4)%10, f => (f.sumB2+f.p2_d5+0)%10], [f => (f.b0*f.p2_d5+3)%10, f => (f.diffB2-f.d5+10+5)%10]],
+        bu: [[f => (f.d0+f.sumB2+5)%10, f => (f.sumT2+f.diffT2+8)%10, f => (f.d5+f.p2_d3+2)%10], [f => (f.sum3*f.p2_sum6+8)%10, f => (f.sumT2*f.p2_b0+2)%10, f => (f.p2_sum6-f.sumB2+10+6)%10]]
+      }
+    };
+
     const tensSplitHistoryMap = {};
     if (validDrawsWithResults && validDrawsWithResults.length > 0) {
-      let topStreak = 0;
-      let botStreak = 0;
-      let topUnitsStreak = 0;
-      let botUnitsStreak = 0;
-      for (let i = 1; i < validDrawsWithResults.length; i++) {
-        const pDr = validDrawsWithResults[i - 1];
-        const cDr = validDrawsWithResults[i];
-        const p6 = pDr.full6D || (pDr.top3 ? "000" + pDr.top3 : "000000");
-        let sum = 0; for (let c of p6) sum += parseInt(c, 10);
-        const m = Number(p6.length >= 6 ? p6[1] : 0);
-        const r = Number(p6.length >= 6 ? p6[3] : (pDr.top3 ? pDr.top3[0] : 0));
-        const t0 = Number(pDr.top2 && pDr.top2.length >= 2 ? pDr.top2[0] : 0);
-        const t1 = Number(pDr.top2 && pDr.top2.length >= 2 ? pDr.top2[1] : 0);
-        const b0 = Number(pDr.bottom2 && pDr.bottom2.length >= 2 ? pDr.bottom2[0] : 0);
-        const b1 = Number(pDr.bottom2 && pDr.bottom2.length >= 2 ? pDr.bottom2[1] : 0);
-        const sumBot = (b0 + b1) % 10;
+      const streaksByDow = { Mon: [0,0,0,0], Tue: [0,0,0,0], Wed: [0,0,0,0], Thu: [0,0,0,0], Fri: [0,0,0,0] };
+      for (let idx = 1; idx < validDrawsWithResults.length; idx++) {
+        const pDr = validDrawsWithResults[idx - 1];
+        const p2Dr = idx >= 2 ? validDrawsWithResults[idx - 2] : pDr;
+        const cDr = validDrawsWithResults[idx];
+        const dow = LAOS_BURGUNDY_RULES[cDr.dayOfWeek] ? cDr.dayOfWeek : "Mon";
+        const cfg = LAOS_BURGUNDY_RULES[dow];
+        const st = streaksByDow[dow];
+        const f = _getLaosFeatures(pDr, p2Dr);
 
-        // 1. สิบบน (Top Tens)
-        let td1, td2, topStep = topStreak === 0 ? 1 : 2;
-        if (topStep === 1) {
-          td1 = (t1 + 4) % 10;
-          td2 = (sum + 2) % 10;
-        } else {
-          td1 = (r + 3) % 10;
-          td2 = (t0 + 7) % 10;
-        }
-        if (td1 === td2) td2 = (td2 + 1) % 10;
-        const cT = cDr.top2 ? cDr.top2[0] : null;
-        const hitTop = cT !== null && (String(td1) === cT || String(td2) === cT);
-        if (hitTop) topStreak = 0; else topStreak++;
+        const topStep = st[0] === 0 ? 1 : 2;
+        const uTopStep = st[1] === 0 ? 1 : 2;
+        const botStep = st[2] === 0 ? 1 : 2;
+        const uBotStep = st[3] === 0 ? 1 : 2;
 
-        // 2. สิบล่าง (Bot Tens)
-        let bd1, bd2, botStep = botStreak === 0 ? 1 : 2;
-        if (botStep === 1) {
-          bd1 = (r + 6) % 10;
-          bd2 = (sumBot + 6) % 10;
-        } else {
-          bd1 = (m + 6) % 10;
-          bd2 = (t1 + 2) % 10;
-        }
-        if (bd1 === bd2) bd2 = (bd2 + 1) % 10;
-        const cB = cDr.bottom2 ? cDr.bottom2[0] : null;
-        const hitBot = cB !== null && (String(bd1) === cB || String(bd2) === cB);
-        if (hitBot) botStreak = 0; else botStreak++;
+        const tD = _resolveLaosK(cfg.tt[topStep - 1].map(fn => fn(f)));
+        const tu = _resolveLaosK(cfg.tu[uTopStep - 1].map(fn => fn(f)));
+        const bD = _resolveLaosK(cfg.bt[botStep - 1].map(fn => fn(f)));
+        const bu = _resolveLaosK(cfg.bu[uBotStep - 1].map(fn => fn(f)));
 
-        // 3. หน่วยบน (Top Units: 3 ตัว)
-        let tu, uTopStep = topUnitsStreak === 0 ? 1 : 2;
-        if (uTopStep === 1) {
-          tu = [(r + 1) % 10, (Math.abs(b0 - b1) + 4) % 10, (r + 2) % 10];
-        } else {
-          tu = [(r + t1) % 10, (Number(p6.length >= 3 ? p6[2] : 0) + t0 + 2) % 10, (sum + 4) % 10];
-        }
-        tu = Array.from(new Set(tu));
-        while (tu.length < 3) tu.push((tu[tu.length - 1] + 1) % 10);
-        const cTU = cDr.top2 && cDr.top2.length >= 2 ? Number(cDr.top2[1]) : null;
+        const cT2 = cDr.top2 || (cDr.top3 && cDr.top3.length >= 2 ? cDr.top3.slice(-2) : "");
+        const cB2 = cDr.bottom2 || "";
+        const cT = cT2.length >= 2 ? cT2[0] : null;
+        const cTU = cT2.length >= 2 ? Number(cT2[1]) : null;
+        const cB = cB2.length >= 2 ? cB2[0] : null;
+        const cBU = cB2.length >= 2 ? Number(cB2[1]) : null;
+
+        const hitTop = cT !== null && tD.map(String).includes(cT);
         const hitTopU = cTU !== null && tu.includes(cTU);
-        if (hitTopU) topUnitsStreak = 0; else topUnitsStreak++;
-
-        // 4. หน่วยล่าง (Bottom Units: 3 ตัว)
-        let bu, uBotStep = botUnitsStreak === 0 ? 1 : 2;
-        if (uBotStep === 1) {
-          bu = [(r + t1 + 1) % 10, (Math.abs(t0 - t1) + 5) % 10, (Math.abs(b0 - b1) + 4) % 10];
-        } else {
-          bu = [(r + t1 + 1) % 10, (r + 9) % 10, (Number(p6.length >= 6 ? p6[5] : b1) + 2) % 10];
-        }
-        bu = Array.from(new Set(bu));
-        while (bu.length < 3) bu.push((bu[bu.length - 1] + 1) % 10);
-        const cBU = cDr.bottom2 && cDr.bottom2.length >= 2 ? Number(cDr.bottom2[1]) : null;
+        const hitBot = cB !== null && bD.map(String).includes(cB);
         const hitBotU = cBU !== null && bu.includes(cBU);
-        if (hitBotU) botUnitsStreak = 0; else botUnitsStreak++;
 
-        // Drill pairs
-        const _rawTopDir = []; [td1, td2].forEach(t => tu.forEach(u => _rawTopDir.push(String(t) + String(u))));
+        st[0] = hitTop ? 0 : st[0] + 1;
+        st[1] = hitTopU ? 0 : st[1] + 1;
+        st[2] = hitBot ? 0 : st[2] + 1;
+        st[3] = hitBotU ? 0 : st[3] + 1;
+
+        const _rawTopDir = []; tD.forEach(t => tu.forEach(u => _rawTopDir.push(String(t) + String(u))));
         const topDirect = Array.from(new Set(_rawTopDir)).slice(0, 6);
         const topRev = Array.from(new Set(topDirect.map(p => p.split("").reverse().join("")))).filter(p => !topDirect.includes(p));
         const topAll = Array.from(new Set([...topDirect, ...topRev]));
 
-        const _rawBotDir = []; [bd1, bd2].forEach(b => bu.forEach(u => _rawBotDir.push(String(b) + String(u))));
+        const _rawBotDir = []; bD.forEach(b => bu.forEach(u => _rawBotDir.push(String(b) + String(u))));
         const botDirect = Array.from(new Set(_rawBotDir)).slice(0, 6);
         const botRev = Array.from(new Set(botDirect.map(p => p.split("").reverse().join("")))).filter(p => !botDirect.includes(p));
         const botAll = Array.from(new Set([...botDirect, ...botRev]));
 
-        const hitTopDirect = !!(cDr.top2 && topDirect.includes(cDr.top2));
-        const hitTopRev = !!(cDr.top2 && !hitTopDirect && topRev.includes(cDr.top2));
-        const hitBotDirect = !!(cDr.bottom2 && botDirect.includes(cDr.bottom2));
-        const hitBotRev = !!(cDr.bottom2 && !hitBotDirect && botRev.includes(cDr.bottom2));
+        const hitTopDirect = !!(cT2 && topDirect.includes(cT2));
+        const hitTopRev = !!(cT2 && !hitTopDirect && topRev.includes(cT2));
+        const hitBotDirect = !!(cB2 && botDirect.includes(cB2));
+        const hitBotRev = !!(cB2 && !hitBotDirect && botRev.includes(cB2));
 
         tensSplitHistoryMap[cDr.date] = {
-          topDigits: [String(td1), String(td2)],
+          topDigits: tD.map(String),
           topStep,
           hitTop,
           hitTopTens: hitTop ? cT : null,
@@ -5636,7 +5671,7 @@ Error generating stack: `+r.message+`
           hitTopRev,
           hitTopPair: hitTopDirect || hitTopRev,
 
-          botDigits: [String(bd1), String(bd2)],
+          botDigits: bD.map(String),
           botStep,
           hitBot,
           hitBotTens: hitBot ? cB : null,
@@ -5654,66 +5689,37 @@ Error generating stack: `+r.message+`
 
       // Next draw calculation from latest draw
       const lastDr = validDrawsWithResults[validDrawsWithResults.length - 1];
-      const lp6 = lastDr.full6D || (lastDr.top3 ? "000" + lastDr.top3 : "000000");
-      let lsum = 0; for (let c of lp6) lsum += parseInt(c, 10);
-      const lm = Number(lp6.length >= 6 ? lp6[1] : 0);
-      const lr = Number(lp6.length >= 6 ? lp6[3] : (lastDr.top3 ? lastDr.top3[0] : 0));
-      const lt0 = Number(lastDr.top2 && lastDr.top2.length >= 2 ? lastDr.top2[0] : 0);
-      const lt1 = Number(lastDr.top2 && lastDr.top2.length >= 2 ? lastDr.top2[1] : 0);
-      const lb0 = Number(lastDr.bottom2 && lastDr.bottom2.length >= 2 ? lastDr.bottom2[0] : 0);
-      const lb1 = Number(lastDr.bottom2 && lastDr.bottom2.length >= 2 ? lastDr.bottom2[1] : 0);
-      const lsumBot = (lb0 + lb1) % 10;
+      const last2Dr = validDrawsWithResults.length >= 2 ? validDrawsWithResults[validDrawsWithResults.length - 2] : lastDr;
+      const nextLaosMapTmp = { Mon: "Tue", Tue: "Wed", Wed: "Thu", Thu: "Fri", Fri: "Mon" };
+      const nextDowKey = (typeof i !== "undefined" && i && LAOS_BURGUNDY_RULES[i])
+        ? i
+        : ((typeof r !== "undefined" && r && LAOS_BURGUNDY_RULES[r]) ? r : (nextLaosMapTmp[lastDr.dayOfWeek] || "Mon"));
+      const nCfg = LAOS_BURGUNDY_RULES[nextDowKey] || LAOS_BURGUNDY_RULES.Mon;
+      const nSt = streaksByDow[nextDowKey] || [0,0,0,0];
+      const lf = _getLaosFeatures(lastDr, last2Dr);
 
-      let ntd1, ntd2, nextTopStep = topStreak === 0 ? 1 : 2;
-      if (nextTopStep === 1) {
-        ntd1 = (lt1 + 4) % 10;
-        ntd2 = (lsum + 2) % 10;
-      } else {
-        ntd1 = (lr + 3) % 10;
-        ntd2 = (lt0 + 7) % 10;
-      }
-      if (ntd1 === ntd2) ntd2 = (ntd2 + 1) % 10;
+      const nextTopStep = nSt[0] === 0 ? 1 : 2;
+      const nextUTopStep = nSt[1] === 0 ? 1 : 2;
+      const nextBotStep = nSt[2] === 0 ? 1 : 2;
+      const nextUBotStep = nSt[3] === 0 ? 1 : 2;
 
-      let ntu, nextUTopStep = topUnitsStreak === 0 ? 1 : 2;
-      if (nextUTopStep === 1) {
-        ntu = [(lr + 1) % 10, (Math.abs(lb0 - lb1) + 4) % 10, (lr + 2) % 10];
-      } else {
-        ntu = [(lr + lt1) % 10, (Number(lp6.length >= 3 ? lp6[2] : 0) + lt0 + 2) % 10, (lsum + 4) % 10];
-      }
-      ntu = Array.from(new Set(ntu));
-      while (ntu.length < 3) ntu.push((ntu[ntu.length - 1] + 1) % 10);
+      const ntD = _resolveLaosK(nCfg.tt[nextTopStep - 1].map(fn => fn(lf)));
+      const ntu = _resolveLaosK(nCfg.tu[nextUTopStep - 1].map(fn => fn(lf)));
+      const nbD = _resolveLaosK(nCfg.bt[nextBotStep - 1].map(fn => fn(lf)));
+      const nbu = _resolveLaosK(nCfg.bu[nextUBotStep - 1].map(fn => fn(lf)));
 
-      let nbd1, nbd2, nextBotStep = botStreak === 0 ? 1 : 2;
-      if (nextBotStep === 1) {
-        nbd1 = (lr + 6) % 10;
-        nbd2 = (lsumBot + 6) % 10;
-      } else {
-        nbd1 = (lm + 6) % 10;
-        nbd2 = (lt1 + 2) % 10;
-      }
-      if (nbd1 === nbd2) nbd2 = (nbd2 + 1) % 10;
-
-      let nbu, nextUBotStep = botUnitsStreak === 0 ? 1 : 2;
-      if (nextUBotStep === 1) {
-        nbu = [(lr + lt1 + 1) % 10, (Math.abs(lt0 - lt1) + 5) % 10, (Math.abs(lb0 - lb1) + 4) % 10];
-      } else {
-        nbu = [(lr + lt1 + 1) % 10, (lr + 9) % 10, (Number(lp6.length >= 6 ? lp6[5] : lb1) + 2) % 10];
-      }
-      nbu = Array.from(new Set(nbu));
-      while (nbu.length < 3) nbu.push((nbu[nbu.length - 1] + 1) % 10);
-
-      const _rawNextTopDir = []; [ntd1, ntd2].forEach(t => ntu.forEach(u => _rawNextTopDir.push(String(t) + String(u))));
+      const _rawNextTopDir = []; ntD.forEach(t => ntu.forEach(u => _rawNextTopDir.push(String(t) + String(u))));
       const nextTopDirect = Array.from(new Set(_rawNextTopDir)).slice(0, 6);
       const nextTopRev = Array.from(new Set(nextTopDirect.map(p => p.split("").reverse().join("")))).filter(p => !nextTopDirect.includes(p));
       const nextTopAll = Array.from(new Set([...nextTopDirect, ...nextTopRev]));
 
-      const _rawNextBotDir = []; [nbd1, nbd2].forEach(b => nbu.forEach(u => _rawNextBotDir.push(String(b) + String(u))));
+      const _rawNextBotDir = []; nbD.forEach(b => nbu.forEach(u => _rawNextBotDir.push(String(b) + String(u))));
       const nextBotDirect = Array.from(new Set(_rawNextBotDir)).slice(0, 6);
       const nextBotRev = Array.from(new Set(nextBotDirect.map(p => p.split("").reverse().join("")))).filter(p => !nextBotDirect.includes(p));
       const nextBotAll = Array.from(new Set([...nextBotDirect, ...nextBotRev]));
 
       tensSplitHistoryMap["__NEXT__"] = {
-        topDigits: [String(ntd1), String(ntd2)],
+        topDigits: ntD.map(String),
         topStep: nextTopStep,
         hitTop: false,
         hitTopTens: null,
@@ -5727,7 +5733,7 @@ Error generating stack: `+r.message+`
         hitTopRev: false,
         hitTopPair: false,
 
-        botDigits: [String(nbd1), String(nbd2)],
+        botDigits: nbD.map(String),
         botStep: nextBotStep,
         hitBot: false,
         hitBotTens: null,
@@ -5744,10 +5750,8 @@ Error generating stack: `+r.message+`
     }
 
     const curSplitInfo = (isNextMode || !activeDr)
-      ? (tensSplitHistoryMap["__NEXT__"] || { topDigits: ["3", "6"], topStep: 2, hitTop: false, botDigits: ["6", "0"], botStep: 2, hitBot: false, topUnits: ["1", "2", "3"], botUnits: ["9", "6", "2"], topDirect: ["31", "32", "33", "61", "62", "63"], topAll: ["31", "32", "33", "61", "62", "63", "13", "23", "16", "26", "36"], botDirect: ["69", "66", "62", "09", "06", "02"], botAll: ["69", "66", "62", "09", "06", "02", "96", "26", "90", "60", "20"] })
+      ? (tensSplitHistoryMap["__NEXT__"] || { topDigits: ["9", "8"], topStep: 1, hitTop: false, botDigits: ["2", "1"], botStep: 1, hitBot: false, topUnits: ["1", "0", "7"], botUnits: ["0", "8", "9"], topDirect: ["91", "90", "97", "81", "80", "87"], topAll: ["91", "90", "97", "81", "80", "87", "19", "09", "79", "18", "08", "78"], botDirect: ["20", "28", "29", "10", "18", "19"], botAll: ["20", "28", "29", "10", "18", "19", "02", "82", "92", "01", "81", "91"] })
       : (tensSplitHistoryMap[activeDr.date] || { topDigits: ["-", "-"], topStep: 1, hitTop: false, botDigits: ["-", "-"], botStep: 1, hitBot: false, topUnits: [], botUnits: [], topDirect: [], topAll: [], botDirect: [], botAll: [] });
-
-
 
     // ============================================================
     // 3. ตรวจผลรางวัลที่ออกจริง (Hit Checking ตามความเป็นจริง)
@@ -5825,81 +5829,94 @@ Error generating stack: `+r.message+`
       });
     };
 
-const LAOS_ORANGE_GOLD_DATA = {
+const LAOS_ORANGE_GOLD_RULES = {
       Mon: {
-        digits: [0, 1, 5, 7],
-        roodDen: 7,
-        roodRong: 1,
-        drill: ["71", "17", "75", "57", "70", "07"]
+        rood: [f => (f.p2_d2 - f.d4 + 15) % 10, f => (f.d0 + f.sum3 + f.sumB2) % 10],
+        d4: [f => (f.d5 + f.sumT2 + 1) % 10, f => (f.p2_d0 * f.p2_sum6 + 2) % 10, f => (f.d5 * f.diffB2 + 1) % 10, f => (f.d2 + 8) % 10],
+        drill: [
+          [f => (f.d5 + f.sumT2 + 1) % 10, f => (f.diffB2 - f.p2_b0 + 17) % 10],
+          [f => (f.p2_d5 - f.sum6 + 11) % 10, f => (f.b0 * f.diffT2 + 2) % 10],
+          [f => (f.d5 + f.p2_d3 + 9) % 10, f => (f.d3 + f.p2_d1 + 1) % 10],
+          [f => (f.d3 + f.p2_d1 + 4) % 10, f => (f.p2_d1 + f.p2_d4) % 10],
+          [f => (f.d5 + f.sumT2 + 1) % 10, f => (f.d5 * f.p2_d5 + 1) % 10]
+        ]
       },
       Tue: {
-        digits: [1, 3, 4, 5],
-        roodDen: 1,
-        roodRong: 4,
-        drill: ["14", "41", "13", "31", "15", "51"]
+        rood: [f => (f.diffT2 * f.p2_d5 + 6) % 10, f => (f.sum3 - f.p2_d0 + 18) % 10],
+        d4: [f => (f.d0 + f.p2_d3 + 3) % 10, f => (f.d3 * f.p2_d3 + 5) % 10, f => (f.d4 + f.p2_b0 + 7) % 10, f => (f.d2 + f.d3 + 6) % 10],
+        drill: [
+          [f => (f.d4 + f.p2_b0 + 7) % 10, f => (f.sumT2 - f.d1 + 17) % 10],
+          [f => (f.b0 - f.p2_d1 + 16) % 10, f => (f.sumT2 - f.d1 + 17) % 10],
+          [f => (f.d3 + f.p2_sum6 + 1) % 10, f => (f.p2_d0 + f.p2_d3 + 5) % 10],
+          [f => (f.sumB2 - f.p2_d1 + 10) % 10, f => (f.d3 + f.p2_d3 + 6) % 10],
+          [f => (f.d3 + f.p2_sum6 + 1) % 10, f => (f.sum6 - f.diffT2 + 11) % 10]
+        ]
       },
       Wed: {
-        digits: [0, 1, 4, 8],
-        roodDen: 1,
-        roodRong: 8,
-        drill: ["14", "41", "18", "81", "10", "01"]
+        rood: [f => (f.p2_d2 * f.p2_d4) % 10, f => (f.d5 + f.sum6 + f.p2_d2 + 4) % 10],
+        d4: [f => (f.p2_b0 - f.d0 + 17) % 10, f => (f.d5 - f.p2_b0 + 14) % 10, f => (f.b0 - f.p2_sum6 + 12) % 10, f => (f.d0 * f.d4 + 8) % 10],
+        drill: [
+          [f => (f.sum3 + f.p2_d1 + 4) % 10, f => (f.p2_d4 - f.p2_d3 + 10) % 10],
+          [f => (f.d5 - f.p2_b0 + 14) % 10, f => (f.sum6 * f.diffB2) % 10],
+          [f => (f.p2_d1 - f.p2_d3 + 18) % 10, f => (f.diffT2 + f.p2_d4 + 1) % 10],
+          [f => (f.sum3 + f.p2_d1 + 4) % 10, f => (f.diffT2 * f.p2_sum6 + 3) % 10],
+          [f => (f.p2_b0 - f.d0 + 17) % 10, f => (f.p2_d1 - f.p2_d3 + 18) % 10]
+        ]
       },
       Thu: {
-        digits: [2, 7, 8, 9],
-        roodDen: 7,
-        roodRong: 9,
-        drill: ["79", "97", "72", "27", "78", "87"]
+        rood: [f => (f.sumB2 + f.p2_d0 + 7) % 10, f => (f.d1 + f.b0 + f.sum6 + 5) % 10],
+        d4: [f => (f.d3 + f.d5 + 8) % 10, f => (f.d5 * f.p2_b0 + 9) % 10, f => (f.d5 - f.sumB2 + 16) % 10, f => (f.d1 + f.d5 + 8) % 10],
+        drill: [
+          [f => (f.d3 - f.d1 + 10) % 10, f => (f.d5 * f.p2_b0 + 9) % 10],
+          [f => (f.d3 + f.d5 + 8) % 10, f => (f.diffT2 - f.d5 + 10) % 10],
+          [f => (f.b0 + f.p2_b0 + 6) % 10, f => (f.d3 - f.p2_d2 + 10) % 10],
+          [f => (f.d5 * f.diffB2 + 7) % 10, f => (f.sum6 + f.p2_d4) % 10],
+          [f => (f.sumB2 + f.p2_d0 + 7) % 10, f => (f.sum3 + f.p2_b0 + 3) % 10]
+        ]
       },
       Fri: {
-        digits: [0, 3, 8, 9],
-        roodDen: 9,
-        roodRong: 0,
-        drill: ["90", "09", "93", "39", "98", "89"]
+        rood: [f => (f.sum6 + 4) % 10, f => (f.p2_d3 * f.p2_d5 + 5) % 10],
+        d4: [f => (f.p2_b0 - f.sumB2 + 14) % 10, f => (f.d5 + f.p2_d5 + 1) % 10, f => (f.sumT2 + f.p2_d5 + 7) % 10, f => (f.p2_d2 + 2) % 10],
+        drill: [
+          [f => (f.d3 - f.b1 + 10) % 10, f => (f.p2_d5 - f.p2_b0 + 18) % 10],
+          [f => (f.d5 - f.p2_b0 + 18) % 10, f => (f.p2_d5 - f.d0 + 13) % 10],
+          [f => (f.p2_d1 - f.p2_d2 + 12) % 10, f => (f.d5 + f.p2_d5 + 1) % 10],
+          [f => (f.d1 * f.p2_d4) % 10, f => (f.d3 - f.sumB2 + 12) % 10],
+          [f => (f.sumT2 + f.p2_d5 + 7) % 10, f => (f.sum3 - f.d0 + 14) % 10]
+        ]
       }
     };
 
-    const activeLaosDayCode = (typeof r !== "undefined" && r && LAOS_ORANGE_GOLD_DATA[r]) ? r : ((h && h.dayOfWeek ? h.dayOfWeek : "Mon") && LAOS_ORANGE_GOLD_DATA[(h && h.dayOfWeek ? h.dayOfWeek : "Mon")] ? (h && h.dayOfWeek ? h.dayOfWeek : "Mon") : "Mon");
-    const curLaosGoldCfg = LAOS_ORANGE_GOLD_DATA[activeLaosDayCode] || LAOS_ORANGE_GOLD_DATA["Mon"];
-    const laosGoldDigits = curLaosGoldCfg.digits;
-    const laosGoldRoodDen = curLaosGoldCfg.roodDen;
-    const laosGoldRoodRong = curLaosGoldCfg.roodRong;
-    const laosGoldDrillPairs = curLaosGoldCfg.drill;
-
+    const activeLaosDayCode = (typeof r !== "undefined" && r && LAOS_ORANGE_GOLD_RULES[r])
+      ? r
+      : ((O && O[0] && O[0].dayOfWeek && LAOS_ORANGE_GOLD_RULES[O[0].dayOfWeek]) ? O[0].dayOfWeek : ((h && h.dayOfWeek && LAOS_ORANGE_GOLD_RULES[h.dayOfWeek]) ? h.dayOfWeek : "Mon"));
     const curDayThai = ({ Mon:"จันทร์", Tue:"อังคาร", Wed:"พุธ", Thu:"พฤหัสบดี", Fri:"ศุกร์" })[activeLaosDayCode] || "จันทร์";
 
-    // ตรวจสอบว่าวันที่เลือกเป็น "งวดถัดไปที่ยังไม่ออกผล (Upcoming)" หรือไม่
-    // วันพรุ่งนี้คือวันพฤหัสบดี ผลยังไม่ออก ต้องยังไม่เช็คเป้า (แสดงรอผล)
-    const bkkNow = new Date(Date.now() + 7 * 3600 * 1000);
-    const todayDow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][bkkNow.getUTCDay()];
-    const tomorrowDow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][(bkkNow.getUTCDay() + 1) % 7];
-    const latestSysDate = (validDrawsWithResults && validDrawsWithResults.length > 0) ? validDrawsWithResults[validDrawsWithResults.length - 1].date : "";
-
-    const drawsForSelectedDay = (allD || []).filter(d => d && d.dayOfWeek === activeLaosDayCode && ((d.top2 && d.top2.trim().length === 2) || (d.top3 && d.top3.trim().length >= 2))).sort((x, y) => String(y.date || "").localeCompare(String(x.date || "")));
+    const drawsForSelectedDay = (validDrawsWithResults || []).filter(d => d && d.dayOfWeek === activeLaosDayCode).sort((x, y) => String(y.date || "").localeCompare(String(x.date || "")));
     const latestDayDr = drawsForSelectedDay[0] || null;
+    const isUpcomingDay = (l === "NEXT") || !latestDayDr || !O || O.length === 0 || !O.some(x => x && (x.top2 || (x.top3 && x.top3.trim().length >= 3)));
+    const curDayDr = isUpcomingDay ? null : (O && O[0] && O[0].top2 ? O[0] : latestDayDr);
 
-    // วันพรุ่งนี้วันพฤหัสบดี (งวดถัดไปที่ยังไม่ออกผล): ในโหมด NEXT ต้องยังไม่เช็คเป้า (isUpcomingDay = true, curDayDr = null)
-    // แต่เมื่อเลือกดูย้อนวัน (เช่น จ. อ. พ. หรือเมื่อกดตรวจผลย้อนหลัง VERIFY): ให้เช็คเป้าตามปกติ (isUpcomingDay = false, curDayDr = latestDayDr)
-    const nextLaosDowMap = { Mon: "Tue", Tue: "Wed", Wed: "Thu", Thu: "Fri", Fri: "Mon" };
-    const latestValidDr = (validDrawsWithResults && validDrawsWithResults.length > 0) ? validDrawsWithResults[validDrawsWithResults.length - 1] : null;
-    const nextUpcomingDow = (typeof i !== "undefined" && i) ? i : (latestValidDr ? (nextLaosDowMap[latestValidDr.dayOfWeek] || "Thu") : "Thu");
-    // งวดถัดไป (ในโหมด NEXT): ต้องยังไม่เช็คผล (isUpcomingDay = true, curDayDr = null)
-    // แต่เมื่อเลือกดูย้อนวัน (ในโหมด VERIFY): ให้เช็คเป้าตามปกติ (isUpcomingDay = false, curDayDr = latestDayDr)
-    const isUpcomingDay = (l === "NEXT") || !latestDayDr;
-    const curDayDr = isUpcomingDay ? null : latestDayDr;
-
-    const curLaosWin2D = new Set();
-    const curLaosWin3D = new Set();
-    if (curDayDr) {
-      const t2 = curDayDr.top2 || (curDayDr.top3 && curDayDr.top3.length >= 2 ? curDayDr.top3.slice(-2) : "");
-      const b2 = curDayDr.bottom2 || "";
-      if (t2) curLaosWin2D.add(t2);
-      if (b2) curLaosWin2D.add(b2);
-      if (curDayDr.top3) {
-        const t3 = String(curDayDr.top3).trim();
-        curLaosWin3D.add(t3);
-        curLaosWin3D.add(t3.split("").sort().join(""));
-      }
+    // ระบุงวดก่อนหน้า 1 และ 2 งวด เพื่อคำนวณตัวเลขแบบ Dynamic จากงวดที่ผ่านมาเท่านั้น
+    let ogPrevDr = null;
+    let ogPrev2Dr = null;
+    if (curDayDr && curDayDr.date) {
+      const cIdx = validDrawsWithResults.findIndex(d => d.date === curDayDr.date);
+      ogPrevDr = cIdx > 0 ? validDrawsWithResults[cIdx - 1] : validDrawsWithResults[0];
+      ogPrev2Dr = cIdx > 1 ? validDrawsWithResults[cIdx - 2] : ogPrevDr;
+    } else {
+      ogPrevDr = validDrawsWithResults[validDrawsWithResults.length - 1] || sourceDr;
+      ogPrev2Dr = validDrawsWithResults.length >= 2 ? validDrawsWithResults[validDrawsWithResults.length - 2] : ogPrevDr;
     }
+
+    const _ogF = _getLaosFeatures(ogPrevDr, ogPrev2Dr);
+    const _ogRule = LAOS_ORANGE_GOLD_RULES[activeLaosDayCode] || LAOS_ORANGE_GOLD_RULES.Mon;
+
+    const laosGoldRoodDen = ((_ogRule.rood[0](_ogF) % 10) + 10) % 10;
+    let laosGoldRoodRong = ((_ogRule.rood[1](_ogF) % 10) + 10) % 10;
+    if (laosGoldRoodRong === laosGoldRoodDen) laosGoldRoodRong = (laosGoldRoodDen + 5) % 10;
+
+    const laosGoldDigits = _resolveLaosK(_ogRule.d4.map(fn => fn(_ogF))).slice().sort((a, b) => a - b);
 
     const laosGoldPairs2D = [];
     for (let i = 0; i < laosGoldDigits.length; i++) {
@@ -5914,6 +5931,35 @@ const LAOS_ORANGE_GOLD_DATA = {
         for (let k = j + 1; k < laosGoldDigits.length; k++) {
           laosGoldTriples3D.push(String(laosGoldDigits[i]) + String(laosGoldDigits[j]) + String(laosGoldDigits[k]));
         }
+      }
+    }
+
+    const laosGoldDrillPairs = [];
+    _ogRule.drill.forEach(([fa, fb]) => {
+      const a = ((fa(_ogF) % 10) + 10) % 10;
+      const b = ((fb(_ogF) % 10) + 10) % 10;
+      if (a !== b) {
+        const p1 = String(a) + String(b);
+        const p2 = String(b) + String(a);
+        if (!laosGoldDrillPairs.includes(p1)) laosGoldDrillPairs.push(p1);
+        if (!laosGoldDrillPairs.includes(p2)) laosGoldDrillPairs.push(p2);
+      }
+    });
+    for (const p of laosGoldPairs2D) {
+      if (!laosGoldDrillPairs.includes(p) && laosGoldDrillPairs.length < 10) laosGoldDrillPairs.push(p);
+    }
+
+    const curLaosWin2D = new Set();
+    const curLaosWin3D = new Set();
+    if (curDayDr) {
+      const t2 = curDayDr.top2 || (curDayDr.top3 && curDayDr.top3.length >= 2 ? curDayDr.top3.slice(-2) : "");
+      const b2 = curDayDr.bottom2 || "";
+      if (t2) curLaosWin2D.add(t2);
+      if (b2) curLaosWin2D.add(b2);
+      if (curDayDr.top3) {
+        const t3 = String(curDayDr.top3).trim();
+        curLaosWin3D.add(t3);
+        curLaosWin3D.add(t3.split("").sort().join(""));
       }
     }
 
@@ -5966,6 +6012,8 @@ const LAOS_ORANGE_GOLD_DATA = {
       return null;
     };
 
+    const _ogBaseInfoStr = ogPrevDr ? ("ฐาน " + ogPrevDr.date + " [" + (ogPrevDr.full6D || ogPrevDr.top3 || "-") + " • บน " + (ogPrevDr.top2 || "-") + " ล่าง " + (ogPrevDr.bottom2 || "-") + "]") : ("สถิติหวยลาวพัฒนา ประจำวัน" + curDayThai);
+    const _ogHol = curDayDr && curDayDr.date && typeof r0 === "function" ? r0(curDayDr.date, "LAOS") : null;
     const isLaosGoldCol = !!collapsedCards["laos_orange_gold"];
     const cardOrangeGold = n.jsxs("div", {
       className: "border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 bg-black/55 shadow-[0_0_24px_rgba(245,158,11,0.25)] relative overflow-hidden space-y-4",
@@ -5994,7 +6042,7 @@ const LAOS_ORANGE_GOLD_DATA = {
                     textShadow: "0 0 14px rgba(245, 158, 11, 0.9), 0 1px 3px rgba(0, 0, 0, 0.9)"
                   },
                   className: "text-sm sm:text-base font-extrabold text-white",
-                  children: "ชุดเลขรูด 19 ประตู & เจาะวิน 4 ตัว ประจำวัน" + curDayThai + " (สูตรสถิติไร้พ่าย หวยลาวพัฒนา)"
+                  children: "ชุดเลขรูด 19 ประตู & เจาะวิน 4 ตัว ประจำวัน" + curDayThai + " (คำนวณจริง หวยลาวพัฒนา)"
                 }),
                 isLaosGoldCol ? n.jsx("span", { className: "text-[10px] text-amber-300 bg-amber-950/90 border border-amber-500/40 px-2 py-0.5 rounded-md font-bold", children: "(ซ่อนอยู่)" }) : null
               ]
@@ -6029,13 +6077,13 @@ const LAOS_ORANGE_GOLD_DATA = {
                         "🎯 ฐานคำนวณ: ",
                         n.jsx("strong", {
                           className: "text-amber-300 font-black",
-                          children: "สถิติแกนความถี่หวยลาวพัฒนา ประจำวัน" + curDayThai + " (คัดเน้น 4 เลขแกนหลัก)"
+                          children: _ogBaseInfoStr
                         })
                       ]
                     }),
                     n.jsxs("span", {
                       className: "bg-black/40 text-gray-300 border border-gray-700 px-2 py-0.5 rounded-md",
-                      children: ["🗓️ ประจำ: วัน" + curDayThai, curDayDr && curDayDr.date ? (" (งวด " + curDayDr.date + (activeLaosDayCode === "Wed" ? " • 02 ธ.ค. งดออกผล" : "") + ")") : (" (" + (typeof E !== "undefined" && E ? ($r(E) + " • ") : "") + "งวดถัดไป ⏳ รอผล" + (latestSysDate === "2026-12-01" && activeLaosDayCode === "Thu" ? " • 02 ธ.ค. งดออกผล" : "") + ")")]
+                      children: ["🗓️ ประจำ: วัน" + curDayThai, curDayDr && curDayDr.date ? (" (งวด " + curDayDr.date + (_ogHol ? (" • " + _ogHol.nameThai) : "") + ")") : (" (" + (typeof E !== "undefined" && E ? ($r(E) + " • ") : "") + "งวดถัดไป ⏳ รอผล)")]
                     })
                   ]
                 }),
@@ -6107,11 +6155,11 @@ const LAOS_ORANGE_GOLD_DATA = {
                         n.jsx("span", {
                           style: { color: "#fde68a" },
                           className: "text-xs sm:text-sm font-extrabold",
-                          children: "ชุด 4 เลขวินหลัก (สูตรสถิติไร้พ่าย)"
+                          children: "ชุด 4 เลขวินหลัก (สูตรคำนวณงวดล่าสุด)"
                         }),
                         n.jsx("span", {
                           className: "text-[11px] text-amber-300/80 font-medium",
-                          children: "เน้นตัดตรง 4 เลขเด่นวินคัดพิเศษ สถิติไร้พ่าย 100% หวยลาวพัฒนา"
+                          children: "คำนวณ Dynamic จาก 6 ตัว/บน/ล่างงวดก่อนหน้า หวยลาวพัฒนา"
                         })
                       ]
                     })
@@ -6323,7 +6371,7 @@ const LAOS_ORANGE_GOLD_DATA = {
                   ]
                 }),
 
-                // 🎯 คอลัมน์ขวา: ชุดเจาะเน้น 2 ตัว บน-ล่าง (8 ชุด) ธีมส้มทองกลาส
+                // 🎯 คอลัมน์ขวา: ชุดเจาะเน้น 2 ตัว บน-ล่าง (10 ชุด) ธีมส้มทองกลาส
                 n.jsxs("div", {
                   style: { border: "1px solid rgba(245, 158, 11, 0.4)" },
                   className: "bg-black/40 border border-amber-500/40 rounded-xl p-3 space-y-2",
