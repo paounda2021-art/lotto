@@ -286,6 +286,14 @@
       return (WIN4_MAP_SYSTEM[dayCode] && WIN4_MAP_SYSTEM[dayCode][dKey]) ? WIN4_MAP_SYSTEM[dayCode][dKey] : (CYAN_WIN4_SYSTEM[dayCode] || [0, 1, 2, 6]);
     }
     if (lotteryCategory === 'NIKKEI') {
+      if (typeof window !== 'undefined' && typeof window.__GET_REG_STOCK_PACK__ === 'function') {
+        try {
+          const pk = window.__GET_REG_STOCK_PACK__(dCode);
+          if (sessKey && sessKey.includes('AFTERNOON')) return pk.regAfternoon;
+          if (sessKey && sessKey.includes('MORNING')) return pk.regMorning;
+          return pk.ruby && pk.ruby.digits ? pk.ruby.digits : pk.regMorning;
+        } catch(e){}
+      }
       const dKey = (sessKey && sessKey.includes('AFTERNOON')) ? 'regAfternoon' : 'regMorning';
       return (WIN4_MAP_SYSTEM[dCode] && WIN4_MAP_SYSTEM[dCode][dKey]) ? WIN4_MAP_SYSTEM[dCode][dKey] : (RUBY_WIN4_SYSTEM[dCode] || [0, 1, 2, 4]);
     }
