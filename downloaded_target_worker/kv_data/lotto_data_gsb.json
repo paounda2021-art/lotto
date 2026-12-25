@@ -11,7 +11,9 @@
     "top2": "25",
     "bottom2": "33",
     "id": "gsb_biweekly_1797411471505",
-    "isManual": true
+    "isManual": true,
+    "full5": "243625",
+    "prize5d": "243625"
   },
   {
     "id": "GSB_GSB_BIWEEKLY_2026-11-16",
@@ -59,7 +61,7 @@
     "prize5d": "2093952"
   },
   {
-    "id": "gsb_biweekly_20261001",
+    "id": "GSB_GSB_BIWEEKLY_2026-10-01",
     "lotteryType": "GSB",
     "session": "GSB_BIWEEKLY",
     "date": "2026-10-01",
@@ -68,10 +70,13 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "591",
     "top2": "91",
-    "bottom2": "60"
+    "bottom2": "60",
+    "full6D": "8234591",
+    "full5": "34591",
+    "prize5d": "34591"
   },
   {
-    "id": "gsb_biweekly_20260916",
+    "id": "GSB_GSB_BIWEEKLY_2026-09-16",
     "lotteryType": "GSB",
     "session": "GSB_BIWEEKLY",
     "date": "2026-09-16",
@@ -80,10 +85,13 @@
     "dayNameThai": "พุธ",
     "top3": "039",
     "top2": "39",
-    "bottom2": "45"
+    "bottom2": "45",
+    "full6D": "1996039",
+    "full5": "96039",
+    "prize5d": "96039"
   },
   {
-    "id": "gsb_biweekly_20260901",
+    "id": "GSB_GSB_BIWEEKLY_2026-09-01",
     "lotteryType": "GSB",
     "session": "GSB_BIWEEKLY",
     "date": "2026-09-01",
@@ -92,10 +100,13 @@
     "dayNameThai": "อังคาร",
     "top3": "051",
     "top2": "51",
-    "bottom2": "84"
+    "bottom2": "84",
+    "full6D": "3137051",
+    "full5": "37051",
+    "prize5d": "37051"
   },
   {
-    "id": "gsb_biweekly_20260816",
+    "id": "GSB_GSB_BIWEEKLY_2026-08-16",
     "lotteryType": "GSB",
     "session": "GSB_BIWEEKLY",
     "date": "2026-08-16",
@@ -104,10 +115,13 @@
     "dayNameThai": "อาทิตย์",
     "top3": "497",
     "top2": "97",
-    "bottom2": "65"
+    "bottom2": "65",
+    "full6D": "8107497",
+    "full5": "07497",
+    "prize5d": "07497"
   },
   {
-    "id": "gsb_biweekly_20260801",
+    "id": "GSB_GSB_BIWEEKLY_2026-08-01",
     "lotteryType": "GSB",
     "session": "GSB_BIWEEKLY",
     "date": "2026-08-01",
@@ -116,10 +130,13 @@
     "dayNameThai": "เสาร์",
     "top3": "555",
     "top2": "55",
-    "bottom2": "82"
+    "bottom2": "82",
+    "full6D": "6706555",
+    "full5": "06555",
+    "prize5d": "06555"
   },
   {
-    "id": "gsb_biweekly_20260716",
+    "id": "GSB_GSB_BIWEEKLY_2026-07-16",
     "lotteryType": "GSB",
     "session": "GSB_BIWEEKLY",
     "date": "2026-07-16",
@@ -128,10 +145,13 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "094",
     "top2": "94",
-    "bottom2": "80"
+    "bottom2": "80",
+    "full6D": "8137094",
+    "full5": "37094",
+    "prize5d": "37094"
   },
   {
-    "id": "gsb_biweekly_20260701",
+    "id": "GSB_GSB_BIWEEKLY_2026-07-01",
     "lotteryType": "GSB",
     "session": "GSB_BIWEEKLY",
     "date": "2026-07-01",
@@ -140,10 +160,13 @@
     "dayNameThai": "พุธ",
     "top3": "884",
     "top2": "84",
-    "bottom2": "32"
+    "bottom2": "32",
+    "full6D": "8178884",
+    "full5": "78884",
+    "prize5d": "78884"
   },
   {
-    "id": "gsb_biweekly_20260616",
+    "id": "GSB_GSB_BIWEEKLY_2026-06-16",
     "lotteryType": "GSB",
     "session": "GSB_BIWEEKLY",
     "date": "2026-06-16",
@@ -152,10 +175,13 @@
     "dayNameThai": "อังคาร",
     "top3": "833",
     "top2": "33",
-    "bottom2": "67"
+    "bottom2": "67",
+    "full6D": "7728833",
+    "full5": "28833",
+    "prize5d": "28833"
   },
   {
-    "id": "gsb_biweekly_20260601",
+    "id": "GSB_GSB_BIWEEKLY_2026-06-01",
     "lotteryType": "GSB",
     "session": "GSB_BIWEEKLY",
     "date": "2026-06-01",
@@ -164,10 +190,13 @@
     "dayNameThai": "จันทร์",
     "top3": "781",
     "top2": "81",
-    "bottom2": "03"
+    "bottom2": "03",
+    "full6D": "9534781",
+    "full5": "34781",
+    "prize5d": "34781"
   },
   {
-    "id": "gsb_biweekly_20260516",
+    "id": "GSB_GSB_BIWEEKLY_2026-05-16",
     "lotteryType": "GSB",
     "session": "GSB_BIWEEKLY",
     "date": "2026-05-16",
@@ -176,10 +205,13 @@
     "dayNameThai": "เสาร์",
     "top3": "899",
     "top2": "99",
-    "bottom2": "03"
+    "bottom2": "03",
+    "full6D": "4095899",
+    "full5": "95899",
+    "prize5d": "95899"
   },
   {
-    "id": "gsb_biweekly_20260502",
+    "id": "GSB_GSB_BIWEEKLY_2026-05-02",
     "lotteryType": "GSB",
     "session": "GSB_BIWEEKLY",
     "date": "2026-05-02",
@@ -188,10 +220,13 @@
     "dayNameThai": "เสาร์",
     "top3": "959",
     "top2": "59",
-    "bottom2": "81"
+    "bottom2": "81",
+    "full6D": "0860959",
+    "full5": "60959",
+    "prize5d": "60959"
   },
   {
-    "id": "gsb_biweekly_20260416",
+    "id": "GSB_GSB_BIWEEKLY_2026-04-16",
     "lotteryType": "GSB",
     "session": "GSB_BIWEEKLY",
     "date": "2026-04-16",
@@ -200,7 +235,10 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "945",
     "top2": "45",
-    "bottom2": "15"
+    "bottom2": "15",
+    "full6D": "4125945",
+    "full5": "25945",
+    "prize5d": "25945"
   },
   {
     "id": "gsb_biweekly_20260401",

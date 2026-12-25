@@ -2,6 +2,54 @@
   {
     "lotteryType": "HANOI",
     "session": "HANOI_EVENING",
+    "date": "2026-12-24",
+    "dateFormatted": "24 ธ.ค. 2569",
+    "dayOfWeek": "Thu",
+    "dayNameThai": "พฤหัสบดี",
+    "full6D": "45156",
+    "top3": "156",
+    "top2": "56",
+    "bottom2": "52",
+    "id": "hanoi_evening_1798112177435",
+    "isManual": true,
+    "full5": "45156",
+    "prize5d": "45156"
+  },
+  {
+    "lotteryType": "HANOI",
+    "session": "HANOI_EVENING",
+    "date": "2026-12-23",
+    "dateFormatted": "23 ธ.ค. 2569",
+    "dayOfWeek": "Wed",
+    "dayNameThai": "พุธ",
+    "full6D": "85622",
+    "top3": "622",
+    "top2": "22",
+    "bottom2": "76",
+    "id": "hanoi_evening_1798025637735",
+    "isManual": true,
+    "full5": "85622",
+    "prize5d": "85622"
+  },
+  {
+    "lotteryType": "HANOI",
+    "session": "HANOI_EVENING",
+    "date": "2026-12-22",
+    "dateFormatted": "22 ธ.ค. 2569",
+    "dayOfWeek": "Tue",
+    "dayNameThai": "อังคาร",
+    "full6D": "47422",
+    "top3": "422",
+    "top2": "22",
+    "bottom2": "04",
+    "id": "hanoi_evening_1797939461289",
+    "isManual": true,
+    "full5": "47422",
+    "prize5d": "47422"
+  },
+  {
+    "lotteryType": "HANOI",
+    "session": "HANOI_EVENING",
     "date": "2026-12-21",
     "dateFormatted": "21 ธ.ค. 2569",
     "dayOfWeek": "Mon",
@@ -11,7 +59,9 @@
     "top2": "35",
     "bottom2": "32",
     "id": "hanoi_evening_1797853219113",
-    "isManual": true
+    "isManual": true,
+    "full5": "13735",
+    "prize5d": "13735"
   },
   {
     "lotteryType": "HANOI",
@@ -88,7 +138,7 @@
     "top3": "379",
     "top2": "79",
     "bottom2": "41",
-    "id": "hanoi_evening_1797421425599",
+    "id": "hanoi_evening_1797431087994",
     "isManual": true,
     "full5": "41379",
     "prize5d": "41379"
@@ -137,7 +187,8 @@
     "prize5d": "56008",
     "top3": "008",
     "top2": "08",
-    "bottom2": "86"
+    "bottom2": "86",
+    "full6D": "56008"
   },
   {
     "lotteryType": "HANOI",
@@ -1136,7 +1187,9 @@
     "dayNameThai": "เสาร์",
     "top3": "961",
     "top2": "61",
-    "bottom2": "14"
+    "bottom2": "14",
+    "full5": "77961",
+    "prize5d": "77961"
   },
   {
     "id": "hanoi_evening_20261002",
@@ -1148,7 +1201,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "483",
     "top2": "83",
-    "bottom2": "99"
+    "bottom2": "99",
+    "full5": "24483",
+    "prize5d": "24483"
   },
   {
     "id": "hanoi_evening_20261001",
@@ -1160,7 +1215,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "208",
     "top2": "08",
-    "bottom2": "35"
+    "bottom2": "35",
+    "full5": "40208",
+    "prize5d": "40208"
   },
   {
     "id": "hanoi_evening_20260930",
@@ -1172,7 +1229,9 @@
     "dayNameThai": "พุธ",
     "top3": "242",
     "top2": "42",
-    "bottom2": "85"
+    "bottom2": "85",
+    "full5": "95242",
+    "prize5d": "95242"
   },
   {
     "id": "hanoi_evening_20260929",
@@ -1184,7 +1243,9 @@
     "dayNameThai": "อังคาร",
     "top3": "651",
     "top2": "51",
-    "bottom2": "89"
+    "bottom2": "89",
+    "full5": "05651",
+    "prize5d": "05651"
   },
   {
     "id": "hanoi_evening_20260928",
@@ -1196,7 +1257,9 @@
     "dayNameThai": "จันทร์",
     "top3": "115",
     "top2": "15",
-    "bottom2": "08"
+    "bottom2": "08",
+    "full5": "77115",
+    "prize5d": "77115"
   },
   {
     "id": "hanoi_evening_20260927",
@@ -1208,7 +1271,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "473",
     "top2": "73",
-    "bottom2": "70"
+    "bottom2": "70",
+    "full5": "55473",
+    "prize5d": "55473"
   },
   {
     "id": "hanoi_evening_20260926",
@@ -1220,7 +1285,9 @@
     "dayNameThai": "เสาร์",
     "top3": "132",
     "top2": "32",
-    "bottom2": "93"
+    "bottom2": "93",
+    "full5": "18132",
+    "prize5d": "18132"
   },
   {
     "id": "hanoi_evening_20260925",
@@ -1232,7 +1299,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "465",
     "top2": "65",
-    "bottom2": "30"
+    "bottom2": "30",
+    "full5": "34465",
+    "prize5d": "34465"
   },
   {
     "id": "hanoi_evening_20260924",
@@ -1244,7 +1313,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "196",
     "top2": "96",
-    "bottom2": "82"
+    "bottom2": "82",
+    "full5": "78196",
+    "prize5d": "78196"
   },
   {
     "id": "hanoi_evening_20260923",
@@ -1256,7 +1327,9 @@
     "dayNameThai": "พุธ",
     "top3": "406",
     "top2": "06",
-    "bottom2": "50"
+    "bottom2": "50",
+    "full5": "76406",
+    "prize5d": "76406"
   },
   {
     "id": "hanoi_evening_20260922",
@@ -1268,7 +1341,9 @@
     "dayNameThai": "อังคาร",
     "top3": "922",
     "top2": "22",
-    "bottom2": "92"
+    "bottom2": "92",
+    "full5": "31922",
+    "prize5d": "31922"
   },
   {
     "id": "hanoi_evening_20260921",
@@ -1280,7 +1355,9 @@
     "dayNameThai": "จันทร์",
     "top3": "432",
     "top2": "32",
-    "bottom2": "99"
+    "bottom2": "99",
+    "full5": "40432",
+    "prize5d": "40432"
   },
   {
     "id": "hanoi_evening_20260920",
@@ -1292,7 +1369,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "538",
     "top2": "38",
-    "bottom2": "48"
+    "bottom2": "48",
+    "full5": "21538",
+    "prize5d": "21538"
   },
   {
     "id": "hanoi_evening_20260919",
@@ -1304,7 +1383,9 @@
     "dayNameThai": "เสาร์",
     "top3": "412",
     "top2": "12",
-    "bottom2": "14"
+    "bottom2": "14",
+    "full5": "73412",
+    "prize5d": "73412"
   },
   {
     "id": "hanoi_evening_20260918",
@@ -1316,7 +1397,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "367",
     "top2": "67",
-    "bottom2": "32"
+    "bottom2": "32",
+    "full5": "00367",
+    "prize5d": "00367"
   },
   {
     "id": "hanoi_evening_20260917",
@@ -1328,7 +1411,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "960",
     "top2": "60",
-    "bottom2": "51"
+    "bottom2": "51",
+    "full5": "00960",
+    "prize5d": "00960"
   },
   {
     "id": "hanoi_evening_20260916",
@@ -1340,7 +1425,9 @@
     "dayNameThai": "พุธ",
     "top3": "344",
     "top2": "44",
-    "bottom2": "72"
+    "bottom2": "72",
+    "full5": "00344",
+    "prize5d": "00344"
   },
   {
     "id": "hanoi_evening_20260915",
@@ -1352,7 +1439,9 @@
     "dayNameThai": "อังคาร",
     "top3": "429",
     "top2": "29",
-    "bottom2": "41"
+    "bottom2": "41",
+    "full5": "00429",
+    "prize5d": "00429"
   },
   {
     "id": "hanoi_evening_20260914",
@@ -1364,7 +1453,9 @@
     "dayNameThai": "จันทร์",
     "top3": "522",
     "top2": "22",
-    "bottom2": "92"
+    "bottom2": "92",
+    "full5": "00522",
+    "prize5d": "00522"
   },
   {
     "id": "hanoi_evening_20260913",
@@ -1376,7 +1467,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "799",
     "top2": "99",
-    "bottom2": "29"
+    "bottom2": "29",
+    "full5": "00799",
+    "prize5d": "00799"
   },
   {
     "id": "hanoi_evening_20260912",
@@ -1388,7 +1481,9 @@
     "dayNameThai": "เสาร์",
     "top3": "851",
     "top2": "51",
-    "bottom2": "35"
+    "bottom2": "35",
+    "full5": "00851",
+    "prize5d": "00851"
   },
   {
     "id": "hanoi_evening_20260911",
@@ -1400,7 +1495,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "352",
     "top2": "52",
-    "bottom2": "83"
+    "bottom2": "83",
+    "full5": "00352",
+    "prize5d": "00352"
   },
   {
     "id": "hanoi_evening_20260910",
@@ -1412,7 +1509,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "981",
     "top2": "81",
-    "bottom2": "95"
+    "bottom2": "95",
+    "full5": "00981",
+    "prize5d": "00981"
   },
   {
     "id": "hanoi_evening_20260909",
@@ -1424,7 +1523,9 @@
     "dayNameThai": "พุธ",
     "top3": "504",
     "top2": "04",
-    "bottom2": "65"
+    "bottom2": "65",
+    "full5": "00504",
+    "prize5d": "00504"
   },
   {
     "id": "hanoi_evening_20260908",
@@ -1436,7 +1537,9 @@
     "dayNameThai": "อังคาร",
     "top3": "687",
     "top2": "87",
-    "bottom2": "87"
+    "bottom2": "87",
+    "full5": "00687",
+    "prize5d": "00687"
   },
   {
     "id": "hanoi_evening_20260907",
@@ -1448,7 +1551,9 @@
     "dayNameThai": "จันทร์",
     "top3": "990",
     "top2": "90",
-    "bottom2": "49"
+    "bottom2": "49",
+    "full5": "00990",
+    "prize5d": "00990"
   },
   {
     "id": "hanoi_evening_20260906",
@@ -1460,7 +1565,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "435",
     "top2": "35",
-    "bottom2": "76"
+    "bottom2": "76",
+    "full5": "00435",
+    "prize5d": "00435"
   },
   {
     "id": "hanoi_evening_20260905",
@@ -1472,7 +1579,9 @@
     "dayNameThai": "เสาร์",
     "top3": "037",
     "top2": "37",
-    "bottom2": "04"
+    "bottom2": "04",
+    "full5": "00037",
+    "prize5d": "00037"
   },
   {
     "id": "hanoi_evening_20260904",
@@ -1484,7 +1593,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "066",
     "top2": "66",
-    "bottom2": "52"
+    "bottom2": "52",
+    "full5": "00066",
+    "prize5d": "00066"
   },
   {
     "id": "hanoi_evening_20260903",
@@ -1496,7 +1607,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "511",
     "top2": "11",
-    "bottom2": "56"
+    "bottom2": "56",
+    "full5": "00511",
+    "prize5d": "00511"
   },
   {
     "id": "hanoi_evening_20260902",
@@ -1508,7 +1621,9 @@
     "dayNameThai": "พุธ",
     "top3": "542",
     "top2": "42",
-    "bottom2": "43"
+    "bottom2": "43",
+    "full5": "00542",
+    "prize5d": "00542"
   },
   {
     "id": "hanoi_evening_20260901",
@@ -1520,7 +1635,9 @@
     "dayNameThai": "อังคาร",
     "top3": "521",
     "top2": "21",
-    "bottom2": "64"
+    "bottom2": "64",
+    "full5": "00521",
+    "prize5d": "00521"
   },
   {
     "id": "hanoi_evening_20260831",
@@ -1532,7 +1649,9 @@
     "dayNameThai": "จันทร์",
     "top3": "644",
     "top2": "44",
-    "bottom2": "80"
+    "bottom2": "80",
+    "full5": "00644",
+    "prize5d": "00644"
   },
   {
     "id": "hanoi_evening_20260830",
@@ -1544,7 +1663,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "772",
     "top2": "72",
-    "bottom2": "85"
+    "bottom2": "85",
+    "full5": "00772",
+    "prize5d": "00772"
   },
   {
     "id": "hanoi_evening_20260829",
@@ -1556,7 +1677,9 @@
     "dayNameThai": "เสาร์",
     "top3": "737",
     "top2": "37",
-    "bottom2": "83"
+    "bottom2": "83",
+    "full5": "00737",
+    "prize5d": "00737"
   },
   {
     "id": "hanoi_evening_20260828",
@@ -1568,7 +1691,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "168",
     "top2": "68",
-    "bottom2": "20"
+    "bottom2": "20",
+    "full5": "00168",
+    "prize5d": "00168"
   },
   {
     "id": "hanoi_evening_20260827",
@@ -1580,7 +1705,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "645",
     "top2": "45",
-    "bottom2": "99"
+    "bottom2": "99",
+    "full5": "00645",
+    "prize5d": "00645"
   },
   {
     "id": "hanoi_evening_20260826",
@@ -1592,7 +1719,9 @@
     "dayNameThai": "พุธ",
     "top3": "361",
     "top2": "61",
-    "bottom2": "70"
+    "bottom2": "70",
+    "full5": "00361",
+    "prize5d": "00361"
   },
   {
     "id": "hanoi_evening_20260825",
@@ -1604,7 +1733,9 @@
     "dayNameThai": "อังคาร",
     "top3": "080",
     "top2": "80",
-    "bottom2": "71"
+    "bottom2": "71",
+    "full5": "00080",
+    "prize5d": "00080"
   },
   {
     "id": "hanoi_evening_20260824",
@@ -1616,7 +1747,9 @@
     "dayNameThai": "จันทร์",
     "top3": "917",
     "top2": "17",
-    "bottom2": "86"
+    "bottom2": "86",
+    "full5": "00917",
+    "prize5d": "00917"
   },
   {
     "id": "hanoi_evening_20260823",
@@ -1628,7 +1761,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "938",
     "top2": "38",
-    "bottom2": "26"
+    "bottom2": "26",
+    "full5": "00938",
+    "prize5d": "00938"
   },
   {
     "id": "hanoi_evening_20260822",
@@ -1640,7 +1775,9 @@
     "dayNameThai": "เสาร์",
     "top3": "213",
     "top2": "13",
-    "bottom2": "00"
+    "bottom2": "00",
+    "full5": "00213",
+    "prize5d": "00213"
   },
   {
     "id": "hanoi_evening_20260821",
@@ -1652,7 +1789,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "533",
     "top2": "33",
-    "bottom2": "99"
+    "bottom2": "99",
+    "full5": "00533",
+    "prize5d": "00533"
   },
   {
     "id": "hanoi_evening_20260820",
@@ -1664,7 +1803,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "523",
     "top2": "23",
-    "bottom2": "02"
+    "bottom2": "02",
+    "full5": "00523",
+    "prize5d": "00523"
   },
   {
     "id": "hanoi_evening_20260819",
@@ -1676,7 +1817,9 @@
     "dayNameThai": "พุธ",
     "top3": "643",
     "top2": "43",
-    "bottom2": "17"
+    "bottom2": "17",
+    "full5": "00643",
+    "prize5d": "00643"
   },
   {
     "id": "hanoi_evening_20260818",
@@ -1688,7 +1831,9 @@
     "dayNameThai": "อังคาร",
     "top3": "183",
     "top2": "83",
-    "bottom2": "49"
+    "bottom2": "49",
+    "full5": "00183",
+    "prize5d": "00183"
   },
   {
     "id": "hanoi_evening_20260817",
@@ -1700,7 +1845,9 @@
     "dayNameThai": "จันทร์",
     "top3": "939",
     "top2": "39",
-    "bottom2": "00"
+    "bottom2": "00",
+    "full5": "00939",
+    "prize5d": "00939"
   },
   {
     "id": "hanoi_evening_20260816",
@@ -1712,7 +1859,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "696",
     "top2": "96",
-    "bottom2": "29"
+    "bottom2": "29",
+    "full5": "00696",
+    "prize5d": "00696"
   },
   {
     "id": "hanoi_evening_20260815",
@@ -1724,7 +1873,9 @@
     "dayNameThai": "เสาร์",
     "top3": "278",
     "top2": "78",
-    "bottom2": "28"
+    "bottom2": "28",
+    "full5": "00278",
+    "prize5d": "00278"
   },
   {
     "id": "hanoi_evening_20260814",
@@ -1736,7 +1887,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "018",
     "top2": "18",
-    "bottom2": "80"
+    "bottom2": "80",
+    "full5": "00018",
+    "prize5d": "00018"
   },
   {
     "id": "hanoi_evening_20260813",
@@ -1748,7 +1901,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "344",
     "top2": "44",
-    "bottom2": "44"
+    "bottom2": "44",
+    "full5": "00344",
+    "prize5d": "00344"
   },
   {
     "id": "hanoi_evening_20260812",
@@ -1760,7 +1915,9 @@
     "dayNameThai": "พุธ",
     "top3": "326",
     "top2": "26",
-    "bottom2": "73"
+    "bottom2": "73",
+    "full5": "00326",
+    "prize5d": "00326"
   },
   {
     "id": "hanoi_evening_20260811",
@@ -1772,7 +1929,9 @@
     "dayNameThai": "อังคาร",
     "top3": "191",
     "top2": "91",
-    "bottom2": "20"
+    "bottom2": "20",
+    "full5": "00191",
+    "prize5d": "00191"
   },
   {
     "id": "hanoi_evening_20260810",
@@ -1784,7 +1943,9 @@
     "dayNameThai": "จันทร์",
     "top3": "957",
     "top2": "57",
-    "bottom2": "50"
+    "bottom2": "50",
+    "full5": "00957",
+    "prize5d": "00957"
   },
   {
     "id": "hanoi_evening_20260809",
@@ -1796,7 +1957,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "221",
     "top2": "21",
-    "bottom2": "04"
+    "bottom2": "04",
+    "full5": "00221",
+    "prize5d": "00221"
   },
   {
     "id": "hanoi_evening_20260808",
@@ -1808,7 +1971,9 @@
     "dayNameThai": "เสาร์",
     "top3": "922",
     "top2": "22",
-    "bottom2": "27"
+    "bottom2": "27",
+    "full5": "00922",
+    "prize5d": "00922"
   },
   {
     "id": "hanoi_evening_20260807",
@@ -1820,7 +1985,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "479",
     "top2": "79",
-    "bottom2": "89"
+    "bottom2": "89",
+    "full5": "00479",
+    "prize5d": "00479"
   },
   {
     "id": "hanoi_evening_20260806",
@@ -1832,7 +1999,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "167",
     "top2": "67",
-    "bottom2": "60"
+    "bottom2": "60",
+    "full5": "00167",
+    "prize5d": "00167"
   },
   {
     "id": "hanoi_evening_20260805",
@@ -1844,7 +2013,9 @@
     "dayNameThai": "พุธ",
     "top3": "760",
     "top2": "60",
-    "bottom2": "56"
+    "bottom2": "56",
+    "full5": "00760",
+    "prize5d": "00760"
   },
   {
     "id": "hanoi_evening_20260804",
@@ -1856,7 +2027,9 @@
     "dayNameThai": "อังคาร",
     "top3": "125",
     "top2": "25",
-    "bottom2": "62"
+    "bottom2": "62",
+    "full5": "00125",
+    "prize5d": "00125"
   },
   {
     "id": "hanoi_evening_20260803",
@@ -1868,7 +2041,9 @@
     "dayNameThai": "จันทร์",
     "top3": "247",
     "top2": "47",
-    "bottom2": "41"
+    "bottom2": "41",
+    "full5": "00247",
+    "prize5d": "00247"
   },
   {
     "id": "hanoi_evening_20260802",
@@ -1880,7 +2055,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "909",
     "top2": "09",
-    "bottom2": "83"
+    "bottom2": "83",
+    "full5": "00909",
+    "prize5d": "00909"
   },
   {
     "id": "hanoi_evening_20260801",
@@ -1892,7 +2069,9 @@
     "dayNameThai": "เสาร์",
     "top3": "823",
     "top2": "23",
-    "bottom2": "97"
+    "bottom2": "97",
+    "full5": "00823",
+    "prize5d": "00823"
   },
   {
     "id": "hanoi_evening_20260731",
@@ -1904,7 +2083,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "710",
     "top2": "10",
-    "bottom2": "59"
+    "bottom2": "59",
+    "full5": "00710",
+    "prize5d": "00710"
   },
   {
     "id": "hanoi_evening_20260730",
@@ -1916,7 +2097,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "834",
     "top2": "34",
-    "bottom2": "97"
+    "bottom2": "97",
+    "full5": "00834",
+    "prize5d": "00834"
   },
   {
     "id": "hanoi_evening_20260729",
@@ -1928,7 +2111,9 @@
     "dayNameThai": "พุธ",
     "top3": "983",
     "top2": "83",
-    "bottom2": "68"
+    "bottom2": "68",
+    "full5": "00983",
+    "prize5d": "00983"
   },
   {
     "id": "hanoi_evening_20260728",
@@ -1940,7 +2125,9 @@
     "dayNameThai": "อังคาร",
     "top3": "000",
     "top2": "00",
-    "bottom2": "77"
+    "bottom2": "77",
+    "full5": "00000",
+    "prize5d": "00000"
   },
   {
     "id": "hanoi_evening_20260727",
@@ -1952,7 +2139,9 @@
     "dayNameThai": "จันทร์",
     "top3": "796",
     "top2": "96",
-    "bottom2": "90"
+    "bottom2": "90",
+    "full5": "00796",
+    "prize5d": "00796"
   },
   {
     "id": "hanoi_evening_20260726",
@@ -1964,7 +2153,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "916",
     "top2": "16",
-    "bottom2": "62"
+    "bottom2": "62",
+    "full5": "00916",
+    "prize5d": "00916"
   },
   {
     "id": "hanoi_evening_20260725",
@@ -1976,7 +2167,9 @@
     "dayNameThai": "เสาร์",
     "top3": "228",
     "top2": "28",
-    "bottom2": "78"
+    "bottom2": "78",
+    "full5": "00228",
+    "prize5d": "00228"
   },
   {
     "id": "hanoi_evening_20260724",
@@ -1988,7 +2181,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "738",
     "top2": "38",
-    "bottom2": "17"
+    "bottom2": "17",
+    "full5": "00738",
+    "prize5d": "00738"
   },
   {
     "id": "hanoi_evening_20260723",
@@ -2000,7 +2195,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "754",
     "top2": "54",
-    "bottom2": "17"
+    "bottom2": "17",
+    "full5": "00754",
+    "prize5d": "00754"
   },
   {
     "id": "hanoi_evening_20260722",
@@ -2012,7 +2209,9 @@
     "dayNameThai": "พุธ",
     "top3": "154",
     "top2": "54",
-    "bottom2": "49"
+    "bottom2": "49",
+    "full5": "00154",
+    "prize5d": "00154"
   },
   {
     "id": "hanoi_evening_20260721",
@@ -2024,7 +2223,9 @@
     "dayNameThai": "อังคาร",
     "top3": "070",
     "top2": "70",
-    "bottom2": "07"
+    "bottom2": "07",
+    "full5": "00070",
+    "prize5d": "00070"
   },
   {
     "id": "hanoi_evening_20260720",
@@ -2036,7 +2237,9 @@
     "dayNameThai": "จันทร์",
     "top3": "128",
     "top2": "28",
-    "bottom2": "50"
+    "bottom2": "50",
+    "full5": "00128",
+    "prize5d": "00128"
   },
   {
     "id": "hanoi_evening_20260719",
@@ -2048,7 +2251,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "438",
     "top2": "38",
-    "bottom2": "68"
+    "bottom2": "68",
+    "full5": "00438",
+    "prize5d": "00438"
   },
   {
     "id": "hanoi_evening_20260718",
@@ -2060,7 +2265,9 @@
     "dayNameThai": "เสาร์",
     "top3": "890",
     "top2": "90",
-    "bottom2": "50"
+    "bottom2": "50",
+    "full5": "00890",
+    "prize5d": "00890"
   },
   {
     "id": "hanoi_evening_20260717",
@@ -2072,7 +2279,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "739",
     "top2": "39",
-    "bottom2": "27"
+    "bottom2": "27",
+    "full5": "00739",
+    "prize5d": "00739"
   },
   {
     "id": "hanoi_evening_20260716",
@@ -2084,7 +2293,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "763",
     "top2": "63",
-    "bottom2": "46"
+    "bottom2": "46",
+    "full5": "00763",
+    "prize5d": "00763"
   },
   {
     "id": "hanoi_evening_20260715",
@@ -2096,7 +2307,9 @@
     "dayNameThai": "พุธ",
     "top3": "119",
     "top2": "19",
-    "bottom2": "72"
+    "bottom2": "72",
+    "full5": "00119",
+    "prize5d": "00119"
   },
   {
     "id": "hanoi_evening_20260714",
@@ -2108,7 +2321,9 @@
     "dayNameThai": "อังคาร",
     "top3": "147",
     "top2": "47",
-    "bottom2": "64"
+    "bottom2": "64",
+    "full5": "00147",
+    "prize5d": "00147"
   },
   {
     "id": "hanoi_evening_20260713",
@@ -2120,7 +2335,9 @@
     "dayNameThai": "จันทร์",
     "top3": "299",
     "top2": "99",
-    "bottom2": "56"
+    "bottom2": "56",
+    "full5": "00299",
+    "prize5d": "00299"
   },
   {
     "id": "hanoi_evening_20260712",
@@ -2132,7 +2349,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "494",
     "top2": "94",
-    "bottom2": "06"
+    "bottom2": "06",
+    "full5": "00494",
+    "prize5d": "00494"
   },
   {
     "id": "hanoi_evening_20260711",
@@ -2144,7 +2363,9 @@
     "dayNameThai": "เสาร์",
     "top3": "401",
     "top2": "01",
-    "bottom2": "61"
+    "bottom2": "61",
+    "full5": "00401",
+    "prize5d": "00401"
   },
   {
     "id": "hanoi_evening_20260710",
@@ -2156,7 +2377,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "767",
     "top2": "67",
-    "bottom2": "60"
+    "bottom2": "60",
+    "full5": "00767",
+    "prize5d": "00767"
   },
   {
     "id": "hanoi_evening_20260709",
@@ -2168,7 +2391,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "185",
     "top2": "85",
-    "bottom2": "49"
+    "bottom2": "49",
+    "full5": "00185",
+    "prize5d": "00185"
   },
   {
     "id": "hanoi_evening_20260708",
@@ -2180,7 +2405,9 @@
     "dayNameThai": "พุธ",
     "top3": "089",
     "top2": "89",
-    "bottom2": "99"
+    "bottom2": "99",
+    "full5": "00089",
+    "prize5d": "00089"
   },
   {
     "id": "hanoi_evening_20260707",
@@ -2192,7 +2419,9 @@
     "dayNameThai": "อังคาร",
     "top3": "579",
     "top2": "79",
-    "bottom2": "26"
+    "bottom2": "26",
+    "full5": "00579",
+    "prize5d": "00579"
   },
   {
     "id": "hanoi_evening_20260706",
@@ -2204,7 +2433,9 @@
     "dayNameThai": "จันทร์",
     "top3": "497",
     "top2": "97",
-    "bottom2": "03"
+    "bottom2": "03",
+    "full5": "00497",
+    "prize5d": "00497"
   },
   {
     "id": "hanoi_evening_20260705",
@@ -2216,7 +2447,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "771",
     "top2": "71",
-    "bottom2": "31"
+    "bottom2": "31",
+    "full5": "00771",
+    "prize5d": "00771"
   },
   {
     "id": "hanoi_evening_20260704",
@@ -2228,7 +2461,9 @@
     "dayNameThai": "เสาร์",
     "top3": "887",
     "top2": "87",
-    "bottom2": "48"
+    "bottom2": "48",
+    "full5": "00887",
+    "prize5d": "00887"
   },
   {
     "id": "hanoi_evening_20260703",
@@ -2240,7 +2475,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "165",
     "top2": "65",
-    "bottom2": "65"
+    "bottom2": "65",
+    "full5": "00165",
+    "prize5d": "00165"
   },
   {
     "id": "hanoi_evening_20260702",
@@ -2252,7 +2489,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "139",
     "top2": "39",
-    "bottom2": "33"
+    "bottom2": "33",
+    "full5": "00139",
+    "prize5d": "00139"
   },
   {
     "id": "hanoi_evening_20260701",
@@ -2264,6 +2503,8 @@
     "dayNameThai": "พุธ",
     "top3": "854",
     "top2": "54",
-    "bottom2": "54"
+    "bottom2": "54",
+    "full5": "00854",
+    "prize5d": "00854"
   }
 ]

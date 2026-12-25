@@ -1,5 +1,17 @@
 [
   {
+    "id": "DOWJONES_DOWJONES_NIGHT_2026-12-23",
+    "lotteryType": "DOWJONES",
+    "session": "DOWJONES_NIGHT",
+    "date": "2026-12-23",
+    "dateFormatted": "23 ธ.ค. 2569",
+    "dayOfWeek": "Wed",
+    "dayNameThai": "พุธ",
+    "top3": "646",
+    "top2": "46",
+    "bottom2": "23"
+  },
+  {
     "id": "DOWJONES_DOWJONES_NIGHT_2026-12-18",
     "lotteryType": "DOWJONES",
     "session": "DOWJONES_NIGHT",
@@ -174,6 +186,20 @@
     "bottom2": "60",
     "full5": "00533",
     "prize5d": "00533"
+  },
+  {
+    "id": "DOWJONES_DOWJONES_NIGHT_2026-11-27",
+    "lotteryType": "DOWJONES",
+    "session": "DOWJONES_NIGHT",
+    "date": "2026-11-27",
+    "dateFormatted": "27 พ.ย. 2569",
+    "dayOfWeek": "Fri",
+    "dayNameThai": "ศุกร์",
+    "top3": "494",
+    "top2": "94",
+    "bottom2": "99",
+    "full5": "00494",
+    "prize5d": "00494"
   },
   {
     "id": "DOWJONES_DOWJONES_NIGHT_2026-11-25",
