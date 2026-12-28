@@ -1,5 +1,17 @@
 [
   {
+    "id": "DOWJONES_DOWJONES_NIGHT_2026-12-24",
+    "lotteryType": "DOWJONES",
+    "session": "DOWJONES_NIGHT",
+    "date": "2026-12-24",
+    "dateFormatted": "24 ธ.ค. 2569",
+    "dayOfWeek": "Thu",
+    "dayNameThai": "พฤหัสบดี",
+    "top3": "915",
+    "top2": "15",
+    "bottom2": "69"
+  },
+  {
     "id": "DOWJONES_DOWJONES_NIGHT_2026-12-23",
     "lotteryType": "DOWJONES",
     "session": "DOWJONES_NIGHT",
@@ -10,6 +22,30 @@
     "top3": "646",
     "top2": "46",
     "bottom2": "23"
+  },
+  {
+    "id": "DOWJONES_DOWJONES_NIGHT_2026-12-22",
+    "lotteryType": "DOWJONES",
+    "session": "DOWJONES_NIGHT",
+    "date": "2026-12-22",
+    "dateFormatted": "22 ธ.ค. 2569",
+    "dayOfWeek": "Tue",
+    "dayNameThai": "อังคาร",
+    "top3": "123",
+    "top2": "23",
+    "bottom2": "60"
+  },
+  {
+    "id": "DOWJONES_DOWJONES_NIGHT_2026-12-21",
+    "lotteryType": "DOWJONES",
+    "session": "DOWJONES_NIGHT",
+    "date": "2026-12-21",
+    "dateFormatted": "21 ธ.ค. 2569",
+    "dayOfWeek": "Mon",
+    "dayNameThai": "จันทร์",
+    "top3": "983",
+    "top2": "83",
+    "bottom2": "20"
   },
   {
     "id": "DOWJONES_DOWJONES_NIGHT_2026-12-18",
@@ -48,6 +84,18 @@
     "bottom2": "91"
   },
   {
+    "id": "DOWJONES_DOWJONES_NIGHT_2026-12-15",
+    "lotteryType": "DOWJONES",
+    "session": "DOWJONES_NIGHT",
+    "date": "2026-12-15",
+    "dateFormatted": "15 ธ.ค. 2569",
+    "dayOfWeek": "Tue",
+    "dayNameThai": "อังคาร",
+    "top3": "351",
+    "top2": "51",
+    "bottom2": "04"
+  },
+  {
     "id": "DOWJONES_DOWJONES_NIGHT_2026-12-14",
     "lotteryType": "DOWJONES",
     "session": "DOWJONES_NIGHT",
@@ -57,9 +105,7 @@
     "dayNameThai": "จันทร์",
     "top3": "955",
     "top2": "55",
-    "bottom2": "33",
-    "full5": "00955",
-    "prize5d": "00955"
+    "bottom2": "33"
   },
   {
     "id": "DOWJONES_DOWJONES_NIGHT_2026-12-11",
@@ -71,9 +117,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "388",
     "top2": "88",
-    "bottom2": "71",
-    "full5": "00388",
-    "prize5d": "00388"
+    "bottom2": "71"
   },
   {
     "id": "DOWJONES_DOWJONES_NIGHT_2026-12-10",
@@ -85,9 +129,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "859",
     "top2": "59",
-    "bottom2": "58",
-    "full5": "00859",
-    "prize5d": "00859"
+    "bottom2": "58"
   },
   {
     "id": "DOWJONES_DOWJONES_NIGHT_2026-12-09",
@@ -99,9 +141,7 @@
     "dayNameThai": "พุธ",
     "top3": "517",
     "top2": "17",
-    "bottom2": "63",
-    "full5": "00517",
-    "prize5d": "00517"
+    "bottom2": "63"
   },
   {
     "id": "DOWJONES_DOWJONES_NIGHT_2026-12-08",
@@ -113,9 +153,7 @@
     "dayNameThai": "อังคาร",
     "top3": "880",
     "top2": "80",
-    "bottom2": "19",
-    "full5": "00880",
-    "prize5d": "00880"
+    "bottom2": "19"
   },
   {
     "id": "DOWJONES_DOWJONES_NIGHT_2026-12-07",
@@ -127,9 +165,7 @@
     "dayNameThai": "จันทร์",
     "top3": "061",
     "top2": "61",
-    "bottom2": "18",
-    "full5": "00061",
-    "prize5d": "00061"
+    "bottom2": "18"
   },
   {
     "id": "DOWJONES_DOWJONES_NIGHT_2026-12-04",
@@ -141,9 +177,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "079",
     "top2": "79",
-    "bottom2": "08",
-    "full5": "00079",
-    "prize5d": "00079"
+    "bottom2": "08"
   },
   {
     "id": "DOWJONES_DOWJONES_NIGHT_2026-12-03",

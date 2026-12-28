@@ -1,5 +1,6 @@
 [
   {
+    "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-25",
     "lotteryType": "NIKKEI",
     "session": "NIKKEI_AFTERNOON",
     "date": "2026-12-25",
@@ -8,11 +9,10 @@
     "dayNameThai": "ศุกร์",
     "top3": "504",
     "top2": "04",
-    "bottom2": "35",
-    "id": "nikkei_afternoon_1798181066727",
-    "isManual": true
+    "bottom2": "35"
   },
   {
+    "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-24",
     "lotteryType": "NIKKEI",
     "session": "NIKKEI_AFTERNOON",
     "date": "2026-12-24",
@@ -21,13 +21,10 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "539",
     "top2": "39",
-    "bottom2": "76",
-    "id": "nikkei_afternoon_1798100766597",
-    "isManual": true,
-    "full5": "00539",
-    "prize5d": "00539"
+    "bottom2": "76"
   },
   {
+    "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-23",
     "lotteryType": "NIKKEI",
     "session": "NIKKEI_AFTERNOON",
     "date": "2026-12-23",
@@ -36,13 +33,10 @@
     "dayNameThai": "พุธ",
     "top3": "663",
     "top2": "63",
-    "bottom2": "97",
-    "id": "nikkei_afternoon_1798007478504",
-    "isManual": true,
-    "full5": "00663",
-    "prize5d": "00663"
+    "bottom2": "97"
   },
   {
+    "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-22",
     "lotteryType": "NIKKEI",
     "session": "NIKKEI_AFTERNOON",
     "date": "2026-12-22",
@@ -51,13 +45,10 @@
     "dayNameThai": "อังคาร",
     "top3": "360",
     "top2": "60",
-    "bottom2": "16",
-    "id": "nikkei_afternoon_1797921464392",
-    "isManual": true,
-    "full5": "00360",
-    "prize5d": "00360"
+    "bottom2": "16"
   },
   {
+    "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-21",
     "lotteryType": "NIKKEI",
     "session": "NIKKEI_AFTERNOON",
     "date": "2026-12-21",
@@ -66,13 +57,10 @@
     "dayNameThai": "จันทร์",
     "top3": "876",
     "top2": "76",
-    "bottom2": "41",
-    "id": "nikkei_afternoon_1797840844282",
-    "isManual": true,
-    "full5": "00876",
-    "prize5d": "00876"
+    "bottom2": "41"
   },
   {
+    "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-18",
     "lotteryType": "NIKKEI",
     "session": "NIKKEI_AFTERNOON",
     "date": "2026-12-18",
@@ -81,13 +69,10 @@
     "dayNameThai": "ศุกร์",
     "top3": "235",
     "top2": "35",
-    "bottom2": "39",
-    "id": "nikkei_afternoon_1797586279058",
-    "isManual": true,
-    "full5": "00235",
-    "prize5d": "00235"
+    "bottom2": "39"
   },
   {
+    "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-17",
     "lotteryType": "NIKKEI",
     "session": "NIKKEI_AFTERNOON",
     "date": "2026-12-17",
@@ -96,13 +81,10 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "596",
     "top2": "96",
-    "bottom2": "85",
-    "id": "nikkei_afternoon_1797490830315",
-    "isManual": true,
-    "full5": "00596",
-    "prize5d": "00596"
+    "bottom2": "85"
   },
   {
+    "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-16",
     "lotteryType": "NIKKEI",
     "session": "NIKKEI_AFTERNOON",
     "date": "2026-12-16",
@@ -111,13 +93,10 @@
     "dayNameThai": "พุธ",
     "top3": "311",
     "top2": "11",
-    "bottom2": "10",
-    "id": "nikkei_afternoon_1797404885975",
-    "isManual": true,
-    "full5": "00311",
-    "prize5d": "00311"
+    "bottom2": "10"
   },
   {
+    "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-15",
     "lotteryType": "NIKKEI",
     "session": "NIKKEI_AFTERNOON",
     "date": "2026-12-15",
@@ -126,13 +105,10 @@
     "dayNameThai": "อังคาร",
     "top3": "821",
     "top2": "21",
-    "bottom2": "35",
-    "id": "nikkei_afternoon_1797317151419",
-    "isManual": true,
-    "full5": "00821",
-    "prize5d": "00821"
+    "bottom2": "35"
   },
   {
+    "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-14",
     "lotteryType": "NIKKEI",
     "session": "NIKKEI_AFTERNOON",
     "date": "2026-12-14",
@@ -141,13 +117,10 @@
     "dayNameThai": "จันทร์",
     "top3": "356",
     "top2": "56",
-    "bottom2": "95",
-    "id": "nikkei_afternoon_1797239481215",
-    "isManual": true,
-    "full5": "00356",
-    "prize5d": "00356"
+    "bottom2": "95"
   },
   {
+    "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-11",
     "lotteryType": "NIKKEI",
     "session": "NIKKEI_AFTERNOON",
     "date": "2026-12-11",
@@ -156,11 +129,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "461",
     "top2": "61",
-    "bottom2": "43",
-    "id": "nikkei_afternoon_1796974277340",
-    "isManual": true,
-    "full5": "00461",
-    "prize5d": "00461"
+    "bottom2": "43"
   },
   {
     "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-10",
@@ -172,9 +141,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "404",
     "top2": "04",
-    "bottom2": "05",
-    "full5": "00404",
-    "prize5d": "00404"
+    "bottom2": "05"
   },
   {
     "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-09",
@@ -186,9 +153,7 @@
     "dayNameThai": "พุธ",
     "top3": "499",
     "top2": "99",
-    "bottom2": "34",
-    "full5": "00499",
-    "prize5d": "00499"
+    "bottom2": "34"
   },
   {
     "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-08",
@@ -200,9 +165,7 @@
     "dayNameThai": "อังคาร",
     "top3": "233",
     "top2": "33",
-    "bottom2": "97",
-    "full5": "00233",
-    "prize5d": "00233"
+    "bottom2": "97"
   },
   {
     "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-07",
@@ -214,9 +177,7 @@
     "dayNameThai": "จันทร์",
     "top3": "336",
     "top2": "36",
-    "bottom2": "37",
-    "full5": "00336",
-    "prize5d": "00336"
+    "bottom2": "37"
   },
   {
     "id": "NIKKEI_NIKKEI_AFTERNOON_2026-12-04",
@@ -228,9 +189,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "473",
     "top2": "73",
-    "bottom2": "17",
-    "full5": "00473",
-    "prize5d": "00473"
+    "bottom2": "17"
   },
   {
     "lotteryType": "NIKKEI",

@@ -1,5 +1,45 @@
 [
   {
+    "id": "STOCK_VIP_NIKKEI_VIP_MORNING_2026-12-28",
+    "lotteryType": "STOCK_VIP",
+    "session": "NIKKEI_VIP_MORNING",
+    "date": "2026-12-28",
+    "dateFormatted": "28 ธ.ค. 2569",
+    "dayOfWeek": "Mon",
+    "dayNameThai": "จันทร์",
+    "top3": "976",
+    "top2": "76",
+    "bottom2": "87"
+  },
+  {
+    "id": "STOCK_VIP_NIKKEI_VIP_MORNING_2026-12-27",
+    "lotteryType": "STOCK_VIP",
+    "session": "NIKKEI_VIP_MORNING",
+    "date": "2026-12-27",
+    "dateFormatted": "27 ธ.ค. 2569",
+    "dayOfWeek": "Sun",
+    "dayNameThai": "อาทิตย์",
+    "top3": "400",
+    "top2": "00",
+    "bottom2": "50",
+    "full5": "00400",
+    "prize5d": "00400"
+  },
+  {
+    "id": "STOCK_VIP_NIKKEI_VIP_MORNING_2026-12-26",
+    "lotteryType": "STOCK_VIP",
+    "session": "NIKKEI_VIP_MORNING",
+    "date": "2026-12-26",
+    "dateFormatted": "26 ธ.ค. 2569",
+    "dayOfWeek": "Sat",
+    "dayNameThai": "เสาร์",
+    "top3": "118",
+    "top2": "18",
+    "bottom2": "83",
+    "full5": "00118",
+    "prize5d": "00118"
+  },
+  {
     "lotteryType": "STOCK_VIP",
     "session": "NIKKEI_VIP_MORNING",
     "date": "2026-12-25",
@@ -10,7 +50,9 @@
     "top2": "09",
     "bottom2": "05",
     "id": "nikkei_vip_morning_1798164757380",
-    "isManual": true
+    "isManual": true,
+    "full5": "00709",
+    "prize5d": "00709"
   },
   {
     "lotteryType": "STOCK_VIP",
@@ -82,7 +124,9 @@
     "dayNameThai": "อาทิตย์",
     "top3": "284",
     "top2": "84",
-    "bottom2": "47"
+    "bottom2": "47",
+    "full5": "00284",
+    "prize5d": "00284"
   },
   {
     "lotteryType": "STOCK_VIP",
@@ -109,7 +153,9 @@
     "dayNameThai": "ศุกร์",
     "top3": "524",
     "top2": "24",
-    "bottom2": "29"
+    "bottom2": "29",
+    "full5": "00524",
+    "prize5d": "00524"
   },
   {
     "id": "STOCK_VIP_NIKKEI_VIP_MORNING_2026-12-17",
@@ -121,7 +167,9 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "922",
     "top2": "22",
-    "bottom2": "12"
+    "bottom2": "12",
+    "full5": "00922",
+    "prize5d": "00922"
   },
   {
     "lotteryType": "STOCK_VIP",
@@ -148,7 +196,9 @@
     "dayNameThai": "อังคาร",
     "top3": "035",
     "top2": "35",
-    "bottom2": "79"
+    "bottom2": "79",
+    "full5": "00035",
+    "prize5d": "00035"
   },
   {
     "lotteryType": "STOCK_VIP",
@@ -160,7 +210,7 @@
     "top3": "687",
     "top2": "87",
     "bottom2": "37",
-    "id": "nikkei_vip_morning_1797387308283",
+    "id": "nikkei_vip_morning_1797219318131",
     "isManual": true,
     "full5": "00687",
     "prize5d": "00687"
@@ -175,7 +225,7 @@
     "top3": "509",
     "top2": "09",
     "bottom2": "89",
-    "id": "nikkei_vip_morning_1797128553812",
+    "id": "nikkei_vip_morning_1797324913779",
     "isManual": true,
     "full5": "00509",
     "prize5d": "00509"

@@ -1,5 +1,42 @@
 [
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-28",
+    "lotteryType": "STOCK_VIP",
+    "session": "HANGSENG_VIP_MORNING",
+    "date": "2026-12-28",
+    "dateFormatted": "28 ธ.ค. 2569",
+    "dayOfWeek": "Mon",
+    "dayNameThai": "จันทร์",
+    "top3": "874",
+    "top2": "74",
+    "bottom2": "19"
+  },
+  {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-27",
+    "lotteryType": "STOCK_VIP",
+    "session": "HANGSENG_VIP_MORNING",
+    "date": "2026-12-27",
+    "dateFormatted": "27 ธ.ค. 2569",
+    "dayOfWeek": "Sun",
+    "dayNameThai": "อาทิตย์",
+    "top3": "580",
+    "top2": "80",
+    "bottom2": "41"
+  },
+  {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-26",
+    "lotteryType": "STOCK_VIP",
+    "session": "HANGSENG_VIP_MORNING",
+    "date": "2026-12-26",
+    "dateFormatted": "26 ธ.ค. 2569",
+    "dayOfWeek": "Sat",
+    "dayNameThai": "เสาร์",
+    "top3": "582",
+    "top2": "82",
+    "bottom2": "68"
+  },
+  {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-25",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-25",
@@ -8,11 +45,10 @@
     "dayNameThai": "ศุกร์",
     "top3": "177",
     "top2": "77",
-    "bottom2": "37",
-    "id": "hangseng_vip_morning_1798176344376",
-    "isManual": true
+    "bottom2": "37"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-24",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-24",
@@ -21,13 +57,10 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "729",
     "top2": "29",
-    "bottom2": "40",
-    "id": "hangseng_vip_morning_1798095467917",
-    "isManual": true,
-    "full5": "00729",
-    "prize5d": "00729"
+    "bottom2": "40"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-23",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-23",
@@ -36,13 +69,10 @@
     "dayNameThai": "พุธ",
     "top3": "568",
     "top2": "68",
-    "bottom2": "39",
-    "id": "hangseng_vip_morning_1797997379453",
-    "isManual": true,
-    "full5": "00568",
-    "prize5d": "00568"
+    "bottom2": "39"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-22",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-22",
@@ -51,13 +81,10 @@
     "dayNameThai": "อังคาร",
     "top3": "609",
     "top2": "09",
-    "bottom2": "31",
-    "id": "hangseng_vip_morning_1797912931848",
-    "isManual": true,
-    "full5": "00609",
-    "prize5d": "00609"
+    "bottom2": "31"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-21",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-21",
@@ -66,13 +93,10 @@
     "dayNameThai": "จันทร์",
     "top3": "771",
     "top2": "71",
-    "bottom2": "57",
-    "id": "hangseng_vip_morning_1797824690562",
-    "isManual": true,
-    "full5": "00771",
-    "prize5d": "00771"
+    "bottom2": "57"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-20",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-20",
@@ -81,13 +105,10 @@
     "dayNameThai": "อาทิตย์",
     "top3": "116",
     "top2": "16",
-    "bottom2": "21",
-    "id": "hangseng_vip_morning_1797738460985",
-    "isManual": true,
-    "full5": "00116",
-    "prize5d": "00116"
+    "bottom2": "21"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-19",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-19",
@@ -96,13 +117,10 @@
     "dayNameThai": "เสาร์",
     "top3": "987",
     "top2": "87",
-    "bottom2": "75",
-    "id": "hangseng_vip_morning_1797655295946",
-    "isManual": true,
-    "full5": "00987",
-    "prize5d": "00987"
+    "bottom2": "75"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-18",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-18",
@@ -111,13 +129,10 @@
     "dayNameThai": "ศุกร์",
     "top3": "265",
     "top2": "65",
-    "bottom2": "96",
-    "id": "hangseng_vip_morning_1797586384066",
-    "isManual": true,
-    "full5": "00265",
-    "prize5d": "00265"
+    "bottom2": "96"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-17",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-17",
@@ -126,13 +141,10 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "832",
     "top2": "32",
-    "bottom2": "96",
-    "id": "hangseng_vip_morning_1797479316651",
-    "isManual": true,
-    "full5": "00832",
-    "prize5d": "00832"
+    "bottom2": "96"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-16",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-16",
@@ -141,11 +153,7 @@
     "dayNameThai": "พุธ",
     "top3": "480",
     "top2": "80",
-    "bottom2": "26",
-    "id": "hangseng_vip_morning_1797393847579",
-    "isManual": true,
-    "full5": "00480",
-    "prize5d": "00480"
+    "bottom2": "26"
   },
   {
     "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-15",
@@ -160,6 +168,7 @@
     "bottom2": "60"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-14",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-14",
@@ -168,13 +177,10 @@
     "dayNameThai": "จันทร์",
     "top3": "829",
     "top2": "29",
-    "bottom2": "62",
-    "id": "hangseng_vip_morning_1797219429066",
-    "isManual": true,
-    "full5": "00829",
-    "prize5d": "00829"
+    "bottom2": "62"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-13",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-13",
@@ -183,13 +189,10 @@
     "dayNameThai": "อาทิตย์",
     "top3": "175",
     "top2": "75",
-    "bottom2": "65",
-    "id": "hangseng_vip_morning_1797324959220",
-    "isManual": true,
-    "full5": "00175",
-    "prize5d": "00175"
+    "bottom2": "65"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-12",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-12",
@@ -198,13 +201,10 @@
     "dayNameThai": "เสาร์",
     "top3": "171",
     "top2": "71",
-    "bottom2": "73",
-    "id": "hangseng_vip_morning_1797317283197",
-    "isManual": true,
-    "full5": "00171",
-    "prize5d": "00171"
+    "bottom2": "73"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-12-11",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-12-11",
@@ -213,11 +213,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "852",
     "top2": "52",
-    "bottom2": "70",
-    "id": "hangseng_vip_morning_1796962092177",
-    "isManual": true,
-    "full5": "00852",
-    "prize5d": "00852"
+    "bottom2": "70"
   },
   {
     "lotteryType": "STOCK_VIP",
@@ -603,6 +599,7 @@
     "bottom2": "49"
   },
   {
+    "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-11-12",
     "lotteryType": "STOCK_VIP",
     "session": "HANGSENG_VIP_MORNING",
     "date": "2026-11-12",
@@ -611,11 +608,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "780",
     "top2": "80",
-    "bottom2": "59",
-    "id": "hangseng_vip_morning_1794454912990",
-    "isManual": true,
-    "full5": "00780",
-    "prize5d": "00780"
+    "bottom2": "59"
   },
   {
     "id": "STOCK_VIP_HANGSENG_VIP_MORNING_2026-11-11",

@@ -1,5 +1,17 @@
 [
   {
+    "id": "NIKKEI_CHINA_MORNING_2026-12-28",
+    "lotteryType": "NIKKEI",
+    "session": "CHINA_MORNING",
+    "date": "2026-12-28",
+    "dateFormatted": "28 ธ.ค. 2569",
+    "dayOfWeek": "Mon",
+    "dayNameThai": "จันทร์",
+    "top3": "225",
+    "top2": "25",
+    "bottom2": "80"
+  },
+  {
     "id": "NIKKEI_CHINA_MORNING_2026-12-25",
     "lotteryType": "NIKKEI",
     "session": "CHINA_MORNING",
@@ -12,6 +24,7 @@
     "bottom2": "08"
   },
   {
+    "id": "NIKKEI_CHINA_MORNING_2026-12-24",
     "lotteryType": "NIKKEI",
     "session": "CHINA_MORNING",
     "date": "2026-12-24",
@@ -20,13 +33,10 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "879",
     "top2": "79",
-    "bottom2": "50",
-    "id": "china_morning_1798083507019",
-    "isManual": true,
-    "full5": "00879",
-    "prize5d": "00879"
+    "bottom2": "50"
   },
   {
+    "id": "NIKKEI_CHINA_MORNING_2026-12-23",
     "lotteryType": "NIKKEI",
     "session": "CHINA_MORNING",
     "date": "2026-12-23",
@@ -35,13 +45,10 @@
     "dayNameThai": "พุธ",
     "top3": "635",
     "top2": "35",
-    "bottom2": "02",
-    "id": "china_morning_1797997223448",
-    "isManual": true,
-    "full5": "00635",
-    "prize5d": "00635"
+    "bottom2": "02"
   },
   {
+    "id": "NIKKEI_CHINA_MORNING_2026-12-22",
     "lotteryType": "NIKKEI",
     "session": "CHINA_MORNING",
     "date": "2026-12-22",
@@ -50,13 +57,10 @@
     "dayNameThai": "อังคาร",
     "top3": "273",
     "top2": "73",
-    "bottom2": "30",
-    "id": "china_morning_1797912820033",
-    "isManual": true,
-    "full5": "00273",
-    "prize5d": "00273"
+    "bottom2": "30"
   },
   {
+    "id": "NIKKEI_CHINA_MORNING_2026-12-21",
     "lotteryType": "NIKKEI",
     "session": "CHINA_MORNING",
     "date": "2026-12-21",
@@ -65,11 +69,7 @@
     "dayNameThai": "จันทร์",
     "top3": "237",
     "top2": "37",
-    "bottom2": "82",
-    "id": "china_morning_1797824579982",
-    "isManual": true,
-    "full5": "00237",
-    "prize5d": "00237"
+    "bottom2": "82"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-12-18",
@@ -81,11 +81,10 @@
     "dayNameThai": "ศุกร์",
     "top3": "129",
     "top2": "29",
-    "bottom2": "94",
-    "full5": "00129",
-    "prize5d": "00129"
+    "bottom2": "94"
   },
   {
+    "id": "NIKKEI_CHINA_MORNING_2026-12-17",
     "lotteryType": "NIKKEI",
     "session": "CHINA_MORNING",
     "date": "2026-12-17",
@@ -94,13 +93,10 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "390",
     "top2": "90",
-    "bottom2": "71",
-    "id": "china_morning_1797479374609",
-    "isManual": true,
-    "full5": "00390",
-    "prize5d": "00390"
+    "bottom2": "71"
   },
   {
+    "id": "NIKKEI_CHINA_MORNING_2026-12-16",
     "lotteryType": "NIKKEI",
     "session": "CHINA_MORNING",
     "date": "2026-12-16",
@@ -109,13 +105,10 @@
     "dayNameThai": "พุธ",
     "top3": "652",
     "top2": "52",
-    "bottom2": "65",
-    "id": "china_morning_1797392927994",
-    "isManual": true,
-    "full5": "00652",
-    "prize5d": "00652"
+    "bottom2": "65"
   },
   {
+    "id": "NIKKEI_CHINA_MORNING_2026-12-15",
     "lotteryType": "NIKKEI",
     "session": "CHINA_MORNING",
     "date": "2026-12-15",
@@ -124,13 +117,10 @@
     "dayNameThai": "อังคาร",
     "top3": "492",
     "top2": "92",
-    "bottom2": "96",
-    "id": "china_morning_1797317100049",
-    "isManual": true,
-    "full5": "00492",
-    "prize5d": "00492"
+    "bottom2": "96"
   },
   {
+    "id": "NIKKEI_CHINA_MORNING_2026-12-14",
     "lotteryType": "NIKKEI",
     "session": "CHINA_MORNING",
     "date": "2026-12-14",
@@ -139,13 +129,10 @@
     "dayNameThai": "จันทร์",
     "top3": "106",
     "top2": "06",
-    "bottom2": "70",
-    "id": "china_morning_1797219493534",
-    "isManual": true,
-    "full5": "00106",
-    "prize5d": "00106"
+    "bottom2": "70"
   },
   {
+    "id": "NIKKEI_CHINA_MORNING_2026-12-11",
     "lotteryType": "NIKKEI",
     "session": "CHINA_MORNING",
     "date": "2026-12-11",
@@ -154,11 +141,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "914",
     "top2": "14",
-    "bottom2": "96",
-    "id": "china_morning_1796960934200",
-    "isManual": true,
-    "full5": "00914",
-    "prize5d": "00914"
+    "bottom2": "96"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-12-10",
@@ -170,9 +153,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "748",
     "top2": "48",
-    "bottom2": "03",
-    "full5": "00748",
-    "prize5d": "00748"
+    "bottom2": "03"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-12-09",
@@ -184,9 +165,7 @@
     "dayNameThai": "พุธ",
     "top3": "893",
     "top2": "93",
-    "bottom2": "25",
-    "full5": "00893",
-    "prize5d": "00893"
+    "bottom2": "25"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-12-08",
@@ -198,9 +177,7 @@
     "dayNameThai": "อังคาร",
     "top3": "341",
     "top2": "41",
-    "bottom2": "17",
-    "full5": "00341",
-    "prize5d": "00341"
+    "bottom2": "17"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-12-07",
@@ -212,9 +189,7 @@
     "dayNameThai": "จันทร์",
     "top3": "495",
     "top2": "95",
-    "bottom2": "11",
-    "full5": "00495",
-    "prize5d": "00495"
+    "bottom2": "11"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-12-04",
@@ -226,9 +201,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "508",
     "top2": "08",
-    "bottom2": "12",
-    "full5": "00508",
-    "prize5d": "00508"
+    "bottom2": "12"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-12-03",
@@ -396,9 +369,7 @@
     "dayNameThai": "พุธ",
     "top3": "859",
     "top2": "59",
-    "bottom2": "93",
-    "full5": "00859",
-    "prize5d": "00859"
+    "bottom2": "93"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-11-17",
@@ -410,9 +381,7 @@
     "dayNameThai": "อังคาร",
     "top3": "488",
     "top2": "88",
-    "bottom2": "10",
-    "full5": "00488",
-    "prize5d": "00488"
+    "bottom2": "10"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-11-16",
@@ -652,9 +621,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "585",
     "top2": "85",
-    "bottom2": "47",
-    "full5": "00585",
-    "prize5d": "00585"
+    "bottom2": "47"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-10-22",
@@ -666,9 +633,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "607",
     "top2": "07",
-    "bottom2": "28",
-    "full5": "00607",
-    "prize5d": "00607"
+    "bottom2": "28"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-10-21",
@@ -680,9 +645,7 @@
     "dayNameThai": "พุธ",
     "top3": "497",
     "top2": "97",
-    "bottom2": "32",
-    "full5": "00497",
-    "prize5d": "00497"
+    "bottom2": "32"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-10-20",
@@ -694,9 +657,7 @@
     "dayNameThai": "อังคาร",
     "top3": "888",
     "top2": "88",
-    "bottom2": "46",
-    "full5": "00888",
-    "prize5d": "00888"
+    "bottom2": "46"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-10-19",
@@ -708,9 +669,7 @@
     "dayNameThai": "จันทร์",
     "top3": "132",
     "top2": "32",
-    "bottom2": "14",
-    "full5": "00132",
-    "prize5d": "00132"
+    "bottom2": "14"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-10-16",
@@ -722,9 +681,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "707",
     "top2": "07",
-    "bottom2": "28",
-    "full5": "63756",
-    "prize5d": "63756"
+    "bottom2": "28"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-10-15",
@@ -736,9 +693,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "345",
     "top2": "45",
-    "bottom2": "14",
-    "full5": "62066",
-    "prize5d": "62066"
+    "bottom2": "14"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-10-14",
@@ -750,9 +705,7 @@
     "dayNameThai": "พุธ",
     "top3": "059",
     "top2": "59",
-    "bottom2": "11",
-    "full5": "28259",
-    "prize5d": "28259"
+    "bottom2": "11"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-10-13",
@@ -764,9 +717,7 @@
     "dayNameThai": "อังคาร",
     "top3": "840",
     "top2": "40",
-    "bottom2": "47",
-    "full5": "53618",
-    "prize5d": "53618"
+    "bottom2": "47"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-10-12",
@@ -778,9 +729,7 @@
     "dayNameThai": "จันทร์",
     "top3": "210",
     "top2": "10",
-    "bottom2": "76",
-    "full5": "38287",
-    "prize5d": "38287"
+    "bottom2": "76"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-10-09",
@@ -792,9 +741,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "656",
     "top2": "56",
-    "bottom2": "34",
-    "full5": "20635",
-    "prize5d": "20635"
+    "bottom2": "34"
   },
   {
     "id": "NIKKEI_CHINA_MORNING_2026-10-08",
@@ -806,9 +753,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "771",
     "top2": "71",
-    "bottom2": "91",
-    "full5": "43339",
-    "prize5d": "43339"
+    "bottom2": "91"
   },
   {
     "id": "china_morning_20260930",
@@ -820,9 +765,7 @@
     "dayNameThai": "พุธ",
     "top3": "461",
     "top2": "61",
-    "bottom2": "34",
-    "full5": "95242",
-    "prize5d": "95242"
+    "bottom2": "34"
   },
   {
     "id": "china_morning_20260929",
@@ -834,9 +777,7 @@
     "dayNameThai": "อังคาร",
     "top3": "178",
     "top2": "78",
-    "bottom2": "03",
-    "full5": "05651",
-    "prize5d": "05651"
+    "bottom2": "03"
   },
   {
     "id": "china_morning_20260928",
@@ -848,9 +789,7 @@
     "dayNameThai": "จันทร์",
     "top3": "828",
     "top2": "28",
-    "bottom2": "69",
-    "full5": "77115",
-    "prize5d": "77115"
+    "bottom2": "69"
   },
   {
     "id": "china_morning_20260924",
@@ -862,9 +801,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "934",
     "top2": "34",
-    "bottom2": "73",
-    "full5": "78196",
-    "prize5d": "78196"
+    "bottom2": "73"
   },
   {
     "id": "china_morning_20260923",
@@ -876,9 +813,7 @@
     "dayNameThai": "พุธ",
     "top3": "472",
     "top2": "72",
-    "bottom2": "02",
-    "full5": "76406",
-    "prize5d": "76406"
+    "bottom2": "02"
   },
   {
     "id": "china_morning_20260922",
@@ -890,9 +825,7 @@
     "dayNameThai": "อังคาร",
     "top3": "487",
     "top2": "87",
-    "bottom2": "85",
-    "full5": "31922",
-    "prize5d": "31922"
+    "bottom2": "85"
   },
   {
     "id": "china_morning_20260921",
@@ -904,9 +837,7 @@
     "dayNameThai": "จันทร์",
     "top3": "823",
     "top2": "23",
-    "bottom2": "36",
-    "full5": "40432",
-    "prize5d": "40432"
+    "bottom2": "36"
   },
   {
     "id": "china_morning_20260918",
@@ -918,9 +849,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "348",
     "top2": "48",
-    "bottom2": "57",
-    "full5": "00348",
-    "prize5d": "00348"
+    "bottom2": "57"
   },
   {
     "id": "china_morning_20260917",
@@ -932,9 +861,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "541",
     "top2": "41",
-    "bottom2": "33",
-    "full5": "00541",
-    "prize5d": "00541"
+    "bottom2": "33"
   },
   {
     "id": "china_morning_20260916",
@@ -946,9 +873,7 @@
     "dayNameThai": "พุธ",
     "top3": "685",
     "top2": "85",
-    "bottom2": "88",
-    "full5": "00685",
-    "prize5d": "00685"
+    "bottom2": "88"
   },
   {
     "id": "china_morning_20260915",
@@ -960,9 +885,7 @@
     "dayNameThai": "อังคาร",
     "top3": "963",
     "top2": "63",
-    "bottom2": "06",
-    "full5": "00963",
-    "prize5d": "00963"
+    "bottom2": "06"
   },
   {
     "id": "china_morning_20260914",
@@ -974,9 +897,7 @@
     "dayNameThai": "จันทร์",
     "top3": "692",
     "top2": "92",
-    "bottom2": "34",
-    "full5": "00692",
-    "prize5d": "00692"
+    "bottom2": "34"
   },
   {
     "id": "china_morning_20260911",
@@ -988,9 +909,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "877",
     "top2": "77",
-    "bottom2": "90",
-    "full5": "00877",
-    "prize5d": "00877"
+    "bottom2": "90"
   },
   {
     "id": "china_morning_20260910",
@@ -1002,9 +921,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "749",
     "top2": "49",
-    "bottom2": "83",
-    "full5": "00749",
-    "prize5d": "00749"
+    "bottom2": "83"
   },
   {
     "id": "china_morning_20260909",
@@ -1016,9 +933,7 @@
     "dayNameThai": "พุธ",
     "top3": "433",
     "top2": "33",
-    "bottom2": "88",
-    "full5": "00433",
-    "prize5d": "00433"
+    "bottom2": "88"
   },
   {
     "id": "china_morning_20260908",
@@ -1030,9 +945,7 @@
     "dayNameThai": "อังคาร",
     "top3": "205",
     "top2": "05",
-    "bottom2": "14",
-    "full5": "00205",
-    "prize5d": "00205"
+    "bottom2": "14"
   },
   {
     "id": "china_morning_20260907",
@@ -1044,9 +957,7 @@
     "dayNameThai": "จันทร์",
     "top3": "321",
     "top2": "21",
-    "bottom2": "24",
-    "full5": "00321",
-    "prize5d": "00321"
+    "bottom2": "24"
   },
   {
     "id": "china_morning_20260904",
@@ -1058,9 +969,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "139",
     "top2": "39",
-    "bottom2": "27",
-    "full5": "00139",
-    "prize5d": "00139"
+    "bottom2": "27"
   },
   {
     "id": "china_morning_20260903",
@@ -1072,9 +981,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "414",
     "top2": "14",
-    "bottom2": "59",
-    "full5": "00414",
-    "prize5d": "00414"
+    "bottom2": "59"
   },
   {
     "id": "china_morning_20260902",
@@ -1086,9 +993,7 @@
     "dayNameThai": "พุธ",
     "top3": "533",
     "top2": "33",
-    "bottom2": "05",
-    "full5": "00533",
-    "prize5d": "00533"
+    "bottom2": "05"
   },
   {
     "id": "china_morning_20260901",
@@ -1100,9 +1005,7 @@
     "dayNameThai": "อังคาร",
     "top3": "311",
     "top2": "11",
-    "bottom2": "89",
-    "full5": "00311",
-    "prize5d": "00311"
+    "bottom2": "89"
   },
   {
     "id": "china_morning_20260831",
@@ -1114,9 +1017,7 @@
     "dayNameThai": "จันทร์",
     "top3": "299",
     "top2": "99",
-    "bottom2": "08",
-    "full5": "00299",
-    "prize5d": "00299"
+    "bottom2": "08"
   },
   {
     "id": "china_morning_20260828",
@@ -1128,9 +1029,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "983",
     "top2": "83",
-    "bottom2": "05",
-    "full5": "00983",
-    "prize5d": "00983"
+    "bottom2": "05"
   },
   {
     "id": "china_morning_20260827",
@@ -1142,9 +1041,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "593",
     "top2": "93",
-    "bottom2": "60",
-    "full5": "00593",
-    "prize5d": "00593"
+    "bottom2": "60"
   },
   {
     "id": "china_morning_20260826",
@@ -1156,9 +1053,7 @@
     "dayNameThai": "พุธ",
     "top3": "129",
     "top2": "29",
-    "bottom2": "42",
-    "full5": "00129",
-    "prize5d": "00129"
+    "bottom2": "42"
   },
   {
     "id": "china_morning_20260825",
@@ -1170,9 +1065,7 @@
     "dayNameThai": "อังคาร",
     "top3": "706",
     "top2": "06",
-    "bottom2": "23",
-    "full5": "00706",
-    "prize5d": "00706"
+    "bottom2": "23"
   },
   {
     "id": "china_morning_20260824",
@@ -1184,9 +1077,7 @@
     "dayNameThai": "จันทร์",
     "top3": "012",
     "top2": "12",
-    "bottom2": "05",
-    "full5": "00012",
-    "prize5d": "00012"
+    "bottom2": "05"
   },
   {
     "id": "china_morning_20260821",
@@ -1198,9 +1089,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "145",
     "top2": "45",
-    "bottom2": "67",
-    "full5": "00145",
-    "prize5d": "00145"
+    "bottom2": "67"
   },
   {
     "id": "china_morning_20260820",
@@ -1212,9 +1101,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "441",
     "top2": "41",
-    "bottom2": "26",
-    "full5": "00441",
-    "prize5d": "00441"
+    "bottom2": "26"
   },
   {
     "id": "china_morning_20260819",
@@ -1226,9 +1113,7 @@
     "dayNameThai": "พุธ",
     "top3": "176",
     "top2": "76",
-    "bottom2": "74",
-    "full5": "00176",
-    "prize5d": "00176"
+    "bottom2": "74"
   },
   {
     "id": "china_morning_20260818",
@@ -1240,9 +1125,7 @@
     "dayNameThai": "อังคาร",
     "top3": "345",
     "top2": "45",
-    "bottom2": "82",
-    "full5": "00345",
-    "prize5d": "00345"
+    "bottom2": "82"
   },
   {
     "id": "china_morning_20260817",
@@ -1254,9 +1137,7 @@
     "dayNameThai": "จันทร์",
     "top3": "446",
     "top2": "46",
-    "bottom2": "15",
-    "full5": "00446",
-    "prize5d": "00446"
+    "bottom2": "15"
   },
   {
     "id": "china_morning_20260814",
@@ -1268,9 +1149,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "046",
     "top2": "46",
-    "bottom2": "02",
-    "full5": "00046",
-    "prize5d": "00046"
+    "bottom2": "02"
   },
   {
     "id": "china_morning_20260813",
@@ -1282,9 +1161,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "997",
     "top2": "97",
-    "bottom2": "54",
-    "full5": "00997",
-    "prize5d": "00997"
+    "bottom2": "54"
   },
   {
     "id": "china_morning_20260812",
@@ -1296,9 +1173,7 @@
     "dayNameThai": "พุธ",
     "top3": "807",
     "top2": "07",
-    "bottom2": "63",
-    "full5": "00807",
-    "prize5d": "00807"
+    "bottom2": "63"
   },
   {
     "id": "china_morning_20260811",
@@ -1310,9 +1185,7 @@
     "dayNameThai": "อังคาร",
     "top3": "034",
     "top2": "34",
-    "bottom2": "38",
-    "full5": "00034",
-    "prize5d": "00034"
+    "bottom2": "38"
   },
   {
     "id": "china_morning_20260810",
@@ -1324,9 +1197,7 @@
     "dayNameThai": "จันทร์",
     "top3": "886",
     "top2": "86",
-    "bottom2": "15",
-    "full5": "00886",
-    "prize5d": "00886"
+    "bottom2": "15"
   },
   {
     "id": "china_morning_20260807",
@@ -1338,9 +1209,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "508",
     "top2": "08",
-    "bottom2": "96",
-    "full5": "00508",
-    "prize5d": "00508"
+    "bottom2": "96"
   },
   {
     "id": "china_morning_20260806",
@@ -1352,9 +1221,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "078",
     "top2": "78",
-    "bottom2": "42",
-    "full5": "00078",
-    "prize5d": "00078"
+    "bottom2": "42"
   },
   {
     "id": "china_morning_20260805",
@@ -1366,9 +1233,7 @@
     "dayNameThai": "พุธ",
     "top3": "190",
     "top2": "90",
-    "bottom2": "19",
-    "full5": "00190",
-    "prize5d": "00190"
+    "bottom2": "19"
   },
   {
     "id": "china_morning_20260804",
@@ -1380,9 +1245,7 @@
     "dayNameThai": "อังคาร",
     "top3": "739",
     "top2": "39",
-    "bottom2": "10",
-    "full5": "00739",
-    "prize5d": "00739"
+    "bottom2": "10"
   },
   {
     "id": "china_morning_20260803",
@@ -1394,9 +1257,7 @@
     "dayNameThai": "จันทร์",
     "top3": "762",
     "top2": "62",
-    "bottom2": "31",
-    "full5": "00762",
-    "prize5d": "00762"
+    "bottom2": "31"
   },
   {
     "id": "china_morning_20260731",
@@ -1408,9 +1269,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "542",
     "top2": "42",
-    "bottom2": "62",
-    "full5": "00542",
-    "prize5d": "00542"
+    "bottom2": "62"
   },
   {
     "id": "china_morning_20260730",
@@ -1422,9 +1281,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "122",
     "top2": "22",
-    "bottom2": "22",
-    "full5": "00122",
-    "prize5d": "00122"
+    "bottom2": "22"
   },
   {
     "id": "china_morning_20260729",
@@ -1436,9 +1293,7 @@
     "dayNameThai": "พุธ",
     "top3": "205",
     "top2": "05",
-    "bottom2": "63",
-    "full5": "00205",
-    "prize5d": "00205"
+    "bottom2": "63"
   },
   {
     "id": "china_morning_20260728",
@@ -1450,9 +1305,7 @@
     "dayNameThai": "อังคาร",
     "top3": "480",
     "top2": "80",
-    "bottom2": "93",
-    "full5": "00480",
-    "prize5d": "00480"
+    "bottom2": "93"
   },
   {
     "id": "china_morning_20260727",
@@ -1464,9 +1317,7 @@
     "dayNameThai": "จันทร์",
     "top3": "937",
     "top2": "37",
-    "bottom2": "69",
-    "full5": "00937",
-    "prize5d": "00937"
+    "bottom2": "69"
   },
   {
     "id": "china_morning_20260724",
@@ -1478,9 +1329,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "350",
     "top2": "50",
-    "bottom2": "81",
-    "full5": "00350",
-    "prize5d": "00350"
+    "bottom2": "81"
   },
   {
     "id": "china_morning_20260723",
@@ -1492,9 +1341,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "501",
     "top2": "01",
-    "bottom2": "43",
-    "full5": "00501",
-    "prize5d": "00501"
+    "bottom2": "43"
   },
   {
     "id": "china_morning_20260722",
@@ -1506,9 +1353,7 @@
     "dayNameThai": "พุธ",
     "top3": "191",
     "top2": "91",
-    "bottom2": "62",
-    "full5": "00191",
-    "prize5d": "00191"
+    "bottom2": "62"
   },
   {
     "id": "china_morning_20260721",
@@ -1520,9 +1365,7 @@
     "dayNameThai": "อังคาร",
     "top3": "422",
     "top2": "22",
-    "bottom2": "99",
-    "full5": "00422",
-    "prize5d": "00422"
+    "bottom2": "99"
   },
   {
     "id": "china_morning_20260720",
@@ -1534,9 +1377,7 @@
     "dayNameThai": "จันทร์",
     "top3": "581",
     "top2": "81",
-    "bottom2": "93",
-    "full5": "00581",
-    "prize5d": "00581"
+    "bottom2": "93"
   },
   {
     "id": "china_morning_20260717",
@@ -1548,9 +1389,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "326",
     "top2": "26",
-    "bottom2": "39",
-    "full5": "00326",
-    "prize5d": "00326"
+    "bottom2": "39"
   },
   {
     "id": "china_morning_20260716",
@@ -1562,9 +1401,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "707",
     "top2": "07",
-    "bottom2": "33",
-    "full5": "00707",
-    "prize5d": "00707"
+    "bottom2": "33"
   },
   {
     "id": "china_morning_20260715",
@@ -1576,9 +1413,7 @@
     "dayNameThai": "พุธ",
     "top3": "823",
     "top2": "23",
-    "bottom2": "64",
-    "full5": "00823",
-    "prize5d": "00823"
+    "bottom2": "64"
   },
   {
     "id": "china_morning_20260714",
@@ -1590,9 +1425,7 @@
     "dayNameThai": "อังคาร",
     "top3": "120",
     "top2": "20",
-    "bottom2": "65",
-    "full5": "00120",
-    "prize5d": "00120"
+    "bottom2": "65"
   },
   {
     "id": "china_morning_20260713",
@@ -1604,9 +1437,7 @@
     "dayNameThai": "จันทร์",
     "top3": "449",
     "top2": "49",
-    "bottom2": "18",
-    "full5": "00449",
-    "prize5d": "00449"
+    "bottom2": "18"
   },
   {
     "id": "china_morning_20260710",
@@ -1618,9 +1449,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "328",
     "top2": "28",
-    "bottom2": "55",
-    "full5": "00328",
-    "prize5d": "00328"
+    "bottom2": "55"
   },
   {
     "id": "china_morning_20260709",
@@ -1632,9 +1461,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "799",
     "top2": "99",
-    "bottom2": "74",
-    "full5": "00799",
-    "prize5d": "00799"
+    "bottom2": "74"
   },
   {
     "id": "china_morning_20260708",
@@ -1646,9 +1473,7 @@
     "dayNameThai": "พุธ",
     "top3": "745",
     "top2": "45",
-    "bottom2": "34",
-    "full5": "00745",
-    "prize5d": "00745"
+    "bottom2": "34"
   },
   {
     "id": "china_morning_20260707",
@@ -1660,9 +1485,7 @@
     "dayNameThai": "อังคาร",
     "top3": "920",
     "top2": "20",
-    "bottom2": "60",
-    "full5": "00920",
-    "prize5d": "00920"
+    "bottom2": "60"
   },
   {
     "id": "china_morning_20260706",
@@ -1674,9 +1497,7 @@
     "dayNameThai": "จันทร์",
     "top3": "162",
     "top2": "62",
-    "bottom2": "89",
-    "full5": "00162",
-    "prize5d": "00162"
+    "bottom2": "89"
   },
   {
     "id": "china_morning_20260703",
@@ -1688,9 +1509,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "422",
     "top2": "22",
-    "bottom2": "41",
-    "full5": "00422",
-    "prize5d": "00422"
+    "bottom2": "41"
   },
   {
     "id": "china_morning_20260702",
@@ -1702,9 +1521,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "235",
     "top2": "35",
-    "bottom2": "82",
-    "full5": "00235",
-    "prize5d": "00235"
+    "bottom2": "82"
   },
   {
     "id": "china_morning_20260701",
@@ -1716,9 +1533,7 @@
     "dayNameThai": "พุธ",
     "top3": "132",
     "top2": "32",
-    "bottom2": "76",
-    "full5": "00132",
-    "prize5d": "00132"
+    "bottom2": "76"
   },
   {
     "id": "china_morning_20260630",
@@ -1730,9 +1545,7 @@
     "dayNameThai": "อังคาร",
     "top3": "290",
     "top2": "90",
-    "bottom2": "03",
-    "full5": "00290",
-    "prize5d": "00290"
+    "bottom2": "03"
   },
   {
     "id": "china_morning_20260629",
@@ -1744,9 +1557,7 @@
     "dayNameThai": "จันทร์",
     "top3": "137",
     "top2": "37",
-    "bottom2": "85",
-    "full5": "00137",
-    "prize5d": "00137"
+    "bottom2": "85"
   },
   {
     "id": "china_morning_20260626",
@@ -1758,9 +1569,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "698",
     "top2": "98",
-    "bottom2": "10",
-    "full5": "00698",
-    "prize5d": "00698"
+    "bottom2": "10"
   },
   {
     "id": "china_morning_20260625",
@@ -1772,9 +1581,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "583",
     "top2": "83",
-    "bottom2": "51",
-    "full5": "00583",
-    "prize5d": "00583"
+    "bottom2": "51"
   },
   {
     "id": "china_morning_20260624",
@@ -1786,9 +1593,7 @@
     "dayNameThai": "พุธ",
     "top3": "657",
     "top2": "57",
-    "bottom2": "37",
-    "full5": "00657",
-    "prize5d": "00657"
+    "bottom2": "37"
   },
   {
     "id": "china_morning_20260623",
@@ -1800,9 +1605,7 @@
     "dayNameThai": "อังคาร",
     "top3": "211",
     "top2": "11",
-    "bottom2": "39",
-    "full5": "00211",
-    "prize5d": "00211"
+    "bottom2": "39"
   },
   {
     "id": "china_morning_20260622",
@@ -1814,9 +1617,7 @@
     "dayNameThai": "จันทร์",
     "top3": "720",
     "top2": "20",
-    "bottom2": "50",
-    "full5": "00720",
-    "prize5d": "00720"
+    "bottom2": "50"
   },
   {
     "id": "china_morning_20260618",
@@ -1828,9 +1629,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "086",
     "top2": "86",
-    "bottom2": "91",
-    "full5": "00086",
-    "prize5d": "00086"
+    "bottom2": "91"
   },
   {
     "id": "china_morning_20260617",
@@ -1842,9 +1641,7 @@
     "dayNameThai": "พุธ",
     "top3": "560",
     "top2": "60",
-    "bottom2": "35",
-    "full5": "00560",
-    "prize5d": "00560"
+    "bottom2": "35"
   },
   {
     "id": "china_morning_20260616",
@@ -1856,9 +1653,7 @@
     "dayNameThai": "อังคาร",
     "top3": "264",
     "top2": "64",
-    "bottom2": "53",
-    "full5": "00264",
-    "prize5d": "00264"
+    "bottom2": "53"
   },
   {
     "id": "china_morning_20260615",
@@ -1870,9 +1665,7 @@
     "dayNameThai": "จันทร์",
     "top3": "247",
     "top2": "47",
-    "bottom2": "06",
-    "full5": "00247",
-    "prize5d": "00247"
+    "bottom2": "06"
   },
   {
     "id": "china_morning_20260612",
@@ -1884,9 +1677,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "314",
     "top2": "14",
-    "bottom2": "16",
-    "full5": "00314",
-    "prize5d": "00314"
+    "bottom2": "16"
   },
   {
     "id": "china_morning_20260611",
@@ -1898,9 +1689,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "697",
     "top2": "97",
-    "bottom2": "13",
-    "full5": "00697",
-    "prize5d": "00697"
+    "bottom2": "13"
   },
   {
     "id": "china_morning_20260610",
@@ -1912,9 +1701,7 @@
     "dayNameThai": "พุธ",
     "top3": "275",
     "top2": "75",
-    "bottom2": "96",
-    "full5": "00275",
-    "prize5d": "00275"
+    "bottom2": "96"
   },
   {
     "id": "china_morning_20260609",
@@ -1926,9 +1713,7 @@
     "dayNameThai": "อังคาร",
     "top3": "711",
     "top2": "11",
-    "bottom2": "92",
-    "full5": "00711",
-    "prize5d": "00711"
+    "bottom2": "92"
   },
   {
     "id": "china_morning_20260608",
@@ -1940,9 +1725,7 @@
     "dayNameThai": "จันทร์",
     "top3": "382",
     "top2": "82",
-    "bottom2": "88",
-    "full5": "00382",
-    "prize5d": "00382"
+    "bottom2": "88"
   },
   {
     "id": "china_morning_20260605",
@@ -1954,9 +1737,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "357",
     "top2": "57",
-    "bottom2": "00",
-    "full5": "00357",
-    "prize5d": "00357"
+    "bottom2": "00"
   },
   {
     "id": "china_morning_20260604",
@@ -1968,9 +1749,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "279",
     "top2": "79",
-    "bottom2": "92",
-    "full5": "00279",
-    "prize5d": "00279"
+    "bottom2": "92"
   },
   {
     "id": "china_morning_20260603",
@@ -1982,9 +1761,7 @@
     "dayNameThai": "พุธ",
     "top3": "108",
     "top2": "08",
-    "bottom2": "95",
-    "full5": "00108",
-    "prize5d": "00108"
+    "bottom2": "95"
   },
   {
     "id": "china_morning_20260602",
@@ -1996,9 +1773,7 @@
     "dayNameThai": "อังคาร",
     "top3": "763",
     "top2": "63",
-    "bottom2": "27",
-    "full5": "00763",
-    "prize5d": "00763"
+    "bottom2": "27"
   },
   {
     "id": "china_morning_20260601",
@@ -2010,8 +1785,6 @@
     "dayNameThai": "จันทร์",
     "top3": "110",
     "top2": "10",
-    "bottom2": "03",
-    "full5": "00110",
-    "prize5d": "00110"
+    "bottom2": "03"
   }
 ]

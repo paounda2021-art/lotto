@@ -58,6 +58,8 @@ var worker_default = {
           "lotto_data_nikkei",
           "lotto_data_stock_vip",
           "lotto_data_laos",
+          "lotto_data_laos_star",
+          "lotto_data_dowjones",
           "lotto_data_hanoi_special",
           "lotto_data_hanoi",
           "lotto_data_hanoi_vip",
@@ -146,17 +148,26 @@ var worker_default = {
         });
       }
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
         const res = await fetch(targetUrl, {
+          signal: controller.signal,
+          cf: { cacheTtl: 0 },
           headers: {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-            "Accept": "application/json, text/plain, */*"
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/json,text/plain,*/*",
+            "Accept-Language": "th-TH,th;q=0.9,en;q=0.8",
+            "Cache-Control": "no-cache"
           }
         });
+        clearTimeout(timeoutId);
         const body = await res.text();
+        const upstreamCT = res.headers.get("content-type") || "text/plain; charset=utf-8";
         return new Response(body, {
           status: res.status,
           headers: {
-            "Content-Type": "application/json",
+            "Content-Type": upstreamCT,
+            "Cache-Control": "no-store, no-cache, must-revalidate",
             "Access-Control-Allow-Origin": "*",
             "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
             "Access-Control-Allow-Headers": "*"

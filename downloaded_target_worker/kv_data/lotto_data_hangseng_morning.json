@@ -1,5 +1,18 @@
 [
   {
+    "id": "NIKKEI_HANGSENG_MORNING_2026-12-28",
+    "lotteryType": "NIKKEI",
+    "session": "HANGSENG_MORNING",
+    "date": "2026-12-28",
+    "dateFormatted": "28 ธ.ค. 2569",
+    "dayOfWeek": "Mon",
+    "dayNameThai": "จันทร์",
+    "top3": "231",
+    "top2": "31",
+    "bottom2": "10"
+  },
+  {
+    "id": "NIKKEI_HANGSENG_MORNING_2026-12-24",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_MORNING",
     "date": "2026-12-24",
@@ -8,14 +21,10 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "741",
     "top2": "41",
-    "bottom2": "92",
-    "id": "hangseng_morning_1798085175213",
-    "isManual": true,
-    "full5": "00488",
-    "prize5d": "00488",
-    "full6D": "00488"
+    "bottom2": "92"
   },
   {
+    "id": "NIKKEI_HANGSENG_MORNING_2026-12-23",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_MORNING",
     "date": "2026-12-23",
@@ -24,13 +33,10 @@
     "dayNameThai": "พุธ",
     "top3": "779",
     "top2": "79",
-    "bottom2": "11",
-    "id": "hangseng_morning_1797999147479",
-    "isManual": true,
-    "full5": "00779",
-    "prize5d": "00779"
+    "bottom2": "11"
   },
   {
+    "id": "NIKKEI_HANGSENG_MORNING_2026-12-22",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_MORNING",
     "date": "2026-12-22",
@@ -39,13 +45,10 @@
     "dayNameThai": "อังคาร",
     "top3": "257",
     "top2": "57",
-    "bottom2": "77",
-    "id": "hangseng_morning_1797912830155",
-    "isManual": true,
-    "full5": "00257",
-    "prize5d": "00257"
+    "bottom2": "77"
   },
   {
+    "id": "NIKKEI_HANGSENG_MORNING_2026-12-21",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_MORNING",
     "date": "2026-12-21",
@@ -54,11 +57,7 @@
     "dayNameThai": "จันทร์",
     "top3": "126",
     "top2": "26",
-    "bottom2": "62",
-    "id": "hangseng_morning_1797828735583",
-    "isManual": true,
-    "full5": "00126",
-    "prize5d": "00126"
+    "bottom2": "62"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-12-18",
@@ -73,6 +72,7 @@
     "bottom2": "98"
   },
   {
+    "id": "NIKKEI_HANGSENG_MORNING_2026-12-17",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_MORNING",
     "date": "2026-12-17",
@@ -81,13 +81,10 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "682",
     "top2": "82",
-    "bottom2": "99",
-    "id": "hangseng_morning_1797484325555",
-    "isManual": true,
-    "full5": "00682",
-    "prize5d": "00682"
+    "bottom2": "99"
   },
   {
+    "id": "NIKKEI_HANGSENG_MORNING_2026-12-16",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_MORNING",
     "date": "2026-12-16",
@@ -96,13 +93,10 @@
     "dayNameThai": "พุธ",
     "top3": "349",
     "top2": "49",
-    "bottom2": "87",
-    "id": "hangseng_morning_1797397635923",
-    "isManual": true,
-    "full5": "00349",
-    "prize5d": "00349"
+    "bottom2": "87"
   },
   {
+    "id": "NIKKEI_HANGSENG_MORNING_2026-12-15",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_MORNING",
     "date": "2026-12-15",
@@ -111,11 +105,7 @@
     "dayNameThai": "อังคาร",
     "top3": "641",
     "top2": "41",
-    "bottom2": "96",
-    "id": "hangseng_morning_1797317140993",
-    "isManual": true,
-    "full5": "00641",
-    "prize5d": "00641"
+    "bottom2": "96"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-12-14",
@@ -127,11 +117,10 @@
     "dayNameThai": "จันทร์",
     "top3": "556",
     "top2": "56",
-    "bottom2": "15",
-    "full5": "00556",
-    "prize5d": "00556"
+    "bottom2": "15"
   },
   {
+    "id": "NIKKEI_HANGSENG_MORNING_2026-12-11",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_MORNING",
     "date": "2026-12-11",
@@ -140,11 +129,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "036",
     "top2": "36",
-    "bottom2": "07",
-    "id": "hangseng_morning_1796962022771",
-    "isManual": true,
-    "full5": "00036",
-    "prize5d": "00036"
+    "bottom2": "07"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-12-10",
@@ -156,9 +141,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "960",
     "top2": "60",
-    "bottom2": "69",
-    "full5": "00960",
-    "prize5d": "00960"
+    "bottom2": "69"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-12-09",
@@ -170,9 +153,7 @@
     "dayNameThai": "พุธ",
     "top3": "493",
     "top2": "93",
-    "bottom2": "85",
-    "full5": "00493",
-    "prize5d": "00493"
+    "bottom2": "85"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-12-08",
@@ -184,9 +165,7 @@
     "dayNameThai": "อังคาร",
     "top3": "445",
     "top2": "45",
-    "bottom2": "59",
-    "full5": "00445",
-    "prize5d": "00445"
+    "bottom2": "59"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-12-07",
@@ -198,9 +177,7 @@
     "dayNameThai": "จันทร์",
     "top3": "678",
     "top2": "78",
-    "bottom2": "74",
-    "full5": "00678",
-    "prize5d": "00678"
+    "bottom2": "74"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-12-04",
@@ -212,9 +189,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "008",
     "top2": "08",
-    "bottom2": "54",
-    "full5": "00008",
-    "prize5d": "00008"
+    "bottom2": "54"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-12-03",
@@ -385,11 +360,10 @@
     "dayNameThai": "พุธ",
     "top3": "148",
     "top2": "48",
-    "bottom2": "69",
-    "full5": "00148",
-    "prize5d": "00148"
+    "bottom2": "69"
   },
   {
+    "id": "NIKKEI_HANGSENG_MORNING_2026-11-17",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_MORNING",
     "date": "2026-11-17",
@@ -398,11 +372,7 @@
     "dayNameThai": "อังคาร",
     "top3": "161",
     "top2": "61",
-    "bottom2": "23",
-    "id": "hangseng_morning_1794889810382",
-    "isManual": true,
-    "full5": "00161",
-    "prize5d": "00161"
+    "bottom2": "23"
   },
   {
     "lotteryType": "NIKKEI",
@@ -643,9 +613,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "679",
     "top2": "79",
-    "bottom2": "11",
-    "full5": "00679",
-    "prize5d": "00679"
+    "bottom2": "11"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-10-22",
@@ -657,9 +625,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "193",
     "top2": "93",
-    "bottom2": "94",
-    "full5": "00193",
-    "prize5d": "00193"
+    "bottom2": "94"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-10-21",
@@ -671,9 +637,7 @@
     "dayNameThai": "พุธ",
     "top3": "427",
     "top2": "27",
-    "bottom2": "47",
-    "full5": "00427",
-    "prize5d": "00427"
+    "bottom2": "47"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-10-20",
@@ -685,9 +649,7 @@
     "dayNameThai": "อังคาร",
     "top3": "693",
     "top2": "93",
-    "bottom2": "90",
-    "full5": "00693",
-    "prize5d": "00693"
+    "bottom2": "90"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-10-16",
@@ -699,9 +661,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "369",
     "top2": "69",
-    "bottom2": "97",
-    "full5": "63756",
-    "prize5d": "63756"
+    "bottom2": "97"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-10-15",
@@ -713,9 +673,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "558",
     "top2": "58",
-    "bottom2": "59",
-    "full5": "62066",
-    "prize5d": "62066"
+    "bottom2": "59"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-10-14",
@@ -727,9 +685,7 @@
     "dayNameThai": "พุธ",
     "top3": "495",
     "top2": "95",
-    "bottom2": "73",
-    "full5": "28259",
-    "prize5d": "28259"
+    "bottom2": "73"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-10-13",
@@ -741,9 +697,7 @@
     "dayNameThai": "อังคาร",
     "top3": "605",
     "top2": "05",
-    "bottom2": "15",
-    "full5": "53618",
-    "prize5d": "53618"
+    "bottom2": "15"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-10-12",
@@ -755,9 +709,7 @@
     "dayNameThai": "จันทร์",
     "top3": "370",
     "top2": "70",
-    "bottom2": "35",
-    "full5": "38287",
-    "prize5d": "38287"
+    "bottom2": "35"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-10-09",
@@ -769,9 +721,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "571",
     "top2": "71",
-    "bottom2": "92",
-    "full5": "20635",
-    "prize5d": "20635"
+    "bottom2": "92"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-10-08",
@@ -783,9 +733,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "331",
     "top2": "31",
-    "bottom2": "19",
-    "full5": "43339",
-    "prize5d": "43339"
+    "bottom2": "19"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-10-07",
@@ -797,9 +745,7 @@
     "dayNameThai": "พุธ",
     "top3": "190",
     "top2": "90",
-    "bottom2": "66",
-    "full5": "56488",
-    "prize5d": "56488"
+    "bottom2": "66"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-10-06",
@@ -811,9 +757,7 @@
     "dayNameThai": "อังคาร",
     "top3": "847",
     "top2": "47",
-    "bottom2": "13",
-    "full5": "12554",
-    "prize5d": "12554"
+    "bottom2": "13"
   },
   {
     "id": "NIKKEI_HANGSENG_MORNING_2026-10-05",
@@ -825,9 +769,7 @@
     "dayNameThai": "จันทร์",
     "top3": "228",
     "top2": "28",
-    "bottom2": "01",
-    "full5": "19654",
-    "prize5d": "19654"
+    "bottom2": "01"
   },
   {
     "id": "hangseng_morning_20261002",
@@ -839,9 +781,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "438",
     "top2": "38",
-    "bottom2": "89",
-    "full5": "24483",
-    "prize5d": "24483"
+    "bottom2": "89"
   },
   {
     "id": "hangseng_morning_20260930",
@@ -853,9 +793,7 @@
     "dayNameThai": "พุธ",
     "top3": "314",
     "top2": "14",
-    "bottom2": "43",
-    "full5": "95242",
-    "prize5d": "95242"
+    "bottom2": "43"
   },
   {
     "id": "hangseng_morning_20260929",
@@ -867,9 +805,7 @@
     "dayNameThai": "อังคาร",
     "top3": "652",
     "top2": "52",
-    "bottom2": "99",
-    "full5": "05651",
-    "prize5d": "05651"
+    "bottom2": "99"
   },
   {
     "id": "hangseng_morning_20260928",
@@ -881,9 +817,7 @@
     "dayNameThai": "จันทร์",
     "top3": "609",
     "top2": "09",
-    "bottom2": "00",
-    "full5": "77115",
-    "prize5d": "77115"
+    "bottom2": "00"
   },
   {
     "id": "hangseng_morning_20260925",
@@ -895,9 +829,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "319",
     "top2": "19",
-    "bottom2": "94",
-    "full5": "34465",
-    "prize5d": "34465"
+    "bottom2": "94"
   },
   {
     "id": "hangseng_morning_20260924",
@@ -909,9 +841,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "475",
     "top2": "75",
-    "bottom2": "37",
-    "full5": "78196",
-    "prize5d": "78196"
+    "bottom2": "37"
   },
   {
     "id": "hangseng_morning_20260923",
@@ -923,9 +853,7 @@
     "dayNameThai": "พุธ",
     "top3": "604",
     "top2": "04",
-    "bottom2": "71",
-    "full5": "76406",
-    "prize5d": "76406"
+    "bottom2": "71"
   },
   {
     "id": "hangseng_morning_20260922",
@@ -937,9 +865,7 @@
     "dayNameThai": "อังคาร",
     "top3": "175",
     "top2": "75",
-    "bottom2": "04",
-    "full5": "31922",
-    "prize5d": "31922"
+    "bottom2": "04"
   },
   {
     "id": "hangseng_morning_20260921",
@@ -951,9 +877,7 @@
     "dayNameThai": "จันทร์",
     "top3": "158",
     "top2": "58",
-    "bottom2": "80",
-    "full5": "40432",
-    "prize5d": "40432"
+    "bottom2": "80"
   },
   {
     "id": "hangseng_morning_20260918",
@@ -965,9 +889,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "884",
     "top2": "84",
-    "bottom2": "55",
-    "full5": "00884",
-    "prize5d": "00884"
+    "bottom2": "55"
   },
   {
     "id": "hangseng_morning_20260917",
@@ -979,9 +901,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "346",
     "top2": "46",
-    "bottom2": "32",
-    "full5": "00346",
-    "prize5d": "00346"
+    "bottom2": "32"
   },
   {
     "id": "hangseng_morning_20260916",
@@ -993,9 +913,7 @@
     "dayNameThai": "พุธ",
     "top3": "735",
     "top2": "35",
-    "bottom2": "11",
-    "full5": "00735",
-    "prize5d": "00735"
+    "bottom2": "11"
   },
   {
     "id": "hangseng_morning_20260915",
@@ -1007,9 +925,7 @@
     "dayNameThai": "อังคาร",
     "top3": "945",
     "top2": "45",
-    "bottom2": "15",
-    "full5": "00945",
-    "prize5d": "00945"
+    "bottom2": "15"
   },
   {
     "id": "hangseng_morning_20260914",
@@ -1021,9 +937,7 @@
     "dayNameThai": "จันทร์",
     "top3": "311",
     "top2": "11",
-    "bottom2": "48",
-    "full5": "00311",
-    "prize5d": "00311"
+    "bottom2": "48"
   },
   {
     "id": "hangseng_morning_20260911",
@@ -1035,9 +949,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "251",
     "top2": "51",
-    "bottom2": "96",
-    "full5": "00251",
-    "prize5d": "00251"
+    "bottom2": "96"
   },
   {
     "id": "hangseng_morning_20260910",
@@ -1049,9 +961,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "952",
     "top2": "52",
-    "bottom2": "44",
-    "full5": "00952",
-    "prize5d": "00952"
+    "bottom2": "44"
   },
   {
     "id": "hangseng_morning_20260909",
@@ -1063,9 +973,7 @@
     "dayNameThai": "พุธ",
     "top3": "687",
     "top2": "87",
-    "bottom2": "31",
-    "full5": "00687",
-    "prize5d": "00687"
+    "bottom2": "31"
   },
   {
     "id": "hangseng_morning_20260908",
@@ -1077,9 +985,7 @@
     "dayNameThai": "อังคาร",
     "top3": "557",
     "top2": "57",
-    "bottom2": "55",
-    "full5": "00557",
-    "prize5d": "00557"
+    "bottom2": "55"
   },
   {
     "id": "hangseng_morning_20260907",
@@ -1091,9 +997,7 @@
     "dayNameThai": "จันทร์",
     "top3": "273",
     "top2": "73",
-    "bottom2": "14",
-    "full5": "00273",
-    "prize5d": "00273"
+    "bottom2": "14"
   },
   {
     "id": "hangseng_morning_20260904",
@@ -1105,9 +1009,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "760",
     "top2": "60",
-    "bottom2": "29",
-    "full5": "00760",
-    "prize5d": "00760"
+    "bottom2": "29"
   },
   {
     "id": "hangseng_morning_20260903",
@@ -1119,9 +1021,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "749",
     "top2": "49",
-    "bottom2": "28",
-    "full5": "00749",
-    "prize5d": "00749"
+    "bottom2": "28"
   },
   {
     "id": "hangseng_morning_20260902",
@@ -1133,9 +1033,7 @@
     "dayNameThai": "พุธ",
     "top3": "722",
     "top2": "22",
-    "bottom2": "51",
-    "full5": "00722",
-    "prize5d": "00722"
+    "bottom2": "51"
   },
   {
     "id": "hangseng_morning_20260901",
@@ -1147,9 +1045,7 @@
     "dayNameThai": "อังคาร",
     "top3": "088",
     "top2": "88",
-    "bottom2": "11",
-    "full5": "00088",
-    "prize5d": "00088"
+    "bottom2": "11"
   },
   {
     "id": "hangseng_morning_20260831",
@@ -1161,9 +1057,7 @@
     "dayNameThai": "จันทร์",
     "top3": "236",
     "top2": "36",
-    "bottom2": "43",
-    "full5": "00236",
-    "prize5d": "00236"
+    "bottom2": "43"
   },
   {
     "id": "hangseng_morning_20260828",
@@ -1175,9 +1069,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "489",
     "top2": "89",
-    "bottom2": "15",
-    "full5": "00489",
-    "prize5d": "00489"
+    "bottom2": "15"
   },
   {
     "id": "hangseng_morning_20260827",
@@ -1189,9 +1081,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "493",
     "top2": "93",
-    "bottom2": "04",
-    "full5": "00493",
-    "prize5d": "00493"
+    "bottom2": "04"
   },
   {
     "id": "hangseng_morning_20260826",
@@ -1203,9 +1093,7 @@
     "dayNameThai": "พุธ",
     "top3": "540",
     "top2": "40",
-    "bottom2": "30",
-    "full5": "00540",
-    "prize5d": "00540"
+    "bottom2": "30"
   },
   {
     "id": "hangseng_morning_20260825",
@@ -1217,9 +1105,7 @@
     "dayNameThai": "อังคาร",
     "top3": "319",
     "top2": "19",
-    "bottom2": "14",
-    "full5": "00319",
-    "prize5d": "00319"
+    "bottom2": "14"
   },
   {
     "id": "hangseng_morning_20260824",
@@ -1231,9 +1117,7 @@
     "dayNameThai": "จันทร์",
     "top3": "523",
     "top2": "23",
-    "bottom2": "23",
-    "full5": "00523",
-    "prize5d": "00523"
+    "bottom2": "23"
   },
   {
     "id": "hangseng_morning_20260821",
@@ -1245,9 +1129,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "324",
     "top2": "24",
-    "bottom2": "75",
-    "full5": "00324",
-    "prize5d": "00324"
+    "bottom2": "75"
   },
   {
     "id": "hangseng_morning_20260820",
@@ -1259,9 +1141,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "632",
     "top2": "32",
-    "bottom2": "25",
-    "full5": "00632",
-    "prize5d": "00632"
+    "bottom2": "25"
   },
   {
     "id": "hangseng_morning_20260819",
@@ -1273,9 +1153,7 @@
     "dayNameThai": "พุธ",
     "top3": "338",
     "top2": "38",
-    "bottom2": "23",
-    "full5": "00338",
-    "prize5d": "00338"
+    "bottom2": "23"
   },
   {
     "id": "hangseng_morning_20260818",
@@ -1287,9 +1165,7 @@
     "dayNameThai": "อังคาร",
     "top3": "725",
     "top2": "25",
-    "bottom2": "98",
-    "full5": "00725",
-    "prize5d": "00725"
+    "bottom2": "98"
   },
   {
     "id": "hangseng_morning_20260817",
@@ -1301,9 +1177,7 @@
     "dayNameThai": "จันทร์",
     "top3": "199",
     "top2": "99",
-    "bottom2": "14",
-    "full5": "00199",
-    "prize5d": "00199"
+    "bottom2": "14"
   },
   {
     "id": "hangseng_morning_20260814",
@@ -1315,9 +1189,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "025",
     "top2": "25",
-    "bottom2": "26",
-    "full5": "00025",
-    "prize5d": "00025"
+    "bottom2": "26"
   },
   {
     "id": "hangseng_morning_20260813",
@@ -1329,9 +1201,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "733",
     "top2": "33",
-    "bottom2": "16",
-    "full5": "00733",
-    "prize5d": "00733"
+    "bottom2": "16"
   },
   {
     "id": "hangseng_morning_20260812",
@@ -1343,9 +1213,7 @@
     "dayNameThai": "พุธ",
     "top3": "213",
     "top2": "13",
-    "bottom2": "69",
-    "full5": "00213",
-    "prize5d": "00213"
+    "bottom2": "69"
   },
   {
     "id": "hangseng_morning_20260811",
@@ -1357,9 +1225,7 @@
     "dayNameThai": "อังคาร",
     "top3": "356",
     "top2": "56",
-    "bottom2": "93",
-    "full5": "00356",
-    "prize5d": "00356"
+    "bottom2": "93"
   },
   {
     "id": "hangseng_morning_20260810",
@@ -1371,9 +1237,7 @@
     "dayNameThai": "จันทร์",
     "top3": "369",
     "top2": "69",
-    "bottom2": "66",
-    "full5": "00369",
-    "prize5d": "00369"
+    "bottom2": "66"
   },
   {
     "id": "hangseng_morning_20260807",
@@ -1385,9 +1249,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "785",
     "top2": "85",
-    "bottom2": "57",
-    "full5": "00785",
-    "prize5d": "00785"
+    "bottom2": "57"
   },
   {
     "id": "hangseng_morning_20260806",
@@ -1399,9 +1261,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "351",
     "top2": "51",
-    "bottom2": "31",
-    "full5": "00351",
-    "prize5d": "00351"
+    "bottom2": "31"
   },
   {
     "id": "hangseng_morning_20260805",
@@ -1413,9 +1273,7 @@
     "dayNameThai": "พุธ",
     "top3": "120",
     "top2": "20",
-    "bottom2": "28",
-    "full5": "00120",
-    "prize5d": "00120"
+    "bottom2": "28"
   },
   {
     "id": "hangseng_morning_20260804",
@@ -1427,9 +1285,7 @@
     "dayNameThai": "อังคาร",
     "top3": "243",
     "top2": "43",
-    "bottom2": "97",
-    "full5": "00243",
-    "prize5d": "00243"
+    "bottom2": "97"
   },
   {
     "id": "hangseng_morning_20260803",
@@ -1441,9 +1297,7 @@
     "dayNameThai": "จันทร์",
     "top3": "544",
     "top2": "44",
-    "bottom2": "01",
-    "full5": "00544",
-    "prize5d": "00544"
+    "bottom2": "01"
   },
   {
     "id": "hangseng_morning_20260731",
@@ -1455,9 +1309,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "058",
     "top2": "58",
-    "bottom2": "30",
-    "full5": "00058",
-    "prize5d": "00058"
+    "bottom2": "30"
   },
   {
     "id": "hangseng_morning_20260730",
@@ -1469,9 +1321,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "893",
     "top2": "93",
-    "bottom2": "99",
-    "full5": "00893",
-    "prize5d": "00893"
+    "bottom2": "99"
   },
   {
     "id": "hangseng_morning_20260729",
@@ -1483,9 +1333,7 @@
     "dayNameThai": "พุธ",
     "top3": "766",
     "top2": "66",
-    "bottom2": "81",
-    "full5": "00766",
-    "prize5d": "00766"
+    "bottom2": "81"
   },
   {
     "id": "hangseng_morning_20260728",
@@ -1497,9 +1345,7 @@
     "dayNameThai": "อังคาร",
     "top3": "821",
     "top2": "21",
-    "bottom2": "97",
-    "full5": "00821",
-    "prize5d": "00821"
+    "bottom2": "97"
   },
   {
     "id": "hangseng_morning_20260727",
@@ -1511,9 +1357,7 @@
     "dayNameThai": "จันทร์",
     "top3": "658",
     "top2": "58",
-    "bottom2": "35",
-    "full5": "00658",
-    "prize5d": "00658"
+    "bottom2": "35"
   },
   {
     "id": "hangseng_morning_20260724",
@@ -1525,9 +1369,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "184",
     "top2": "84",
-    "bottom2": "97",
-    "full5": "00184",
-    "prize5d": "00184"
+    "bottom2": "97"
   },
   {
     "id": "hangseng_morning_20260723",
@@ -1539,9 +1381,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "706",
     "top2": "06",
-    "bottom2": "40",
-    "full5": "00706",
-    "prize5d": "00706"
+    "bottom2": "40"
   },
   {
     "id": "hangseng_morning_20260722",
@@ -1553,9 +1393,7 @@
     "dayNameThai": "พุธ",
     "top3": "377",
     "top2": "77",
-    "bottom2": "52",
-    "full5": "00377",
-    "prize5d": "00377"
+    "bottom2": "52"
   },
   {
     "id": "hangseng_morning_20260721",
@@ -1567,9 +1405,7 @@
     "dayNameThai": "อังคาร",
     "top3": "075",
     "top2": "75",
-    "bottom2": "70",
-    "full5": "00075",
-    "prize5d": "00075"
+    "bottom2": "70"
   },
   {
     "id": "hangseng_morning_20260720",
@@ -1581,9 +1417,7 @@
     "dayNameThai": "จันทร์",
     "top3": "277",
     "top2": "77",
-    "bottom2": "53",
-    "full5": "00277",
-    "prize5d": "00277"
+    "bottom2": "53"
   },
   {
     "id": "hangseng_morning_20260717",
@@ -1595,9 +1429,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "429",
     "top2": "29",
-    "bottom2": "31",
-    "full5": "00429",
-    "prize5d": "00429"
+    "bottom2": "31"
   },
   {
     "id": "hangseng_morning_20260716",
@@ -1609,9 +1441,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "756",
     "top2": "56",
-    "bottom2": "46",
-    "full5": "00756",
-    "prize5d": "00756"
+    "bottom2": "46"
   },
   {
     "id": "hangseng_morning_20260715",
@@ -1623,9 +1453,7 @@
     "dayNameThai": "พุธ",
     "top3": "562",
     "top2": "62",
-    "bottom2": "89",
-    "full5": "00562",
-    "prize5d": "00562"
+    "bottom2": "89"
   },
   {
     "id": "hangseng_morning_20260714",
@@ -1637,9 +1465,7 @@
     "dayNameThai": "อังคาร",
     "top3": "989",
     "top2": "89",
-    "bottom2": "83",
-    "full5": "00989",
-    "prize5d": "00989"
+    "bottom2": "83"
   },
   {
     "id": "hangseng_morning_20260713",
@@ -1651,9 +1477,7 @@
     "dayNameThai": "จันทร์",
     "top3": "853",
     "top2": "53",
-    "bottom2": "59",
-    "full5": "00853",
-    "prize5d": "00853"
+    "bottom2": "59"
   },
   {
     "id": "hangseng_morning_20260710",
@@ -1665,9 +1489,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "669",
     "top2": "69",
-    "bottom2": "51",
-    "full5": "00669",
-    "prize5d": "00669"
+    "bottom2": "51"
   },
   {
     "id": "hangseng_morning_20260709",
@@ -1679,9 +1501,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "103",
     "top2": "03",
-    "bottom2": "43",
-    "full5": "00103",
-    "prize5d": "00103"
+    "bottom2": "43"
   },
   {
     "id": "hangseng_morning_20260708",
@@ -1693,9 +1513,7 @@
     "dayNameThai": "พุธ",
     "top3": "724",
     "top2": "24",
-    "bottom2": "35",
-    "full5": "00724",
-    "prize5d": "00724"
+    "bottom2": "35"
   },
   {
     "id": "hangseng_morning_20260707",
@@ -1707,9 +1525,7 @@
     "dayNameThai": "อังคาร",
     "top3": "770",
     "top2": "70",
-    "bottom2": "62",
-    "full5": "00770",
-    "prize5d": "00770"
+    "bottom2": "62"
   },
   {
     "id": "hangseng_morning_20260706",
@@ -1721,9 +1537,7 @@
     "dayNameThai": "จันทร์",
     "top3": "297",
     "top2": "97",
-    "bottom2": "94",
-    "full5": "00297",
-    "prize5d": "00297"
+    "bottom2": "94"
   },
   {
     "id": "hangseng_morning_20260703",
@@ -1735,9 +1549,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "678",
     "top2": "78",
-    "bottom2": "75",
-    "full5": "00678",
-    "prize5d": "00678"
+    "bottom2": "75"
   },
   {
     "id": "hangseng_morning_20260702",
@@ -1749,9 +1561,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "441",
     "top2": "41",
-    "bottom2": "39",
-    "full5": "00441",
-    "prize5d": "00441"
+    "bottom2": "39"
   },
   {
     "id": "hangseng_morning_20260630",
@@ -1763,9 +1573,7 @@
     "dayNameThai": "อังคาร",
     "top3": "296",
     "top2": "96",
-    "bottom2": "72",
-    "full5": "00296",
-    "prize5d": "00296"
+    "bottom2": "72"
   },
   {
     "id": "hangseng_morning_20260629",
@@ -1777,9 +1585,7 @@
     "dayNameThai": "จันทร์",
     "top3": "389",
     "top2": "89",
-    "bottom2": "03",
-    "full5": "00389",
-    "prize5d": "00389"
+    "bottom2": "03"
   },
   {
     "id": "hangseng_morning_20260626",
@@ -1791,9 +1597,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "449",
     "top2": "49",
-    "bottom2": "42",
-    "full5": "00449",
-    "prize5d": "00449"
+    "bottom2": "42"
   },
   {
     "id": "hangseng_morning_20260625",
@@ -1805,9 +1609,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "027",
     "top2": "27",
-    "bottom2": "91",
-    "full5": "00027",
-    "prize5d": "00027"
+    "bottom2": "91"
   },
   {
     "id": "hangseng_morning_20260624",
@@ -1819,9 +1621,7 @@
     "dayNameThai": "พุธ",
     "top3": "467",
     "top2": "67",
-    "bottom2": "39",
-    "full5": "00467",
-    "prize5d": "00467"
+    "bottom2": "39"
   },
   {
     "id": "hangseng_morning_20260623",
@@ -1833,9 +1633,7 @@
     "dayNameThai": "อังคาร",
     "top3": "988",
     "top2": "88",
-    "bottom2": "64",
-    "full5": "00988",
-    "prize5d": "00988"
+    "bottom2": "64"
   },
   {
     "id": "hangseng_morning_20260622",
@@ -1847,9 +1645,7 @@
     "dayNameThai": "จันทร์",
     "top3": "086",
     "top2": "86",
-    "bottom2": "95",
-    "full5": "00086",
-    "prize5d": "00086"
+    "bottom2": "95"
   },
   {
     "id": "hangseng_morning_20260618",
@@ -1861,9 +1657,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "001",
     "top2": "01",
-    "bottom2": "15",
-    "full5": "00001",
-    "prize5d": "00001"
+    "bottom2": "15"
   },
   {
     "id": "hangseng_morning_20260617",
@@ -1875,9 +1669,7 @@
     "dayNameThai": "พุธ",
     "top3": "396",
     "top2": "96",
-    "bottom2": "99",
-    "full5": "00396",
-    "prize5d": "00396"
+    "bottom2": "99"
   },
   {
     "id": "hangseng_morning_20260616",
@@ -1889,9 +1681,7 @@
     "dayNameThai": "อังคาร",
     "top3": "335",
     "top2": "35",
-    "bottom2": "32",
-    "full5": "00335",
-    "prize5d": "00335"
+    "bottom2": "32"
   },
   {
     "id": "hangseng_morning_20260615",
@@ -1903,9 +1693,7 @@
     "dayNameThai": "จันทร์",
     "top3": "962",
     "top2": "62",
-    "bottom2": "52",
-    "full5": "00962",
-    "prize5d": "00962"
+    "bottom2": "52"
   },
   {
     "id": "hangseng_morning_20260612",
@@ -1917,9 +1705,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "041",
     "top2": "41",
-    "bottom2": "12",
-    "full5": "00041",
-    "prize5d": "00041"
+    "bottom2": "12"
   },
   {
     "id": "hangseng_morning_20260611",
@@ -1931,9 +1717,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "617",
     "top2": "17",
-    "bottom2": "79",
-    "full5": "00617",
-    "prize5d": "00617"
+    "bottom2": "79"
   },
   {
     "id": "hangseng_morning_20260610",
@@ -1945,9 +1729,7 @@
     "dayNameThai": "พุธ",
     "top3": "295",
     "top2": "95",
-    "bottom2": "95",
-    "full5": "00295",
-    "prize5d": "00295"
+    "bottom2": "95"
   },
   {
     "id": "hangseng_morning_20260609",
@@ -1959,9 +1741,7 @@
     "dayNameThai": "อังคาร",
     "top3": "043",
     "top2": "43",
-    "bottom2": "63",
-    "full5": "00043",
-    "prize5d": "00043"
+    "bottom2": "63"
   },
   {
     "id": "hangseng_morning_20260608",
@@ -1973,9 +1753,7 @@
     "dayNameThai": "จันทร์",
     "top3": "859",
     "top2": "59",
-    "bottom2": "36",
-    "full5": "00859",
-    "prize5d": "00859"
+    "bottom2": "36"
   },
   {
     "id": "hangseng_morning_20260605",
@@ -1987,9 +1765,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "783",
     "top2": "83",
-    "bottom2": "57",
-    "full5": "00783",
-    "prize5d": "00783"
+    "bottom2": "57"
   },
   {
     "id": "hangseng_morning_20260604",
@@ -2001,9 +1777,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "602",
     "top2": "02",
-    "bottom2": "19",
-    "full5": "00602",
-    "prize5d": "00602"
+    "bottom2": "19"
   },
   {
     "id": "hangseng_morning_20260603",
@@ -2015,9 +1789,7 @@
     "dayNameThai": "พุธ",
     "top3": "996",
     "top2": "96",
-    "bottom2": "36",
-    "full5": "00996",
-    "prize5d": "00996"
+    "bottom2": "36"
   },
   {
     "id": "hangseng_morning_20260602",
@@ -2029,9 +1801,7 @@
     "dayNameThai": "อังคาร",
     "top3": "887",
     "top2": "87",
-    "bottom2": "69",
-    "full5": "00887",
-    "prize5d": "00887"
+    "bottom2": "69"
   },
   {
     "id": "hangseng_morning_20260601",
@@ -2043,8 +1813,6 @@
     "dayNameThai": "จันทร์",
     "top3": "280",
     "top2": "80",
-    "bottom2": "41",
-    "full5": "00280",
-    "prize5d": "00280"
+    "bottom2": "41"
   }
 ]

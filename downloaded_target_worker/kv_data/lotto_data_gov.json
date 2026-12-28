@@ -77,7 +77,7 @@
     "bottom2": "48"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-10-01",
+    "id": "gov_20261001",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-10-01",
@@ -87,12 +87,10 @@
     "full6D": "402701",
     "top3": "701",
     "top2": "01",
-    "bottom2": "70",
-    "full5": "02701",
-    "prize5d": "02701"
+    "bottom2": "70"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-09-16",
+    "id": "gov_20260916",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-09-16",
@@ -102,12 +100,10 @@
     "full6D": "730640",
     "top3": "640",
     "top2": "40",
-    "bottom2": "64",
-    "full5": "30640",
-    "prize5d": "30640"
+    "bottom2": "64"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-09-01",
+    "id": "gov_20260901",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-09-01",
@@ -117,12 +113,10 @@
     "full6D": "417212",
     "top3": "212",
     "top2": "12",
-    "bottom2": "04",
-    "full5": "17212",
-    "prize5d": "17212"
+    "bottom2": "04"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-08-16",
+    "id": "gov_20260816",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-08-16",
@@ -132,12 +126,10 @@
     "full6D": "004615",
     "top3": "615",
     "top2": "15",
-    "bottom2": "53",
-    "full5": "04615",
-    "prize5d": "04615"
+    "bottom2": "53"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-08-01",
+    "id": "gov_20260801",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-08-01",
@@ -147,12 +139,10 @@
     "full6D": "932479",
     "top3": "479",
     "top2": "79",
-    "bottom2": "69",
-    "full5": "32479",
-    "prize5d": "32479"
+    "bottom2": "69"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-07-16",
+    "id": "gov_20260716",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-07-16",
@@ -162,12 +152,10 @@
     "full6D": "639214",
     "top3": "214",
     "top2": "14",
-    "bottom2": "71",
-    "full5": "39214",
-    "prize5d": "39214"
+    "bottom2": "71"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-07-01",
+    "id": "gov_20260701",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-07-01",
@@ -177,12 +165,10 @@
     "full6D": "751495",
     "top3": "495",
     "top2": "95",
-    "bottom2": "62",
-    "full5": "51495",
-    "prize5d": "51495"
+    "bottom2": "62"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-06-16",
+    "id": "gov_20260616",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-06-16",
@@ -192,12 +178,10 @@
     "full6D": "287184",
     "top3": "184",
     "top2": "84",
-    "bottom2": "48",
-    "full5": "87184",
-    "prize5d": "87184"
+    "bottom2": "48"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-06-01",
+    "id": "gov_20260601",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-06-01",
@@ -207,12 +191,10 @@
     "full6D": "173770",
     "top3": "770",
     "top2": "70",
-    "bottom2": "95",
-    "full5": "73770",
-    "prize5d": "73770"
+    "bottom2": "95"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-05-16",
+    "id": "gov_20260516",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-05-16",
@@ -222,12 +204,10 @@
     "full6D": "107387",
     "top3": "387",
     "top2": "87",
-    "bottom2": "08",
-    "full5": "07387",
-    "prize5d": "07387"
+    "bottom2": "08"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-05-02",
+    "id": "gov_20260502",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-05-02",
@@ -237,12 +217,10 @@
     "full6D": "536077",
     "top3": "077",
     "top2": "77",
-    "bottom2": "43",
-    "full5": "36077",
-    "prize5d": "36077"
+    "bottom2": "43"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-04-16",
+    "id": "gov_20260416",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-04-16",
@@ -252,12 +230,10 @@
     "full6D": "309612",
     "top3": "612",
     "top2": "12",
-    "bottom2": "77",
-    "full5": "09612",
-    "prize5d": "09612"
+    "bottom2": "77"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-04-01",
+    "id": "gov_20260401",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-04-01",
@@ -267,12 +243,10 @@
     "full6D": "292514",
     "top3": "514",
     "top2": "14",
-    "bottom2": "47",
-    "full5": "92514",
-    "prize5d": "92514"
+    "bottom2": "47"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-03-16",
+    "id": "gov_20260316",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-03-16",
@@ -282,12 +256,10 @@
     "full6D": "833009",
     "top3": "009",
     "top2": "09",
-    "bottom2": "64",
-    "full5": "33009",
-    "prize5d": "33009"
+    "bottom2": "64"
   },
   {
-    "id": "GOVERNMENT_GOV_BIWEEKLY_2026-03-01",
+    "id": "gov_20260301",
     "lotteryType": "GOVERNMENT",
     "session": "GOV_BIWEEKLY",
     "date": "2026-03-01",
@@ -297,9 +269,7 @@
     "full6D": "820866",
     "top3": "866",
     "top2": "66",
-    "bottom2": "06",
-    "full5": "20866",
-    "prize5d": "20866"
+    "bottom2": "06"
   },
   {
     "id": "gov_20260216",

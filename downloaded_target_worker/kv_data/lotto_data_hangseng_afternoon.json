@@ -1,5 +1,6 @@
 [
   {
+    "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-23",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_AFTERNOON",
     "date": "2026-12-23",
@@ -8,11 +9,10 @@
     "dayNameThai": "พุธ",
     "top3": "349",
     "top2": "49",
-    "bottom2": "18",
-    "id": "hangseng_afternoon_1798121198589",
-    "isManual": true
+    "bottom2": "81"
   },
   {
+    "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-22",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_AFTERNOON",
     "date": "2026-12-22",
@@ -21,13 +21,10 @@
     "dayNameThai": "อังคาร",
     "top3": "068",
     "top2": "68",
-    "bottom2": "88",
-    "id": "hangseng_afternoon_1797933175153",
-    "isManual": true,
-    "full5": "00068",
-    "prize5d": "00068"
+    "bottom2": "88"
   },
   {
+    "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-21",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_AFTERNOON",
     "date": "2026-12-21",
@@ -36,13 +33,10 @@
     "dayNameThai": "จันทร์",
     "top3": "480",
     "top2": "80",
-    "bottom2": "16",
-    "id": "hangseng_afternoon_1797840877334",
-    "isManual": true,
-    "full5": "00480",
-    "prize5d": "00480"
+    "bottom2": "16"
   },
   {
+    "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-18",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_AFTERNOON",
     "date": "2026-12-18",
@@ -51,13 +45,10 @@
     "dayNameThai": "ศุกร์",
     "top3": "664",
     "top2": "64",
-    "bottom2": "97",
-    "id": "hangseng_afternoon_1797586305135",
-    "isManual": true,
-    "full5": "00664",
-    "prize5d": "00664"
+    "bottom2": "97"
   },
   {
+    "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-17",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_AFTERNOON",
     "date": "2026-12-17",
@@ -66,13 +57,10 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "267",
     "top2": "67",
-    "bottom2": "14",
-    "id": "hangseng_afternoon_1797495362551",
-    "isManual": true,
-    "full5": "00267",
-    "prize5d": "00267"
+    "bottom2": "14"
   },
   {
+    "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-16",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_AFTERNOON",
     "date": "2026-12-16",
@@ -81,11 +69,7 @@
     "dayNameThai": "พุธ",
     "top3": "681",
     "top2": "81",
-    "bottom2": "55",
-    "id": "hangseng_afternoon_1797409815170",
-    "isManual": true,
-    "full5": "00681",
-    "prize5d": "00681"
+    "bottom2": "55"
   },
   {
     "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-15",
@@ -100,6 +84,7 @@
     "bottom2": "01"
   },
   {
+    "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-14",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_AFTERNOON",
     "date": "2026-12-14",
@@ -108,13 +93,10 @@
     "dayNameThai": "จันทร์",
     "top3": "237",
     "top2": "37",
-    "bottom2": "96",
-    "id": "hangseng_afternoon_1797239512470",
-    "isManual": true,
-    "full5": "00237",
-    "prize5d": "00237"
+    "bottom2": "96"
   },
   {
+    "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-11",
     "lotteryType": "NIKKEI",
     "session": "HANGSENG_AFTERNOON",
     "date": "2026-12-11",
@@ -123,11 +105,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "741",
     "top2": "41",
-    "bottom2": "02",
-    "id": "hangseng_afternoon_1796976725055",
-    "isManual": true,
-    "full5": "00741",
-    "prize5d": "00741"
+    "bottom2": "02"
   },
   {
     "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-10",
@@ -139,9 +117,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "443",
     "top2": "43",
-    "bottom2": "86",
-    "full5": "00443",
-    "prize5d": "00443"
+    "bottom2": "86"
   },
   {
     "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-09",
@@ -153,9 +129,7 @@
     "dayNameThai": "พุธ",
     "top3": "329",
     "top2": "29",
-    "bottom2": "49",
-    "full5": "00329",
-    "prize5d": "00329"
+    "bottom2": "49"
   },
   {
     "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-08",
@@ -167,9 +141,7 @@
     "dayNameThai": "อังคาร",
     "top3": "278",
     "top2": "78",
-    "bottom2": "92",
-    "full5": "00278",
-    "prize5d": "00278"
+    "bottom2": "92"
   },
   {
     "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-07",
@@ -181,9 +153,7 @@
     "dayNameThai": "จันทร์",
     "top3": "186",
     "top2": "86",
-    "bottom2": "34",
-    "full5": "00186",
-    "prize5d": "00186"
+    "bottom2": "34"
   },
   {
     "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-04",
@@ -195,9 +165,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "252",
     "top2": "52",
-    "bottom2": "10",
-    "full5": "00252",
-    "prize5d": "00252"
+    "bottom2": "10"
   },
   {
     "id": "NIKKEI_HANGSENG_AFTERNOON_2026-12-03",
@@ -209,9 +177,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "662",
     "top2": "62",
-    "bottom2": "73",
-    "full5": "00662",
-    "prize5d": "00662"
+    "bottom2": "73"
   },
   {
     "lotteryType": "NIKKEI",

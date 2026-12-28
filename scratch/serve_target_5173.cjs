@@ -22,6 +22,8 @@ const MIME_TYPES = {
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
   '.ttf': 'font/ttf',
+  '.csv': 'text/csv; charset=UTF-8',
+  '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 };
 
 function createServerHandler() {
@@ -115,18 +117,24 @@ function createServerHandler() {
       try {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 12000);
+        const proxyHeaders = {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',
+          'Accept': 'text/html,application/xhtml+xml,application/json,text/plain,*/*',
+          'Accept-Language': 'th-TH,th;q=0.9,en;q=0.8',
+          'Cache-Control': 'no-cache'
+        };
+        if (targetUrl.includes('exphuay.com')) proxyHeaders['Referer'] = 'https://exphuay.com/';
         const proxyRes = await fetch(targetUrl, {
           signal: controller.signal,
-          headers: {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
-            'Referer': 'https://exphuay.com/',
-            'Accept': 'application/json, text/plain, */*'
-          }
+          cache: 'no-store',
+          headers: proxyHeaders
         });
         clearTimeout(timeout);
         const text = await proxyRes.text();
+        const upstreamCT = proxyRes.headers.get('content-type') || 'text/plain; charset=utf-8';
         res.writeHead(proxyRes.status || 200, {
-          'Content-Type': 'application/json; charset=utf-8',
+          'Content-Type': upstreamCT,
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
           'Access-Control-Allow-Origin': '*'
         });
         res.end(text);

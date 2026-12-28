@@ -1,5 +1,18 @@
 [
   {
+    "id": "NIKKEI_CHINA_AFTERNOON_2026-12-25",
+    "lotteryType": "NIKKEI",
+    "session": "CHINA_AFTERNOON",
+    "date": "2026-12-25",
+    "dateFormatted": "25 ธ.ค. 2569",
+    "dayOfWeek": "Fri",
+    "dayNameThai": "ศุกร์",
+    "top3": "005",
+    "top2": "05",
+    "bottom2": "01"
+  },
+  {
+    "id": "NIKKEI_CHINA_AFTERNOON_2026-12-24",
     "lotteryType": "NIKKEI",
     "session": "CHINA_AFTERNOON",
     "date": "2026-12-24",
@@ -8,11 +21,10 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "806",
     "top2": "06",
-    "bottom2": "77",
-    "id": "china_afternoon_1798100823625",
-    "isManual": true
+    "bottom2": "77"
   },
   {
+    "id": "NIKKEI_CHINA_AFTERNOON_2026-12-23",
     "lotteryType": "NIKKEI",
     "session": "CHINA_AFTERNOON",
     "date": "2026-12-23",
@@ -21,11 +33,10 @@
     "dayNameThai": "พุธ",
     "top3": "729",
     "top2": "29",
-    "bottom2": "08",
-    "id": "china_afternoon_1798121173473",
-    "isManual": true
+    "bottom2": "08"
   },
   {
+    "id": "NIKKEI_CHINA_AFTERNOON_2026-12-22",
     "lotteryType": "NIKKEI",
     "session": "CHINA_AFTERNOON",
     "date": "2026-12-22",
@@ -34,13 +45,10 @@
     "dayNameThai": "อังคาร",
     "top3": "137",
     "top2": "37",
-    "bottom2": "66",
-    "id": "china_afternoon_1797933125995",
-    "isManual": true,
-    "full5": "00137",
-    "prize5d": "00137"
+    "bottom2": "66"
   },
   {
+    "id": "NIKKEI_CHINA_AFTERNOON_2026-12-21",
     "lotteryType": "NIKKEI",
     "session": "CHINA_AFTERNOON",
     "date": "2026-12-21",
@@ -49,13 +57,10 @@
     "dayNameThai": "จันทร์",
     "top3": "303",
     "top2": "03",
-    "bottom2": "48",
-    "id": "china_afternoon_1797840862230",
-    "isManual": true,
-    "full5": "00303",
-    "prize5d": "00303"
+    "bottom2": "48"
   },
   {
+    "id": "NIKKEI_CHINA_AFTERNOON_2026-12-18",
     "lotteryType": "NIKKEI",
     "session": "CHINA_AFTERNOON",
     "date": "2026-12-18",
@@ -64,13 +69,10 @@
     "dayNameThai": "ศุกร์",
     "top3": "255",
     "top2": "55",
-    "bottom2": "68",
-    "id": "china_afternoon_1797586291990",
-    "isManual": true,
-    "full5": "00255",
-    "prize5d": "00255"
+    "bottom2": "68"
   },
   {
+    "id": "NIKKEI_CHINA_AFTERNOON_2026-12-17",
     "lotteryType": "NIKKEI",
     "session": "CHINA_AFTERNOON",
     "date": "2026-12-17",
@@ -79,13 +81,10 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "323",
     "top2": "23",
-    "bottom2": "04",
-    "id": "china_afternoon_1797490896737",
-    "isManual": true,
-    "full5": "00323",
-    "prize5d": "00323"
+    "bottom2": "04"
   },
   {
+    "id": "NIKKEI_CHINA_AFTERNOON_2026-12-16",
     "lotteryType": "NIKKEI",
     "session": "CHINA_AFTERNOON",
     "date": "2026-12-16",
@@ -94,11 +93,7 @@
     "dayNameThai": "พุธ",
     "top3": "619",
     "top2": "19",
-    "bottom2": "32",
-    "id": "china_afternoon_1797404987418",
-    "isManual": true,
-    "full5": "00619",
-    "prize5d": "00619"
+    "bottom2": "32"
   },
   {
     "id": "NIKKEI_CHINA_AFTERNOON_2026-12-15",
@@ -113,6 +108,7 @@
     "bottom2": "99"
   },
   {
+    "id": "NIKKEI_CHINA_AFTERNOON_2026-12-14",
     "lotteryType": "NIKKEI",
     "session": "CHINA_AFTERNOON",
     "date": "2026-12-14",
@@ -121,13 +117,10 @@
     "dayNameThai": "จันทร์",
     "top3": "888",
     "top2": "88",
-    "bottom2": "52",
-    "id": "china_afternoon_1797239494915",
-    "isManual": true,
-    "full5": "00888",
-    "prize5d": "00888"
+    "bottom2": "52"
   },
   {
+    "id": "NIKKEI_CHINA_AFTERNOON_2026-12-11",
     "lotteryType": "NIKKEI",
     "session": "CHINA_AFTERNOON",
     "date": "2026-12-11",
@@ -136,11 +129,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "436",
     "top2": "36",
-    "bottom2": "74",
-    "id": "china_afternoon_1796974291607",
-    "isManual": true,
-    "full5": "00436",
-    "prize5d": "00436"
+    "bottom2": "74"
   },
   {
     "id": "NIKKEI_CHINA_AFTERNOON_2026-12-10",
@@ -152,9 +141,7 @@
     "dayNameThai": "พฤหัสบดี",
     "top3": "510",
     "top2": "10",
-    "bottom2": "65",
-    "full5": "00510",
-    "prize5d": "00510"
+    "bottom2": "65"
   },
   {
     "id": "NIKKEI_CHINA_AFTERNOON_2026-12-09",
@@ -166,9 +153,7 @@
     "dayNameThai": "พุธ",
     "top3": "745",
     "top2": "45",
-    "bottom2": "73",
-    "full5": "00745",
-    "prize5d": "00745"
+    "bottom2": "73"
   },
   {
     "id": "NIKKEI_CHINA_AFTERNOON_2026-12-08",
@@ -180,9 +165,7 @@
     "dayNameThai": "อังคาร",
     "top3": "818",
     "top2": "18",
-    "bottom2": "94",
-    "full5": "00818",
-    "prize5d": "00818"
+    "bottom2": "94"
   },
   {
     "id": "NIKKEI_CHINA_AFTERNOON_2026-12-07",
@@ -194,9 +177,7 @@
     "dayNameThai": "จันทร์",
     "top3": "924",
     "top2": "24",
-    "bottom2": "82",
-    "full5": "00924",
-    "prize5d": "00924"
+    "bottom2": "82"
   },
   {
     "id": "NIKKEI_CHINA_AFTERNOON_2026-12-04",
@@ -208,9 +189,7 @@
     "dayNameThai": "ศุกร์",
     "top3": "106",
     "top2": "06",
-    "bottom2": "14",
-    "full5": "00106",
-    "prize5d": "00106"
+    "bottom2": "14"
   },
   {
     "id": "NIKKEI_CHINA_AFTERNOON_2026-12-03",
