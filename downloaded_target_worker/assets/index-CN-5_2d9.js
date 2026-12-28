@@ -12950,7 +12950,7 @@ const VIP_STOCK_100_RULES = {
           // Body: 2 Columns Side-by-Side (Left: เช้า, Right: บ่าย)
           n.jsxs("div", {
             className: isCol ? "hidden" : "grid grid-cols-1 md:grid-cols-2 gap-4 pt-1",
-            style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))", gap: "1rem" },
+            style: isCol ? { display: "none" } : { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))", gap: "1rem" },
             children: [
               // ================= LEFT COLUMN: รอบเช้า =================
               n.jsxs("div", {
@@ -13688,7 +13688,7 @@ const VIP_STOCK_100_RULES = {
           // Body: 2 Columns Side-by-Side (Left: รอบเช้า, Right: รอบบ่าย)
           n.jsxs("div", {
             className: isCol ? "hidden" : "grid grid-cols-1 md:grid-cols-2 gap-4 pt-1",
-            style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))", gap: "1rem" },
+            style: isCol ? { display: "none" } : { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))", gap: "1rem" },
             children: [
               // ================= LEFT COLUMN: รอบเช้า =================
               n.jsxs("div", {
@@ -14214,7 +14214,7 @@ const VIP_STOCK_100_RULES = {
 
           // Footer
           n.jsxs("div", {
-            className: "pt-2 border-t border-[#913b4f]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5",
+            className: isCol ? "hidden" : "pt-2 border-t border-[#913b4f]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5",
             children: [
               n.jsx("button", {
                 type: "button",
@@ -15057,7 +15057,7 @@ const VIP_STOCK_100_RULES = {
           // Body: 2 Columns Side-by-Side (Left: เช้า, Right: บ่าย)
           n.jsxs("div", {
             className: isCol ? "hidden" : "grid grid-cols-1 md:grid-cols-2 gap-4 pt-1",
-            style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))", gap: "1rem" },
+            style: isCol ? { display: "none" } : { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))", gap: "1rem" },
             children: [
               // ================= LEFT COLUMN: รอบเช้า =================
               n.jsxs("div", {
@@ -16068,7 +16068,7 @@ const VIP_WIN5_MORNING_DATA = {
             }),
             n.jsxs("div", {
               className: isStockVipMainCol ? "hidden" : "win4-row-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-4 pt-1",
-              style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "1rem" },
+              style: isStockVipMainCol ? { display: "none" } : { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "1rem" },
               children: [
                 renderStockSession(r, "vip", "Morning"),
                 renderStockSession(r, "vip", "Afternoon")
