@@ -8610,7 +8610,63 @@ return n.jsxs("div", {
     }
   };
 
-  const _resolveRegDistinct = (arr, preSeen = []) => {
+  const _regParseDow = (iso) => {
+    if (!iso) return "Mon";
+    const idx = new Date(iso + "T00:00:00Z").getUTCDay();
+    return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][idx] || "Mon";
+  };
+
+  const _collectRegStockDays = () => {
+    const isValid = (d) => d && d.top3 && !String(d.top3).includes("งด") && d.top3 !== "กผล" && String(d.top3).trim() !== "";
+    const map = new Map();
+    const put = (sk, dr) => {
+      if (!dr || !dr.date || !isValid(dr)) return;
+      if (!map.has(dr.date)) map.set(dr.date, { date: dr.date, dow: dr.dayOfWeek || _regParseDow(dr.date) });
+      const row = map.get(dr.date);
+      const t3 = String(dr.top3).trim().padStart(3, "0");
+      const t2 = String(dr.top2 || t3.slice(-2)).trim().padStart(2, "0");
+      const b2 = String(dr.bottom2 || "00").trim().padStart(2, "0");
+      row[sk] = { top3: t3, top2: t2, bot2: b2, dateFormatted: dr.dateFormatted || dr.date };
+    };
+    const keyMap = [
+      ["nk_m", "lotto_data_nikkei_morning", s => s === "NIKKEI_MORNING" || s === "MORNING"],
+      ["nk_a", "lotto_data_nikkei_afternoon", s => s === "NIKKEI_AFTERNOON" || s === "AFTERNOON"],
+      ["cn_m", "lotto_data_china_morning", s => s === "CHINA_MORNING"],
+      ["cn_a", "lotto_data_china_afternoon", s => s === "CHINA_AFTERNOON"],
+      ["hs_m", "lotto_data_hangseng_morning", s => s === "HANGSENG_MORNING"],
+      ["hs_a", "lotto_data_hangseng_afternoon", s => s === "HANGSENG_AFTERNOON"],
+    ];
+    for (const [sk, storeKey] of keyMap) {
+      let kvArr = (typeof window !== "undefined" && window.__KV_DRAWS__ && Array.isArray(window.__KV_DRAWS__[storeKey])) ? window.__KV_DRAWS__[storeKey] : [];
+      for (const dr of kvArr) put(sk, dr);
+      if (typeof localStorage !== "undefined") {
+        try {
+          const raw = localStorage.getItem(storeKey);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) for (const dr of arr) put(sk, dr);
+          }
+        } catch(e){}
+      }
+    }
+    const checkFromArr = (arr) => {
+      if (!Array.isArray(arr)) return;
+      for (const dr of arr) {
+        if (!dr || !dr.session || dr.session.includes("VIP") || dr.session.includes("HANOI") || dr.session.includes("LAOS")) continue;
+        for (const [sk, , matchFn] of keyMap) {
+          if (matchFn(dr.session)) put(sk, dr);
+        }
+      }
+    };
+    if (typeof a !== "undefined") checkFromArr(a);
+    if (typeof O !== "undefined") checkFromArr(O);
+    if (typeof zt !== "undefined") checkFromArr(zt);
+
+    const days = Array.from(map.values()).sort((x, y) => x.date.localeCompare(y.date));
+    return { map, days };
+  };
+
+const _resolveRegDistinct = (arr, preSeen = []) => {
     const seen = new Set(preSeen);
     const out = [];
     const reps = [];
