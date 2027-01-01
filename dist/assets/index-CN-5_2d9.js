@@ -6479,18 +6479,54 @@ function EyStockDyn(allData,filteredData,lotteryType,selectedSession,activeDayCo
       lines.push("", "----------");
       return lines.join("\n");
     };
+    const _hrCollectFullDays = () => {
+      const dMap = new Map();
+      const put = (dr) => {
+        if (!_hprIsV(dr)) return;
+        const sess = String(dr.session || dr.id || "").toUpperCase();
+        let rk = "";
+        if (sess.includes("SPECIAL") || sess.includes("พิเศษ")) rk = "sp";
+        else if (sess.includes("VIP")) rk = "vp";
+        else if (sess.includes("EVENING") || sess.includes("ปกติ") || sess === "HANOI" || sess.includes("HANOI_")) rk = "ev";
+        if (!rk) return;
+        if (!dMap.has(dr.date)) {
+          const dtObj = new Date(dr.date + "T12:00:00Z");
+          const fallbackDow = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][dtObj.getUTCDay()] || "Mon";
+          dMap.set(dr.date, { date: dr.date, dow: dr.dayOfWeek || fallbackDow });
+        }
+        const row = dMap.get(dr.date);
+        const t3 = String(dr.top3).trim().padStart(3, "0");
+        const t2 = String(dr.top2 || t3.slice(-2)).trim().padStart(2, "0");
+        const b2 = String(dr.bottom2 || "00").trim().padStart(2, "0");
+        row[rk] = { top3: t3, top2: t2, bot2: b2 };
+      };
+      const kvStore = (typeof window !== "undefined" && window.__KV_DRAWS__) ? window.__KV_DRAWS__ : null;
+      ["lotto_data_hanoi_special", "lotto_data_hanoi", "lotto_data_hanoi_vip"].forEach(k => {
+        if (kvStore && Array.isArray(kvStore[k])) kvStore[k].forEach(put);
+        if (typeof localStorage !== "undefined") {
+          try {
+            const raw = localStorage.getItem(k);
+            if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr)) arr.forEach(put); }
+          } catch {}
+        }
+      });
+      if (Array.isArray(glacierAllHanoi)) glacierAllHanoi.forEach(put);
+      if (Array.isArray(O)) O.forEach(put);
+      return Array.from(dMap.values()).sort((x, y) => x.date.localeCompare(y.date));
+    };
     const _hrDownloadExcel = (e) => {
       const btn = e && e.currentTarget;
       try {
-        if (typeof window === "undefined" || !window.XLSX || _hprHistDays.length < 2) return;
+        const fullDays = _hrCollectFullDays();
+        if (typeof window === "undefined" || !window.XLSX || fullDays.length < 2) return;
         const dayThMap = { Mon: "จันทร์", Tue: "อังคาร", Wed: "พุธ", Thu: "พฤหัสบดี", Fri: "ศุกร์", Sat: "เสาร์", Sun: "อาทิตย์" };
         const dowOrder = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
         const dowStats = {};
         dowOrder.forEach(d => { dowStats[d] = { hit: 0, tot: 0 }; });
         const rows = [];
         let hitTotal = 0, allTotal = 0;
-        for (let idx = 1; idx < _hprHistDays.length; idx++) {
-          const cur = _hprHistDays[idx], prev = _hprHistDays[idx - 1];
+        for (let idx = 1; idx < fullDays.length; idx++) {
+          const cur = fullDays[idx], prev = fullDays[idx - 1];
           const res = _hRoseEvalRow(_hprEvalRowF(prev), HANOI_ROSE_100_RULES[cur.dow] || HANOI_ROSE_100_RULES.Fri);
           const drs = [cur.sp || null, cur.ev || null, cur.vp || null];
           const labels = ["พิเศษ", "ปกติ", "VIP"];
@@ -6514,12 +6550,12 @@ function EyStockDyn(allData,filteredData,lotteryType,selectedSession,activeDayCo
             "ผลการเข้าเป้า (ล่า 3 นอย)": isHit ? ("✓ เข้าเป้า (" + hits.join(" | ") + ")") : (isComplete ? "❌ ไม่เข้า" : "⏳ รอผล")
           });
         }
-        const lastD = _hprHistDays[_hprHistDays.length - 1].date;
+        const lastD = fullDays[fullDays.length - 1].date;
         const pct = allTotal > 0 ? ((hitTotal / allTotal) * 100).toFixed(1) : "0.0";
         const wb = window.XLSX.utils.book_new();
         const wsSum = window.XLSX.utils.json_to_sheet([
           { "หัวข้อสรุป": "ระบบวิเคราะห์", "รายละเอียด": "ชุดเจาะตรง 2 ตัว บน-ล่าง การ์ดชมพู หวยฮานอย (บน 6 ชุด & ล่าง 6 ชุด)" },
-          { "หัวข้อสรุป": "ช่วงแบคเทส", "รายละเอียด": _hprHistDays[1].date + " ถึง " + lastD + " (" + (_hprHistDays.length - 1) + " วัน)" },
+          { "หัวข้อสรุป": "ช่วงแบคเทส", "รายละเอียด": fullDays[1].date + " ถึง " + lastD + " (" + (fullDays.length - 1) + " วัน)" },
           { "หัวข้อสรุป": "ผลรวม 3 นอย (พิเศษ ➔ ปกติ ➔ VIP)", "รายละเอียด": hitTotal + " / " + allTotal + " วัน (" + pct + "%)" }
         ]);
         wsSum["!cols"] = [{ wch: 38 }, { wch: 64 }];
@@ -6649,7 +6685,7 @@ function EyStockDyn(allData,filteredData,lotteryType,selectedSession,activeDayCo
                   className: "flex items-center gap-2 flex-wrap",
                   children: [
                     n.jsx("span", { style: _hrHitStyle, className: "px-2.5 py-1 rounded-lg text-xs font-black shadow inline-flex items-center gap-1", children: "🌟 ล่า 3 นอย (พิเศษ 17:30 ➔ ปกติ 18:30 ➔ VIP 19:30)" }),
-                    glacierIsWaiting ? n.jsx("span", { className: "bg-amber-500/20 text-amber-300 text-[10px] font-bold px-2.5 py-0.5 rounded-md border border-amber-500/40", children: "⏳ รอผลออกรางวัล" }) : (_hRoseTotalHitCount > 0 ? n.jsxs("span", { style: _hrHitStyle, className: "text-[10px] font-black px-2 py-0.5 rounded-md animate-pulse flex items-center gap-1", children: [_hRoseDouble ? "★ เด้งคู่สะบัด! เข้าเป้า " : "✓ เข้าเป้าแล้ว ", _hRoseTotalHitCount, " ชุด"] }) : n.jsx("span", { className: "bg-slate-800 text-gray-300 text-[10px] font-bold px-2 py-0.5 rounded-md", children: "ยังไม่เข้าเป้า" }))
+                    glacierIsWaiting ? n.jsx("span", { className: "bg-amber-500/20 text-amber-300 text-[10px] font-bold px-2.5 py-0.5 rounded-md border border-amber-500/40", children: "⏳ รอผลออกรางวัล" }) : (_hRoseTotalHitCount > 0 ? n.jsxs("span", { style: _hrHitStyle, className: "text-[10px] font-black px-2 py-0.5 rounded-md animate-pulse flex items-center gap-1", children: [_hRoseDouble ? "★ เด้งคู่สะบัด! เข้าเป้า " : "✓ เข้าเป้าแล้ว ", _hRoseTotalHitCount, " ชุด"] }) : n.jsx("span", { className: "bg-slate-800 text-gray-300 text-[10px] font-bold px-2 py-0.5 rounded-md", children: liveDraws.length < 3 ? ("⏳ รอผล (" + liveDraws.length + "/3 รอบ)") : "ยังไม่เข้าเป้า" }))
                   ]
                 }),
                 n.jsxs("div", {
