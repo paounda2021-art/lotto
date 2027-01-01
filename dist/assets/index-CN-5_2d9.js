@@ -14492,6 +14492,95 @@ const VIP_STOCK_100_RULES = {
 
       const allPairs24 = [...mornData.top6, ...mornData.bot6, ...aftData.top6, ...aftData.bot6];
 
+      const _buildRoseGoldLineMsg = () => {
+        const bkkNow = new Date(Date.now() + 7 * 3600 * 1000);
+        const todayIso = bkkNow.toISOString().slice(0, 10);
+        let dateIso = (!mornWaiting && mornSets.targetDate)
+          ? mornSets.targetDate
+          : ((!aftWaiting && aftSets.targetDate) ? aftSets.targetDate : "");
+        if (!dateIso) {
+          const dowMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+          const want = dowMap[activeCode];
+          if (want !== undefined) {
+            const dObj = new Date(todayIso + "T12:00:00Z");
+            for (let st = 0; st < 7; st++) {
+              if (dObj.getUTCDay() === want) {
+                dateIso = dObj.toISOString().slice(0, 10);
+                break;
+              }
+              dObj.setUTCDate(dObj.getUTCDate() + 1);
+            }
+          }
+          if (!dateIso) dateIso = todayIso;
+        }
+        const dm = String(dateIso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        const dtStr = dm ? (dm[3] + "/" + dm[2] + "/" + String((Number(dm[1]) + 543) % 100).padStart(2, "0")) : "";
+        const dtHeader = dtStr + (dayThai ? " (วัน" + dayThai + ")" : "");
+        const { map: vipDayMap } = _collectVipStockDays();
+
+        const buildSideBlock = (title, sideData, isWait, tDate, keyPairs) => {
+          const lines = [
+            title,
+            "⬆️ บน " + sideData.top6.join("-"),
+            "⬇️ ล่าง " + sideData.bot6.join("-")
+          ];
+          if (!isWait && tDate) {
+            const row = vipDayMap.get(tDate);
+            if (row) {
+              let drawnCnt = 0;
+              const hitLines = [];
+              keyPairs.forEach(([sk, rTag]) => {
+                const dr = row[sk];
+                if (!dr) return;
+                drawnCnt++;
+                const hasBot = dr.bot2 && !String(dr.bot2).includes("งด") && dr.bot2 !== "--";
+                const resStr = hasBot ? (dr.top3 + "-" + dr.bot2) : dr.top3;
+                const hits = [];
+                if (dr.top2 && sideData.top6.includes(dr.top2)) hits.push(rTag + ".บ" + dr.top2);
+                if (hasBot && sideData.bot6.includes(dr.bot2)) hits.push(rTag + ".ล" + dr.bot2);
+                if (hits.length > 0) hitLines.push("✅ " + rTag + " " + resStr + " ⏩ " + hits.join(","));
+              });
+              if (hitLines.length > 0) hitLines.forEach(ln => lines.push(ln));
+              else if (drawnCnt >= 3) lines.push("❌ ไม่เข้า");
+            }
+          }
+          return lines.join("\n");
+        };
+
+        const mBlock = buildSideBlock("🌝VIP เช้า", mornData, mornWaiting, mornSets.targetDate, [["nk_m", "นิ.ช"], ["cn_m", "จ.ช"], ["hs_m", "ฮ.ช"]]);
+        const aBlock = buildSideBlock("🌛VIP บ่าย", aftData, aftWaiting, aftSets.targetDate, [["nk_a", "นิ.บ"], ["cn_a", "จ.บ"], ["hs_a", "ฮ.บ"]]);
+        return [dtHeader, mBlock, "", aBlock, "", "----------"].join("\n");
+      };
+
+      const _copyRoseGoldLineMsg = (e) => {
+        const txt = _buildRoseGoldLineMsg();
+        const btn = e && e.currentTarget ? e.currentTarget : null;
+        const markDone = () => {
+          if (!btn) return;
+          const oldText = btn.innerText;
+          btn.innerText = "✓ คัดลอกส่ง LINE แล้ว!";
+          setTimeout(() => { btn.innerText = oldText; }, 1600);
+        };
+        const fallbackCopy = () => {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = txt;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            markDone();
+          } catch {}
+        };
+        if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(markDone).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      };
+
       const dows = [
         { code: "Mon", label: "จ." },
         { code: "Tue", label: "อ." },
@@ -14695,6 +14784,20 @@ const VIP_STOCK_100_RULES = {
                         style: pastelMauveHitStyle,
                         className: "text-[11px] font-black px-2.5 py-1 rounded-lg shadow-sm transition-all flex items-center gap-1 cursor-pointer active:scale-95",
                         children: "📥 ดาวน์โหลด Excel สถิติ 3 หวย"
+                      }),
+                      n.jsx("button", {
+                        id: "btn-copy-rosegold-vip-line",
+                        type: "button",
+                        onClick: _copyRoseGoldLineMsg,
+                        style: {
+                          background: "linear-gradient(135deg, #06c755 0%, #059669 100%)",
+                          color: "#ffffff",
+                          border: "1px solid rgba(167, 243, 208, 0.8)",
+                          boxShadow: "0 2px 10px rgba(6, 199, 85, 0.35)"
+                        },
+                        className: "text-[11px] font-black px-2.5 py-1 rounded-lg shadow-sm transition-all flex items-center gap-1 cursor-pointer active:scale-95 whitespace-nowrap shrink-0",
+                        title: "คัดลอกข้อความชุดเจาะประกบคู่ 2 ตัว บน-ล่าง (VIP เช้า-บ่าย) สำหรับส่ง LINE",
+                        children: "💬 คัดลอกส่ง LINE"
                       }),
                       n.jsx("span", {
                         style: {
