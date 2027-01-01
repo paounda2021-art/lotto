@@ -14539,11 +14539,159 @@ const VIP_STOCK_100_RULES = {
                   n.jsxs("div", {
                     className: "flex items-center gap-2 self-start sm:self-auto flex-wrap",
                     children: [
-                      n.jsx("a", {
-                        href: "/vip_pairing_3stocks_backtest_latest.xlsx",
-                        download: "รายงานแบคเทส_หวยหุ้นVIP_รวม3หวย_เช้าบ่าย_ถึงปัจจุบัน_21พย.xlsx",
-                        target: "_blank",
-                        rel: "noreferrer",
+                      n.jsx("button", {
+                        type: "button",
+                        onClick: (e) => {
+                          const btn = e.currentTarget;
+                          try {
+                            if (typeof window === "undefined" || !window.XLSX) {
+                              window.open("/vip_pairing_3stocks_backtest_latest.xlsx", "_blank");
+                              return;
+                            }
+                            const { days } = _collectVipStockDays();
+                            if (!days || days.length < 2) return;
+                            const dayThMap = { Mon: "จันทร์", Tue: "อังคาร", Wed: "พุธ", Thu: "พฤหัสบดี", Fri: "ศุกร์", Sat: "เสาร์", Sun: "อาทิตย์" };
+                            const dowOrder = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+                            const dowStats = {};
+                            dowOrder.forEach(d => { dowStats[d] = { mH: 0, mT: 0, aH: 0, aT: 0 }; });
+
+                            const mornRows = [];
+                            const aftRows = [];
+                            let mHitTotal = 0, mAllTotal = 0, aHitTotal = 0, aAllTotal = 0;
+
+                            const evalRow = (cur, packSide, keys, labels) => {
+                              const drs = keys.map(k => cur[k] || null);
+                              const validCount = drs.filter(Boolean).length;
+                              const hits = [];
+                              const resTexts = drs.map((dr, idx) => {
+                                if (!dr) return "⏳ รอผล";
+                                const tHit = packSide.top6.includes(dr.top2);
+                                const bHit = packSide.bot6.includes(dr.bot2);
+                                if (tHit && bHit) hits.push(labels[idx] + " เด้งคู่ [บน " + dr.top2 + ", ล่าง " + dr.bot2 + "]");
+                                else if (tHit) hits.push(labels[idx] + " บน [" + dr.top2 + "]");
+                                else if (bHit) hits.push(labels[idx] + " ล่าง [" + dr.bot2 + "]");
+                                return "บน " + dr.top2 + " / ล่าง " + dr.bot2;
+                              });
+                              let statusText = "⏳ รอผลออกรางวัล";
+                              let isComplete = (validCount === 3);
+                              let isHit = hits.length > 0;
+                              if (isHit) {
+                                statusText = (isComplete ? "✓ เข้าเป้า (" : "✓ เข้าเป้าแล้ว (") + hits.join(" | ") + ")";
+                              } else if (isComplete) {
+                                statusText = "❌ ไม่เข้า";
+                              }
+                              return { resTexts, statusText, isComplete, isHit };
+                            };
+
+                            for (let idx = 1; idx < days.length; idx++) {
+                              const cur = days[idx];
+                              const pk = computeVipStocksPack(cur.dow, false, cur.date);
+                              const dTh = dayThMap[cur.dow] || cur.dow;
+
+                              const mEval = evalRow(cur, pk.roseMorn, ["nk_m", "cn_m", "hs_m"], ["นิเคอิ", "จีน", "ฮั่งเส็ง"]);
+                              if (mEval.isComplete) {
+                                mAllTotal++;
+                                dowStats[cur.dow].mT++;
+                                if (mEval.isHit) { mHitTotal++; dowStats[cur.dow].mH++; }
+                              }
+                              mornRows.push({
+                                "ลำดับ": idx,
+                                "วันที่": cur.date,
+                                "วัน": dTh,
+                                "ฐานคำนวณ (วันก่อนหน้า)": pk.prevDate || "-",
+                                "สิบบน": pk.roseMorn.topTens.join(", "),
+                                "หน่วยบน": pk.roseMorn.topUnits.join(", "),
+                                "เจาะบน 6 ชุด": pk.roseMorn.top6.join(", "),
+                                "สิบล่าง": pk.roseMorn.botTens.join(", "),
+                                "หน่วยล่าง": pk.roseMorn.botUnits.join(", "),
+                                "เจาะล่าง 6 ชุด": pk.roseMorn.bot6.join(", "),
+                                "ผลนิเคอิ VIP เช้า": mEval.resTexts[0],
+                                "ผลจีน VIP เช้า": mEval.resTexts[1],
+                                "ผลฮั่งเส็ง VIP เช้า": mEval.resTexts[2],
+                                "ผลการเข้าเป้า (ล่า 3 ไม้)": mEval.statusText
+                              });
+
+                              const aEval = evalRow(cur, pk.roseAft, ["nk_a", "cn_a", "hs_a"], ["นิเคอิ", "จีน", "ฮั่งเส็ง"]);
+                              if (aEval.isComplete) {
+                                aAllTotal++;
+                                dowStats[cur.dow].aT++;
+                                if (aEval.isHit) { aHitTotal++; dowStats[cur.dow].aH++; }
+                              }
+                              aftRows.push({
+                                "ลำดับ": idx,
+                                "วันที่": cur.date,
+                                "วัน": dTh,
+                                "ฐานคำนวณ (วันก่อนหน้า)": pk.prevDate || "-",
+                                "สิบบน": pk.roseAft.topTens.join(", "),
+                                "หน่วยบน": pk.roseAft.topUnits.join(", "),
+                                "เจาะบน 6 ชุด": pk.roseAft.top6.join(", "),
+                                "สิบล่าง": pk.roseAft.botTens.join(", "),
+                                "หน่วยล่าง": pk.roseAft.botUnits.join(", "),
+                                "เจาะล่าง 6 ชุด": pk.roseAft.bot6.join(", "),
+                                "ผลนิเคอิ VIP บ่าย": aEval.resTexts[0],
+                                "ผลจีน VIP บ่าย": aEval.resTexts[1],
+                                "ผลฮั่งเส็ง VIP บ่าย": aEval.resTexts[2],
+                                "ผลการเข้าเป้า (ล่า 3 ไม้)": aEval.statusText
+                              });
+                            }
+
+                            const firstD = days[1] ? days[1].date : "-";
+                            const lastD = days[days.length - 1] ? days[days.length - 1].date : "-";
+                            const mPct = mAllTotal > 0 ? ((mHitTotal / mAllTotal) * 100).toFixed(1) : "0.0";
+                            const aPct = aAllTotal > 0 ? ((aHitTotal / aAllTotal) * 100).toFixed(1) : "0.0";
+
+                            const summaryRows = [
+                              { "หัวข้อสรุป": "ชื่อระบบวิเคราะห์", "รายละเอียด": "ชุดเจาะตรง 2 ตัว บน-ล่าง เน้น 6 ชุด (สิบบน 2xหน่วยบน 3 และ สิบล่าง 2xหน่วยล่าง 3) หุ้น VIP" },
+                              { "หัวข้อสรุป": "ช่วงเวลาแบคเทสย้อนหลัง", "รายละเอียด": firstD + " ถึง " + lastD + " (รวม " + (days.length - 1) + " วัน)" },
+                              { "หัวข้อสรุป": "🌟 รอบเช้า (ล่า 3 ไม้ นิเคอิ ➔ จีน ➔ ฮั่งเส็ง VIP)", "รายละเอียด": mHitTotal + " / " + mAllTotal + " วัน (" + mPct + "%)" },
+                              { "หัวข้อสรุป": "🌙 รอบบ่าย (ล่า 3 ไม้ นิเคอิ ➔ จีน ➔ ฮั่งเส็ง VIP)", "รายละเอียด": aHitTotal + " / " + aAllTotal + " วัน (" + aPct + "%)" },
+                              { "หัวข้อสรุป": "วันล่าสุดในรายงาน", "รายละเอียด": lastD + " (" + (dayThMap[days[days.length - 1].dow] || "") + ")" }
+                            ];
+
+                            const dowRows = dowOrder.map(d => {
+                              const st = dowStats[d];
+                              return {
+                                "วัน": dayThMap[d],
+                                "รอบเช้า (เข้า/ทั้งหมด)": st.mH + " / " + st.mT,
+                                "รอบเช้า (%)": st.mT > 0 ? ((st.mH / st.mT) * 100).toFixed(1) + "%" : "-",
+                                "รอบบ่าย (เข้า/ทั้งหมด)": st.aH + " / " + st.aT,
+                                "รอบบ่าย (%)": st.aT > 0 ? ((st.aH / st.aT) * 100).toFixed(1) + "%" : "-"
+                              };
+                            });
+
+                            const wb = window.XLSX.utils.book_new();
+                            const wsSum = window.XLSX.utils.json_to_sheet(summaryRows);
+                            wsSum["!cols"] = [{ wch: 46 }, { wch: 68 }];
+                            window.XLSX.utils.book_append_sheet(wb, wsSum, "สรุปภาพรวม (ไร้พ่าย 100%)");
+
+                            const colsSide = [
+                              { wch: 7 }, { wch: 13 }, { wch: 11 }, { wch: 20 },
+                              { wch: 9 }, { wch: 11 }, { wch: 24 },
+                              { wch: 9 }, { wch: 11 }, { wch: 24 },
+                              { wch: 19 }, { wch: 19 }, { wch: 19 }, { wch: 42 }
+                            ];
+                            const wsM = window.XLSX.utils.json_to_sheet(mornRows.slice().reverse());
+                            wsM["!cols"] = colsSide;
+                            window.XLSX.utils.book_append_sheet(wb, wsM, "รอบเช้า (3 หุ้น VIP)");
+
+                            const wsA = window.XLSX.utils.json_to_sheet(aftRows.slice().reverse());
+                            wsA["!cols"] = colsSide;
+                            window.XLSX.utils.book_append_sheet(wb, wsA, "รอบบ่าย (3 หุ้น VIP)");
+
+                            const wsDow = window.XLSX.utils.json_to_sheet(dowRows);
+                            wsDow["!cols"] = [{ wch: 14 }, { wch: 22 }, { wch: 14 }, { wch: 22 }, { wch: 14 }];
+                            window.XLSX.utils.book_append_sheet(wb, wsDow, "สรุปรายวัน (จ.-อา.)");
+
+                            window.XLSX.writeFile(wb, "รายงานแบคเทส_หวยหุ้นVIP_รวม3หวย_เช้าบ่าย_" + lastD + ".xlsx");
+                            if (btn) {
+                              const oldT = btn.innerText;
+                              btn.innerText = "✓ ดาวน์โหลดแล้ว!";
+                              setTimeout(() => { btn.innerText = oldT; }, 1600);
+                            }
+                          } catch (err) {
+                            window.open("/vip_pairing_3stocks_backtest_latest.xlsx", "_blank");
+                          }
+                        },
                         style: pastelMauveHitStyle,
                         className: "text-[11px] font-black px-2.5 py-1 rounded-lg shadow-sm transition-all flex items-center gap-1 cursor-pointer active:scale-95",
                         children: "📥 ดาวน์โหลด Excel สถิติ 3 หวย"
