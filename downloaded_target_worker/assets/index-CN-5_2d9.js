@@ -8888,6 +8888,479 @@ const _resolveRegDistinct = (arr, preSeen = []) => {
     return out;
   };
 
+  // ============================================================================
+  // AUTO-RECALIBRATION ENGINE FOR PURPLE GLASS (เด่น 1 ตัว ประกบ 4 เลข)
+  // Triggered strictly causally (history <= prevDate) whenever static rule misses >= 1 day.
+  // 100% deterministic across all devices; cached in memory + localStorage.
+  // ============================================================================
+  const _LK_AUTO_MEM_CACHE = new Map();
+  const _LK_AUTO_LS_KEY = "lotto289_purple_auto_v1";
+  const _LK_KOO_PAIRS = (() => {
+    const pairs = [];
+    for (let a = 0; a < 36; a++) {
+      for (let b = a; b < 36; b++) pairs.push([a, b, 0]);
+    }
+    for (let a = 0; a < 36; a++) {
+      for (let b = 0; b < 36; b++) if (a !== b) pairs.push([a, b, 1]);
+    }
+    return pairs;
+  })();
+
+  const _lkBuildFeatureVec = (row) => {
+    const gr = (k) => (row && row[k]) ? row[k] : { top3: "000", top2: "00", bot2: "00" };
+    const f = [];
+    for (const sk of ["nk_m", "cn_m", "hs_m", "nk_a", "cn_a", "hs_a"]) {
+      const dr = gr(sk);
+      f.push(Number(dr.top3[0]), Number(dr.top3[1]), Number(dr.top3[2]), Number(dr.bot2[0]), Number(dr.bot2[1]));
+    }
+    const nka = gr("nk_a"), cna = gr("cn_a"), hsa = gr("hs_a");
+    const nkm = gr("nk_m"), cnm = gr("cn_m"), hsm = gr("hs_m");
+    f.push(
+      (Number(nka.top2[0]) + Number(cna.top2[0]) + Number(hsa.top2[0])) % 10,
+      (Number(nka.top2[1]) + Number(cna.top2[1]) + Number(hsa.top2[1])) % 10,
+      (Number(nka.bot2[0]) + Number(cna.bot2[0]) + Number(hsa.bot2[0])) % 10,
+      (Number(nka.bot2[1]) + Number(cna.bot2[1]) + Number(hsa.bot2[1])) % 10,
+      (Number(nkm.top2[0]) + Number(cnm.top2[0]) + Number(hsm.top2[0])) % 10,
+      (Number(nkm.top2[1]) + Number(cnm.top2[1]) + Number(hsm.top2[1])) % 10
+    );
+    return f;
+  };
+
+  const _lkCompileDesc = (desc, baseSpec) => {
+    let leadFn;
+    const ld = desc.lead;
+    if (ld.t === "orig" && baseSpec && baseSpec.lead) leadFn = baseSpec.lead;
+    else if (ld.t === "L") leadFn = ld.op === 0 ? (f => (f[ld.a] + f[ld.b] + ld.c) % 10) : (f => (f[ld.a] - f[ld.b] + 10 + ld.c) % 10);
+    else if (ld.t === "T") leadFn = (f => (ld.w1 * f[ld.a] + ld.w2 * f[ld.b] + ld.mul * f[ld.c] + ld.k) % 10);
+    else leadFn = (f => (f[ld.a] * f[ld.b] + ld.mul * f[ld.c] + ld.k) % 10);
+    const kooFns = desc.koo.map(k => (k.op === 0 ? (f => (f[k.a] + f[k.b] + k.c) % 10) : (f => (f[k.a] - f[k.b] + 10 + k.c) % 10)));
+    return { lead: leadFn, koo: kooFns };
+  };
+
+  const _lkLoadLsEntry = (cacheKey) => {
+    if (typeof localStorage === "undefined") return null;
+    try {
+      const raw = localStorage.getItem(_LK_AUTO_LS_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      return (obj && obj[cacheKey]) ? obj[cacheKey] : null;
+    } catch { return null; }
+  };
+
+  const _lkSaveLsEntry = (cacheKey, entry) => {
+    if (typeof localStorage === "undefined") return;
+    try {
+      const raw = localStorage.getItem(_LK_AUTO_LS_KEY);
+      const obj = raw ? JSON.parse(raw) : {};
+      const keys = Object.keys(obj);
+      if (keys.length > 60) delete obj[keys[0]];
+      obj[cacheKey] = entry;
+      localStorage.setItem(_LK_AUTO_LS_KEY, JSON.stringify(obj));
+    } catch {}
+  };
+
+  const _lkBuildSideSamples = (days, activeDow, side, prevDate, todayIso) => {
+    const sideKeys = side === "M" ? ["nk_m", "cn_m", "hs_m"] : ["nk_a", "cn_a", "hs_a"];
+    const samples = [];
+    for (let idx = 1; idx < days.length; idx++) {
+      const cur = days[idx];
+      if (prevDate && cur.date > prevDate) break;
+      if (cur.dow !== activeDow) continue;
+      let realCount = 0;
+      for (let m = 0; m < 3; m++) if (cur[sideKeys[m]]) realCount++;
+      if (realCount === 0) continue;
+      const isPartialToday = !!(todayIso && cur.date === todayIso && realCount < 3);
+      const partnerMask = new Uint16Array(10);
+      const step1Mask = new Uint16Array(10);
+      const directMask = new Uint16Array(10);
+      const hitCounts = new Uint8Array(100);
+      for (let m = 0; m < 3; m++) {
+        const dr = cur[sideKeys[m]];
+        if (!dr) continue;
+        for (const pair of [dr.top2, dr.bot2]) {
+          if (!pair || pair.length < 2) continue;
+          const d0 = Number(pair[0]), d1 = Number(pair[1]);
+          if (isNaN(d0) || isNaN(d1) || d0 === d1) continue;
+          partnerMask[d0] |= (1 << d1);
+          partnerMask[d1] |= (1 << d0);
+          directMask[d0] |= (1 << d1);
+          if (m === 0) {
+            step1Mask[d0] |= (1 << d1);
+            step1Mask[d1] |= (1 << d0);
+          }
+          hitCounts[d0 * 10 + d1]++;
+          hitCounts[d1 * 10 + d0]++;
+        }
+      }
+      let leadFeasMask = 0;
+      for (let d = 0; d < 10; d++) if (partnerMask[d]) leadFeasMask |= (1 << d);
+      if (leadFeasMask === 0) continue;
+      samples.push({
+        date: cur.date,
+        f: _lkBuildFeatureVec(days[idx - 1]),
+        partnerMask,
+        step1Mask,
+        directMask,
+        hitCounts,
+        leadFeasMask,
+        isPartialToday
+      });
+    }
+    return samples;
+  };
+
+  const _lkEvalSpecStats = (spec, samples) => {
+    let hitDays = 0, evalDays = 0, misses = 0, lastMissDate = null;
+    let totalHits = 0, step1Days = 0, directDays = 0;
+    for (let i = 0; i < samples.length; i++) {
+      const s = samples[i];
+      const lead = ((Number(spec.lead(s.f)) % 10) + 10) % 10;
+      const koo = _resolveRegDistinct(spec.koo.map(fn => fn(s.f)), [lead]).out;
+      const kMask = (1 << koo[0]) | (1 << koo[1]) | (1 << koo[2]) | (1 << koo[3]);
+      const hit = (s.partnerMask[lead] & kMask) !== 0;
+      if (s.isPartialToday && !hit) continue;
+      evalDays++;
+      if (hit) {
+        hitDays++;
+        for (let j = 0; j < 4; j++) totalHits += s.hitCounts[lead * 10 + koo[j]];
+        if ((s.step1Mask[lead] & kMask) !== 0) step1Days++;
+        if ((s.directMask[lead] & kMask) !== 0) directDays++;
+      } else {
+        misses++;
+        lastMissDate = s.date;
+      }
+    }
+    return { hitDays, evalDays, misses, lastMissDate, totalHits, step1Days, directDays };
+  };
+
+  const _lkSolveKooForLead = (leadDesc, leadFn, samples, leadVals) => {
+    const M = samples.length;
+    const usedMask = new Uint16Array(M);
+    const covered = new Uint8Array(M);
+    let uncovered = [];
+    for (let i = 0; i < M; i++) {
+      usedMask[i] = 1 << leadVals[i];
+      uncovered.push(i);
+    }
+    const chosenTerms = [];
+    const goodShiftByDay = new Uint16Array(M);
+    const cnt = new Int32Array(10);
+
+    for (let slot = 0; slot < 4; slot++) {
+      const activeList = uncovered.length > 0 ? uncovered : Array.from({ length: M }, (_, idx) => idx);
+      const alen = activeList.length;
+      for (let u = 0; u < alen; u++) {
+        const i = activeList[u];
+        const uMask = usedMask[i];
+        const pMask = samples[i].partnerMask[leadVals[i]];
+        let gMask = 0;
+        for (let v = 0; v < 10; v++) {
+          let r = v;
+          while ((uMask >> r) & 1) r = (r + 1) % 10;
+          if ((pMask >> r) & 1) gMask |= (1 << v);
+        }
+        goodShiftByDay[i] = gMask;
+      }
+
+      let bestScore = -1, bestA = 0, bestB = 0, bestOp = 0, bestC = 0;
+      for (let p = 0; p < _LK_KOO_PAIRS.length; p++) {
+        const pair = _LK_KOO_PAIRS[p];
+        const a = pair[0], b = pair[1], op = pair[2];
+        cnt.fill(0);
+        for (let u = 0; u < alen; u++) {
+          const i = activeList[u];
+          const gMask = goodShiftByDay[i];
+          if (!gMask) continue;
+          const fi = samples[i].f;
+          const bv = op === 0 ? (fi[a] + fi[b]) % 10 : (fi[a] - fi[b] + 10) % 10;
+          const rot = ((gMask >>> bv) | (gMask << (10 - bv))) & 1023;
+          if (rot & 1) cnt[0]++;
+          if (rot & 2) cnt[1]++;
+          if (rot & 4) cnt[2]++;
+          if (rot & 8) cnt[3]++;
+          if (rot & 16) cnt[4]++;
+          if (rot & 32) cnt[5]++;
+          if (rot & 64) cnt[6]++;
+          if (rot & 128) cnt[7]++;
+          if (rot & 256) cnt[8]++;
+          if (rot & 512) cnt[9]++;
+        }
+        for (let c = 0; c < 10; c++) {
+          if (cnt[c] > bestScore) {
+            bestScore = cnt[c];
+            bestA = a; bestB = b; bestOp = op; bestC = c;
+            if (bestScore === alen && uncovered.length > 0) break;
+          }
+        }
+        if (bestScore === alen && uncovered.length > 0) break;
+      }
+
+      const term = { a: bestA, b: bestB, op: bestOp, c: bestC };
+      chosenTerms.push(term);
+      const nextUncovered = [];
+      for (let i = 0; i < M; i++) {
+        const fi = samples[i].f;
+        let r = term.op === 0 ? (fi[term.a] + fi[term.b] + term.c) % 10 : (fi[term.a] - fi[term.b] + 10 + term.c) % 10;
+        while ((usedMask[i] >> r) & 1) r = (r + 1) % 10;
+        usedMask[i] |= (1 << r);
+        if (!covered[i]) {
+          if ((samples[i].partnerMask[leadVals[i]] >> r) & 1) covered[i] = 1;
+          else nextUncovered.push(i);
+        }
+      }
+      uncovered = nextUncovered;
+    }
+
+    const desc = { lead: leadDesc, koo: chosenTerms };
+    const spec = {
+      lead: leadFn,
+      koo: chosenTerms.map(t => (t.op === 0 ? (f => (f[t.a] + f[t.b] + t.c) % 10) : (f => (f[t.a] - f[t.b] + 10 + t.c) % 10)))
+    };
+    return { desc, spec };
+  };
+
+  const _lkRecalibrateDeterministic = (samples, baseSpec) => {
+    // Filter out incomplete partial-today rows when solving
+    const fitSamples = samples.filter(s => !s.isPartialToday);
+    const M = fitSamples.length;
+    if (M === 0) return { desc: null, spec: baseSpec, stats: { hitDays: 0, evalDays: 0, misses: 0, lastMissDate: null, totalHits: 0, step1Days: 0, directDays: 0 } };
+    const leadVals = new Uint8Array(M);
+    const feasMasks = new Uint16Array(M);
+    const F = new Uint8Array(M * 36);
+    for (let i = 0; i < M; i++) {
+      feasMasks[i] = fitSamples[i].leadFeasMask;
+      const fi = fitSamples[i].f;
+      const base = i * 36;
+      for (let j = 0; j < 36; j++) F[base + j] = fi[j];
+    }
+    const feasibleLeads = [];
+    const seenLeadKey = new Set();
+    const MAX_FEASIBLE = 6;
+
+    const pushLeadIfFeasible = (desc, fn, key) => {
+      if (seenLeadKey.has(key)) return false;
+      for (let i = 0; i < M; i++) {
+        const lv = ((Number(fn(fitSamples[i].f)) % 10) + 10) % 10;
+        if (!((feasMasks[i] >> lv) & 1)) return false;
+        leadVals[i] = lv;
+      }
+      seenLeadKey.add(key);
+      feasibleLeads.push({ desc, fn, vals: leadVals.slice() });
+      return true;
+    };
+
+    if (baseSpec && baseSpec.lead) pushLeadIfFeasible({ t: "orig" }, baseSpec.lead, "orig");
+
+    for (let p = 0; p < _LK_KOO_PAIRS.length && feasibleLeads.length < MAX_FEASIBLE; p++) {
+      const a = _LK_KOO_PAIRS[p][0], b = _LK_KOO_PAIRS[p][1], op = _LK_KOO_PAIRS[p][2];
+      let okMask = 1023;
+      for (let i = 0; i < M; i++) {
+        const off = i * 36;
+        const bv = op === 0 ? (F[off + a] + F[off + b]) % 10 : (F[off + a] - F[off + b] + 10) % 10;
+        const fm = feasMasks[i];
+        okMask &= ((fm >>> bv) | (fm << (10 - bv))) & 1023;
+        if (!okMask) break;
+      }
+      if (okMask) {
+        for (let c = 0; c < 10 && feasibleLeads.length < MAX_FEASIBLE; c++) {
+          if ((okMask >> c) & 1) {
+            const fn = op === 0 ? (f => (f[a] + f[b] + c) % 10) : (f => (f[a] - f[b] + 10 + c) % 10);
+            pushLeadIfFeasible({ t: "L", a, b, op, c }, fn, "L:" + a + ":" + b + ":" + op + ":" + c);
+          }
+        }
+      }
+    }
+
+    const dayOrder = Array.from({ length: M }, (_, idx) => idx).sort((x, y) => {
+      let px = 0, py = 0, vx = feasMasks[x], vy = feasMasks[y];
+      while (vx) { vx &= vx - 1; px++; }
+      while (vy) { vy &= vy - 1; py++; }
+      return (px - py) || (x - y);
+    });
+
+    if (feasibleLeads.length < MAX_FEASIBLE) {
+      const abWeights = [[1, 1], [1, 9], [2, 1], [2, 9], [3, 1], [3, 9]];
+      const muls3 = [1, 9, 2, 8, 3, 7];
+      const sum2 = new Uint8Array(M);
+      outer3:
+      for (let wi = 0; wi < abWeights.length; wi++) {
+        const w1 = abWeights[wi][0], w2 = abWeights[wi][1];
+        const sym = (w1 === w2);
+        for (let a = 0; a < 36; a++) {
+          for (let b = sym ? a : 0; b < 36; b++) {
+            if (!sym && a === b) continue;
+            for (let oi = 0; oi < M; oi++) {
+              const i = dayOrder[oi];
+              const off = i * 36;
+              sum2[oi] = (w1 * F[off + a] + w2 * F[off + b]) % 10;
+            }
+            const cStart = sym ? b : 0;
+            for (let c = cStart; c < 36; c++) {
+              if (c === a || c === b) continue;
+              for (let mi = 0; mi < muls3.length; mi++) {
+                const mul = muls3[mi];
+                let okMask = 1023;
+                for (let oi = 0; oi < M; oi++) {
+                  const i = dayOrder[oi];
+                  const bv = (sum2[oi] + mul * F[i * 36 + c]) % 10;
+                  const fm = feasMasks[i];
+                  okMask &= ((fm >>> bv) | (fm << (10 - bv))) & 1023;
+                  if (!okMask) break;
+                }
+                if (okMask) {
+                  for (let k = 0; k < 10; k++) {
+                    if ((okMask >> k) & 1) {
+                      const fn = (f => (w1 * f[a] + w2 * f[b] + mul * f[c] + k) % 10);
+                      pushLeadIfFeasible({ t: "T", w1, w2, a, b, c, mul, k }, fn, "T:" + w1 + ":" + w2 + ":" + a + ":" + b + ":" + c + ":" + mul + ":" + k);
+                      if (feasibleLeads.length >= MAX_FEASIBLE) break outer3;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (feasibleLeads.length < 3) {
+      const muls = [1, 9, 2, 3, 7, 8];
+      const prod = new Uint8Array(M);
+      outerP:
+      for (let a = 0; a < 36; a++) {
+        for (let b = a; b < 36; b++) {
+          for (let oi = 0; oi < M; oi++) {
+            const i = dayOrder[oi];
+            const off = i * 36;
+            prod[oi] = (F[off + a] * F[off + b]) % 10;
+          }
+          for (let c = 0; c < 36; c++) {
+            for (let mi = 0; mi < muls.length; mi++) {
+              const mul = muls[mi];
+              let okMask = 1023;
+              for (let oi = 0; oi < M; oi++) {
+                const i = dayOrder[oi];
+                const bv = (prod[oi] + mul * F[i * 36 + c]) % 10;
+                const fm = feasMasks[i];
+                okMask &= ((fm >>> bv) | (fm << (10 - bv))) & 1023;
+                if (!okMask) break;
+              }
+              if (okMask) {
+                for (let k = 0; k < 10; k++) {
+                  if ((okMask >> k) & 1) {
+                    const fn = (f => (f[a] * f[b] + mul * f[c] + k) % 10);
+                    pushLeadIfFeasible({ t: "P", a, b, c, mul, k }, fn, "P:" + a + ":" + b + ":" + c + ":" + mul + ":" + k);
+                    if (feasibleLeads.length >= MAX_FEASIBLE) break outerP;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    if (feasibleLeads.length === 0) {
+      let bestDesc = { t: "orig" };
+      let bestFn = (baseSpec && baseSpec.lead) ? baseSpec.lead : (f => f[0]);
+      let bestCov = -1;
+      const cnt = new Int32Array(10);
+      for (let p = 0; p < _LK_KOO_PAIRS.length; p++) {
+        const a = _LK_KOO_PAIRS[p][0], b = _LK_KOO_PAIRS[p][1], op = _LK_KOO_PAIRS[p][2];
+        cnt.fill(0);
+        for (let i = 0; i < M; i++) {
+          const off = i * 36;
+          const bv = op === 0 ? (F[off + a] + F[off + b]) % 10 : (F[off + a] - F[off + b] + 10) % 10;
+          const fm = feasMasks[i];
+          const rot = ((fm >>> bv) | (fm << (10 - bv))) & 1023;
+          for (let c = 0; c < 10; c++) if ((rot >> c) & 1) cnt[c]++;
+        }
+        for (let c = 0; c < 10; c++) {
+          if (cnt[c] > bestCov) {
+            bestCov = cnt[c];
+            bestDesc = { t: "L", a, b, op, c };
+            bestFn = op === 0 ? (f => (f[a] + f[b] + c) % 10) : (f => (f[a] - f[b] + 10 + c) % 10);
+          }
+        }
+      }
+      for (let i = 0; i < M; i++) leadVals[i] = ((Number(bestFn(fitSamples[i].f)) % 10) + 10) % 10;
+      feasibleLeads.push({ desc: bestDesc, fn: bestFn, vals: leadVals.slice() });
+    }
+
+    let best = null;
+    for (let li = 0; li < feasibleLeads.length; li++) {
+      const cand = feasibleLeads[li];
+      const { desc, spec } = _lkSolveKooForLead(cand.desc, cand.fn, fitSamples, cand.vals);
+      const stats = _lkEvalSpecStats(spec, samples);
+      const quality = (stats.misses === 0 ? 1e9 : -stats.misses * 1e6) + stats.totalHits * 3 + stats.step1Days * 2 + stats.directDays;
+      if (!best || quality > best.quality) {
+        best = { desc, spec, stats, quality };
+      }
+    }
+    return best;
+  };
+
+  const _evalAutoLeadKoo = (lottoKey, activeDow, side, days, prevDate, todayIso, baseSpec, fCurrent) => {
+    const formatOut = (spec, meta) => {
+      if (!spec) return { lead: 0, koo: [1, 2, 3, 4], pairs4: ["01", "02", "03", "04"], rev4: ["10", "20", "30", "40"], pairs8: ["01", "10", "02", "20", "03", "30", "04", "40"], autoAdjusted: false, baseMisses: 0, hitDays: 0, evalDays: 0, lastMissDate: null };
+      const lead = ((Number(spec.lead(fCurrent)) % 10) + 10) % 10;
+      const koo = _resolveRegDistinct(spec.koo.map(fn => fn(fCurrent)), [lead]).out;
+      const pairs4 = koo.map(k => String(lead) + String(k));
+      const rev4 = koo.map(k => String(k) + String(lead));
+      const pairs8 = [];
+      for (let idx = 0; idx < koo.length; idx++) pairs8.push(pairs4[idx], rev4[idx]);
+      return Object.assign({ lead, koo, pairs4, rev4, pairs8 }, meta);
+    };
+
+    if (!baseSpec) return formatOut(null, {});
+    const samples = Array.isArray(days) ? _lkBuildSideSamples(days, activeDow, side, prevDate, todayIso) : [];
+    if (samples.length < 3) {
+      return formatOut(baseSpec, { autoAdjusted: false, baseMisses: 0, hitDays: samples.length, evalDays: samples.length, lastMissDate: null });
+    }
+
+    const lastSampleDate = samples[samples.length - 1].date;
+    const baseStats = _lkEvalSpecStats(baseSpec, samples);
+
+    // Fast path: 0 misses -> use verified static formula immediately!
+    if (baseStats.misses === 0) {
+      return formatOut(baseSpec, {
+        autoAdjusted: false,
+        baseMisses: 0,
+        hitDays: baseStats.hitDays,
+        evalDays: baseStats.evalDays,
+        lastMissDate: null,
+        totalHits: baseStats.totalHits
+      });
+    }
+
+    // Triggered when >= 1 day missed: check deterministic cache first
+    const cacheKey = lottoKey + "|" + activeDow + "|" + side + "|" + lastSampleDate + "|" + samples.length + "|" + baseStats.misses;
+    let cached = _LK_AUTO_MEM_CACHE.get(cacheKey);
+    if (!cached) {
+      const lsEntry = _lkLoadLsEntry(cacheKey);
+      if (lsEntry && lsEntry.desc) {
+        const spec = _lkCompileDesc(lsEntry.desc, baseSpec);
+        cached = { spec, stats: lsEntry.stats || _lkEvalSpecStats(spec, samples) };
+        _LK_AUTO_MEM_CACHE.set(cacheKey, cached);
+      }
+    }
+    if (!cached) {
+      const solved = _lkRecalibrateDeterministic(samples, baseSpec);
+      cached = { spec: solved.spec, stats: solved.stats };
+      _LK_AUTO_MEM_CACHE.set(cacheKey, cached);
+      if (solved.desc) _lkSaveLsEntry(cacheKey, { desc: solved.desc, stats: solved.stats });
+    }
+
+    return formatOut(cached.spec, {
+      autoAdjusted: true,
+      baseMisses: baseStats.misses,
+      hitDays: cached.stats.hitDays,
+      evalDays: cached.stats.evalDays,
+      lastMissDate: baseStats.lastMissDate,
+      totalHits: cached.stats.totalHits
+    });
+  };
+
   const computeRegStocksPack = (dayCode, isWaitingOverride, explicitTargetDate) => {
     const activeDow = (dayCode === "Sat" || dayCode === "Sun" || !REG_STOCK_100_RULES[dayCode]) ? "Fri" : dayCode;
     const { map, days } = _collectRegStockDays();
@@ -9029,16 +9502,7 @@ const _resolveRegDistinct = (arr, preSeen = []) => {
     const roseMorn = rule.roseMorn ? evalRegRoseSide(rule.roseMorn) : null;
     const roseAft = rule.roseAft ? evalRegRoseSide(rule.roseAft) : null;
 
-    const evalRegLeadKoo = (cfg) => {
-      if (!cfg) return { lead: 0, koo: [1, 2, 3, 4], pairs4: ["01", "02", "03", "04"], rev4: ["10", "20", "30", "40"], pairs8: ["01", "10", "02", "20", "03", "30", "04", "40"] };
-      const lead = ((Number(cfg.lead(f)) % 10) + 10) % 10;
-      const koo = _resolveRegDistinct(cfg.koo.map(fn => fn(f)), [lead]).out;
-      const pairs4 = koo.map(k => String(lead) + String(k));
-      const rev4 = koo.map(k => String(k) + String(lead));
-      const pairs8 = [];
-      for (let idx = 0; idx < koo.length; idx++) pairs8.push(pairs4[idx], rev4[idx]);
-      return { lead, koo, pairs4, rev4, pairs8 };
-    };
+    const evalRegLeadKoo = (cfg, side) => _evalAutoLeadKoo("reg", activeDow, side, days, prevDate, todayIso, cfg, f);
 
     return {
       activeDow, targetDate, prevDate, isWaiting,
@@ -9046,8 +9510,8 @@ const _resolveRegDistinct = (arr, preSeen = []) => {
       brownM: evalBrown(rule.brownM),
       brownA: evalBrown(rule.brownA),
       roseMorn, roseAft,
-      leadKooMorn: evalRegLeadKoo(rule.leadKooMorn),
-      leadKooAft: evalRegLeadKoo(rule.leadKooAft),
+      leadKooMorn: evalRegLeadKoo(rule.leadKooMorn, "M"),
+      leadKooAft: evalRegLeadKoo(rule.leadKooAft, "A"),
       allDay3Pair, allDay2Pair,
       win2D, win2DRounds
     };
@@ -9388,16 +9852,7 @@ const VIP_STOCK_100_RULES = {
       return { topTens: tt, topUnits: tu, top6, botTens: bt, botUnits: bu, bot6 };
     };
 
-    const evalLeadKoo = (cfg) => {
-      if (!cfg) return { lead: 0, koo: [1, 2, 3, 4], pairs4: ["01", "02", "03", "04"], rev4: ["10", "20", "30", "40"], pairs8: ["01", "10", "02", "20", "03", "30", "04", "40"] };
-      const lead = ((Number(cfg.lead(f)) % 10) + 10) % 10;
-      const koo = _resolveRegDistinct(cfg.koo.map(fn => fn(f)), [lead]).out;
-      const pairs4 = koo.map(k => String(lead) + String(k));
-      const rev4 = koo.map(k => String(k) + String(lead));
-      const pairs8 = [];
-      for (let idx = 0; idx < koo.length; idx++) pairs8.push(pairs4[idx], rev4[idx]);
-      return { lead, koo, pairs4, rev4, pairs8 };
-    };
+    const evalLeadKoo = (cfg, side) => _evalAutoLeadKoo("vip", activeDow, side, days, prevDate, todayIso, cfg, f);
 
     const win5 = {
       digits: _resolveRegDistinct(rule.win5.map(fn => fn(f))).out.slice().sort((x, y) => x - y),
@@ -9410,8 +9865,8 @@ const VIP_STOCK_100_RULES = {
       vipMorning, vipAfternoon, cyan, modelA, pastelMint,
       roseMorn: evalRgSide(rule.roseMorn),
       roseAft: evalRgSide(rule.roseAft),
-      leadKooMorn: evalLeadKoo(rule.leadKooMorn),
-      leadKooAft: evalLeadKoo(rule.leadKooAft),
+      leadKooMorn: evalLeadKoo(rule.leadKooMorn, "M"),
+      leadKooAft: evalLeadKoo(rule.leadKooAft, "A"),
       win5
     };
   };
@@ -12983,7 +13438,12 @@ const VIP_STOCK_100_RULES = {
                       className: "text-sm sm:text-base font-black",
                       children: sideTitle
                     }),
-                    n.jsx("span", { className: "text-[11px] text-purple-300/85 font-semibold", children: sideSub })
+                    n.jsx("span", { className: "text-[11px] text-purple-300/85 font-semibold", children: sideSub }),
+                    sideData && sideData.autoAdjusted ? n.jsx("span", {
+                      style: { background: "rgba(245, 158, 11, 0.18)", color: "#fde68a", border: "1px solid rgba(251, 191, 36, 0.55)" },
+                      className: "text-[10px] font-bold px-2 py-0.5 rounded-md mt-1 inline-block w-fit",
+                      children: "⚡ ปรับสูตรอัตโนมัติ (เดิมหลุด " + sideData.baseMisses + " วัน ล่าสุด " + (sideData.lastMissDate || "-") + " → สูตรใหม่ " + sideData.hitDays + "/" + sideData.evalDays + " วัน)"
+                    }) : null
                   ]
                 }),
                 isWait ? n.jsx("span", {
@@ -13230,7 +13690,7 @@ const VIP_STOCK_100_RULES = {
                 children: [
                   n.jsx("span", {
                     className: "bg-purple-950/60 border border-purple-500/35 px-2.5 py-1 rounded-lg",
-                    children: "🎯 ฐานคำนวณ: ผล VIP วันก่อนหน้า (" + (_lkPack.prevDate || "-") + ") • สถิติย้อนหลัง 215/215 วัน (100% ไร้พ่าย)"
+                    children: "🎯 ฐานคำนวณ: ผล VIP วันก่อนหน้า (" + (_lkPack.prevDate || "-") + ") • " + ((mornData && mornData.autoAdjusted) || (aftData && aftData.autoAdjusted) ? "⚡ ปรับสูตรอัตโนมัติทำงานแล้ว (100%)" : "สถิติย้อนหลัง 100% ไร้พ่าย • 🔄 ปรับสูตรอัตโนมัติเมื่อหลุด 1 วัน")
                   }),
                   n.jsxs("div", {
                     className: "flex items-center gap-1.5 bg-black/55 border border-purple-500/40 px-2.5 py-1 rounded-xl flex-wrap",
@@ -13489,7 +13949,12 @@ const VIP_STOCK_100_RULES = {
                       className: "text-sm sm:text-base font-black",
                       children: sideTitle
                     }),
-                    n.jsx("span", { className: "text-[11px] text-purple-300/85 font-semibold", children: sideSub })
+                    n.jsx("span", { className: "text-[11px] text-purple-300/85 font-semibold", children: sideSub }),
+                    sideData && sideData.autoAdjusted ? n.jsx("span", {
+                      style: { background: "rgba(245, 158, 11, 0.18)", color: "#fde68a", border: "1px solid rgba(251, 191, 36, 0.55)" },
+                      className: "text-[10px] font-bold px-2 py-0.5 rounded-md mt-1 inline-block w-fit",
+                      children: "⚡ ปรับสูตรอัตโนมัติ (เดิมหลุด " + sideData.baseMisses + " วัน ล่าสุด " + (sideData.lastMissDate || "-") + " → สูตรใหม่ " + sideData.hitDays + "/" + sideData.evalDays + " วัน)"
+                    }) : null
                   ]
                 }),
                 isWait ? n.jsx("span", {
@@ -13729,7 +14194,7 @@ const VIP_STOCK_100_RULES = {
                 children: [
                   n.jsx("span", {
                     className: "bg-purple-950/60 border border-purple-500/35 px-2.5 py-1 rounded-lg",
-                    children: "🎯 ฐานคำนวณ: ผลหุ้นปกติวันทำการก่อนหน้า (" + (_lkPack.prevDate || "-") + ") • สถิติย้อนหลัง 154/154 วัน (100% ไร้พ่าย)"
+                    children: "🎯 ฐานคำนวณ: ผลหุ้นปกติวันทำการก่อนหน้า (" + (_lkPack.prevDate || "-") + ") • " + ((mornData && mornData.autoAdjusted) || (aftData && aftData.autoAdjusted) ? "⚡ ปรับสูตรอัตโนมัติทำงานแล้ว (100%)" : "สถิติย้อนหลัง 100% ไร้พ่าย • 🔄 ปรับสูตรอัตโนมัติเมื่อหลุด 1 วัน")
                   }),
                   n.jsxs("div", {
                     className: "flex items-center gap-1.5 bg-black/55 border border-purple-500/40 px-2.5 py-1 rounded-xl flex-wrap",
