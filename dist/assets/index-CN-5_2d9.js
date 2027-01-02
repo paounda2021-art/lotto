@@ -12816,8 +12816,8 @@ const VIP_STOCK_100_RULES = {
         const buildSideBlock = (title, sideData, isWait, tDate, keyPairs) => {
           const lines = [
             title,
-            "🟣 เด่น " + sideData.lead + " (ประกบ " + sideData.koo.join("") + ")",
-            "🎯 เจาะ " + sideData.pairs4.join("-") + " (ไป-กลับ)"
+            "🟣 เด่น " + sideData.lead + " (" + sideData.koo.join("") + ")",
+            "🎯 เจาะ " + sideData.pairs4.join("-") + " (บลก)"
           ];
           if (!isWait && tDate) {
             const row = vipDayMap.get(tDate);
