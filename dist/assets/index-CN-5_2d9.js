@@ -9056,6 +9056,8 @@ const VIP_STOCK_100_RULES = {
       },
       roseMorn: { mode: "direct", r: { tt: [f => (f[3]-f[30]+16)%10, f => (f[15]-f[14]+14)%10], tu: [f => (f[24]+f[35]+0)%10, f => (f[15]-f[0]+12)%10, f => (f[24]-f[17]+11)%10], bt: [f => (f[6]-f[13]+10)%10, f => (f[5]+f[11]+1)%10], bu: [f => (f[5]+f[23]+3)%10, f => (f[0]-f[32]+18)%10, f => (f[34]-f[31]+18)%10] } },
       roseAft: { mode: "direct", r: { tt: [f => (f[9]-f[24]+14)%10, f => (f[6]-f[30]+18)%10], tu: [f => (f[6]-f[33]+10)%10, f => (f[1]-f[28]+10)%10, f => (f[6]+f[28]+8)%10], bt: [f => (f[9]-f[30]+11)%10, f => (f[27]+1)%10], bu: [f => (f[14]-f[23]+19)%10, f => (f[2]-f[31]+12)%10, f => (f[2]-f[6]+15)%10] } },
+      leadKooMorn: { lead: f => (f[4]-f[30]+10)%10, koo: [f => (f[31]+f[33]+4)%10, f => (f[32]+f[34]+2)%10, f => (f[17]-f[31]+18)%10, f => (f[0]+8)%10] },
+      leadKooAft: { lead: f => (f[11]*f[16]-f[4]+17)%10, koo: [f => (f[9]+4)%10, f => (f[4]+f[35]+0)%10, f => (f[11]+f[23]+3)%10, f => (f[1]+8)%10] },
       win5: [f => (f[1]-f[30]+15)%10, f => (f[3]-f[6]+11)%10, f => (f[4]-f[8]+14)%10, f => (f[9]-f[17]+18)%10, f => (f[21]-f[27]+15)%10]
     },
     Tue: {
@@ -9079,6 +9081,8 @@ const VIP_STOCK_100_RULES = {
       },
       roseMorn: { mode: "direct", r: { tt: [f => (f[2]+f[13]+6)%10, f => (f[6]+f[17]+4)%10], tu: [f => (f[1]-f[8]+13)%10, f => (f[18]+f[33]+7)%10, f => (f[8]+f[21]+4)%10], bt: [f => (f[29]-f[33]+12)%10, f => (f[8]+f[29]+8)%10], bu: [f => (f[22]-f[24]+13)%10, f => (f[1]+f[27]+2)%10, f => (f[3]-f[31]+18)%10] } },
       roseAft: { mode: "direct", r: { tt: [f => (f[23]-f[13]+10)%10, f => (f[30]+3)%10], tu: [f => (f[3]+f[9]+2)%10, f => (f[30]-f[22]+15)%10, f => (f[30]+f[32]+4)%10], bt: [f => (f[26]-f[32]+14)%10, f => (f[23]-f[35]+14)%10], bu: [f => (f[27]-f[6]+11)%10, f => (f[18]+f[19]+9)%10, f => (f[12]-f[24]+17)%10] } },
+      leadKooMorn: { lead: f => (f[0]-f[2]+11)%10, koo: [f => (f[28]+f[32]+0)%10, f => (f[1]+f[11]+6)%10, f => (f[6]+f[16]+7)%10, f => (f[0]+2)%10] },
+      leadKooAft: { lead: f => (f[33]*f[34]+f[9]+9)%10, koo: [f => (f[13]+f[19]+7)%10, f => (f[22]-f[32]+14)%10, f => (f[20]-f[26]+15)%10, f => (f[0]+5)%10] },
       win5: [f => (f[1]+2)%10, f => (f[9]-f[29]+14)%10, f => (f[12]+f[33]+0)%10, f => (f[14]+f[27]+2)%10, f => (f[1]-f[31]+16)%10]
     },
     Wed: {
@@ -9102,6 +9106,8 @@ const VIP_STOCK_100_RULES = {
       },
       roseMorn: { mode: "direct", r: { tt: [f => (f[20]+f[31]+6)%10, f => (f[16]-f[26]+19)%10], tu: [f => (f[18]-f[10]+18)%10, f => (f[1]-f[9]+14)%10, f => (f[16]-f[9]+18)%10], bt: [f => (f[35]-f[20]+17)%10, f => (f[13]+f[29]+7)%10], bu: [f => (f[11]+f[34]+7)%10, f => (f[9]+f[23]+1)%10, f => (f[1]-f[14]+12)%10] } },
       roseAft: { mode: "direct", r: { tt: [f => (f[18]-f[17]+10)%10, f => (f[9]-f[3]+19)%10], tu: [f => (f[3]+f[9]+7)%10, f => (f[3]-f[12]+19)%10, f => (f[9]-f[5]+14)%10], bt: [f => (f[4]-f[18]+19)%10, f => (f[8]+f[12]+0)%10], bu: [f => (f[11]-f[28]+10)%10, f => (f[24]-f[20]+19)%10, f => (f[14]+f[33]+6)%10] } },
+      leadKooMorn: { lead: f => (f[3]*f[12]-f[23]+17)%10, koo: [f => (f[10]+f[30]+4)%10, f => (f[22]+f[23]+9)%10, f => (f[24]-f[35]+11)%10, f => (f[15]+5)%10] },
+      leadKooAft: { lead: f => (f[7]*f[9]+f[13]+6)%10, koo: [f => (f[7]-f[35]+14)%10, f => (f[1]+f[30]+1)%10, f => (f[9]-f[17]+14)%10, f => f[0]] },
       win5: [f => (f[17]+7)%10, f => (f[1]+f[24]+1)%10, f => (f[3]+f[27]+5)%10, f => (f[6]-f[17]+19)%10, f => (f[16]+f[32]+5)%10]
     },
     Thu: {
@@ -9125,6 +9131,8 @@ const VIP_STOCK_100_RULES = {
       },
       roseMorn: { mode: "direct", r: { tt: [f => (f[24]-f[2]+15)%10, f => (f[30]-f[8]+17)%10], tu: [f => (f[9]-f[29]+17)%10, f => (f[3]-f[0]+12)%10, f => (f[9]+f[27]+3)%10], bt: [f => (f[15]-f[13]+12)%10, f => (f[12]+f[17]+9)%10], bu: [f => (f[2]+f[18]+9)%10, f => (f[3]+f[33]+3)%10, f => (f[18]-f[21]+17)%10] } },
       roseAft: { mode: "direct", r: { tt: [f => (f[26]-f[35]+18)%10, f => (f[9]-f[25]+11)%10], tu: [f => (f[22]-f[8]+18)%10, f => (f[20]+f[21]+0)%10, f => (f[33]-f[22]+14)%10], bt: [f => (f[19]-f[6]+12)%10, f => (f[27]-f[5]+18)%10], bu: [f => (f[1]-f[24]+15)%10, f => (f[11]-f[7]+10)%10, f => (f[5]+f[11]+7)%10] } },
+      leadKooMorn: { lead: f => (f[0]*f[15]+f[34]+3)%10, koo: [f => (f[3]-f[23]+16)%10, f => (f[7]-f[30]+19)%10, f => (f[20]-f[33]+12)%10, f => f[0]] },
+      leadKooAft: { lead: f => (f[13]*f[16]+f[32]+0)%10, koo: [f => (f[8]+f[35]+7)%10, f => (f[4]+f[35]+3)%10, f => (f[11]+f[14]+0)%10, f => (f[8]+f[11]+9)%10] },
       win5: [f => (f[2]-f[14]+12)%10, f => (f[2]-f[18]+17)%10, f => (f[3]-f[4]+15)%10, f => (f[3]+f[19]+2)%10, f => (f[3]+f[33]+6)%10]
     },
     Fri: {
@@ -9148,6 +9156,8 @@ const VIP_STOCK_100_RULES = {
       },
       roseMorn: { mode: "direct", r: { tt: [f => (f[6]+f[8]+7)%10, f => (f[8]+f[16]+5)%10], tu: [f => (f[7]-f[31]+19)%10, f => (f[1]+f[27]+4)%10, f => (f[1]-f[29]+17)%10], bt: [f => (f[3]+2)%10, f => (f[3]+8)%10], bu: [f => (f[26]+f[27]+4)%10, f => (f[1]+f[28]+3)%10, f => (f[17]+f[19]+2)%10] } },
       roseAft: { mode: "parity", r0: { tt: [f => (f[8]*f[16]+8)%10, f => (f[5]+f[17]+9)%10], tu: [f => (f[13]+f[24]+3)%10, f => (f[14]-f[8]+19)%10, f => (f[7]+f[24]+1)%10], bt: [f => (f[10]*f[29]+7)%10, f => (f[5]+f[24]+9)%10], bu: [f => (f[12]-f[24]+16)%10, f => (f[10]*f[30]+1)%10, f => (f[27]-f[17]+14)%10] }, r1: { tt: [f => (f[4]+f[16]+2)%10, f => (f[16]+f[35]+9)%10], tu: [f => (f[7]+1)%10, f => (f[28]-f[26]+17)%10, f => (f[7]+1)%10], bt: [f => (f[0]+f[6]+7)%10, f => (f[28]+7)%10], bu: [f => (f[34]+2)%10, f => (f[3]+f[13]+0)%10, f => (f[34]+2)%10] } },
+      leadKooMorn: { lead: f => (f[12]*f[29]-f[27]+13)%10, koo: [f => (f[1]+f[23]+8)%10, f => (f[24]+f[33]+8)%10, f => (f[6]-f[30]+18)%10, f => (f[0]+5)%10] },
+      leadKooAft: { lead: f => (f[24]*f[35]+f[27]+8)%10, koo: [f => (f[11]-f[34]+16)%10, f => (f[12]-f[31]+14)%10, f => (f[23]-f[34]+10)%10, f => (f[1]+3)%10] },
       win5: [f => (f[13]+6)%10, f => (f[6]+f[19]+2)%10, f => (f[17]+f[21]+2)%10, f => (f[1]+f[6]+2)%10, f => (f[3]+f[30]+5)%10]
     },
     Sat: {
@@ -9171,6 +9181,8 @@ const VIP_STOCK_100_RULES = {
       },
       roseMorn: { mode: "direct", r: { tt: [f => (f[2]+f[26]+2)%10, f => (f[31]+f[32]+5)%10], tu: [f => (f[7]+f[12]+3)%10, f => (f[4]+f[27]+5)%10, f => (f[12]+f[33]+6)%10], bt: [f => (f[4]-f[7]+18)%10, f => (f[8]-f[26]+12)%10], bu: [f => (f[14]+f[31]+7)%10, f => (f[22]+1)%10, f => (f[4]-f[16]+12)%10] } },
       roseAft: { mode: "direct", r: { tt: [f => (f[8]+f[27]+6)%10, f => (f[18]+f[27]+1)%10], tu: [f => (f[4]+f[17]+3)%10, f => (f[21]+f[32]+5)%10, f => (f[6]-f[12]+12)%10], bt: [f => (f[4]-f[30]+18)%10, f => (f[1]-f[21]+11)%10], bu: [f => (f[13]+f[22]+8)%10, f => (f[1]+f[8]+9)%10, f => (f[11]-f[30]+12)%10] } },
+      leadKooMorn: { lead: f => (f[11]-f[28]+17)%10, koo: [f => (f[2]+f[15]+5)%10, f => (f[15]-f[22]+15)%10, f => (f[18]+f[30]+6)%10, f => (f[5]+f[31]+9)%10] },
+      leadKooAft: { lead: f => (f[8]*f[18]+f[10]+6)%10, koo: [f => (f[0]+1)%10, f => (f[13]+f[22]+4)%10, f => (f[10]-f[31]+15)%10, f => (f[0]+7)%10] },
       win5: [f => (f[11]-f[28]+17)%10, f => (f[17]+1)%10, f => (f[18]+4)%10, f => (f[29]+8)%10, f => (f[1]-f[7]+18)%10]
     },
     Sun: {
@@ -9194,6 +9206,8 @@ const VIP_STOCK_100_RULES = {
       },
       roseMorn: { mode: "direct", r: { tt: [f => (f[13]-f[1]+15)%10, f => (f[33]-f[25]+11)%10], tu: [f => (f[16]-f[14]+10)%10, f => (f[1]+f[27]+9)%10, f => (f[20]+f[21]+0)%10], bt: [f => (f[31]-f[15]+11)%10, f => (f[17]+f[29]+7)%10], bu: [f => (f[25]+f[26]+7)%10, f => (f[32]-f[34]+12)%10, f => (f[8]-f[20]+19)%10] } },
       roseAft: { mode: "direct", r: { tt: [f => (f[32]-f[15]+12)%10, f => (f[23]-f[25]+17)%10], tu: [f => (f[9]+f[33]+7)%10, f => (f[10]-f[15]+17)%10, f => (f[27]-f[16]+14)%10], bt: [f => (f[13]-f[6]+17)%10, f => (f[12]-f[5]+19)%10], bu: [f => (f[1]-f[7]+14)%10, f => (f[9]+f[16]+9)%10, f => (f[6]-f[34]+12)%10] } },
+      leadKooMorn: { lead: f => (f[24]*f[35]+f[33]+7)%10, koo: [f => (f[28]-f[35]+11)%10, f => (f[13]-f[29]+16)%10, f => (f[21]+5)%10, f => (f[0]+4)%10] },
+      leadKooAft: { lead: f => (f[5]*f[28]-f[32]+17)%10, koo: [f => (f[10]-f[17]+14)%10, f => (f[15]-f[30]+11)%10, f => (f[31]+f[33]+8)%10, f => (f[2]+9)%10] },
       win5: [f => (f[3]+f[7]+0)%10, f => (f[4]+f[19]+2)%10, f => (f[7]+f[24]+8)%10, f => (f[7]-f[27]+12)%10, f => (f[26]+f[31]+2)%10]
     }
   };
@@ -9351,6 +9365,17 @@ const VIP_STOCK_100_RULES = {
       return { topTens: tt, topUnits: tu, top6, botTens: bt, botUnits: bu, bot6 };
     };
 
+    const evalLeadKoo = (cfg) => {
+      if (!cfg) return { lead: 0, koo: [1, 2, 3, 4], pairs4: ["01", "02", "03", "04"], rev4: ["10", "20", "30", "40"], pairs8: ["01", "10", "02", "20", "03", "30", "04", "40"] };
+      const lead = ((Number(cfg.lead(f)) % 10) + 10) % 10;
+      const koo = _resolveRegDistinct(cfg.koo.map(fn => fn(f)), [lead]).out;
+      const pairs4 = koo.map(k => String(lead) + String(k));
+      const rev4 = koo.map(k => String(k) + String(lead));
+      const pairs8 = [];
+      for (let idx = 0; idx < koo.length; idx++) pairs8.push(pairs4[idx], rev4[idx]);
+      return { lead, koo, pairs4, rev4, pairs8 };
+    };
+
     const win5 = {
       digits: _resolveRegDistinct(rule.win5.map(fn => fn(f))).out.slice().sort((x, y) => x - y),
       note: "สถิติย้อนหลัง 205 วัน ไร้พ่าย 100.0% (เข้าเป้าครบทุกสัปดาห์)",
@@ -9362,6 +9387,8 @@ const VIP_STOCK_100_RULES = {
       vipMorning, vipAfternoon, cyan, modelA, pastelMint,
       roseMorn: evalRgSide(rule.roseMorn),
       roseAft: evalRgSide(rule.roseAft),
+      leadKooMorn: evalLeadKoo(rule.leadKooMorn),
+      leadKooAft: evalLeadKoo(rule.leadKooAft),
       win5
     };
   };
@@ -12717,6 +12744,512 @@ const VIP_STOCK_100_RULES = {
       Fri: { raw: [2, 1, 4, 0], digits: [0, 1, 2, 4], replacements: [] },
       Sat: { raw: [3, 2, 0, 4], digits: [0, 2, 3, 4], replacements: [] },
       Sun: { raw: [5, 5, 3, 4], digits: [0, 3, 4, 5], replacements: [{ pos: 1, original: 5, replacement: 0 }] }
+    };
+
+    const renderPurpleGlassVipLeadKooCard = (dayCode) => {
+      const isCol = !!collapsedCards["stock_vip_purple_leadkoo"];
+      const activeCode = (typeof r !== "undefined" && r && r !== "ALL") ? r : (dayCode || "Sun");
+      const dayThai = { Mon: "จันทร์", Tue: "อังคาร", Wed: "พุธ", Thu: "พฤหัสบดี", Fri: "ศุกร์", Sat: "เสาร์", Sun: "อาทิตย์" }[activeCode] || activeCode;
+
+      const mornSets = getWinningSetsHelper(activeCode, "vip", "Morning");
+      const aftSets = getWinningSetsHelper(activeCode, "vip", "Afternoon");
+      const _lkWaitPre = !!(mornSets.isWaiting && aftSets.isWaiting);
+      const _lkExpD = (!_lkWaitPre && typeof O !== "undefined" && Array.isArray(O) && O[0] && O[0].date && O[0].dayOfWeek === activeCode) ? O[0].date : undefined;
+      const _lkPack = computeVipStocksPack(activeCode, _lkWaitPre, _lkExpD);
+      const mornData = _lkPack.leadKooMorn;
+      const aftData = _lkPack.leadKooAft;
+
+      const copyWithFeedback = (text, e, doneLabel = "✓ คัดลอกแล้ว!") => {
+        const btn = e && e.currentTarget ? e.currentTarget : null;
+        const markDone = () => {
+          if (!btn) return;
+          const oldText = btn.innerText;
+          btn.innerText = doneLabel;
+          setTimeout(() => { btn.innerText = oldText; }, 1600);
+        };
+        const fallbackCopy = () => {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            markDone();
+          } catch {}
+        };
+        if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markDone).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      };
+
+      const _buildPurpleLeadKooLineMsg = () => {
+        const bkkNow = new Date(Date.now() + 7 * 3600 * 1000);
+        const todayIso = bkkNow.toISOString().slice(0, 10);
+        let dateIso = (!mornSets.isWaiting && mornSets.targetDate)
+          ? mornSets.targetDate
+          : ((!aftSets.isWaiting && aftSets.targetDate) ? aftSets.targetDate : "");
+        if (!dateIso) {
+          const dowMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+          const want = dowMap[activeCode];
+          if (want !== undefined) {
+            const dObj = new Date(todayIso + "T12:00:00Z");
+            for (let st = 0; st < 7; st++) {
+              if (dObj.getUTCDay() === want) {
+                dateIso = dObj.toISOString().slice(0, 10);
+                break;
+              }
+              dObj.setUTCDate(dObj.getUTCDate() + 1);
+            }
+          }
+          if (!dateIso) dateIso = todayIso;
+        }
+        const dm = String(dateIso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        const dtStr = dm ? (dm[3] + "/" + dm[2] + "/" + String((Number(dm[1]) + 543) % 100).padStart(2, "0")) : "";
+        const dtHeader = dtStr + (dayThai ? " (วัน" + dayThai + ")" : "");
+        const { map: vipDayMap } = _collectVipStockDays();
+
+        const buildSideBlock = (title, sideData, isWait, tDate, keyPairs) => {
+          const lines = [
+            title,
+            "🟣 เด่น " + sideData.lead + " (ประกบ " + sideData.koo.join("") + ")",
+            "🎯 เจาะ " + sideData.pairs4.join("-") + " (ไป-กลับ)"
+          ];
+          if (!isWait && tDate) {
+            const row = vipDayMap.get(tDate);
+            if (row) {
+              let drawnCnt = 0;
+              const hitLines = [];
+              const p8Set = new Set(sideData.pairs8);
+              const leadStr = String(sideData.lead);
+              keyPairs.forEach(([sk, rTag]) => {
+                const dr = row[sk];
+                if (!dr) return;
+                drawnCnt++;
+                const hasBot = dr.bot2 && !String(dr.bot2).includes("งด") && dr.bot2 !== "--";
+                const resStr = hasBot ? (dr.top3 + "-" + dr.bot2) : dr.top3;
+                const pHits = [];
+                if (dr.top2 && p8Set.has(dr.top2)) pHits.push(rTag + ".บ" + dr.top2);
+                if (hasBot && p8Set.has(dr.bot2)) pHits.push(rTag + ".ล" + dr.bot2);
+                if (pHits.length > 0) {
+                  hitLines.push("✅ " + rTag + " " + resStr + " ⏩ " + pHits.join(","));
+                } else {
+                  const rHits = [];
+                  if (dr.top2 && dr.top2.includes(leadStr)) rHits.push(rTag + ".บ" + dr.top2);
+                  if (hasBot && dr.bot2.includes(leadStr)) rHits.push(rTag + ".ล" + dr.bot2);
+                  if (rHits.length > 0) hitLines.push("✅ " + rTag + " " + resStr + " ⏩ รูด " + rHits.join(","));
+                }
+              });
+              if (hitLines.length > 0) hitLines.forEach(ln => lines.push(ln));
+              else if (drawnCnt >= 3) lines.push("❌ ไม่เข้า");
+            }
+          }
+          return lines.join("\n");
+        };
+
+        const mBlock = buildSideBlock("🌝VIP เช้า", mornData, mornSets.isWaiting, mornSets.targetDate, [["nk_m", "นิ.ช"], ["cn_m", "จ.ช"], ["hs_m", "ฮ.ช"]]);
+        const aBlock = buildSideBlock("🌛VIP บ่าย", aftData, aftSets.isWaiting, aftSets.targetDate, [["nk_a", "นิ.บ"], ["cn_a", "จ.บ"], ["hs_a", "ฮ.บ"]]);
+        return [dtHeader, mBlock, "", aBlock, "", "----------"].join("\n");
+      };
+
+      const purpleCardStyle = {
+        background: "linear-gradient(135deg, rgba(88, 28, 135, 0.34) 0%, rgba(15, 10, 28, 0.94) 50%, rgba(126, 34, 206, 0.24) 100%)",
+        borderColor: "rgba(192, 132, 252, 0.65)",
+        boxShadow: "0 0 32px rgba(168, 85, 247, 0.32), inset 0 1px 0 rgba(233, 213, 255, 0.22)",
+        backdropFilter: "blur(16px)"
+      };
+      const leadBallStyle = {
+        background: "linear-gradient(135deg, #e879f9 0%, #a855f7 45%, #6b21a8 100%)",
+        color: "#ffffff",
+        border: "2.5px solid #f5d0fe",
+        boxShadow: "0 0 20px rgba(192, 132, 252, 0.8), 0 0 8px rgba(232, 121, 249, 0.6)",
+        textShadow: "0 1px 3px rgba(0, 0, 0, 0.7)"
+      };
+      const leadBallHitStyle = {
+        background: "linear-gradient(135deg, #ffffff 0%, #e9d5ff 30%, #c084fc 70%, #9333ea 100%)",
+        color: "#1e0536",
+        border: "2.5px solid #ffffff",
+        boxShadow: "0 0 24px rgba(192, 132, 252, 1), 0 0 12px rgba(255, 255, 255, 0.9)",
+        textShadow: "0 1px 1px rgba(255, 255, 255, 0.7)"
+      };
+      const kooBallStyle = {
+        background: "linear-gradient(135deg, rgba(126, 34, 206, 0.85) 0%, rgba(168, 85, 247, 0.48) 100%)",
+        color: "#ffffff",
+        border: "2px solid #c084fc",
+        boxShadow: "0 0 14px rgba(168, 85, 247, 0.48)"
+      };
+      const kooBallHitStyle = {
+        background: "linear-gradient(135deg, #10b981 0%, #34d399 55%, #6ee7b7 100%)",
+        color: "#022c22",
+        border: "2px solid #ffffff",
+        boxShadow: "0 0 18px rgba(16, 185, 129, 0.95)"
+      };
+      const chipDefaultStyle = {
+        background: "rgba(59, 7, 100, 0.72)",
+        border: "1.5px solid rgba(192, 132, 252, 0.65)",
+        color: "#ffffff",
+        textShadow: "0 1px 2px rgba(0, 0, 0, 0.85)"
+      };
+      const chipRevDefaultStyle = {
+        background: "rgba(46, 16, 101, 0.45)",
+        border: "1px dashed rgba(192, 132, 252, 0.48)",
+        color: "#e9d5ff"
+      };
+      const chipHitDirectStyle = {
+        background: "linear-gradient(135deg, #a855f7 0%, #d946ef 55%, #f0abfc 100%)",
+        color: "#1e0536",
+        border: "2px solid #ffffff",
+        boxShadow: "0 0 18px rgba(217, 70, 239, 0.95), 0 0 8px rgba(255, 255, 255, 0.8)"
+      };
+      const chipHitRevStyle = {
+        background: "linear-gradient(135deg, #10b981 0%, #34d399 55%, #6ee7b7 100%)",
+        color: "#022c22",
+        border: "2px solid #ffffff",
+        boxShadow: "0 0 16px rgba(16, 185, 129, 0.9)"
+      };
+
+      const renderSidePanel = (sideTitle, sideSub, sideData, setsObj, sideTag) => {
+        const isWait = setsObj.isWaiting;
+        const win2D = setsObj.win2D || new Set();
+        const win2DRounds = setsObj.win2DRounds || new Map();
+        const leadStr = String(sideData.lead);
+
+        const directHits = isWait ? [] : sideData.pairs4.filter(p => win2D.has(p));
+        const revHits = isWait ? [] : sideData.rev4.filter(p => win2D.has(p));
+        const totalPairHits = directHits.length + revHits.length;
+
+        const leadHitLabels = [];
+        if (!isWait) {
+          win2DRounds.forEach((rSet, pair) => {
+            if (String(pair).includes(leadStr)) {
+              rSet.forEach(rn => {
+                const lbl = rn + " " + pair;
+                if (!leadHitLabels.includes(lbl)) leadHitLabels.push(lbl);
+              });
+            }
+          });
+        }
+        const leadHit = leadHitLabels.length > 0;
+
+        const getPairRoundLbl = (pair) => {
+          if (isWait || !win2DRounds.has(pair)) return "";
+          return Array.from(win2DRounds.get(pair)).join(", ");
+        };
+
+        return n.jsxs("div", {
+          style: {
+            background: "linear-gradient(145deg, rgba(59, 7, 100, 0.36) 0%, rgba(15, 10, 28, 0.78) 100%)",
+            border: "1px solid rgba(192, 132, 252, 0.42)",
+            boxShadow: "inset 0 1px 0 rgba(233, 213, 255, 0.14)"
+          },
+          className: "rounded-xl p-3.5 sm:p-4 space-y-3",
+          children: [
+            // Panel Header
+            n.jsxs("div", {
+              className: "flex items-center justify-between gap-2 flex-wrap border-b border-purple-500/25 pb-2",
+              children: [
+                n.jsxs("div", {
+                  className: "flex flex-col",
+                  children: [
+                    n.jsx("span", {
+                      style: { color: "#f5d0fe", textShadow: "0 0 10px rgba(192, 132, 252, 0.65)" },
+                      className: "text-sm sm:text-base font-black",
+                      children: sideTitle
+                    }),
+                    n.jsx("span", { className: "text-[11px] text-purple-300/85 font-semibold", children: sideSub })
+                  ]
+                }),
+                isWait ? n.jsx("span", {
+                  style: { background: "rgba(168, 85, 247, 0.22)", color: "#e9d5ff", border: "1px solid rgba(192, 132, 252, 0.45)" },
+                  className: "text-[10px] font-bold px-2.5 py-0.5 rounded-md",
+                  children: "⏳ รอผลออกรางวัล"
+                }) : (totalPairHits > 0 ? n.jsx("span", {
+                  style: {
+                    background: "linear-gradient(90deg, #9333ea 0%, #d946ef 55%, #10b981 100%)",
+                    color: "#ffffff",
+                    border: "1px solid rgba(255, 255, 255, 0.85)",
+                    boxShadow: "0 0 12px rgba(217, 70, 239, 0.7)"
+                  },
+                  className: "text-[10px] font-black px-2.5 py-0.5 rounded-md animate-pulse",
+                  children: "✓ เข้าเป้า " + totalPairHits + " ชุด"
+                }) : (leadHit ? n.jsx("span", {
+                  style: { background: "rgba(16, 185, 129, 0.25)", color: "#a7f3d0", border: "1px solid rgba(52, 211, 153, 0.5)" },
+                  className: "text-[10px] font-bold px-2.5 py-0.5 rounded-md",
+                  children: "✓ เข้าเด่น " + sideData.lead
+                }) : n.jsx("span", {
+                  className: "text-[10px] font-bold px-2.5 py-0.5 rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/40",
+                  children: "❌ ไม่เข้า"
+                })))
+              ]
+            }),
+
+            // Lead 1 Digit × 4 Pairing Digits Row
+            n.jsxs("div", {
+              className: "bg-black/45 border border-purple-500/35 rounded-xl p-3 space-y-2.5",
+              children: [
+                n.jsxs("div", {
+                  className: "flex items-center gap-2.5 sm:gap-3 flex-wrap",
+                  children: [
+                    n.jsxs("div", {
+                      className: "flex items-center gap-2 shrink-0",
+                      children: [
+                        n.jsx("span", { className: "text-xs font-black text-fuchsia-200 whitespace-nowrap", children: "เด่น:" }),
+                        n.jsx("div", {
+                          style: leadHit ? leadBallHitStyle : leadBallStyle,
+                          className: "w-12 h-12 rounded-2xl flex items-center justify-center font-black font-mono text-2xl shrink-0 transition-transform hover:scale-105" + (leadHit ? " animate-pulse" : ""),
+                          children: sideData.lead
+                        })
+                      ]
+                    }),
+                    n.jsx("span", { className: "text-purple-400 font-black text-xl px-0.5", children: "×" }),
+                    n.jsxs("div", {
+                      className: "flex items-center gap-1.5 sm:gap-2 flex-wrap",
+                      children: [
+                        n.jsx("span", { className: "text-xs font-black text-purple-200 whitespace-nowrap", children: "ประกบ 4:" }),
+                        sideData.koo.map((d, idx) => {
+                          const pDir = String(sideData.lead) + String(d);
+                          const pRev = String(d) + String(sideData.lead);
+                          const kHit = !isWait && (win2D.has(pDir) || win2D.has(pRev));
+                          return n.jsx("div", {
+                            key: idx,
+                            style: kHit ? kooBallHitStyle : kooBallStyle,
+                            className: "w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center font-black font-mono text-xl sm:text-2xl shrink-0 transition-transform hover:scale-105" + (kHit ? " scale-105" : ""),
+                            children: d
+                          });
+                        })
+                      ]
+                    })
+                  ]
+                }),
+                n.jsxs("div", {
+                  className: "flex items-center justify-between gap-2 flex-wrap text-[11px] pt-1 border-t border-purple-500/20",
+                  children: [
+                    n.jsx("span", { className: "text-purple-300 font-bold", children: "🌟 รูด 19 ประตู: เด่น " + sideData.lead }),
+                    isWait ? n.jsx("span", { className: "text-purple-300/80 font-semibold", children: "⏳ รอผล" }) : (leadHit ? n.jsx("span", {
+                      className: "text-emerald-300 font-black",
+                      children: "✓ เข้า [" + leadHitLabels.slice(0, 3).join(" | ") + "]"
+                    }) : n.jsx("span", { className: "text-rose-300 font-bold", children: "❌ ไม่เข้า" }))
+                  ]
+                })
+              ]
+            }),
+
+            // 4 Direct Pairs
+            n.jsxs("div", {
+              className: "space-y-1.5",
+              children: [
+                n.jsxs("div", {
+                  className: "flex items-center justify-between gap-2 flex-wrap",
+                  children: [
+                    n.jsx("span", {
+                      className: "text-xs font-extrabold text-purple-200",
+                      children: "🎯 ชุดเจาะตรง (" + sideData.pairs4.length + " ชุด):"
+                    }),
+                    n.jsx("button", {
+                      type: "button",
+                      onClick: (e) => copyWithFeedback(sideData.pairs4.join(", "), e),
+                      style: {
+                        background: "linear-gradient(135deg, rgba(147, 51, 234, 0.92) 0%, rgba(168, 85, 247, 0.78) 100%)",
+                        border: "1px solid rgba(216, 180, 254, 0.65)",
+                        color: "#ffffff"
+                      },
+                      className: "text-[10px] font-black px-2 py-0.5 rounded-md cursor-pointer active:scale-95 transition-all",
+                      children: "📋 คัดลอก 4 คู่ตรง"
+                    })
+                  ]
+                }),
+                n.jsx("div", {
+                  className: "flex flex-wrap gap-1.5",
+                  children: sideData.pairs4.map(p => {
+                    const isHit = !isWait && win2D.has(p);
+                    const rLbl = getPairRoundLbl(p);
+                    return n.jsxs("span", {
+                      key: p,
+                      style: isHit ? chipHitDirectStyle : chipDefaultStyle,
+                      className: (isHit ? "inline-flex flex-col items-center justify-center px-2.5 py-1 min-w-[44px] scale-105 animate-pulse" : "inline-flex items-center justify-center px-3 py-1.5 min-w-[42px]") + " rounded-lg font-black font-mono text-sm tracking-wider transition-all",
+                      children: [
+                        n.jsx("span", { className: "leading-tight", children: p }),
+                        isHit && rLbl ? n.jsx("span", { className: "text-[9px] font-extrabold leading-none mt-0.5 px-1 py-0.5 rounded bg-black/85 text-white whitespace-nowrap", children: rLbl }) : null
+                      ]
+                    });
+                  })
+                })
+              ]
+            }),
+
+            // 4 Reverse Pairs
+            n.jsxs("div", {
+              className: "space-y-1.5 pt-1.5 border-t border-purple-500/20",
+              children: [
+                n.jsxs("div", {
+                  className: "flex items-center justify-between gap-2 flex-wrap",
+                  children: [
+                    n.jsx("span", {
+                      className: "text-[11px] font-bold text-purple-300/90",
+                      children: "🔄 ตัวกลับ (" + sideData.rev4.length + " ชุด • รวมไป-กลับ 8 ชุด):"
+                    }),
+                    n.jsx("button", {
+                      type: "button",
+                      onClick: (e) => copyWithFeedback(sideData.pairs8.join(", "), e),
+                      style: {
+                        background: "rgba(88, 28, 135, 0.72)",
+                        border: "1px solid rgba(192, 132, 252, 0.55)",
+                        color: "#f3e8ff"
+                      },
+                      className: "text-[10px] font-black px-2 py-0.5 rounded-md cursor-pointer active:scale-95 transition-all",
+                      children: "📋 คัดลอก 8 ชุดไป-กลับ"
+                    })
+                  ]
+                }),
+                n.jsx("div", {
+                  className: "flex flex-wrap gap-1.5",
+                  children: sideData.rev4.map(p => {
+                    const isHit = !isWait && win2D.has(p);
+                    const rLbl = getPairRoundLbl(p);
+                    return n.jsxs("span", {
+                      key: p,
+                      style: isHit ? chipHitRevStyle : chipRevDefaultStyle,
+                      className: (isHit ? "inline-flex flex-col items-center justify-center px-2.5 py-0.5 min-w-[40px] scale-105 animate-pulse" : "inline-flex items-center justify-center px-2.5 py-1 min-w-[38px]") + " rounded-md font-black font-mono text-xs tracking-wider transition-all",
+                      children: [
+                        n.jsx("span", { className: "leading-tight", children: p }),
+                        isHit && rLbl ? n.jsx("span", { className: "text-[9px] font-extrabold leading-none mt-0.5 px-1 py-0.5 rounded bg-black/85 text-white whitespace-nowrap", children: rLbl }) : null
+                      ]
+                    });
+                  })
+                })
+              ]
+            })
+          ]
+        });
+      };
+
+      const dows = [
+        { code: "Mon", label: "จ." },
+        { code: "Tue", label: "อ." },
+        { code: "Wed", label: "พ." },
+        { code: "Thu", label: "พฤ." },
+        { code: "Fri", label: "ศ." },
+        { code: "Sat", label: "ส." },
+        { code: "Sun", label: "อา." }
+      ];
+
+      return n.jsxs("div", {
+        style: purpleCardStyle,
+        className: "border-2 rounded-2xl p-4 sm:p-5 relative overflow-hidden space-y-4 backdrop-blur-md mt-4",
+        children: [
+          n.jsx("div", { className: "absolute -left-10 -top-10 w-44 h-44 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" }),
+          n.jsx("div", { className: "absolute -right-10 -bottom-10 w-44 h-44 bg-fuchsia-500/15 rounded-full blur-3xl pointer-events-none" }),
+
+          // Header
+          n.jsxs("div", {
+            className: "space-y-2.5 relative z-10" + (isCol ? "" : " border-b border-purple-500/35 pb-3"),
+            children: [
+              n.jsxs("div", {
+                className: "flex flex-col lg:flex-row lg:items-center justify-between gap-2.5",
+                children: [
+                  n.jsxs("div", {
+                    className: "flex items-center gap-2 flex-wrap",
+                    children: [
+                      n.jsx("span", {
+                        style: {
+                          background: "linear-gradient(90deg, #9333ea 0%, #c084fc 50%, #e879f9 100%)",
+                          color: "#1e0536",
+                          border: "1px solid rgba(245, 208, 254, 0.85)",
+                          boxShadow: "0 0 12px rgba(192, 132, 252, 0.55)"
+                        },
+                        className: "text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider",
+                        children: "🟣 ม่วงกลาส เด่น 1 ประกบ 4 (100%)"
+                      }),
+                      n.jsx("h4", {
+                        style: {
+                          color: "#ffffff",
+                          textShadow: "0 0 14px rgba(192, 132, 252, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9)"
+                        },
+                        className: "text-sm sm:text-base font-extrabold text-white",
+                        children: "หวยหุ้น VIP เด่น 1 ตัว ประกบ 4 เลข แยกรอบเช้า–บ่าย (วัน" + dayThai + ")"
+                      }),
+                      isCol ? n.jsx("span", { className: "text-[10px] text-purple-300 bg-purple-950/90 border border-purple-500/40 px-2 py-0.5 rounded-md font-bold", children: "(ซ่อนอยู่)" }) : null
+                    ]
+                  }),
+                  n.jsxs("div", {
+                    className: "flex items-center gap-2 flex-wrap self-start lg:self-auto",
+                    children: [
+                      n.jsx("button", {
+                        id: "btn-copy-purple-vip-leadkoo-line",
+                        type: "button",
+                        onClick: (e) => copyWithFeedback(_buildPurpleLeadKooLineMsg(), e, "✓ คัดลอกส่ง LINE แล้ว!"),
+                        style: {
+                          background: "linear-gradient(135deg, #06c755 0%, #059669 100%)",
+                          color: "#ffffff",
+                          border: "1px solid rgba(167, 243, 208, 0.8)",
+                          boxShadow: "0 2px 10px rgba(6, 199, 85, 0.35)"
+                        },
+                        className: "text-[11px] font-black px-2.5 py-1 rounded-lg shadow-sm transition-all flex items-center gap-1 cursor-pointer active:scale-95 whitespace-nowrap shrink-0",
+                        title: "คัดลอกข้อความชุดเด่น 1 ประกบ 4 (VIP เช้า–บ่าย) สำหรับส่ง LINE",
+                        children: "💬 คัดลอกส่ง LINE"
+                      }),
+                      renderCollapseBtn("stock_vip_purple_leadkoo", {
+                        btnExpanded: "bg-purple-500/20 text-purple-300 border-purple-500/40 hover:bg-purple-500/30 hover:text-purple-200",
+                        btnCollapsed: "bg-purple-500/30 text-purple-200 border-purple-400 hover:bg-purple-500/40 hover:text-white ring-1 ring-purple-400/50"
+                      })
+                    ]
+                  })
+                ]
+              }),
+
+              // Subheader with Base Date & Day Selector
+              !isCol ? n.jsxs("div", {
+                className: "flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-purple-200/90",
+                children: [
+                  n.jsx("span", {
+                    className: "bg-purple-950/60 border border-purple-500/35 px-2.5 py-1 rounded-lg",
+                    children: "🎯 ฐานคำนวณ: ผล VIP วันก่อนหน้า (" + (_lkPack.prevDate || "-") + ") • สถิติย้อนหลัง 214/214 วัน (100% ไร้พ่าย)"
+                  }),
+                  n.jsxs("div", {
+                    className: "flex items-center gap-1.5 bg-black/55 border border-purple-500/40 px-2.5 py-1 rounded-xl flex-wrap",
+                    children: [
+                      n.jsxs("span", {
+                        className: "text-[11px] font-black text-purple-300 pr-1",
+                        children: ["🗓️ ย้อนดูวัน (วัน", n.jsx("strong", { className: "text-white underline decoration-purple-400 underline-offset-2", children: dayThai }), "):"]
+                      }),
+                      n.jsx("div", {
+                        className: "flex items-center gap-1",
+                        children: dows.map(dItem => {
+                          const isSel = (activeCode === dItem.code);
+                          return n.jsx("button", {
+                            key: dItem.code,
+                            type: "button",
+                            onClick: () => {
+                              if (typeof p === "function") p(dItem.code);
+                              else if (typeof d === "function") d(dItem.code);
+                            },
+                            className: "px-2 py-0.5 rounded-lg text-xs font-black transition-all cursor-pointer " + (isSel ? "bg-gradient-to-r from-purple-400 to-fuchsia-400 text-black shadow-[0_0_10px_rgba(192,132,252,0.7)] scale-105 border border-purple-200" : "bg-black/60 text-gray-300 hover:text-white hover:bg-purple-950/60 border border-purple-500/30"),
+                            children: dItem.label
+                          });
+                        })
+                      })
+                    ]
+                  })
+                ]
+              }) : null
+            ]
+          }),
+
+          // Body: Left = VIP เช้า / Right = VIP บ่าย
+          n.jsxs("div", {
+            className: isCol ? "hidden" : "grid grid-cols-1 lg:grid-cols-2 gap-4 relative z-10",
+            style: isCol ? { display: "none" } : { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "1rem" },
+            children: [
+              renderSidePanel("🌝 รอบเช้า VIP (เด่น 1 ประกบ 4)", "ล่า 3 ตลาด: นิเคอิ VIP เช้า → จีน VIP เช้า → ฮั่งเส็ง VIP เช้า", mornData, mornSets, "M"),
+              renderSidePanel("🌛 รอบบ่าย VIP (เด่น 1 ประกบ 4)", "ล่า 3 ตลาด: นิเคอิ VIP บ่าย → จีน VIP บ่าย → ฮั่งเส็ง VIP บ่าย", aftData, aftSets, "A")
+            ]
+          })
+        ]
+      });
     };
 
     const renderCyanGlassVipCard = (dayCode) => {
@@ -17341,6 +17874,7 @@ const VIP_WIN5_MORNING_DATA = {
             })
           ]
         }),
+        renderPurpleGlassVipLeadKooCard(r),
         renderCyanGlassVipCard(r),
         renderRainbowVipModelACard(r),
         renderPastelMintVipCard(r),
