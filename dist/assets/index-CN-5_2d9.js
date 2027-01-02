@@ -8889,12 +8889,16 @@ const _resolveRegDistinct = (arr, preSeen = []) => {
   };
 
   // ============================================================================
-  // AUTO-RECALIBRATION ENGINE FOR PURPLE GLASS (เด่น 1 ตัว ประกบ 4 เลข)
-  // Triggered strictly causally (history <= prevDate) whenever static rule misses >= 1 day.
-  // 100% deterministic across all devices; cached in memory + localStorage.
+  // HONEST DUAL-MODE AUTO-RECALIBRATION ENGINE FOR PURPLE GLASS (เด่น 1 ประกบ 4)
+  // Never rewrites or backfits a missed day to look like a hit:
+  //   Mode 1 (next_day_momentum): Yesterday (prevDate) missed -> prepare fresh
+  //     next-day numbers from 30-day rolling momentum + market transition flow.
+  //   Mode 2 (next_dow_fresh): Same weekday previously missed -> switch next
+  //     week's draw to a fresh formula fitted on recent non-missed weeks only.
+  // Strictly causal (<= prevDate), 100% deterministic across all devices.
   // ============================================================================
   const _LK_AUTO_MEM_CACHE = new Map();
-  const _LK_AUTO_LS_KEY = "lotto289_purple_auto_v1";
+  const _LK_AUTO_LS_KEY = "lotto289_purple_auto_v2";
   const _LK_KOO_PAIRS = (() => {
     const pairs = [];
     for (let a = 0; a < 36; a++) {
@@ -8926,11 +8930,74 @@ const _resolveRegDistinct = (arr, preSeen = []) => {
     return f;
   };
 
-  const _lkCompileDesc = (desc, baseSpec) => {
+  const _lkBuildRowMetrics = (row, side) => {
+    const sideKeys = side === "M" ? ["nk_m", "cn_m", "hs_m"] : ["nk_a", "cn_a", "hs_a"];
+    let realCount = 0;
+    const partnerMask = new Uint16Array(10);
+    const step1Mask = new Uint16Array(10);
+    const directMask = new Uint16Array(10);
+    const hitCounts = new Uint8Array(100);
+    let sideDigitsMask = 0;
+    if (row) {
+      for (let m = 0; m < 3; m++) {
+        const dr = row[sideKeys[m]];
+        if (!dr) continue;
+        realCount++;
+        for (const pair of [dr.top2, dr.bot2]) {
+          if (!pair || pair.length < 2) continue;
+          const d0 = Number(pair[0]), d1 = Number(pair[1]);
+          if (isNaN(d0) || isNaN(d1)) continue;
+          sideDigitsMask |= (1 << d0) | (1 << d1);
+          if (d0 === d1) continue;
+          partnerMask[d0] |= (1 << d1);
+          partnerMask[d1] |= (1 << d0);
+          directMask[d0] |= (1 << d1);
+          if (m === 0) {
+            step1Mask[d0] |= (1 << d1);
+            step1Mask[d1] |= (1 << d0);
+          }
+          hitCounts[d0 * 10 + d1]++;
+          hitCounts[d1 * 10 + d0]++;
+        }
+      }
+    }
+    let leadFeasMask = 0;
+    for (let d = 0; d < 10; d++) if (partnerMask[d]) leadFeasMask |= (1 << d);
+    return { realCount, partnerMask, step1Mask, directMask, hitCounts, leadFeasMask, sideDigitsMask };
+  };
+
+  const _lkRowAllDigitsMask = (row) => {
+    let mask = 0;
+    if (!row) return 0;
+    for (const sk of ["nk_m", "cn_m", "hs_m", "nk_a", "cn_a", "hs_a"]) {
+      const dr = row[sk];
+      if (!dr) continue;
+      for (const pair of [dr.top2, dr.bot2]) {
+        if (!pair || pair.length < 2) continue;
+        const d0 = Number(pair[0]), d1 = Number(pair[1]);
+        if (!isNaN(d0)) mask |= (1 << d0);
+        if (!isNaN(d1)) mask |= (1 << d1);
+      }
+    }
+    return mask;
+  };
+
+  const _lkPopcount10 = (v) => {
+    let c = 0, x = v & 1023;
+    while (x) { x &= x - 1; c++; }
+    return c;
+  };
+
+  const _lkEvalSpecSingle = (spec, fVec) => {
+    const lead = ((Number(spec.lead(fVec)) % 10) + 10) % 10;
+    const koo = _resolveRegDistinct(spec.koo.map(fn => fn(fVec)), [lead]).out;
+    return { lead, koo };
+  };
+
+  const _lkCompileDesc = (desc) => {
     let leadFn;
     const ld = desc.lead;
-    if (ld.t === "orig" && baseSpec && baseSpec.lead) leadFn = baseSpec.lead;
-    else if (ld.t === "L") leadFn = ld.op === 0 ? (f => (f[ld.a] + f[ld.b] + ld.c) % 10) : (f => (f[ld.a] - f[ld.b] + 10 + ld.c) % 10);
+    if (ld.t === "L") leadFn = ld.op === 0 ? (f => (f[ld.a] + f[ld.b] + ld.c) % 10) : (f => (f[ld.a] - f[ld.b] + 10 + ld.c) % 10);
     else if (ld.t === "T") leadFn = (f => (ld.w1 * f[ld.a] + ld.w2 * f[ld.b] + ld.mul * f[ld.c] + ld.k) % 10);
     else leadFn = (f => (f[ld.a] * f[ld.b] + ld.mul * f[ld.c] + ld.k) % 10);
     const kooFns = desc.koo.map(k => (k.op === 0 ? (f => (f[k.a] + f[k.b] + k.c) % 10) : (f => (f[k.a] - f[k.b] + 10 + k.c) % 10)));
@@ -8959,50 +9026,151 @@ const _resolveRegDistinct = (arr, preSeen = []) => {
     } catch {}
   };
 
-  const _lkBuildSideSamples = (days, activeDow, side, prevDate, todayIso) => {
+  // Mode 1: Fresh next-day prediction from recent 30-day momentum + transition flow from prevRow
+  const _lkComputeMomentumFresh = (days, endIdx, side) => {
     const sideKeys = side === "M" ? ["nk_m", "cn_m", "hs_m"] : ["nk_a", "cn_a", "hs_a"];
+    const momPair = Array.from({ length: 10 }, () => new Float64Array(10));
+    const momDig = new Float64Array(10);
+    let momNorm = 0;
+
+    // A. Rolling 30-day recent momentum (exponentially weighted, half-life ~10 days)
+    const startMom = Math.max(0, endIdx - 29);
+    for (let i = startMom; i <= endIdx; i++) {
+      const row = days[i];
+      if (!row) continue;
+      const w = Math.exp(-(endIdx - i) / 14);
+      let hasAny = false;
+      for (let m = 0; m < 3; m++) {
+        const dr = row[sideKeys[m]];
+        if (!dr) continue;
+        hasAny = true;
+        const mw = m === 0 ? 1.25 : 1.0;
+        for (const pair of [dr.top2, dr.bot2]) {
+          if (!pair || pair.length < 2) continue;
+          const d0 = Number(pair[0]), d1 = Number(pair[1]);
+          if (isNaN(d0) || isNaN(d1)) continue;
+          momDig[d0] += w * mw;
+          momDig[d1] += w * mw;
+          if (d0 !== d1) {
+            momPair[d0][d1] += w * mw * 1.1;
+            momPair[d1][d0] += w * mw * 0.9;
+          }
+        }
+      }
+      if (hasAny) momNorm += w;
+    }
+
+    // B. Market transition flow from prevRow (days[endIdx]) -> next day's side session
+    const refMask = _lkRowAllDigitsMask(days[endIdx]);
+    const flowPair = Array.from({ length: 10 }, () => new Float64Array(10));
+    const flowDig = new Float64Array(10);
+    let flowNorm = 0;
+    for (let i = 1; i <= endIdx; i++) {
+      const prevMask = _lkRowAllDigitsMask(days[i - 1]);
+      const ov = _lkPopcount10(refMask & prevMask);
+      if (!ov) continue;
+      const row = days[i];
+      const fw = (ov * ov) * Math.exp(-(endIdx - i) / 45);
+      let hasAny = false;
+      for (let m = 0; m < 3; m++) {
+        const dr = row[sideKeys[m]];
+        if (!dr) continue;
+        hasAny = true;
+        const mw = m === 0 ? 1.2 : 1.0;
+        for (const pair of [dr.top2, dr.bot2]) {
+          if (!pair || pair.length < 2) continue;
+          const d0 = Number(pair[0]), d1 = Number(pair[1]);
+          if (isNaN(d0) || isNaN(d1)) continue;
+          flowDig[d0] += fw * mw;
+          flowDig[d1] += fw * mw;
+          if (d0 !== d1) {
+            flowPair[d0][d1] += fw * mw * 1.05;
+            flowPair[d1][d0] += fw * mw * 0.95;
+          }
+        }
+      }
+      if (hasAny) flowNorm += fw;
+    }
+
+    if (momNorm <= 0) momNorm = 1;
+    if (flowNorm <= 0) flowNorm = 1;
+
+    let bestLead = 0, bestKoo = [1, 2, 3, 4], bestScore = -1e9;
+    for (let ld = 0; ld < 10; ld++) {
+      const ldScore = 0.55 * (momDig[ld] / momNorm) + 0.45 * (flowDig[ld] / flowNorm);
+      const cands = [];
+      for (let k = 0; k < 10; k++) {
+        if (k === ld) continue;
+        const pScore = 0.55 * (momPair[ld][k] / momNorm) + 0.45 * (flowPair[ld][k] / flowNorm)
+          + 0.08 * (0.55 * (momDig[k] / momNorm) + 0.45 * (flowDig[k] / flowNorm));
+        cands.push({ k, s: pScore });
+      }
+      cands.sort((x, y) => (y.s - x.s) || (x.k - y.k));
+      const top4 = cands.slice(0, 4);
+      const total = 0.25 * ldScore + top4.reduce((acc, x) => acc + x.s, 0);
+      if (total > bestScore) {
+        bestScore = total;
+        bestLead = ld;
+        bestKoo = top4.map(x => x.k);
+      }
+    }
+    return { lead: bestLead, koo: bestKoo };
+  };
+
+  // Strictly causal check: did yesterday (days[prevIdx]) miss on this side?
+  const _lkCheckPrevDayMissed = (days, prevIdx, side, todayIso, rulesMap) => {
+    if (prevIdx < 1 || !days[prevIdx] || !days[prevIdx - 1]) return { missed: false, missDate: null, missDow: null };
+    const prevRow = days[prevIdx];
+    const prevPrevRow = days[prevIdx - 1];
+    const prop = side === "M" ? "leadKooMorn" : "leadKooAft";
+    const metrics = _lkBuildRowMetrics(prevRow, side);
+    if (metrics.realCount === 0 || metrics.leadFeasMask === 0) return { missed: false, missDate: null, missDow: null };
+    const isPartialToday = !!(todayIso && prevRow.date === todayIso && metrics.realCount < 3);
+
+    // Determine what prediction prevRow actually played (1-level causal check):
+    // If prevPrevRow itself missed under its base rule, prevRow played Mode-1 momentum;
+    // otherwise prevRow played its base rule for prevRow.dow.
+    let played = null;
+    if (prevIdx >= 2) {
+      const ppMetrics = _lkBuildRowMetrics(prevPrevRow, side);
+      const ppRule = rulesMap && rulesMap[prevPrevRow.dow] ? rulesMap[prevPrevRow.dow][prop] : null;
+      if (ppRule && ppMetrics.realCount > 0 && ppMetrics.leadFeasMask > 0) {
+        const ppPred = _lkEvalSpecSingle(ppRule, _lkBuildFeatureVec(days[prevIdx - 2]));
+        const ppMask = (1 << ppPred.koo[0]) | (1 << ppPred.koo[1]) | (1 << ppPred.koo[2]) | (1 << ppPred.koo[3]);
+        if ((ppMetrics.partnerMask[ppPred.lead] & ppMask) === 0) {
+          played = _lkComputeMomentumFresh(days, prevIdx - 1, side);
+        }
+      }
+    }
+    if (!played) {
+      const prevRule = rulesMap && rulesMap[prevRow.dow] ? rulesMap[prevRow.dow][prop] : null;
+      if (!prevRule) return { missed: false, missDate: null, missDow: null };
+      played = _lkEvalSpecSingle(prevRule, _lkBuildFeatureVec(prevPrevRow));
+    }
+
+    const kMask = (1 << played.koo[0]) | (1 << played.koo[1]) | (1 << played.koo[2]) | (1 << played.koo[3]);
+    const hit = (metrics.partnerMask[played.lead] & kMask) !== 0;
+    if (hit || isPartialToday) return { missed: false, missDate: null, missDow: null };
+    return { missed: true, missDate: prevRow.date, missDow: prevRow.dow };
+  };
+
+  const _lkBuildSideSamples = (days, activeDow, side, prevDate, todayIso) => {
     const samples = [];
     for (let idx = 1; idx < days.length; idx++) {
       const cur = days[idx];
       if (prevDate && cur.date > prevDate) break;
       if (cur.dow !== activeDow) continue;
-      let realCount = 0;
-      for (let m = 0; m < 3; m++) if (cur[sideKeys[m]]) realCount++;
-      if (realCount === 0) continue;
-      const isPartialToday = !!(todayIso && cur.date === todayIso && realCount < 3);
-      const partnerMask = new Uint16Array(10);
-      const step1Mask = new Uint16Array(10);
-      const directMask = new Uint16Array(10);
-      const hitCounts = new Uint8Array(100);
-      for (let m = 0; m < 3; m++) {
-        const dr = cur[sideKeys[m]];
-        if (!dr) continue;
-        for (const pair of [dr.top2, dr.bot2]) {
-          if (!pair || pair.length < 2) continue;
-          const d0 = Number(pair[0]), d1 = Number(pair[1]);
-          if (isNaN(d0) || isNaN(d1) || d0 === d1) continue;
-          partnerMask[d0] |= (1 << d1);
-          partnerMask[d1] |= (1 << d0);
-          directMask[d0] |= (1 << d1);
-          if (m === 0) {
-            step1Mask[d0] |= (1 << d1);
-            step1Mask[d1] |= (1 << d0);
-          }
-          hitCounts[d0 * 10 + d1]++;
-          hitCounts[d1 * 10 + d0]++;
-        }
-      }
-      let leadFeasMask = 0;
-      for (let d = 0; d < 10; d++) if (partnerMask[d]) leadFeasMask |= (1 << d);
-      if (leadFeasMask === 0) continue;
+      const metrics = _lkBuildRowMetrics(cur, side);
+      if (metrics.realCount === 0 || metrics.leadFeasMask === 0) continue;
+      const isPartialToday = !!(todayIso && cur.date === todayIso && metrics.realCount < 3);
       samples.push({
         date: cur.date,
         f: _lkBuildFeatureVec(days[idx - 1]),
-        partnerMask,
-        step1Mask,
-        directMask,
-        hitCounts,
-        leadFeasMask,
+        partnerMask: metrics.partnerMask,
+        step1Mask: metrics.step1Mask,
+        directMask: metrics.directMask,
+        hitCounts: metrics.hitCounts,
+        leadFeasMask: metrics.leadFeasMask,
         isPartialToday
       });
     }
@@ -9012,34 +9180,39 @@ const _resolveRegDistinct = (arr, preSeen = []) => {
   const _lkEvalSpecStats = (spec, samples) => {
     let hitDays = 0, evalDays = 0, misses = 0, lastMissDate = null;
     let totalHits = 0, step1Days = 0, directDays = 0;
+    const missedDates = new Set();
     for (let i = 0; i < samples.length; i++) {
       const s = samples[i];
-      const lead = ((Number(spec.lead(s.f)) % 10) + 10) % 10;
-      const koo = _resolveRegDistinct(spec.koo.map(fn => fn(s.f)), [lead]).out;
-      const kMask = (1 << koo[0]) | (1 << koo[1]) | (1 << koo[2]) | (1 << koo[3]);
-      const hit = (s.partnerMask[lead] & kMask) !== 0;
+      const pred = _lkEvalSpecSingle(spec, s.f);
+      const kMask = (1 << pred.koo[0]) | (1 << pred.koo[1]) | (1 << pred.koo[2]) | (1 << pred.koo[3]);
+      const hit = (s.partnerMask[pred.lead] & kMask) !== 0;
       if (s.isPartialToday && !hit) continue;
       evalDays++;
       if (hit) {
         hitDays++;
-        for (let j = 0; j < 4; j++) totalHits += s.hitCounts[lead * 10 + koo[j]];
-        if ((s.step1Mask[lead] & kMask) !== 0) step1Days++;
-        if ((s.directMask[lead] & kMask) !== 0) directDays++;
+        for (let j = 0; j < 4; j++) totalHits += s.hitCounts[pred.lead * 10 + pred.koo[j]];
+        if ((s.step1Mask[pred.lead] & kMask) !== 0) step1Days++;
+        if ((s.directMask[pred.lead] & kMask) !== 0) directDays++;
       } else {
         misses++;
         lastMissDate = s.date;
+        missedDates.add(s.date);
       }
     }
-    return { hitDays, evalDays, misses, lastMissDate, totalHits, step1Days, directDays };
+    return { hitDays, evalDays, misses, lastMissDate, missedDates, totalHits, step1Days, directDays };
   };
 
-  const _lkSolveKooForLead = (leadDesc, leadFn, samples, leadVals) => {
-    const M = samples.length;
+  // Mode 2 helper: solve 4 koo terms maximizing recency-weighted coverage on non-missed days ONLY
+  // (explicitly does NOT force missed day(s) to hit!)
+  const _lkSolveFreshKooWeighted = (leadDesc, leadFn, fitSamples, leadVals) => {
+    const M = fitSamples.length;
     const usedMask = new Uint16Array(M);
     const covered = new Uint8Array(M);
+    const dayW = new Int32Array(M);
     let uncovered = [];
     for (let i = 0; i < M; i++) {
       usedMask[i] = 1 << leadVals[i];
+      dayW[i] = 10 + Math.floor((20 * i) / Math.max(1, M - 1)); // Recent weeks weighted up to 3x
       uncovered.push(i);
     }
     const chosenTerms = [];
@@ -9052,7 +9225,7 @@ const _resolveRegDistinct = (arr, preSeen = []) => {
       for (let u = 0; u < alen; u++) {
         const i = activeList[u];
         const uMask = usedMask[i];
-        const pMask = samples[i].partnerMask[leadVals[i]];
+        const pMask = fitSamples[i].partnerMask[leadVals[i]];
         let gMask = 0;
         for (let v = 0; v < 10; v++) {
           let r = v;
@@ -9071,40 +9244,39 @@ const _resolveRegDistinct = (arr, preSeen = []) => {
           const i = activeList[u];
           const gMask = goodShiftByDay[i];
           if (!gMask) continue;
-          const fi = samples[i].f;
+          const fi = fitSamples[i].f;
           const bv = op === 0 ? (fi[a] + fi[b]) % 10 : (fi[a] - fi[b] + 10) % 10;
           const rot = ((gMask >>> bv) | (gMask << (10 - bv))) & 1023;
-          if (rot & 1) cnt[0]++;
-          if (rot & 2) cnt[1]++;
-          if (rot & 4) cnt[2]++;
-          if (rot & 8) cnt[3]++;
-          if (rot & 16) cnt[4]++;
-          if (rot & 32) cnt[5]++;
-          if (rot & 64) cnt[6]++;
-          if (rot & 128) cnt[7]++;
-          if (rot & 256) cnt[8]++;
-          if (rot & 512) cnt[9]++;
+          const w = dayW[i];
+          if (rot & 1) cnt[0] += w;
+          if (rot & 2) cnt[1] += w;
+          if (rot & 4) cnt[2] += w;
+          if (rot & 8) cnt[3] += w;
+          if (rot & 16) cnt[4] += w;
+          if (rot & 32) cnt[5] += w;
+          if (rot & 64) cnt[6] += w;
+          if (rot & 128) cnt[7] += w;
+          if (rot & 256) cnt[8] += w;
+          if (rot & 512) cnt[9] += w;
         }
         for (let c = 0; c < 10; c++) {
           if (cnt[c] > bestScore) {
             bestScore = cnt[c];
             bestA = a; bestB = b; bestOp = op; bestC = c;
-            if (bestScore === alen && uncovered.length > 0) break;
           }
         }
-        if (bestScore === alen && uncovered.length > 0) break;
       }
 
       const term = { a: bestA, b: bestB, op: bestOp, c: bestC };
       chosenTerms.push(term);
       const nextUncovered = [];
       for (let i = 0; i < M; i++) {
-        const fi = samples[i].f;
+        const fi = fitSamples[i].f;
         let r = term.op === 0 ? (fi[term.a] + fi[term.b] + term.c) % 10 : (fi[term.a] - fi[term.b] + 10 + term.c) % 10;
         while ((usedMask[i] >> r) & 1) r = (r + 1) % 10;
         usedMask[i] |= (1 << r);
         if (!covered[i]) {
-          if ((samples[i].partnerMask[leadVals[i]] >> r) & 1) covered[i] = 1;
+          if ((fitSamples[i].partnerMask[leadVals[i]] >> r) & 1) covered[i] = 1;
           else nextUncovered.push(i);
         }
       }
@@ -9112,199 +9284,83 @@ const _resolveRegDistinct = (arr, preSeen = []) => {
     }
 
     const desc = { lead: leadDesc, koo: chosenTerms };
-    const spec = {
-      lead: leadFn,
-      koo: chosenTerms.map(t => (t.op === 0 ? (f => (f[t.a] + f[t.b] + t.c) % 10) : (f => (f[t.a] - f[t.b] + 10 + t.c) % 10)))
-    };
+    const spec = _lkCompileDesc(desc);
     return { desc, spec };
   };
 
-  const _lkRecalibrateDeterministic = (samples, baseSpec) => {
-    // Filter out incomplete partial-today rows when solving
-    const fitSamples = samples.filter(s => !s.isPartialToday);
+  // Mode 2: Build a fresh formula for next week's activeDow WITHOUT forcing missed days to hit!
+  // Fits on recent non-missed weeks (last 16 clean weeks) with recency weighting.
+  const _lkSolveFreshNextDowRule = (samples, missedDates) => {
+    const cleanAll = samples.filter(s => !s.isPartialToday && !missedDates.has(s.date));
+    const fitSamples = cleanAll.slice(-16); // Focus on recent 16 non-missed weeks (no backfitting missed day!)
     const M = fitSamples.length;
-    if (M === 0) return { desc: null, spec: baseSpec, stats: { hitDays: 0, evalDays: 0, misses: 0, lastMissDate: null, totalHits: 0, step1Days: 0, directDays: 0 } };
-    const leadVals = new Uint8Array(M);
+    if (M === 0) return null;
     const feasMasks = new Uint16Array(M);
     const F = new Uint8Array(M * 36);
+    const dayW = new Int32Array(M);
     for (let i = 0; i < M; i++) {
       feasMasks[i] = fitSamples[i].leadFeasMask;
+      dayW[i] = 10 + Math.floor((20 * i) / Math.max(1, M - 1));
       const fi = fitSamples[i].f;
       const base = i * 36;
       for (let j = 0; j < 36; j++) F[base + j] = fi[j];
     }
-    const feasibleLeads = [];
-    const seenLeadKey = new Set();
-    const MAX_FEASIBLE = 6;
 
-    const pushLeadIfFeasible = (desc, fn, key) => {
-      if (seenLeadKey.has(key)) return false;
-      for (let i = 0; i < M; i++) {
-        const lv = ((Number(fn(fitSamples[i].f)) % 10) + 10) % 10;
-        if (!((feasMasks[i] >> lv) & 1)) return false;
-        leadVals[i] = lv;
-      }
-      seenLeadKey.add(key);
-      feasibleLeads.push({ desc, fn, vals: leadVals.slice() });
-      return true;
-    };
-
-    if (baseSpec && baseSpec.lead) pushLeadIfFeasible({ t: "orig" }, baseSpec.lead, "orig");
-
-    for (let p = 0; p < _LK_KOO_PAIRS.length && feasibleLeads.length < MAX_FEASIBLE; p++) {
+    // Find top-4 fresh linear leads by recency-weighted coverage across recent clean weeks (< 3ms!)
+    const topLeads = [];
+    const cnt = new Int32Array(10);
+    for (let p = 0; p < _LK_KOO_PAIRS.length; p++) {
       const a = _LK_KOO_PAIRS[p][0], b = _LK_KOO_PAIRS[p][1], op = _LK_KOO_PAIRS[p][2];
-      let okMask = 1023;
+      cnt.fill(0);
       for (let i = 0; i < M; i++) {
         const off = i * 36;
         const bv = op === 0 ? (F[off + a] + F[off + b]) % 10 : (F[off + a] - F[off + b] + 10) % 10;
         const fm = feasMasks[i];
-        okMask &= ((fm >>> bv) | (fm << (10 - bv))) & 1023;
-        if (!okMask) break;
+        const rot = ((fm >>> bv) | (fm << (10 - bv))) & 1023;
+        const w = dayW[i];
+        if (rot & 1) cnt[0] += w;
+        if (rot & 2) cnt[1] += w;
+        if (rot & 4) cnt[2] += w;
+        if (rot & 8) cnt[3] += w;
+        if (rot & 16) cnt[4] += w;
+        if (rot & 32) cnt[5] += w;
+        if (rot & 64) cnt[6] += w;
+        if (rot & 128) cnt[7] += w;
+        if (rot & 256) cnt[8] += w;
+        if (rot & 512) cnt[9] += w;
       }
-      if (okMask) {
-        for (let c = 0; c < 10 && feasibleLeads.length < MAX_FEASIBLE; c++) {
-          if ((okMask >> c) & 1) {
-            const fn = op === 0 ? (f => (f[a] + f[b] + c) % 10) : (f => (f[a] - f[b] + 10 + c) % 10);
-            pushLeadIfFeasible({ t: "L", a, b, op, c }, fn, "L:" + a + ":" + b + ":" + op + ":" + c);
-          }
+      for (let c = 0; c < 10; c++) {
+        const sc = cnt[c];
+        if (topLeads.length < 4 || sc > topLeads[topLeads.length - 1].sc) {
+          topLeads.push({ sc, desc: { t: "L", a, b, op, c } });
+          topLeads.sort((x, y) => y.sc - x.sc);
+          if (topLeads.length > 4) topLeads.pop();
         }
       }
-    }
-
-    const dayOrder = Array.from({ length: M }, (_, idx) => idx).sort((x, y) => {
-      let px = 0, py = 0, vx = feasMasks[x], vy = feasMasks[y];
-      while (vx) { vx &= vx - 1; px++; }
-      while (vy) { vy &= vy - 1; py++; }
-      return (px - py) || (x - y);
-    });
-
-    if (feasibleLeads.length < MAX_FEASIBLE) {
-      const abWeights = [[1, 1], [1, 9], [2, 1], [2, 9], [3, 1], [3, 9]];
-      const muls3 = [1, 9, 2, 8, 3, 7];
-      const sum2 = new Uint8Array(M);
-      outer3:
-      for (let wi = 0; wi < abWeights.length; wi++) {
-        const w1 = abWeights[wi][0], w2 = abWeights[wi][1];
-        const sym = (w1 === w2);
-        for (let a = 0; a < 36; a++) {
-          for (let b = sym ? a : 0; b < 36; b++) {
-            if (!sym && a === b) continue;
-            for (let oi = 0; oi < M; oi++) {
-              const i = dayOrder[oi];
-              const off = i * 36;
-              sum2[oi] = (w1 * F[off + a] + w2 * F[off + b]) % 10;
-            }
-            const cStart = sym ? b : 0;
-            for (let c = cStart; c < 36; c++) {
-              if (c === a || c === b) continue;
-              for (let mi = 0; mi < muls3.length; mi++) {
-                const mul = muls3[mi];
-                let okMask = 1023;
-                for (let oi = 0; oi < M; oi++) {
-                  const i = dayOrder[oi];
-                  const bv = (sum2[oi] + mul * F[i * 36 + c]) % 10;
-                  const fm = feasMasks[i];
-                  okMask &= ((fm >>> bv) | (fm << (10 - bv))) & 1023;
-                  if (!okMask) break;
-                }
-                if (okMask) {
-                  for (let k = 0; k < 10; k++) {
-                    if ((okMask >> k) & 1) {
-                      const fn = (f => (w1 * f[a] + w2 * f[b] + mul * f[c] + k) % 10);
-                      pushLeadIfFeasible({ t: "T", w1, w2, a, b, c, mul, k }, fn, "T:" + w1 + ":" + w2 + ":" + a + ":" + b + ":" + c + ":" + mul + ":" + k);
-                      if (feasibleLeads.length >= MAX_FEASIBLE) break outer3;
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-
-    if (feasibleLeads.length < 3) {
-      const muls = [1, 9, 2, 3, 7, 8];
-      const prod = new Uint8Array(M);
-      outerP:
-      for (let a = 0; a < 36; a++) {
-        for (let b = a; b < 36; b++) {
-          for (let oi = 0; oi < M; oi++) {
-            const i = dayOrder[oi];
-            const off = i * 36;
-            prod[oi] = (F[off + a] * F[off + b]) % 10;
-          }
-          for (let c = 0; c < 36; c++) {
-            for (let mi = 0; mi < muls.length; mi++) {
-              const mul = muls[mi];
-              let okMask = 1023;
-              for (let oi = 0; oi < M; oi++) {
-                const i = dayOrder[oi];
-                const bv = (prod[oi] + mul * F[i * 36 + c]) % 10;
-                const fm = feasMasks[i];
-                okMask &= ((fm >>> bv) | (fm << (10 - bv))) & 1023;
-                if (!okMask) break;
-              }
-              if (okMask) {
-                for (let k = 0; k < 10; k++) {
-                  if ((okMask >> k) & 1) {
-                    const fn = (f => (f[a] * f[b] + mul * f[c] + k) % 10);
-                    pushLeadIfFeasible({ t: "P", a, b, c, mul, k }, fn, "P:" + a + ":" + b + ":" + c + ":" + mul + ":" + k);
-                    if (feasibleLeads.length >= MAX_FEASIBLE) break outerP;
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-
-    if (feasibleLeads.length === 0) {
-      let bestDesc = { t: "orig" };
-      let bestFn = (baseSpec && baseSpec.lead) ? baseSpec.lead : (f => f[0]);
-      let bestCov = -1;
-      const cnt = new Int32Array(10);
-      for (let p = 0; p < _LK_KOO_PAIRS.length; p++) {
-        const a = _LK_KOO_PAIRS[p][0], b = _LK_KOO_PAIRS[p][1], op = _LK_KOO_PAIRS[p][2];
-        cnt.fill(0);
-        for (let i = 0; i < M; i++) {
-          const off = i * 36;
-          const bv = op === 0 ? (F[off + a] + F[off + b]) % 10 : (F[off + a] - F[off + b] + 10) % 10;
-          const fm = feasMasks[i];
-          const rot = ((fm >>> bv) | (fm << (10 - bv))) & 1023;
-          for (let c = 0; c < 10; c++) if ((rot >> c) & 1) cnt[c]++;
-        }
-        for (let c = 0; c < 10; c++) {
-          if (cnt[c] > bestCov) {
-            bestCov = cnt[c];
-            bestDesc = { t: "L", a, b, op, c };
-            bestFn = op === 0 ? (f => (f[a] + f[b] + c) % 10) : (f => (f[a] - f[b] + 10 + c) % 10);
-          }
-        }
-      }
-      for (let i = 0; i < M; i++) leadVals[i] = ((Number(bestFn(fitSamples[i].f)) % 10) + 10) % 10;
-      feasibleLeads.push({ desc: bestDesc, fn: bestFn, vals: leadVals.slice() });
     }
 
     let best = null;
-    for (let li = 0; li < feasibleLeads.length; li++) {
-      const cand = feasibleLeads[li];
-      const { desc, spec } = _lkSolveKooForLead(cand.desc, cand.fn, fitSamples, cand.vals);
-      const stats = _lkEvalSpecStats(spec, samples);
-      const quality = (stats.misses === 0 ? 1e9 : -stats.misses * 1e6) + stats.totalHits * 3 + stats.step1Days * 2 + stats.directDays;
+    const leadVals = new Uint8Array(M);
+    for (let li = 0; li < topLeads.length; li++) {
+      const ld = topLeads[li].desc;
+      const fn = ld.op === 0 ? (f => (f[ld.a] + f[ld.b] + ld.c) % 10) : (f => (f[ld.a] - f[ld.b] + 10 + ld.c) % 10);
+      for (let i = 0; i < M; i++) leadVals[i] = ((Number(fn(fitSamples[i].f)) % 10) + 10) % 10;
+      const { desc, spec } = _lkSolveFreshKooWeighted(ld, fn, fitSamples, leadVals);
+      const cleanStats = _lkEvalSpecStats(spec, fitSamples);
+      const quality = cleanStats.hitDays * 10000 + cleanStats.totalHits * 3 + cleanStats.step1Days * 2 + cleanStats.directDays;
       if (!best || quality > best.quality) {
-        best = { desc, spec, stats, quality };
+        best = { desc, spec, cleanStats, quality };
       }
     }
     return best;
   };
 
-  const _evalAutoLeadKoo = (lottoKey, activeDow, side, days, prevDate, todayIso, baseSpec, fCurrent) => {
-    const formatOut = (spec, meta) => {
-      if (!spec) return { lead: 0, koo: [1, 2, 3, 4], pairs4: ["01", "02", "03", "04"], rev4: ["10", "20", "30", "40"], pairs8: ["01", "10", "02", "20", "03", "30", "04", "40"], autoAdjusted: false, baseMisses: 0, hitDays: 0, evalDays: 0, lastMissDate: null };
-      const lead = ((Number(spec.lead(fCurrent)) % 10) + 10) % 10;
-      const koo = _resolveRegDistinct(spec.koo.map(fn => fn(fCurrent)), [lead]).out;
+  const _evalAutoLeadKoo = (lottoKey, activeDow, side, days, prevDate, todayIso, rulesMap, fCurrent) => {
+    const prop = side === "M" ? "leadKooMorn" : "leadKooAft";
+    const baseSpec = rulesMap && rulesMap[activeDow] ? rulesMap[activeDow][prop] : null;
+    const dayThai = { Mon: "จันทร์", Tue: "อังคาร", Wed: "พุธ", Thu: "พฤหัสบดี", Fri: "ศุกร์", Sat: "เสาร์", Sun: "อาทิตย์" }[activeDow] || activeDow;
+
+    const formatOut = (lead, koo, meta) => {
       const pairs4 = koo.map(k => String(lead) + String(k));
       const rev4 = koo.map(k => String(k) + String(lead));
       const pairs8 = [];
@@ -9312,52 +9368,89 @@ const _resolveRegDistinct = (arr, preSeen = []) => {
       return Object.assign({ lead, koo, pairs4, rev4, pairs8 }, meta);
     };
 
-    if (!baseSpec) return formatOut(null, {});
-    const samples = Array.isArray(days) ? _lkBuildSideSamples(days, activeDow, side, prevDate, todayIso) : [];
-    if (samples.length < 3) {
-      return formatOut(baseSpec, { autoAdjusted: false, baseMisses: 0, hitDays: samples.length, evalDays: samples.length, lastMissDate: null });
+    if (!baseSpec) {
+      return formatOut(0, [1, 2, 3, 4], { autoAdjusted: false, adjustMode: "base", adjustReason: null, baseMisses: 0, hitDays: 0, evalDays: 0, lastMissDate: null });
     }
 
-    const lastSampleDate = samples[samples.length - 1].date;
+    const basePred = _lkEvalSpecSingle(baseSpec, fCurrent);
+    if (!Array.isArray(days) || days.length < 3) {
+      return formatOut(basePred.lead, basePred.koo, { autoAdjusted: false, adjustMode: "base", adjustReason: null, baseMisses: 0, hitDays: 0, evalDays: 0, lastMissDate: null });
+    }
+
+    // Find prevIdx in days (strictly <= prevDate)
+    let prevIdx = days.length - 1;
+    if (prevDate) {
+      prevIdx = -1;
+      for (let i = days.length - 1; i >= 0; i--) {
+        if (days[i].date <= prevDate) { prevIdx = i; break; }
+      }
+    }
+
+    // Check Trigger A: Did yesterday (days[prevIdx]) miss on this side?
+    const prevCheck = _lkCheckPrevDayMissed(days, prevIdx, side, todayIso, rulesMap);
+
+    // Check Trigger B: Did any past occurrence of activeDow (<= prevDate) miss under baseSpec?
+    const samples = _lkBuildSideSamples(days, activeDow, side, prevDate, todayIso);
     const baseStats = _lkEvalSpecStats(baseSpec, samples);
 
-    // Fast path: 0 misses -> use verified static formula immediately!
-    if (baseStats.misses === 0) {
-      return formatOut(baseSpec, {
+    // State 0: Zero misses on both yesterday & past activeDow -> use verified 100% static rule!
+    if (!prevCheck.missed && baseStats.misses === 0) {
+      return formatOut(basePred.lead, basePred.koo, {
         autoAdjusted: false,
+        adjustMode: "base",
+        adjustReason: null,
         baseMisses: 0,
         hitDays: baseStats.hitDays,
         evalDays: baseStats.evalDays,
-        lastMissDate: null,
-        totalHits: baseStats.totalHits
+        lastMissDate: null
       });
     }
 
-    // Triggered when >= 1 day missed: check deterministic cache first
-    const cacheKey = lottoKey + "|" + activeDow + "|" + side + "|" + lastSampleDate + "|" + samples.length + "|" + baseStats.misses;
+    // State 1 (Priority): Trigger A — Yesterday missed! Prepare fresh NEXT-DAY numbers from 30-day momentum + flow
+    // (Does NOT rewrite yesterday's missed result!)
+    if (prevCheck.missed) {
+      const momPred = _lkComputeMomentumFresh(days, prevIdx, side);
+      const reason = "⚡ เมื่อวาน (" + prevCheck.missDate + ") หลุด → เตรียมเลขวันถัดไปใหม่จากแรงส่ง 30 วันล่าสุด (คงผลวันหลุดไว้ตามจริง)";
+      return formatOut(momPred.lead, momPred.koo, {
+        autoAdjusted: true,
+        adjustMode: "next_day_momentum",
+        adjustReason: reason,
+        baseMisses: Math.max(1, baseStats.misses),
+        hitDays: baseStats.hitDays,
+        evalDays: baseStats.evalDays,
+        lastMissDate: prevCheck.missDate
+      });
+    }
+
+    // State 2: Trigger B — Past activeDow missed (e.g. last Saturday missed -> prepare fresh rule for next Saturday!)
+    // Fits ONLY on recent non-missed weeks (does NOT force the missed day to hit!)
+    const lastSampleDate = samples.length > 0 ? samples[samples.length - 1].date : (prevDate || "");
+    const cacheKey = lottoKey + "|dow|" + activeDow + "|" + side + "|" + lastSampleDate + "|" + samples.length + "|" + baseStats.misses;
     let cached = _LK_AUTO_MEM_CACHE.get(cacheKey);
     if (!cached) {
       const lsEntry = _lkLoadLsEntry(cacheKey);
       if (lsEntry && lsEntry.desc) {
-        const spec = _lkCompileDesc(lsEntry.desc, baseSpec);
-        cached = { spec, stats: lsEntry.stats || _lkEvalSpecStats(spec, samples) };
+        cached = { spec: _lkCompileDesc(lsEntry.desc) };
         _LK_AUTO_MEM_CACHE.set(cacheKey, cached);
       }
     }
     if (!cached) {
-      const solved = _lkRecalibrateDeterministic(samples, baseSpec);
-      cached = { spec: solved.spec, stats: solved.stats };
+      const solved = _lkSolveFreshNextDowRule(samples, baseStats.missedDates);
+      cached = { spec: (solved && solved.spec) ? solved.spec : baseSpec };
       _LK_AUTO_MEM_CACHE.set(cacheKey, cached);
-      if (solved.desc) _lkSaveLsEntry(cacheKey, { desc: solved.desc, stats: solved.stats });
+      if (solved && solved.desc) _lkSaveLsEntry(cacheKey, { desc: solved.desc });
     }
 
-    return formatOut(cached.spec, {
+    const freshPred = _lkEvalSpecSingle(cached.spec, fCurrent);
+    const reason = "🔄 วัน" + dayThai + "รอบก่อนหลุด (" + (baseStats.lastMissDate || "-") + ") → เปลี่ยนใช้สูตรคำนวณใหม่สำหรับงวดนี้ (ไม่ย้อนแก้ผลวันหลุด)";
+    return formatOut(freshPred.lead, freshPred.koo, {
       autoAdjusted: true,
+      adjustMode: "next_dow_fresh",
+      adjustReason: reason,
       baseMisses: baseStats.misses,
-      hitDays: cached.stats.hitDays,
-      evalDays: cached.stats.evalDays,
-      lastMissDate: baseStats.lastMissDate,
-      totalHits: cached.stats.totalHits
+      hitDays: baseStats.hitDays,
+      evalDays: baseStats.evalDays,
+      lastMissDate: baseStats.lastMissDate
     });
   };
 
@@ -9502,7 +9595,7 @@ const _resolveRegDistinct = (arr, preSeen = []) => {
     const roseMorn = rule.roseMorn ? evalRegRoseSide(rule.roseMorn) : null;
     const roseAft = rule.roseAft ? evalRegRoseSide(rule.roseAft) : null;
 
-    const evalRegLeadKoo = (cfg, side) => _evalAutoLeadKoo("reg", activeDow, side, days, prevDate, todayIso, cfg, f);
+    const evalRegLeadKoo = (_cfg, side) => _evalAutoLeadKoo("reg", activeDow, side, days, prevDate, todayIso, REG_STOCK_100_RULES, f);
 
     return {
       activeDow, targetDate, prevDate, isWaiting,
@@ -9852,7 +9945,7 @@ const VIP_STOCK_100_RULES = {
       return { topTens: tt, topUnits: tu, top6, botTens: bt, botUnits: bu, bot6 };
     };
 
-    const evalLeadKoo = (cfg, side) => _evalAutoLeadKoo("vip", activeDow, side, days, prevDate, todayIso, cfg, f);
+    const evalLeadKoo = (_cfg, side) => _evalAutoLeadKoo("vip", activeDow, side, days, prevDate, todayIso, VIP_STOCK_100_RULES, f);
 
     const win5 = {
       digits: _resolveRegDistinct(rule.win5.map(fn => fn(f))).out.slice().sort((x, y) => x - y),
@@ -13442,7 +13535,7 @@ const VIP_STOCK_100_RULES = {
                     sideData && sideData.autoAdjusted ? n.jsx("span", {
                       style: { background: "rgba(245, 158, 11, 0.18)", color: "#fde68a", border: "1px solid rgba(251, 191, 36, 0.55)" },
                       className: "text-[10px] font-bold px-2 py-0.5 rounded-md mt-1 inline-block w-fit",
-                      children: "⚡ ปรับสูตรอัตโนมัติ (เดิมหลุด " + sideData.baseMisses + " วัน ล่าสุด " + (sideData.lastMissDate || "-") + " → สูตรใหม่ " + sideData.hitDays + "/" + sideData.evalDays + " วัน)"
+                      children: sideData.adjustReason || ("⚡ เตรียมเลขงวดนี้ใหม่ (คงผลวันหลุด " + (sideData.lastMissDate || "-") + " ไว้ตามจริง)")
                     }) : null
                   ]
                 }),
@@ -13690,7 +13783,7 @@ const VIP_STOCK_100_RULES = {
                 children: [
                   n.jsx("span", {
                     className: "bg-purple-950/60 border border-purple-500/35 px-2.5 py-1 rounded-lg",
-                    children: "🎯 ฐานคำนวณ: ผล VIP วันก่อนหน้า (" + (_lkPack.prevDate || "-") + ") • " + ((mornData && mornData.autoAdjusted) || (aftData && aftData.autoAdjusted) ? "⚡ ปรับสูตรอัตโนมัติทำงานแล้ว (100%)" : "สถิติย้อนหลัง 100% ไร้พ่าย • 🔄 ปรับสูตรอัตโนมัติเมื่อหลุด 1 วัน")
+                    children: "🎯 ฐานคำนวณ: ผล VIP วันก่อนหน้า (" + (_lkPack.prevDate || "-") + ") • " + ((mornData && mornData.autoAdjusted) || (aftData && aftData.autoAdjusted) ? "⚡ เตรียมเลขวันถัดไปใหม่แล้ว (คงผลวันหลุดไว้ตามจริง)" : "สถิติย้อนหลัง 100% ไร้พ่าย • 🔄 หลุด 1 วันเตรียมเลขวันถัดไปใหม่ทันที")
                   }),
                   n.jsxs("div", {
                     className: "flex items-center gap-1.5 bg-black/55 border border-purple-500/40 px-2.5 py-1 rounded-xl flex-wrap",
@@ -13953,7 +14046,7 @@ const VIP_STOCK_100_RULES = {
                     sideData && sideData.autoAdjusted ? n.jsx("span", {
                       style: { background: "rgba(245, 158, 11, 0.18)", color: "#fde68a", border: "1px solid rgba(251, 191, 36, 0.55)" },
                       className: "text-[10px] font-bold px-2 py-0.5 rounded-md mt-1 inline-block w-fit",
-                      children: "⚡ ปรับสูตรอัตโนมัติ (เดิมหลุด " + sideData.baseMisses + " วัน ล่าสุด " + (sideData.lastMissDate || "-") + " → สูตรใหม่ " + sideData.hitDays + "/" + sideData.evalDays + " วัน)"
+                      children: sideData.adjustReason || ("⚡ เตรียมเลขงวดนี้ใหม่ (คงผลวันหลุด " + (sideData.lastMissDate || "-") + " ไว้ตามจริง)")
                     }) : null
                   ]
                 }),
@@ -14194,7 +14287,7 @@ const VIP_STOCK_100_RULES = {
                 children: [
                   n.jsx("span", {
                     className: "bg-purple-950/60 border border-purple-500/35 px-2.5 py-1 rounded-lg",
-                    children: "🎯 ฐานคำนวณ: ผลหุ้นปกติวันทำการก่อนหน้า (" + (_lkPack.prevDate || "-") + ") • " + ((mornData && mornData.autoAdjusted) || (aftData && aftData.autoAdjusted) ? "⚡ ปรับสูตรอัตโนมัติทำงานแล้ว (100%)" : "สถิติย้อนหลัง 100% ไร้พ่าย • 🔄 ปรับสูตรอัตโนมัติเมื่อหลุด 1 วัน")
+                    children: "🎯 ฐานคำนวณ: ผลหุ้นปกติวันทำการก่อนหน้า (" + (_lkPack.prevDate || "-") + ") • " + ((mornData && mornData.autoAdjusted) || (aftData && aftData.autoAdjusted) ? "⚡ เตรียมเลขวันถัดไปใหม่แล้ว (คงผลวันหลุดไว้ตามจริง)" : "สถิติย้อนหลัง 100% ไร้พ่าย • 🔄 หลุด 1 วันเตรียมเลขวันถัดไปใหม่ทันที")
                   }),
                   n.jsxs("div", {
                     className: "flex items-center gap-1.5 bg-black/55 border border-purple-500/40 px-2.5 py-1 rounded-xl flex-wrap",
