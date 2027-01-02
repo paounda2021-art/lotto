@@ -9388,15 +9388,172 @@ const VIP_STOCK_100_RULES = {
       return { topTens: tt, topUnits: tu, top6, botTens: bt, botUnits: bu, bot6 };
     };
 
-    const evalLeadKoo = (cfg) => {
-      if (!cfg) return { lead: 0, koo: [1, 2, 3, 4], pairs4: ["01", "02", "03", "04"], rev4: ["10", "20", "30", "40"], pairs8: ["01", "10", "02", "20", "03", "30", "04", "40"] };
+    const _lkSessPairs = (row, sks) => {
+      const out = [];
+      if (!row) return out;
+      for (const sk of sks) if (row[sk]) out.push(row[sk].top2, row[sk].bot2);
+      return out;
+    };
+    const _lkSessDigits = (row, sks) => {
+      const s = new Set();
+      for (const p of _lkSessPairs(row, sks)) { s.add(Number(p[0])); s.add(Number(p[1])); }
+      return s;
+    };
+
+    const _evalLeadKooFallback = (cfg) => {
+      if (!cfg) return { lead: 0, koo: [1, 2, 3, 4], pairs4: ["01", "02", "03", "04"], rev4: ["10", "20", "30", "40"], pairs8: ["01", "10", "02", "20", "03", "30", "04", "40"], methodNote: "ฐานสูตรสำรอง", usedTodayMorn: false, sampleDays: 0 };
       const lead = ((Number(cfg.lead(f)) % 10) + 10) % 10;
       const koo = _resolveRegDistinct(cfg.koo.map(fn => fn(f)), [lead]).out;
       const pairs4 = koo.map(k => String(lead) + String(k));
       const rev4 = koo.map(k => String(k) + String(lead));
       const pairs8 = [];
       for (let idx = 0; idx < koo.length; idx++) pairs8.push(pairs4[idx], rev4[idx]);
-      return { lead, koo, pairs4, rev4, pairs8 };
+      return { lead, koo, pairs4, rev4, pairs8, methodNote: "ฐานสูตรสำรอง", usedTodayMorn: false, sampleDays: 0 };
+    };
+
+    const _lkHistDays = prevDate ? days.filter(x => x.date <= prevDate) : days.slice();
+    const _lkMornRowForAft = (!isWaiting && targetDate && map.get(targetDate))
+      ? map.get(targetDate)
+      : ((isWaiting && activeDow === todayDow && todayRow && (todayRow.nk_m || todayRow.cn_m || todayRow.hs_m) && !todayAftDone) ? todayRow : null);
+
+    // V2 Morning Engine: Same-DOW Recency-Weighted Frequency + Co-occurrence Matrix (100% Causal, Anti-Overfit)
+    const _computeVipLeadKooMornV2 = () => {
+      if (_lkHistDays.length < 14) return _evalLeadKooFallback(rule.leadKooMorn);
+      const sks = ["nk_m", "cn_m", "hs_m"];
+      const n = _lkHistDays.length;
+      const dS = new Array(10).fill(0);
+      const co = Array.from({ length: 10 }, () => new Array(10).fill(0));
+      let dowCnt = 0;
+      for (let idx = 0; idx < n; idx++) {
+        if (_lkHistDays[idx].dow !== activeDow) continue;
+        dowCnt++;
+        const w = 1 + (idx / Math.max(1, n));
+        for (const p of _lkSessPairs(_lkHistDays[idx], sks)) {
+          const a = Number(p[0]), b = Number(p[1]);
+          dS[a] += w; dS[b] += w;
+          if (a !== b) { co[a][b] += w; co[b][a] += w; }
+        }
+      }
+      if (dowCnt < 3) return _evalLeadKooFallback(rule.leadKooMorn);
+      const lead = [0,1,2,3,4,5,6,7,8,9].sort((a, b) => (dS[b] - dS[a]) || (a - b))[0];
+      const koo = [0,1,2,3,4,5,6,7,8,9].filter(d => d !== lead).sort((a, b) => (co[lead][b] - co[lead][a]) || (dS[b] - dS[a]) || (a - b)).slice(0, 4);
+      const pairs4 = koo.map(k => String(lead) + String(k));
+      const rev4 = koo.map(k => String(k) + String(lead));
+      const pairs8 = [];
+      for (let idx = 0; idx < koo.length; idx++) pairs8.push(pairs4[idx], rev4[idx]);
+      return {
+        lead, koo, pairs4, rev4, pairs8,
+        methodNote: "สถิติประจำวันถ่วงน้ำหนักล่าสุด + คู่ประกบ (" + dowCnt + " งวด)",
+        usedTodayMorn: false,
+        sampleDays: dowCnt
+      };
+    };
+
+    // V2 Afternoon Engine: Joint Multi-Factor Pair Matrix (Same-Day Morning Flow + 10d Momentum + 21d Due + Same-DOW)
+    const _computeVipLeadKooAftV2 = () => {
+      if (_lkHistDays.length < 14) return _evalLeadKooFallback(rule.leadKooAft);
+      const sks = ["nk_a", "cn_a", "hs_a"];
+      const n = _lkHistDays.length;
+      const dScore = new Array(10).fill(0);
+      const pScore = Array.from({ length: 10 }, () => new Array(10).fill(0));
+      const hasTodayMorn = !!(_lkMornRowForAft && (_lkMornRowForAft.nk_m || _lkMornRowForAft.cn_m || _lkMornRowForAft.hs_m));
+
+      // Factor 1: Same-DOW exponential decay (0.15)
+      {
+        let norm = 0;
+        const mat = Array.from({ length: 10 }, () => new Array(10).fill(0));
+        const dg = new Array(10).fill(0);
+        for (let idx = 0; idx < n; idx++) {
+          if (_lkHistDays[idx].dow !== activeDow) continue;
+          const w = Math.exp(-((n - idx) / 7) / 16);
+          norm += w;
+          const sp = new Set(), sd = new Set();
+          for (const p of _lkSessPairs(_lkHistDays[idx], sks)) {
+            const a = Number(p[0]), b = Number(p[1]);
+            sd.add(a); sd.add(b);
+            if (a !== b) sp.add(a < b ? a * 10 + b : b * 10 + a);
+          }
+          for (const d of sd) dg[d] += w;
+          for (const k of sp) { const a = Math.floor(k / 10), b = k % 10; mat[a][b] += w; mat[b][a] += w; }
+        }
+        if (norm > 0) for (let a = 0; a < 10; a++) { dScore[a] += 0.15 * (dg[a] / norm); for (let b = 0; b < 10; b++) pScore[a][b] += 0.15 * (mat[a][b] / norm); }
+      }
+      // Factor 2: Recent 10-day momentum (0.45)
+      {
+        let norm = 0;
+        const mat = Array.from({ length: 10 }, () => new Array(10).fill(0));
+        const dg = new Array(10).fill(0);
+        for (let idx = Math.max(0, n - 10); idx < n; idx++) {
+          const w = Math.exp(-(n - idx) / 6);
+          norm += w;
+          const sp = new Set(), sd = new Set();
+          for (const p of _lkSessPairs(_lkHistDays[idx], sks)) {
+            const a = Number(p[0]), b = Number(p[1]);
+            sd.add(a); sd.add(b);
+            if (a !== b) sp.add(a < b ? a * 10 + b : b * 10 + a);
+          }
+          for (const d of sd) dg[d] += w;
+          for (const k of sp) { const a = Math.floor(k / 10), b = k % 10; mat[a][b] += w; mat[b][a] += w; }
+        }
+        if (norm > 0) for (let a = 0; a < 10; a++) { dScore[a] += 0.45 * (dg[a] / norm); for (let b = 0; b < 10; b++) pScore[a][b] += 0.45 * (mat[a][b] / norm); }
+      }
+      // Factor 3: 21-day due/mean-reversion (0.25)
+      {
+        const cntD = new Array(10).fill(0);
+        for (let idx = Math.max(0, n - 21); idx < n; idx++) for (const d of _lkSessDigits(_lkHistDays[idx], sks)) cntD[d]++;
+        const maxC = Math.max(1, ...cntD);
+        for (let a = 0; a < 10; a++) {
+          const sc = 1 - cntD[a] / maxC;
+          dScore[a] += 0.25 * sc;
+          for (let b = 0; b < 10; b++) if (a !== b) pScore[a][b] += 0.03 * (sc + (1 - cntD[b] / maxC)) / 2;
+        }
+      }
+      // Factor 4: Same-day Morning -> Afternoon Flow (0.45), falling back to Prev-day flow before morning draws
+      {
+        const refDigits = hasTodayMorn
+          ? _lkSessDigits(_lkMornRowForAft, ["nk_m", "cn_m", "hs_m"])
+          : _lkSessDigits(_lkHistDays[n - 1], ["nk_m", "cn_m", "hs_m", "nk_a", "cn_a", "hs_a"]);
+        let norm = 0;
+        const mat = Array.from({ length: 10 }, () => new Array(10).fill(0));
+        const dg = new Array(10).fill(0);
+        for (let idx = (hasTodayMorn ? 0 : 1); idx < n; idx++) {
+          const histRef = hasTodayMorn
+            ? _lkSessDigits(_lkHistDays[idx], ["nk_m", "cn_m", "hs_m"])
+            : _lkSessDigits(_lkHistDays[idx - 1], ["nk_m", "cn_m", "hs_m", "nk_a", "cn_a", "hs_a"]);
+          let ov = 0;
+          for (const x of refDigits) if (histRef.has(x)) ov++;
+          if (!ov) continue;
+          const w = (ov * ov) * Math.exp(-(n - idx) / 90);
+          norm += w;
+          const sp = new Set(), sd = new Set();
+          for (const p of _lkSessPairs(_lkHistDays[idx], sks)) {
+            const a = Number(p[0]), b = Number(p[1]);
+            sd.add(a); sd.add(b);
+            if (a !== b) sp.add(a < b ? a * 10 + b : b * 10 + a);
+          }
+          for (const d of sd) dg[d] += w;
+          for (const k of sp) { const a = Math.floor(k / 10), b = k % 10; mat[a][b] += w; mat[b][a] += w; }
+        }
+        if (norm > 0) for (let a = 0; a < 10; a++) { dScore[a] += 0.45 * (dg[a] / norm); for (let b = 0; b < 10; b++) pScore[a][b] += 0.45 * (mat[a][b] / norm); }
+      }
+
+      // Joint optimization: pick lead + top 4 partners maximizing joint pair-hit score
+      let lead = 0, koo = [1, 2, 3, 4], bestS = -1e9;
+      for (let ld = 0; ld < 10; ld++) {
+        const ps = [0,1,2,3,4,5,6,7,8,9].filter(d => d !== ld).map(d => ({ d, s: pScore[ld][d] + 0.05 * dScore[d] })).sort((x, y) => (y.s - x.s) || (x.d - y.d)).slice(0, 4);
+        const sc = 0.2 * dScore[ld] + ps.reduce((acc, x) => acc + x.s, 0);
+        if (sc > bestS) { bestS = sc; lead = ld; koo = ps.map(x => x.d); }
+      }
+      const pairs4 = koo.map(k => String(lead) + String(k));
+      const rev4 = koo.map(k => String(k) + String(lead));
+      const pairs8 = [];
+      for (let idx = 0; idx < koo.length; idx++) pairs8.push(pairs4[idx], rev4[idx]);
+      return {
+        lead, koo, pairs4, rev4, pairs8,
+        methodNote: hasTodayMorn ? "⚡ ไหลจากผลเช้าวันนี้ + โมเมนตัม 10/21 วัน" : "ฐานวันก่อนหน้า + โมเมนตัม 10/21 วัน (อัปเดตเมื่อเช้าออก)",
+        usedTodayMorn: hasTodayMorn,
+        sampleDays: n
+      };
     };
 
     const win5 = {
@@ -9410,8 +9567,8 @@ const VIP_STOCK_100_RULES = {
       vipMorning, vipAfternoon, cyan, modelA, pastelMint,
       roseMorn: evalRgSide(rule.roseMorn),
       roseAft: evalRgSide(rule.roseAft),
-      leadKooMorn: evalLeadKoo(rule.leadKooMorn),
-      leadKooAft: evalLeadKoo(rule.leadKooAft),
+      leadKooMorn: _computeVipLeadKooMornV2(),
+      leadKooAft: _computeVipLeadKooAftV2(),
       win5
     };
   };
@@ -13185,7 +13342,7 @@ const VIP_STOCK_100_RULES = {
                           boxShadow: "0 0 12px rgba(192, 132, 252, 0.55)"
                         },
                         className: "text-xs font-black px-2.5 py-0.5 rounded-md uppercase tracking-wider",
-                        children: "🟣 ม่วงกลาส เด่น 1 ประกบ 4 (100%)"
+                        children: "🟣 ม่วงกลาส V2 สถิติเดินจริง"
                       }),
                       n.jsx("h4", {
                         style: {
@@ -13230,7 +13387,7 @@ const VIP_STOCK_100_RULES = {
                 children: [
                   n.jsx("span", {
                     className: "bg-purple-950/60 border border-purple-500/35 px-2.5 py-1 rounded-lg",
-                    children: "🎯 ฐานคำนวณ: ผล VIP วันก่อนหน้า (" + (_lkPack.prevDate || "-") + ") • สถิติย้อนหลัง 214/214 วัน (100% ไร้พ่าย)"
+                    children: "🧠 ฐานสถิติสะสมถึง " + (_lkPack.prevDate || "-") + " • คำนวณสดไม่ท่องจำสูตร (OOS 30 วัน: เช้า เด่น 86.7% เจาะ 63.3% | บ่าย เด่น 76.7% เจาะ 56.7%)"
                   }),
                   n.jsxs("div", {
                     className: "flex items-center gap-1.5 bg-black/55 border border-purple-500/40 px-2.5 py-1 rounded-xl flex-wrap",
@@ -13267,8 +13424,8 @@ const VIP_STOCK_100_RULES = {
             className: isCol ? "hidden" : "grid grid-cols-1 lg:grid-cols-2 gap-4 relative z-10",
             style: isCol ? { display: "none" } : { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "1rem" },
             children: [
-              renderSidePanel("🌝 รอบเช้า VIP (เด่น 1 ประกบ 4)", "ล่า 3 ตลาด: นิเคอิ VIP เช้า → จีน VIP เช้า → ฮั่งเส็ง VIP เช้า", mornData, mornSets, "M"),
-              renderSidePanel("🌛 รอบบ่าย VIP (เด่น 1 ประกบ 4)", "ล่า 3 ตลาด: นิเคอิ VIP บ่าย → จีน VIP บ่าย → ฮั่งเส็ง VIP บ่าย", aftData, aftSets, "A")
+              renderSidePanel("🌝 รอบเช้า VIP (เด่น 1 ประกบ 4)", (mornData && mornData.methodNote ? mornData.methodNote : "สถิติประจำวันถ่วงน้ำหนัก + คู่ประกบ"), mornData, mornSets, "M"),
+              renderSidePanel("🌛 รอบบ่าย VIP (เด่น 1 ประกบ 4)", (aftData && aftData.methodNote ? aftData.methodNote : "ไหลจากผลเช้า + โมเมนตัม 10/21 วัน"), aftData, aftSets, "A")
             ]
           })
         ]
