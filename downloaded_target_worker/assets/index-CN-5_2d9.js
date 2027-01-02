@@ -4836,12 +4836,20 @@ function EyGovGsbDyn(allData, filteredData, lotteryType, activeDayCode, nextDayC
       return obj;
     };
 
+    const _gF5 = String((gPrevSpc && (gPrevSpc.prize5d || gPrevSpc.full5 || gPrevSpc.full6D)) || (gPrevSpc && gPrevSpc.top3 ? "00" + gPrevSpc.top3 : "00000")).slice(-5).padStart(5, "0");
     const _gS3s = String((gPrevSpc && gPrevSpc.top3) || "000").slice(-3).padStart(3, "0");
     const _gSbs = String((gPrevSpc && gPrevSpc.bottom2) || "00").slice(-2).padStart(2, "0");
     const _gR3s = String((gPrevReg && gPrevReg.top3) || "000").slice(-3).padStart(3, "0");
     const _gRbs = String((gPrevReg && gPrevReg.bottom2) || "00").slice(-2).padStart(2, "0");
     const _gV3s = String((gPrevVip && gPrevVip.top3) || "000").slice(-3).padStart(3, "0");
     const _gVbs = String((gPrevVip && gPrevVip.bottom2) || "00").slice(-2).padStart(2, "0");
+    const _gS5 = _gF5.split("").map(Number);
+    const _gS3 = _gS3s.split("").map(Number);
+    const _gSb = _gSbs.split("").map(Number);
+    const _gR3 = _gR3s.split("").map(Number);
+    const _gRb = _gRbs.split("").map(Number);
+    const _gV3 = _gV3s.split("").map(Number);
+    const _gVb = _gVbs.split("").map(Number);
     const _gf = _gBuildGf(gPrevSpc, gPrevReg, gPrevVip);
 
     const _resolveG4 = (arr, preSeen = []) => {
