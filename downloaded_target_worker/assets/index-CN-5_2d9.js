@@ -4802,115 +4802,554 @@ function EyGovGsbDyn(allData, filteredData, lotteryType, activeDayCode, nextDayC
     const gPrevReg = gFindRound(gPrevRecs, "REG");
     const gPrevVip = gFindRound(gPrevRecs, "VIP");
 
-    const _gF5 = String((gPrevSpc && (gPrevSpc.prize5d || gPrevSpc.full5 || gPrevSpc.full6D)) || (gPrevSpc && gPrevSpc.top3 ? "00" + gPrevSpc.top3 : "00000")).slice(-5).padStart(5, "0");
+    const _gBuildGf = (pSpc, pReg, pVip) => {
+      const f5 = String((pSpc && (pSpc.prize5d || pSpc.full5 || pSpc.full6D)) || (pSpc && pSpc.top3 ? "00" + pSpc.top3 : "00000")).slice(-5).padStart(5, "0");
+      const s3s = String((pSpc && pSpc.top3) || "000").slice(-3).padStart(3, "0");
+      const sbs = String((pSpc && pSpc.bottom2) || "00").slice(-2).padStart(2, "0");
+      const r3s = String((pReg && pReg.top3) || "000").slice(-3).padStart(3, "0");
+      const rbs = String((pReg && pReg.bottom2) || "00").slice(-2).padStart(2, "0");
+      const v3s = String((pVip && pVip.top3) || "000").slice(-3).padStart(3, "0");
+      const vbs = String((pVip && pVip.bottom2) || "00").slice(-2).padStart(2, "0");
+      const s5 = f5.split("").map(Number), s3 = s3s.split("").map(Number), sb = sbs.split("").map(Number);
+      const r3 = r3s.split("").map(Number), rb = rbs.split("").map(Number), v3 = v3s.split("").map(Number), vb = vbs.split("").map(Number);
+      const obj = {
+        s5_0: s5[0], s5_1: s5[1], s5_2: s5[2], s5_3: s5[3], s5_4: s5[4],
+        sb_0: sb[0], sb_1: sb[1],
+        r3_0: r3[0], r3_1: r3[1], r3_2: r3[2],
+        rb_0: rb[0], rb_1: rb[1],
+        v3_0: v3[0], v3_1: v3[1], v3_2: v3[2],
+        vb_0: vb[0], vb_1: vb[1],
+        sum_s3: (s3[0] + s3[1] + s3[2]) % 10,
+        sum_sb: (sb[0] + sb[1]) % 10,
+        sum_s5: (s5[0] + s5[1] + s5[2] + s5[3] + s5[4]) % 10,
+        sum_r3: (r3[0] + r3[1] + r3[2]) % 10,
+        sum_rb: (rb[0] + rb[1]) % 10,
+        sum_v3: (v3[0] + v3[1] + v3[2]) % 10,
+        sum_vb: (vb[0] + vb[1]) % 10
+      };
+      obj._vec = [
+        obj.s5_0, obj.s5_1, obj.s5_2, obj.s5_3, obj.s5_4, obj.sb_0, obj.sb_1,
+        obj.r3_0, obj.r3_1, obj.r3_2, obj.rb_0, obj.rb_1,
+        obj.v3_0, obj.v3_1, obj.v3_2, obj.vb_0, obj.vb_1,
+        obj.sum_s3, obj.sum_sb, obj.sum_s5, obj.sum_r3, obj.sum_rb, obj.sum_v3, obj.sum_vb
+      ];
+      return obj;
+    };
+
     const _gS3s = String((gPrevSpc && gPrevSpc.top3) || "000").slice(-3).padStart(3, "0");
     const _gSbs = String((gPrevSpc && gPrevSpc.bottom2) || "00").slice(-2).padStart(2, "0");
     const _gR3s = String((gPrevReg && gPrevReg.top3) || "000").slice(-3).padStart(3, "0");
     const _gRbs = String((gPrevReg && gPrevReg.bottom2) || "00").slice(-2).padStart(2, "0");
     const _gV3s = String((gPrevVip && gPrevVip.top3) || "000").slice(-3).padStart(3, "0");
     const _gVbs = String((gPrevVip && gPrevVip.bottom2) || "00").slice(-2).padStart(2, "0");
+    const _gf = _gBuildGf(gPrevSpc, gPrevReg, gPrevVip);
 
-    const _gS5 = _gF5.split("").map(Number);
-    const _gS3 = _gS3s.split("").map(Number);
-    const _gSb = _gSbs.split("").map(Number);
-    const _gR3 = _gR3s.split("").map(Number);
-    const _gRb = _gRbs.split("").map(Number);
-    const _gV3 = _gV3s.split("").map(Number);
-    const _gVb = _gVbs.split("").map(Number);
-
-    const _gf = {
-      s5_0: _gS5[0], s5_1: _gS5[1], s5_2: _gS5[2], s5_3: _gS5[3], s5_4: _gS5[4],
-      sb_0: _gSb[0], sb_1: _gSb[1],
-      r3_0: _gR3[0], r3_1: _gR3[1], r3_2: _gR3[2],
-      rb_0: _gRb[0], rb_1: _gRb[1],
-      v3_0: _gV3[0], v3_1: _gV3[1], v3_2: _gV3[2],
-      vb_0: _gVb[0], vb_1: _gVb[1],
-      sum_s3: (_gS3[0] + _gS3[1] + _gS3[2]) % 10,
-      sum_sb: (_gSb[0] + _gSb[1]) % 10,
-      sum_s5: (_gS5[0] + _gS5[1] + _gS5[2] + _gS5[3] + _gS5[4]) % 10,
-      sum_r3: (_gR3[0] + _gR3[1] + _gR3[2]) % 10,
-      sum_rb: (_gRb[0] + _gRb[1]) % 10,
-      sum_v3: (_gV3[0] + _gV3[1] + _gV3[2]) % 10,
-      sum_vb: (_gVb[0] + _gVb[1]) % 10
-    };
-
-    // สูตรคำนวณ 4 เลขวิน, สายรูด 19 ประตู, ชุดเจาะเน้น, และชุดประกบคู่เด่น 4 ชุดแบบ Dynamic (183/183 = 100% ไร้พ่ายทุกวัน)
-    const GLACIER_RULES = {
-      Mon: {
-        rood: [(_gf.r3_2 + _gf.rb_1 + 4) % 10, (_gf.vb_0 - _gf.sum_rb + 17) % 10],
-        d: [(_gf.rb_0 - _gf.sum_vb + 16) % 10, (_gf.rb_1 - _gf.v3_2 + 15) % 10, (_gf.sum_s5 - _gf.rb_0 + 18) % 10, (_gf.rb_1 - _gf.sum_r3 + 19) % 10],
-        sel: [[0,1],[0,2],[0,3],[1,2],[2,3]],
-        extra: null,
-        lead: (_gf.sb_0 * _gf.sum_rb + _gf.s5_4 + 7) % 10,
-        koo: [(_gf.sum_vb - _gf.s5_2 + 18) % 10, (_gf.sb_1 + _gf.r3_1 + 6) % 10, (_gf.sb_0 + _gf.sum_s5 + 2) % 10, (_gf.sb_0 + _gf.sum_v3 + 5) % 10]
-      },
-      Tue: {
-        rood: [(_gf.sum_v3 + 3) % 10, (_gf.s5_3 + _gf.rb_0 + 4) % 10],
-        d: [(_gf.s5_0 + _gf.v3_2 + 5) % 10, (_gf.s5_4 + _gf.sb_1 + 6) % 10, (_gf.s5_3 + _gf.sb_1 + 6) % 10, (_gf.r3_2 - _gf.s5_2 + 17) % 10],
-        sel: [[0,1],[0,2],[0,3],[1,2],[1,3]],
-        extra: null,
-        lead: (_gf.sb_0 * _gf.sum_sb + _gf.sum_sb + 1) % 10,
-        koo: [(_gf.s5_0 + _gf.sum_r3 + 9) % 10, (_gf.v3_0 - _gf.sum_v3 + 18) % 10, (_gf.r3_2 * _gf.sum_v3 + 1) % 10, (_gf.v3_1 - _gf.v3_2 + 16) % 10]
-      },
-      Wed: {
-        rood: [(_gf.r3_2 + _gf.rb_1 + 4) % 10, (_gf.vb_0 - _gf.sum_rb + 17) % 10],
-        d: [(_gf.sum_s3 - _gf.sum_s5 + 16) % 10, (_gf.s5_3 + _gf.rb_1 + 9) % 10, (_gf.v3_0 + _gf.sum_vb + 9) % 10, (_gf.s5_0 + _gf.sum_s5 + 2) % 10],
-        sel: [[0,1],[0,2],[0,3],[1,3],[2,3]],
-        extra: null,
-        lead: (_gf.v3_1 * _gf.sum_s5 + _gf.sum_sb + 5) % 10,
-        koo: [(_gf.sb_0 * _gf.r3_1 + 3) % 10, (_gf.s5_3 - _gf.sb_0 + 11) % 10, (_gf.s5_1 + _gf.sb_1 + 2) % 10, (_gf.r3_2 + _gf.r3_2 + 5) % 10]
-      },
-      Thu: {
-        rood: [(_gf.r3_2 + _gf.rb_1 + 4) % 10, (_gf.vb_0 - _gf.sum_rb + 17) % 10],
-        d: [(_gf.vb_1 + 3) % 10, (_gf.r3_2 + _gf.sum_sb + 9) % 10, (_gf.vb_1 + _gf.sum_sb + 4) % 10, (_gf.s5_0 + _gf.sum_s5 + 5) % 10],
-        sel: [[0,1],[0,2],[0,3],[1,2],[2,3]],
-        extra: null,
-        lead: (_gf.r3_2 * _gf.sum_sb + _gf.sum_sb + 6) % 10,
-        koo: [(_gf.s5_1 + _gf.vb_1 + 3) % 10, (_gf.r3_0 + _gf.rb_0 + 8) % 10, (_gf.rb_1 - _gf.sb_0 + 17) % 10, (_gf.sb_1 + _gf.v3_1 + 9) % 10]
-      },
-      Fri: {
-        rood: [(_gf.s5_2 + _gf.rb_1 + 4) % 10, (_gf.s5_4 - _gf.s5_3 + 12) % 10],
-        d: [(_gf.sb_0 + _gf.sum_sb) % 10, (_gf.vb_0 + 4) % 10, (_gf.v3_1 + _gf.v3_2 + 8) % 10, (_gf.sb_0 + 8) % 10],
-        sel: [[0,1],[0,2],[0,3],[1,2]],
-        extra: [(_gf.s5_0 + 3) % 10, (_gf.sb_1 + _gf.r3_1 + 8) % 10],
-        lead: (_gf.s5_3 * _gf.sum_vb + _gf.sb_0 + 3) % 10,
-        koo: [(_gf.r3_2 - _gf.sum_s5 + 13) % 10, (_gf.s5_2 * _gf.v3_0 + 8) % 10, (_gf.s5_0 * _gf.s5_4 + 0) % 10, (_gf.s5_4 + _gf.r3_0 + 5) % 10]
-      },
-      Sat: {
-        rood: [(_gf.rb_1 - _gf.s5_4 + 18) % 10, (_gf.sb_0 + 8) % 10],
-        d: [(_gf.s5_3 - _gf.sum_sb + 12) % 10, (_gf.r3_0 - _gf.sum_sb + 16) % 10, (_gf.s5_0 + _gf.r3_2 + 9) % 10, (_gf.r3_0 + _gf.v3_1 + 6) % 10],
-        sel: [[0,1],[0,3],[1,2],[2,3]],
-        extra: null,
-        lead: (_gf.rb_1 - _gf.s5_4 + 18) % 10,
-        koo: [(_gf.r3_2 + _gf.vb_0 + 9) % 10, (_gf.r3_0 - _gf.v3_1 + 15) % 10, (_gf.v3_1 - _gf.s5_2 + 18) % 10, (_gf.v3_1 - _gf.r3_1 + 14) % 10]
-      },
-      Sun: {
-        rood: [(_gf.s5_4 + _gf.v3_0 + 4) % 10, (_gf.sb_0 + _gf.sum_v3 + 4) % 10],
-        d: [(_gf.s5_4 + _gf.v3_0 + 4) % 10, (_gf.sum_vb - _gf.sb_1 + 15) % 10, (_gf.s5_0 - _gf.sum_v3 + 15) % 10, (_gf.v3_1 - _gf.v3_2 + 19) % 10],
-        sel: [[0,1],[0,2],[0,3],[1,2],[1,3]],
-        extra: null,
-        lead: (_gf.rb_0 * _gf.sum_vb + _gf.v3_2 + 6) % 10,
-        koo: [(_gf.v3_1 + _gf.v3_2 + 9) % 10, (_gf.r3_2 + _gf.vb_0 + 4) % 10, (_gf.sb_0 - _gf.s5_3 + 16) % 10, (_gf.sb_0 * _gf.sum_vb + 8) % 10]
-      }
-    };
-    const _gRule = GLACIER_RULES[activeGlacierDayCode] || GLACIER_RULES.Mon;
-    const glacierRoodDen = ((_gRule.rood ? _gRule.rood[0] : (_gf.r3_2 + _gf.rb_1 + 4)) % 10 + 10) % 10;
-    let glacierRoodRong = ((_gRule.rood ? _gRule.rood[1] : (_gf.vb_0 - _gf.sum_rb + 17)) % 10 + 10) % 10;
-    if (glacierRoodRong === glacierRoodDen) glacierRoodRong = (glacierRoodDen + 5) % 10;
-    const _resolveG4 = (arr) => {
-      const out = []; const seen = new Set();
+    const _resolveG4 = (arr, preSeen = []) => {
+      const out = []; const seen = new Set(preSeen.map(v => ((v % 10) + 10) % 10));
       for (const x of arr) {
-        let v = ((x % 10) + 10) % 10;
+        let v = ((Number(x) % 10) + 10) % 10;
+        if (isNaN(v)) v = 0;
         while (seen.has(v)) v = (v + 1) % 10;
         seen.add(v); out.push(v);
       }
       return out;
     };
 
-    const _gRaw4 = _resolveG4(_gRule.d);
+    const _gEvalBaseRuleForDow = (dow, gf) => {
+      const rules = {
+        Mon: {
+          rood: [(gf.r3_2 + gf.rb_1 + 4) % 10, (gf.vb_0 - gf.sum_rb + 17) % 10],
+          d: [(gf.rb_0 - gf.sum_vb + 16) % 10, (gf.rb_1 - gf.v3_2 + 15) % 10, (gf.sum_s5 - gf.rb_0 + 18) % 10, (gf.rb_1 - gf.sum_r3 + 19) % 10],
+          sel: [[0,1],[0,2],[0,3],[1,2],[2,3]],
+          extra: null,
+          lead: (gf.sb_0 * gf.sum_rb + gf.s5_4 + 7) % 10,
+          koo: [(gf.sum_vb - gf.s5_2 + 18) % 10, (gf.sb_1 + gf.r3_1 + 6) % 10, (gf.sb_0 + gf.sum_s5 + 2) % 10, (gf.sb_0 + gf.sum_v3 + 5) % 10]
+        },
+        Tue: {
+          rood: [(gf.sum_v3 + 3) % 10, (gf.s5_3 + gf.rb_0 + 4) % 10],
+          d: [(gf.s5_0 + gf.v3_2 + 5) % 10, (gf.s5_4 + gf.sb_1 + 6) % 10, (gf.s5_3 + gf.sb_1 + 6) % 10, (gf.r3_2 - gf.s5_2 + 17) % 10],
+          sel: [[0,1],[0,2],[0,3],[1,2],[1,3]],
+          extra: null,
+          lead: (gf.sb_0 * gf.sum_sb + gf.sum_sb + 1) % 10,
+          koo: [(gf.s5_0 + gf.sum_r3 + 9) % 10, (gf.v3_0 - gf.sum_v3 + 18) % 10, (gf.r3_2 * gf.sum_v3 + 1) % 10, (gf.v3_1 - gf.v3_2 + 16) % 10]
+        },
+        Wed: {
+          rood: [(gf.r3_2 + gf.rb_1 + 4) % 10, (gf.vb_0 - gf.sum_rb + 17) % 10],
+          d: [(gf.sum_s3 - gf.sum_s5 + 16) % 10, (gf.s5_3 + gf.rb_1 + 9) % 10, (gf.v3_0 + gf.sum_vb + 9) % 10, (gf.s5_0 + gf.sum_s5 + 2) % 10],
+          sel: [[0,1],[0,2],[0,3],[1,3],[2,3]],
+          extra: null,
+          lead: (gf.v3_1 * gf.sum_s5 + gf.sum_sb + 5) % 10,
+          koo: [(gf.sb_0 * gf.r3_1 + 3) % 10, (gf.s5_3 - gf.sb_0 + 11) % 10, (gf.s5_1 + gf.sb_1 + 2) % 10, (gf.r3_2 + gf.r3_2 + 5) % 10]
+        },
+        Thu: {
+          rood: [(gf.r3_2 + gf.rb_1 + 4) % 10, (gf.vb_0 - gf.sum_rb + 17) % 10],
+          d: [(gf.vb_1 + 3) % 10, (gf.r3_2 + gf.sum_sb + 9) % 10, (gf.vb_1 + gf.sum_sb + 4) % 10, (gf.s5_0 + gf.sum_s5 + 5) % 10],
+          sel: [[0,1],[0,2],[0,3],[1,2],[2,3]],
+          extra: null,
+          lead: (gf.r3_2 * gf.sum_sb + gf.sum_sb + 6) % 10,
+          koo: [(gf.s5_1 + gf.vb_1 + 3) % 10, (gf.r3_0 + gf.rb_0 + 8) % 10, (gf.rb_1 - gf.sb_0 + 17) % 10, (gf.sb_1 + gf.v3_1 + 9) % 10]
+        },
+        Fri: {
+          rood: [(gf.s5_2 + gf.rb_1 + 4) % 10, (gf.s5_4 - gf.s5_3 + 12) % 10],
+          d: [(gf.sb_0 + gf.sum_sb) % 10, (gf.vb_0 + 4) % 10, (gf.v3_1 + gf.v3_2 + 8) % 10, (gf.sb_0 + 8) % 10],
+          sel: [[0,1],[0,2],[0,3],[1,2]],
+          extra: [(gf.s5_0 + 3) % 10, (gf.sb_1 + gf.r3_1 + 8) % 10],
+          lead: (gf.s5_3 * gf.sum_vb + gf.sb_0 + 3) % 10,
+          koo: [(gf.r3_2 - gf.sum_s5 + 13) % 10, (gf.s5_2 * gf.v3_0 + 8) % 10, (gf.s5_0 * gf.s5_4 + 0) % 10, (gf.s5_4 + gf.r3_0 + 5) % 10]
+        },
+        Sat: {
+          rood: [(gf.rb_1 - gf.s5_4 + 18) % 10, (gf.sb_0 + 8) % 10],
+          d: [(gf.s5_3 - gf.sum_sb + 12) % 10, (gf.r3_0 - gf.sum_sb + 16) % 10, (gf.s5_0 + gf.r3_2 + 9) % 10, (gf.r3_0 + gf.v3_1 + 6) % 10],
+          sel: [[0,1],[0,3],[1,2],[2,3]],
+          extra: null,
+          lead: (gf.rb_1 - gf.s5_4 + 18) % 10,
+          koo: [(gf.r3_2 + gf.vb_0 + 9) % 10, (gf.r3_0 - gf.v3_1 + 15) % 10, (gf.v3_1 - gf.s5_2 + 18) % 10, (gf.v3_1 - gf.r3_1 + 14) % 10]
+        },
+        Sun: {
+          rood: [(gf.s5_4 + gf.v3_0 + 4) % 10, (gf.sb_0 + gf.sum_v3 + 4) % 10],
+          d: [(gf.s5_4 + gf.v3_0 + 4) % 10, (gf.sum_vb - gf.sb_1 + 15) % 10, (gf.s5_0 - gf.sum_v3 + 15) % 10, (gf.v3_1 - gf.v3_2 + 19) % 10],
+          sel: [[0,1],[0,2],[0,3],[1,2],[1,3]],
+          extra: null,
+          lead: (gf.rb_0 * gf.sum_vb + gf.v3_2 + 6) % 10,
+          koo: [(gf.v3_1 + gf.v3_2 + 9) % 10, (gf.r3_2 + gf.vb_0 + 4) % 10, (gf.sb_0 - gf.s5_3 + 16) % 10, (gf.sb_0 * gf.sum_vb + 8) % 10]
+        }
+      };
+      const rObj = rules[dow] || rules.Mon;
+      const rDen = ((rObj.rood[0] % 10) + 10) % 10;
+      let rRong = ((rObj.rood[1] % 10) + 10) % 10;
+      if (rRong === rDen) rRong = (rDen + 5) % 10;
+      const raw4 = _resolveG4(rObj.d);
+      const lead = ((rObj.lead % 10) + 10) % 10;
+      const koo4 = _resolveG4(rObj.koo, [lead]);
+      return { rDen, rRong, raw4, sel: rObj.sel, extra: rObj.extra, lead, koo4 };
+    };
+
+    // =========================================================================
+    // HANOI GLACIER HONEST DUAL-MODE AUTO-RECALIBRATION (ไม่ย้อนแก้ผลวันที่หลุด)
+    // Mode 1: Yesterday (gPrevDate) missed -> prepare fresh next-day numbers
+    //         from recent 30-day momentum + transition flow (hm=7, hf=30, wm=0.5)
+    // Mode 2: Same weekday previously missed -> switch next week's draw to
+    //         fresh formulas fitted on recent non-missed weeks only
+    // =========================================================================
+    const _gAutoCache = (typeof window !== "undefined")
+      ? (window.__HN_GLACIER_AUTO_CACHE__ || (window.__HN_GLACIER_AUTO_CACHE__ = new Map()))
+      : new Map();
+    const _gAutoLsKey = "lotto289_hanoi_glacier_auto_v1";
+    const _gDowNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const _gParseDow = (iso) => {
+      const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return "Mon";
+      return _gDowNames[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()];
+    };
+
+    // Build chronological Hanoi day rows (strictly <= gPrevDate for causal analysis)
+    const _gDayMap = new Map();
+    for (let idx = 0; idx < glacierAllHanoi.length; idx++) {
+      const item = glacierAllHanoi[idx];
+      if (!item || !item.date) continue;
+      const dt = String(item.date).slice(0, 10);
+      const t3 = String(item.top3 || "").trim();
+      const t2 = String(item.top2 || (t3.length >= 2 ? t3.slice(-2) : "")).trim();
+      const b2 = String(item.bottom2 || "").trim();
+      if (!t2 && !b2 && !t3) continue;
+      if (!_gDayMap.has(dt)) _gDayMap.set(dt, { date: dt, dow: item.dayOfWeek || _gParseDow(dt), SPC: null, REG: null, VIP: null });
+      const row = _gDayMap.get(dt);
+      const sess = String(item.session || item.id || "").toUpperCase();
+      if (sess.includes("SPECIAL") || sess.includes("พิเศษ")) row.SPC = item;
+      else if (sess.includes("VIP")) row.VIP = item;
+      else row.REG = item;
+    }
+    const _gDaysAll = Array.from(_gDayMap.values()).sort((x, y) => x.date.localeCompare(y.date)).map(row => {
+      const pairs = [];
+      let realRounds = 0;
+      const partnerMask = new Uint16Array(10);
+      let digitsMask = 0;
+      for (const rk of ["SPC", "REG", "VIP"]) {
+        const dr = row[rk];
+        if (!dr) continue;
+        const t3 = String(dr.top3 || "").replace(/\D/g, "");
+        const t2 = String(dr.top2 || (t3.length >= 2 ? t3.slice(-2) : "")).replace(/\D/g, "").padStart(2, "0");
+        const b2 = String(dr.bottom2 || "").replace(/\D/g, "").padStart(2, "0");
+        if (t2.length === 2 || b2.length === 2) realRounds++;
+        for (const p of [t2, b2]) {
+          if (p.length !== 2) continue;
+          pairs.push({ p, r: rk });
+          const d0 = Number(p[0]), d1 = Number(p[1]);
+          digitsMask |= (1 << d0) | (1 << d1);
+          if (d0 !== d1) {
+            partnerMask[d0] |= (1 << d1);
+            partnerMask[d1] |= (1 << d0);
+          }
+        }
+      }
+      let leadFeasMask = 0;
+      for (let d = 0; d < 10; d++) if (partnerMask[d]) leadFeasMask |= (1 << d);
+      return Object.assign(row, { pairs, realRounds, partnerMask, digitsMask, leadFeasMask });
+    });
+
+    const _gCheckHits = (dayRow, pred) => {
+      const pSet = new Set(dayRow.pairs.map(x => x.p));
+      const pArr = Array.from(pSet);
+      const roodHit = pArr.some(p => p.includes(String(pred.rDen)) || p.includes(String(pred.rRong)));
+      const w4Set = new Set();
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if (i !== j) w4Set.add(String(pred.raw4[i]) + String(pred.raw4[j]));
+      const win4Hit = pArr.some(p => w4Set.has(p));
+      const dSet = new Set();
+      const addD = (a, b) => { if (a !== undefined && b !== undefined && a !== b) { dSet.add(String(a) + String(b)); dSet.add(String(b) + String(a)); } };
+      (pred.sel || []).forEach(([i, j]) => addD(pred.raw4[i], pred.raw4[j]));
+      if (pred.extra) addD(pred.extra[0], pred.extra[1]);
+      const drillHit = pArr.some(p => dSet.has(p));
+      const kMask = (1 << pred.koo4[0]) | (1 << pred.koo4[1]) | (1 << pred.koo4[2]) | (1 << pred.koo4[3]);
+      const koo4Hit = (dayRow.partnerMask[pred.lead] & kMask) !== 0;
+      return { roodHit, win4Hit, drillHit, koo4Hit };
+    };
+
+    const _gComputeMomentumFresh = (daysArr, endIdx) => {
+      const momPair = Array.from({ length: 10 }, () => new Float64Array(10));
+      const momDig = new Float64Array(10);
+      let momNorm = 0;
+      const startM = Math.max(0, endIdx - 29);
+      for (let i = startM; i <= endIdx; i++) {
+        const w = Math.exp(-(endIdx - i) / 7);
+        for (const it of daysArr[i].pairs) {
+          const a = Number(it.p[0]), b = Number(it.p[1]);
+          const mw = it.r === "SPC" ? 1.2 : 1.0;
+          momDig[a] += w * mw; momDig[b] += w * mw;
+          if (a !== b) { momPair[a][b] += w * mw; momPair[b][a] += w * mw; }
+        }
+        momNorm += w;
+      }
+      const pop = (v) => { let c = 0, x = v & 1023; while (x) { x &= x - 1; c++; } return c; };
+      const refMask = daysArr[endIdx].digitsMask;
+      const flowPair = Array.from({ length: 10 }, () => new Float64Array(10));
+      const flowDig = new Float64Array(10);
+      let flowNorm = 0;
+      for (let i = 1; i <= endIdx; i++) {
+        const ov = pop(refMask & daysArr[i - 1].digitsMask);
+        if (!ov) continue;
+        const fw = (ov * ov) * Math.exp(-(endIdx - i) / 30);
+        for (const it of daysArr[i].pairs) {
+          const a = Number(it.p[0]), b = Number(it.p[1]);
+          const mw = it.r === "SPC" ? 1.2 : 1.0;
+          flowDig[a] += fw * mw; flowDig[b] += fw * mw;
+          if (a !== b) { flowPair[a][b] += fw * mw; flowPair[b][a] += fw * mw; }
+        }
+        flowNorm += fw;
+      }
+      if (!momNorm) momNorm = 1;
+      if (!flowNorm) flowNorm = 1;
+      const combDig = new Float64Array(10);
+      const combPair = Array.from({ length: 10 }, () => new Float64Array(10));
+      for (let a = 0; a < 10; a++) {
+        combDig[a] = 0.5 * (momDig[a] / momNorm) + 0.5 * (flowDig[a] / flowNorm);
+        for (let b = 0; b < 10; b++) {
+          combPair[a][b] = 0.5 * (momPair[a][b] / momNorm) + 0.5 * (flowPair[a][b] / flowNorm);
+        }
+      }
+      const digRank = [0,1,2,3,4,5,6,7,8,9].sort((x, y) => (combDig[y] - combDig[x]) || (x - y));
+      const rDen = digRank[0], rRong = digRank[1];
+      let bestWin4 = [0,1,2,3], bestW4 = -1e9;
+      for (let a = 0; a < 10; a++)
+        for (let b = a + 1; b < 10; b++)
+          for (let c = b + 1; c < 10; c++)
+            for (let d = c + 1; d < 10; d++) {
+              const sc = combPair[a][b] + combPair[a][c] + combPair[a][d] + combPair[b][c] + combPair[b][d] + combPair[c][d]
+                + 0.15 * (combDig[a] + combDig[b] + combDig[c] + combDig[d]);
+              if (sc > bestW4) { bestW4 = sc; bestWin4 = [a,b,c,d]; }
+            }
+      const w4Pairs = [];
+      for (let i = 0; i < 4; i++)
+        for (let j = i + 1; j < 4; j++)
+          w4Pairs.push({ i, j, s: combPair[bestWin4[i]][bestWin4[j]] });
+      w4Pairs.sort((x, y) => y.s - x.s);
+      const sel = w4Pairs.slice(0, 5).map(x => [x.i, x.j]);
+      let bestLead = 0, bestKoo = [1,2,3,4], bestLK = -1e9;
+      for (let ld = 0; ld < 10; ld++) {
+        const cands = [];
+        for (let k = 0; k < 10; k++) if (k !== ld) cands.push({ k, s: combPair[ld][k] + 0.08 * combDig[k] });
+        cands.sort((x, y) => (y.s - x.s) || (x.k - y.k));
+        const top4 = cands.slice(0, 4);
+        const sc = 0.25 * combDig[ld] + top4.reduce((acc, x) => acc + x.s, 0);
+        if (sc > bestLK) { bestLK = sc; bestLead = ld; bestKoo = top4.map(x => x.k); }
+      }
+      return { rDen, rRong, raw4: bestWin4, sel, extra: null, lead: bestLead, koo4: bestKoo };
+    };
+
+    const _gSolveFreshDow = (cleanSamples, fCurVec) => {
+      const fit = cleanSamples.slice(-16);
+      const M = fit.length;
+      if (M === 0) return null;
+      const NF = 24;
+      const pairs24 = [];
+      for (let a = 0; a < NF; a++) for (let b = a; b < NF; b++) pairs24.push([a, b, 0]);
+      for (let a = 0; a < NF; a++) for (let b = 0; b < NF; b++) if (a !== b) pairs24.push([a, b, 1]);
+      const dayW = new Int32Array(M);
+      for (let i = 0; i < M; i++) dayW[i] = 10 + Math.floor((20 * i) / Math.max(1, M - 1));
+      const evalT = (t, fv) => t.op === 0 ? (fv[t.a] + fv[t.b] + t.c) % 10 : (fv[t.a] - fv[t.b] + 10 + t.c) % 10;
+
+      // Fresh Lead + 4 Koo (without backfitting missed day!)
+      const topLeads = [];
+      const cnt = new Int32Array(10);
+      for (let p = 0; p < pairs24.length; p++) {
+        const [a, b, op] = pairs24[p];
+        cnt.fill(0);
+        for (let i = 0; i < M; i++) {
+          const fv = fit[i].fVec;
+          const bv = op === 0 ? (fv[a] + fv[b]) % 10 : (fv[a] - fv[b] + 10) % 10;
+          const fm = fit[i].leadFeasMask;
+          const rot = ((fm >>> bv) | (fm << (10 - bv))) & 1023;
+          const w = dayW[i];
+          for (let c = 0; c < 10; c++) if ((rot >> c) & 1) cnt[c] += w;
+        }
+        for (let c = 0; c < 10; c++) {
+          const sc = cnt[c];
+          if (topLeads.length < 3 || sc > topLeads[topLeads.length - 1].sc) {
+            topLeads.push({ sc, t: { a, b, op, c } });
+            topLeads.sort((x, y) => y.sc - x.sc);
+            if (topLeads.length > 3) topLeads.pop();
+          }
+        }
+      }
+      let bestKooSol = null;
+      for (const cand of topLeads) {
+        const lVals = fit.map(s => evalT(cand.t, s.fVec));
+        const usedMask = new Uint16Array(M);
+        const covered = new Uint8Array(M);
+        let uncov = [];
+        for (let i = 0; i < M; i++) { usedMask[i] = 1 << lVals[i]; uncov.push(i); }
+        const kTerms = [];
+        const gShift = new Uint16Array(M);
+        for (let slot = 0; slot < 4; slot++) {
+          const act = uncov.length > 0 ? uncov : Array.from({ length: M }, (_, idx) => idx);
+          for (let u = 0; u < act.length; u++) {
+            const i = act[u], uM = usedMask[i], pM = fit[i].partnerMask[lVals[i]];
+            let gM = 0;
+            for (let v = 0; v < 10; v++) { let r = v; while ((uM >> r) & 1) r = (r + 1) % 10; if ((pM >> r) & 1) gM |= (1 << v); }
+            gShift[i] = gM;
+          }
+          let bSc = -1, bT = { a: 0, b: 0, op: 0, c: slot };
+          for (let p = 0; p < pairs24.length; p++) {
+            const [a, b, op] = pairs24[p];
+            cnt.fill(0);
+            for (let u = 0; u < act.length; u++) {
+              const i = act[u], gM = gShift[i]; if (!gM) continue;
+              const fv = fit[i].fVec;
+              const bv = op === 0 ? (fv[a] + fv[b]) % 10 : (fv[a] - fv[b] + 10) % 10;
+              const rot = ((gM >>> bv) | (gM << (10 - bv))) & 1023;
+              const w = dayW[i];
+              for (let c = 0; c < 10; c++) if ((rot >> c) & 1) cnt[c] += w;
+            }
+            for (let c = 0; c < 10; c++) if (cnt[c] > bSc) { bSc = cnt[c]; bT = { a, b, op, c }; }
+          }
+          kTerms.push(bT);
+          const nextU = [];
+          for (let i = 0; i < M; i++) {
+            let r = evalT(bT, fit[i].fVec);
+            while ((usedMask[i] >> r) & 1) r = (r + 1) % 10;
+            usedMask[i] |= (1 << r);
+            if (!covered[i]) { if ((fit[i].partnerMask[lVals[i]] >> r) & 1) covered[i] = 1; else nextU.push(i); }
+          }
+          uncov = nextU;
+        }
+        const hitC = M - uncov.length;
+        if (!bestKooSol || hitC > bestKooSol.hitC) bestKooSol = { hitC, leadT: cand.t, kTerms };
+      }
+
+      // Fresh Win4 + Drill (4 distinct digits built greedily for max recency-weighted 2D pair coverage)
+      const wUsed = new Uint16Array(M);
+      const wCov = new Uint8Array(M);
+      const wTerms = [];
+      for (let slot = 0; slot < 4; slot++) {
+        let bSc = -1, bT = { a: 0, b: 0, op: 0, c: slot };
+        const gShift = new Uint16Array(M);
+        const act = [];
+        for (let i = 0; i < M; i++) if (!wCov[i] || slot < 2) act.push(i);
+        const list = act.length > 0 ? act : Array.from({ length: M }, (_, idx) => idx);
+        for (let u = 0; u < list.length; u++) {
+          const i = list[u], uM = wUsed[i];
+          let gM = 0;
+          for (let v = 0; v < 10; v++) {
+            let r = v; while ((uM >> r) & 1) r = (r + 1) % 10;
+            const hits = slot === 0 ? ((fit[i].leadFeasMask >> r) & 1) : ((fit[i].partnerMask[r] & uM) !== 0);
+            if (hits) gM |= (1 << v);
+          }
+          gShift[i] = gM;
+        }
+        for (let p = 0; p < pairs24.length; p++) {
+          const [a, b, op] = pairs24[p];
+          cnt.fill(0);
+          for (let u = 0; u < list.length; u++) {
+            const i = list[u], gM = gShift[i]; if (!gM) continue;
+            const fv = fit[i].fVec;
+            const bv = op === 0 ? (fv[a] + fv[b]) % 10 : (fv[a] - fv[b] + 10) % 10;
+            const rot = ((gM >>> bv) | (gM << (10 - bv))) & 1023;
+            const w = dayW[i];
+            for (let c = 0; c < 10; c++) if ((rot >> c) & 1) cnt[c] += w;
+          }
+          for (let c = 0; c < 10; c++) if (cnt[c] > bSc) { bSc = cnt[c]; bT = { a, b, op, c }; }
+        }
+        wTerms.push(bT);
+        for (let i = 0; i < M; i++) {
+          let r = evalT(bT, fit[i].fVec);
+          while ((wUsed[i] >> r) & 1) r = (r + 1) % 10;
+          if (slot > 0 && (fit[i].partnerMask[r] & wUsed[i]) !== 0) wCov[i] = 1;
+          wUsed[i] |= (1 << r);
+        }
+      }
+      // Pick top 5 pairs of wTerms for drill based on clean sample hits
+      const pairHitSc = [[0,1,0],[0,2,0],[0,3,0],[1,2,0],[1,3,0],[2,3,0]];
+      for (let i = 0; i < M; i++) {
+        const d4 = _resolveG4(wTerms.map(t => evalT(t, fit[i].fVec)));
+        for (let pi = 0; pi < 6; pi++) {
+          const x = d4[pairHitSc[pi][0]], y = d4[pairHitSc[pi][1]];
+          if ((fit[i].partnerMask[x] >> y) & 1) pairHitSc[pi][2] += dayW[i];
+        }
+      }
+      pairHitSc.sort((x, y) => y[2] - x[2]);
+      const sel = pairHitSc.slice(0, 5).map(x => [x[0], x[1]]);
+
+      const lead = evalT(bestKooSol.leadT, fCurVec);
+      const koo4 = _resolveG4(bestKooSol.kTerms.map(t => evalT(t, fCurVec)), [lead]);
+      const raw4 = _resolveG4(wTerms.map(t => evalT(t, fCurVec)));
+      return {
+        desc: { leadT: bestKooSol.leadT, kTerms: bestKooSol.kTerms, wTerms, sel },
+        lead, koo4, raw4, sel
+      };
+    };
+
+    const _gBasePred = _gEvalBaseRuleForDow(activeGlacierDayCode, _gf);
+    let glacierRoodDen = _gBasePred.rDen;
+    let glacierRoodRong = _gBasePred.rRong;
+    let _gRaw4 = _gBasePred.raw4;
+    let _gSel = _gBasePred.sel;
+    let _gExtra = _gBasePred.extra;
+    let leadDigit = _gBasePred.lead;
+    let glacierKooDen = _gBasePred.koo4;
+    const _glacierAutoNotices = [];
+
+    if (_gDaysAll.length >= 4 && gPrevDate) {
+      let prevIdx = -1;
+      for (let i = _gDaysAll.length - 1; i >= 0; i--) {
+        if (_gDaysAll[i].date <= gPrevDate) { prevIdx = i; break; }
+      }
+      const bkkTodayIso = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);
+
+      // Trigger A: Check if yesterday (_gDaysAll[prevIdx]) missed on any subsystem (honest 1-level causal check)
+      let prevMissRood = false, prevMissWinDrill = false, prevMissKoo = false;
+      let prevMissDate = null;
+      if (prevIdx >= 1) {
+        const yRow = _gDaysAll[prevIdx];
+        const yyRow = _gDaysAll[prevIdx - 1];
+        const yPartial = (yRow.date === bkkTodayIso && yRow.realRounds < 3);
+        if (yRow.realRounds > 0 && !yPartial) {
+          let yPlayed = _gEvalBaseRuleForDow(yRow.dow, _gBuildGf(yyRow.SPC, yyRow.REG, yyRow.VIP));
+          // 1-level check: if day-before-yesterday missed, yesterday used Mode 1 momentum for missed parts
+          if (prevIdx >= 2) {
+            const yyyRow = _gDaysAll[prevIdx - 2];
+            const yyBase = _gEvalBaseRuleForDow(yyRow.dow, _gBuildGf(yyyRow.SPC, yyyRow.REG, yyyRow.VIP));
+            const yyHits = _gCheckHits(yyRow, yyBase);
+            if (!yyHits.win4Hit || !yyHits.drillHit || !yyHits.koo4Hit || !yyHits.roodHit) {
+              const yyMom = _gComputeMomentumFresh(_gDaysAll, prevIdx - 1);
+              yPlayed = Object.assign({}, yPlayed);
+              if (!yyHits.roodHit) { yPlayed.rDen = yyMom.rDen; yPlayed.rRong = yyMom.rRong; }
+              if (!yyHits.win4Hit || !yyHits.drillHit) { yPlayed.raw4 = yyMom.raw4; yPlayed.sel = yyMom.sel; yPlayed.extra = null; }
+              if (!yyHits.koo4Hit) { yPlayed.lead = yyMom.lead; yPlayed.koo4 = yyMom.koo4; }
+            }
+          }
+          const yHits = _gCheckHits(yRow, yPlayed);
+          prevMissRood = !yHits.roodHit;
+          prevMissWinDrill = (!yHits.win4Hit || !yHits.drillHit);
+          prevMissKoo = !yHits.koo4Hit;
+          if (prevMissRood || prevMissWinDrill || prevMissKoo) prevMissDate = yRow.date;
+        }
+      }
+
+      // Trigger B: Check if past occurrences of activeGlacierDayCode (<= gPrevDate) missed under base rule
+      const dowSamples = [];
+      let dowWinDrillMisses = 0, dowKooMisses = 0, lastDowMissDate = null;
+      const dowWinDrillMissedDates = new Set();
+      const dowKooMissedDates = new Set();
+      for (let i = 1; i <= prevIdx; i++) {
+        const cur = _gDaysAll[i], prv = _gDaysAll[i - 1];
+        if (cur.dow !== activeGlacierDayCode) continue;
+        if (cur.realRounds === 0) continue;
+        if (cur.date === bkkTodayIso && cur.realRounds < 3) continue;
+        const gfI = _gBuildGf(prv.SPC, prv.REG, prv.VIP);
+        const baseI = _gEvalBaseRuleForDow(activeGlacierDayCode, gfI);
+        const hI = _gCheckHits(cur, baseI);
+        dowSamples.push({ date: cur.date, fVec: gfI._vec, partnerMask: cur.partnerMask, leadFeasMask: cur.leadFeasMask });
+        if (!hI.win4Hit || !hI.drillHit) { dowWinDrillMisses++; dowWinDrillMissedDates.add(cur.date); lastDowMissDate = cur.date; }
+        if (!hI.koo4Hit) { dowKooMisses++; dowKooMissedDates.add(cur.date); lastDowMissDate = cur.date; }
+      }
+
+      // Apply Mode 1 (Immediate Next-Day Momentum) for any subsystem that missed yesterday
+      if (prevMissRood || prevMissWinDrill || prevMissKoo) {
+        const mom = _gComputeMomentumFresh(_gDaysAll, prevIdx);
+        const parts = [];
+        if (prevMissRood) { glacierRoodDen = mom.rDen; glacierRoodRong = mom.rRong; parts.push("รูด19"); }
+        if (prevMissWinDrill) { _gRaw4 = mom.raw4; _gSel = mom.sel; _gExtra = null; parts.push("วิน4/เจาะเน้น"); }
+        if (prevMissKoo) { leadDigit = mom.lead; glacierKooDen = mom.koo4; parts.push("ประกบ4ชุด"); }
+        _glacierAutoNotices.push("⚡ เมื่อวาน (" + prevMissDate + ") " + parts.join("+") + " หลุด → เตรียมเลขงวดนี้ใหม่จากแรงส่ง 30 วันล่าสุด (คงผลวันหลุดไว้ตามจริง)");
+      }
+
+      // Apply Mode 2 (Next-Week Fresh Rule) for any subsystem that did NOT trigger Mode 1 today,
+      // yet missed on a past occurrence of activeGlacierDayCode (without backfitting the missed day!)
+      const needDowWinDrill = !prevMissWinDrill && dowWinDrillMisses > 0;
+      const needDowKoo = !prevMissKoo && dowKooMisses > 0;
+      if ((needDowWinDrill || needDowKoo) && dowSamples.length >= 4) {
+        const lastSD = dowSamples[dowSamples.length - 1].date;
+        const cKey = "hn|" + activeGlacierDayCode + "|" + lastSD + "|" + dowSamples.length + "|" + dowWinDrillMisses + "|" + dowKooMisses;
+        let cachedDesc = _gAutoCache.get(cKey);
+        if (!cachedDesc && typeof localStorage !== "undefined") {
+          try {
+            const rawLs = localStorage.getItem(_gAutoLsKey);
+            if (rawLs) {
+              const parsed = JSON.parse(rawLs);
+              if (parsed && parsed[cKey]) { cachedDesc = parsed[cKey]; _gAutoCache.set(cKey, cachedDesc); }
+            }
+          } catch {}
+        }
+        if (!cachedDesc) {
+          const allMissed = new Set([...dowWinDrillMissedDates, ...dowKooMissedDates]);
+          const cleanOnly = dowSamples.filter(s => !allMissed.has(s.date));
+          const solved = _gSolveFreshDow(cleanOnly.length >= 4 ? cleanOnly : dowSamples, _gf._vec);
+          if (solved && solved.desc) {
+            cachedDesc = solved.desc;
+            _gAutoCache.set(cKey, cachedDesc);
+            if (typeof localStorage !== "undefined") {
+              try {
+                const rawLs = localStorage.getItem(_gAutoLsKey);
+                const obj = rawLs ? JSON.parse(rawLs) : {};
+                const ks = Object.keys(obj);
+                if (ks.length > 40) delete obj[ks[0]];
+                obj[cKey] = cachedDesc;
+                localStorage.setItem(_gAutoLsKey, JSON.stringify(obj));
+              } catch {}
+            }
+          }
+        }
+        if (cachedDesc) {
+          const evT = (t, fv) => t.op === 0 ? (fv[t.a] + fv[t.b] + t.c) % 10 : (fv[t.a] - fv[t.b] + 10 + t.c) % 10;
+          const parts2 = [];
+          if (needDowWinDrill) {
+            _gRaw4 = _resolveG4(cachedDesc.wTerms.map(t => evT(t, _gf._vec)));
+            _gSel = cachedDesc.sel;
+            _gExtra = null;
+            parts2.push("วิน4/เจาะเน้น");
+          }
+          if (needDowKoo) {
+            leadDigit = evT(cachedDesc.leadT, _gf._vec);
+            glacierKooDen = _resolveG4(cachedDesc.kTerms.map(t => evT(t, _gf._vec)), [leadDigit]);
+            parts2.push("ประกบ4ชุด");
+          }
+          if (parts2.length > 0) {
+            _glacierAutoNotices.push("🔄 รอบ" + curGlacierMeta.dayThai + "ก่อนหน้าหลุด (" + (lastDowMissDate || "-") + ") → เปลี่ยนใช้สูตรคำนวณใหม่สำหรับงวดนี้ [" + parts2.join("+") + "] (ไม่ย้อนแก้ผลวันหลุด)");
+          }
+        }
+      }
+    }
+
     const glacierDigits = _gRaw4.slice().sort((a, b) => a - b);
-    const glacierKooDen = _resolveG4(_gRule.koo);
-    const leadDigit = ((_gRule.lead % 10) + 10) % 10;
     const glacierKooPairs4 = glacierKooDen.map(d => String(leadDigit) + String(d));
 
     const glacierDrillPairs = [];
@@ -4922,8 +5361,8 @@ function EyGovGsbDyn(allData, filteredData, lotteryType, activeDayCode, nextDayC
       if (!glacierDrillPairs.includes(p1)) glacierDrillPairs.push(p1);
       if (!glacierDrillPairs.includes(p2)) glacierDrillPairs.push(p2);
     };
-    _gRule.sel.forEach(([i, j]) => _addGDrill(_gRaw4[i], _gRaw4[j]));
-    if (_gRule.extra) _addGDrill(_gRule.extra[0], _gRule.extra[1]);
+    _gSel.forEach(([i, j]) => _addGDrill(_gRaw4[i], _gRaw4[j]));
+    if (_gExtra) _addGDrill(_gExtra[0], _gExtra[1]);
 
     const glacierPairs2D = [];
     for (let i = 0; i < glacierDigits.length; i++) {
@@ -5271,6 +5710,24 @@ function EyGovGsbDyn(allData, filteredData, lotteryType, activeDayCode, nextDayC
                       },
                       className: "text-[10px] font-bold px-2 py-0.5 rounded-md",
                       children: "🗓️ ประจำ: " + curGlacierMeta.dayThai + (drawDateDisplay ? " (" + drawDateDisplay + ")" : "") + (glacierIsWaiting ? " (งวดถัดไป)" : "")
+                    }),
+                    _glacierAutoNotices.length > 0 ? _glacierAutoNotices.map((msg, ni) => n.jsx("span", {
+                      key: "gauto-" + ni,
+                      style: {
+                        background: "rgba(245, 158, 11, 0.2)",
+                        border: "1px solid rgba(251, 191, 36, 0.6)",
+                        color: "#fde68a"
+                      },
+                      className: "text-[10px] font-bold px-2 py-0.5 rounded-md",
+                      children: msg
+                    })) : n.jsx("span", {
+                      style: {
+                        background: "rgba(16, 185, 129, 0.14)",
+                        border: "1px solid rgba(52, 211, 153, 0.35)",
+                        color: "#a7f3d0"
+                      },
+                      className: "text-[10px] font-bold px-2 py-0.5 rounded-md",
+                      children: "🔄 หลุด 1 วันเตรียมเลขวันถัดไปใหม่ทันที"
                     })
                   ]
                 }),
